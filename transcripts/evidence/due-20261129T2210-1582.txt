@@ -1,0 +1,20 @@
+$ python3 - <<'PY'
+import json, subprocess, datetime
+from judge import status as st
+E=[json.loads(l) for l in subprocess.check_output(['git','show','origin/main:log.jsonl'],text=True).splitlines()]
+opening,start,end=st.c2a_prime_window(E)
+limit=(st.instant(start)+datetime.timedelta(hours=48)).strftime(st.FMT)
+now=datetime.datetime.now(datetime.timezone.utc).strftime(st.FMT)
+promotes=[(e['seq'],e['ts'],e['body']) for e in E if st.promotes(e,'C2a') and start<=e['ts']<=limit]
+print('origin/main',subprocess.check_output(['git','rev-parse','origin/main'],text=True).strip())
+print('observed_at',now,'opening',opening,start,'48_hour_deadline',limit)
+print('all decision promote C2a entries',[(e['seq'],e['ts'],e['body']) for e in E if st.promotes(e,'C2a')])
+print('matching decisions in first 48 hours',promotes)
+assert now>limit and not promotes
+print('forecast 1582 outcome 0: first 48 hours have ended with no decision promote C2a')
+PY
+origin/main a54f4272a7a82a488c0fc5870e85828ab44e7152
+observed_at 2026-11-29T22:16:33Z opening 5564 2026-11-17T12:50:50Z 48_hour_deadline 2026-11-19T12:50:50Z
+all decision promote C2a entries []
+matching decisions in first 48 hours []
+forecast 1582 outcome 0: first 48 hours have ended with no decision promote C2a
