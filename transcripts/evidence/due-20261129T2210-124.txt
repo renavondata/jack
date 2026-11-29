@@ -1,0 +1,102 @@
+$ python3 - <<'PY'
+import json, subprocess, os
+from fractions import Fraction
+from judge import status as st
+E=[json.loads(l) for l in subprocess.check_output(['git','show','origin/main:log.jsonl'],text=True).splitlines()]
+opening,start,maximum=st.c1b_window(E)
+closing=next(e for e in E if st.promotes(e,'C1b'))
+end=closing['ts']
+prefix=[e for e in E if e['seq']<=closing['seq']]
+runs=json.load(open('transcripts/evidence/due-20261129T2210-c1b-runs.json'))
+gate=st.attack_start(os.getcwd(),runs,end)
+assert gate is not None
+print('origin/main',subprocess.check_output(['git','rev-parse','origin/main'],text=True).strip())
+print('opening',opening,start,'maximum',maximum,'closing',closing['seq'],end,'attack green',gate)
+p=st.item_process(prefix,opening,end)
+scored=st.score_items(i for i in p['items'] if gate<i['ts'])
+print('v7 P0',st.P0,'items',len(scored['items']))
+for i in scored['items']: print(i)
+cross=next(i for i in scored['items'] if i['E']>=20)
+assert st.instant(cross['ts'])-st.instant(start)<__import__('datetime').timedelta(days=7)
+print('v7 crossing',cross['ts'],cross['seq'],'E',cross['E'],float(cross['E']))
+# Independently reconstruct v4's expiry and herald-batch series. Its main-ending
+# boundaries are sovereign entries and merges; this actual prefix has no
+# resolutions pending at a sovereign boundary, so boundary edge cases cannot
+# affect this witness.
+opened={}; pending=[]; items=[]; royal=st.sovereign_keys(E)
+for e in prefix:
+    if e['seq']<=opening: continue
+    for s in sorted(list(opened)):
+        if opened[s]['body']['resolves_by']<e['ts']:
+            items.append(dict(seq=e['seq'],ts=e['ts'],kind='expiry',forecasts=[s],Y=0)); del opened[s]
+    typ=e['type']; b=e['body']
+    if typ=='forecast': opened[e['seq']]=e
+    if typ=='resolution' and b['forecast'] in opened:
+        f=opened.pop(b['forecast']); assert e['ts']<=f['body']['resolves_by']
+        pending.append(f['seq'])
+    if typ=='merge' and pending:
+        items.append(dict(seq=e['seq'],ts=e['ts'],kind='batch',forecasts=sorted(pending),Y=1))
+    if typ=='merge' or st.signer_blob(e) in royal:
+        if st.signer_blob(e) in royal: assert not pending, ('ambiguous sovereign boundary',e['seq'],pending)
+        pending=[]
+assert [(i['seq'],tuple(i['forecasts']),i['Y']) for i in items]==[(i['seq'],i['forecasts'],i['Y']) for i in p['items']]
+capital=Fraction(1); successes=0; p0=Fraction(5,9)
+for n,i in enumerate(i for i in items if gate<i['ts']):
+    q=Fraction(successes+1,n+2); stake=max(Fraction(0),(q-p0)/(p0*(1-p0)))
+    capital*=1+stake*(i['Y']-p0); successes+=i['Y']
+    print('v4',dict(i,stake=str(stake),E=str(capital)))
+print('v4 terminal E',capital,float(capital),'any Y0 in completed window',any(i['Y']==0 for i in items))
+assert capital>=20 and not any(i['Y']==0 for i in items)
+print('outcomes: 124=1 133=1 141=1 152=1 158=1 159=0 182=1')
+PY
+origin/main a54f4272a7a82a488c0fc5870e85828ab44e7152
+opening 188 2026-10-31T10:42:10Z maximum 2026-11-14T09:00:00Z closing 337 2026-11-01T11:31:58Z attack green 2026-10-31T13:32:21Z
+v7 P0 6/11 items 9
+{'seq': 215, 'ts': '2026-10-31T15:50:40Z', 'kind': 'batch', 'forecasts': (198, 202), 'repairs': (), 'Y': 1, 'stake': Fraction(0, 1), 'E': Fraction(1, 1)}
+{'seq': 268, 'ts': '2026-11-01T02:00:15Z', 'kind': 'batch', 'forecasts': (251, 252, 253), 'repairs': (), 'Y': 1, 'stake': Fraction(22, 45), 'E': Fraction(11, 9)}
+{'seq': 276, 'ts': '2026-11-01T03:10:22Z', 'kind': 'batch', 'forecasts': (256, 257, 258), 'repairs': (), 'Y': 1, 'stake': Fraction(33, 40), 'E': Fraction(121, 72)}
+{'seq': 284, 'ts': '2026-11-01T04:10:16Z', 'kind': 'batch', 'forecasts': (264, 265, 266), 'repairs': (), 'Y': 1, 'stake': Fraction(77, 75), 'E': Fraction(1331, 540)}
+{'seq': 292, 'ts': '2026-11-01T05:10:16Z', 'kind': 'batch', 'forecasts': (272, 273, 274), 'repairs': (), 'Y': 1, 'stake': Fraction(209, 180), 'E': Fraction(14641, 3888)}
+{'seq': 306, 'ts': '2026-11-01T06:29:57Z', 'kind': 'batch', 'forecasts': (227, 228, 229, 239, 240, 241, 280, 281, 282, 288, 289, 290), 'repairs': (), 'Y': 1, 'stake': Fraction(44, 35), 'E': Fraction(161051, 27216)}
+{'seq': 314, 'ts': '2026-11-01T08:10:16Z', 'kind': 'batch', 'forecasts': (230, 231, 232, 242, 243, 244), 'repairs': (), 'Y': 1, 'stake': Fraction(319, 240), 'E': Fraction(1771561, 186624)}
+{'seq': 320, 'ts': '2026-11-01T09:40:15Z', 'kind': 'batch', 'forecasts': (233, 234, 245, 246), 'repairs': (), 'Y': 1, 'stake': Fraction(187, 135), 'E': Fraction(19487171, 1259712)}
+{'seq': 332, 'ts': '2026-11-01T10:23:44Z', 'kind': 'batch', 'forecasts': (235, 236, 247, 248), 'repairs': (), 'Y': 1, 'stake': Fraction(143, 100), 'E': Fraction(214358881, 8398080)}
+v7 crossing 2026-11-01T10:23:44Z 332 E 214358881/8398080 25.52474863302088
+v4 {'seq': 215, 'ts': '2026-10-31T15:50:40Z', 'kind': 'batch', 'forecasts': [198, 202], 'Y': 1, 'stake': '0', 'E': '1'}
+v4 {'seq': 268, 'ts': '2026-11-01T02:00:15Z', 'kind': 'batch', 'forecasts': [251, 252, 253], 'Y': 1, 'stake': '9/20', 'E': '6/5'}
+v4 {'seq': 276, 'ts': '2026-11-01T03:10:22Z', 'kind': 'batch', 'forecasts': [256, 257, 258], 'Y': 1, 'stake': '63/80', 'E': '81/50'}
+v4 {'seq': 284, 'ts': '2026-11-01T04:10:16Z', 'kind': 'batch', 'forecasts': [264, 265, 266], 'Y': 1, 'stake': '99/100', 'E': '1458/625'}
+v4 {'seq': 292, 'ts': '2026-11-01T05:10:16Z', 'kind': 'batch', 'forecasts': [272, 273, 274], 'Y': 1, 'stake': '9/8', 'E': '2187/625'}
+v4 {'seq': 306, 'ts': '2026-11-01T06:29:57Z', 'kind': 'batch', 'forecasts': [227, 228, 229, 239, 240, 241, 280, 281, 282, 288, 289, 290], 'Y': 1, 'stake': '171/140', 'E': '118098/21875'}
+v4 {'seq': 314, 'ts': '2026-11-01T08:10:16Z', 'kind': 'batch', 'forecasts': [230, 231, 232, 242, 243, 244], 'Y': 1, 'stake': '207/160', 'E': '531441/62500'}
+v4 {'seq': 320, 'ts': '2026-11-01T09:40:15Z', 'kind': 'batch', 'forecasts': [233, 234, 245, 246], 'Y': 1, 'stake': '27/20', 'E': '1062882/78125'}
+v4 {'seq': 332, 'ts': '2026-11-01T10:23:44Z', 'kind': 'batch', 'forecasts': [235, 236, 247, 248], 'Y': 1, 'stake': '279/200', 'E': '43046721/1953125'}
+v4 terminal E 43046721/1953125 22.039921152 any Y0 in completed window False
+outcomes: 124=1 133=1 141=1 152=1 158=1 159=0 182=1
+
+$ python3 judge/status.py --subject C1b --as-of 2026-11-01T10:23:44Z --runs transcripts/evidence/due-20261129T2210-c1b-runs.json
+window C1b: 2026-10-31T10:42:10Z .. 2026-11-14T09:00:00Z (as of 2026-11-01T10:23:44Z; prefix to seq 332)
+criterion 1: pins and twins in verified tests run SHORT
+criterion 2: checker agreement in verified tests run SHORT
+criterion 3: counted 8393/6900; kernel 450/500; scope equals SPEC: True SHORT
+criterion 4: attack green on main before first item: 2026-10-31T13:32:21Z met
+criterion 5: live E 214358881/8398080 >= 20; items 9; at promote E 214358881/8398080 met
+criterion 7: C1b enforcement map rows code met
+late-reported repairs: 0 met
+off-log repairs: unknown (no acts file) SHORT
+criterion 6: veto on C1b: none met
+A3.4 ratio: procedure 62 : object 82; at promote 63 : 82 (maximum 5:1) met
+map A5: windows are maxima; exit at the crossing | code: tools/jack v_decision
+map W1: obligations from state and clock, with deadlines | code: tools/clerk.py forecast_writs
+map W3: the herald merges only on green CI | code: tools/clerk.py merge_writs
+map W4: window criteria and the procedure:object ratio | code: judge/status.py assess; tools/clerk.py window_writs
+map admission: trusted base unchanged except by push | code: judge in CI
+map elections: elections of proposers | hand: no witness yet; C2
+map irreversible: keys, pushes, settings gated by the sovereign | code: keys, rulesets
+map runner: no party acts except through entries; second checker for text | hand: sessions
+map validity: keys, chain, types, no self-judgement | code: kernel; two checkers
+J7: 0 of 46 window forecasts unresolved past resolves_by
+promote C1b: refused: criterion 1: pins and twins in verified tests run; criterion 2: checker agreement in verified tests run; criterion 3: counted 8393/6900; kernel 450/500; scope equals SPEC: True; off-log repairs: unknown (no acts file)
+
+Draft-v4 terms checked with: git show 07e8f09e79e34c43e96d8f506619d1c477a9bbdb:transcripts/BRIEF-C1b-draft.md
+Window ends at decision promote C1b; draft-v4 p0=5/9, herald batches and expiry zeros. All nine actual items are timely batches; the independent reconstruction above has no sovereign-boundary ambiguity.
