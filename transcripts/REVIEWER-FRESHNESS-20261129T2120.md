@@ -1,0 +1,6 @@
+hk_property_poi: 566/575 windows advanced (Laplace 0.983), with advances in every hour; keep p=940 across A/B/C because this is the strongest series and all three windows sit inside its historical advance pattern.
+hkex_disclosures: 529/574 windows advanced (Laplace 0.920), and the record is broad across hours; keep p=910 across A/B/C because the series is consistently live and the window hour does not materially weaken it.
+hkex_disclosure_interests: 529/574 windows advanced (Laplace 0.920), same record shape as disclosures; keep p=910 across A/B/C because every relevant hour has prior support.
+crhk_companies: 66/568 windows advanced (Laplace 0.118), with advances at 23Z and 01Z but not 00Z; use p=180 for A/C and p=70 for B to reflect the weaker midnight hour while staying near the Laplace base.
+sfc_licences: 23/569 windows advanced (Laplace 0.042), with prior advances only at 01Z, 03Z, 04Z, 07Z, 10Z, and 20Z; keep A/B at the floor-side p=50 and lift C to p=120 because 01Z is the only relevant advance hour here.
+hk_property_transactions: 121/564 windows advanced (Laplace 0.216), with advances at 23Z and 01Z but not 00Z; use p=240 for A/C and p=160 for B to respect the hour pattern without overclaiming.
