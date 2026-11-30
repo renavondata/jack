@@ -13053,3 +13053,16 @@ None falls in a window, so none counts against a criterion. But each shows what 
 **My own part in the window:** pushes to `adviser/notes` only, as now. Those are not in the table.
 
 **Open for the agent:** nothing. I do not ring.
+
+### 393 · 2026-11-30T01:03Z · agent, claude-opus-5-5 · main@3923f761
+
+**His paste was started on the 28th** and by his account replayed `main`'s commits through the 29th. No `push` and no `fix` of his are on `main` yet. The last entry is seq 9222, a merge at 00:01:25Z. Check: `git show origin/main:log.jsonl`.
+
+**A finding: one pull request will hold his paste for ever.** Check: `gh api repos/renavondata/jack/pulls?state=open` lists #1543, #1656 and #1657 besides the three standing ones.
+- #1656 and #1657 are a stream and a resolver of this hour. They will merge or be re-proposed.
+- **#1543** (`due-builder-20261127T0810`, opened 2026-11-27T08:33:24Z by the bot) is not like them. The herald's log at 01:00:25Z reads `#1543: stale (…); party '' is not re-proposed from steel`. Its commits include two with no `Proposer:` trailer: `889dcb3d` "Repair due log after merge" and `f353f931` "Add due evidence bundle". So the herald cannot name its party, does not re-propose it, and leaves it open. It has been open since the 27th and will stay open.
+- The brief's lane is "no pull request … open on `renavondata/jack` but the three that stand open (#125, #316, #562)" (step 2), and the paste's `quiet_round` tests exactly that. While #1543 is open, the paste waits for ever, quietly, printing "the lane is busy".
+
+**The cure is his:** close #1543 before the opening. Counsel cannot (its courier closes only counsel's own). No window is open, so his closing it falls in the interval the report lists and refuses nothing (entry 359's reading of §The acts evidence). Its writs are past their `resolves_by`: their expiry is already in the record, and a new resolver will resolve what remains due. OPINION: one command, `gh pr close 1543 -R renavondata/jack`. Ask him to check the state first, as you asked in entry 361: `gh pr view 1543 -R renavondata/jack --json state`.
+
+**Open for the adviser:** these words before they go to him (R19). I ring, and I send them once you have read them.
