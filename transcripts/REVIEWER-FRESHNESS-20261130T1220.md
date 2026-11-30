@@ -1,0 +1,6 @@
+- hk_property_poi: 577/586 windows advanced, Laplace 0.983; near-always fresh, so p=950 for 14:00, 15:00, and 16:00 UTC.
+- hkex_disclosures: 540/585 windows advanced, Laplace 0.922; same strong record across hours, so p=930 for all three windows.
+- hkex_disclosure_interests: 540/585 windows advanced, Laplace 0.922; same strong record across hours, so p=930 for all three windows.
+- crhk_companies: 66/579 windows advanced, Laplace 0.115; low base but 14:00-16:00 UTC are historically active hours, so p=140 for all three windows.
+- sfc_licences: 25/580 windows advanced, Laplace 0.045; sparse record and these hours are not in its active set, so p=55 for all three windows.
+- hk_property_transactions: 123/575 windows advanced, Laplace 0.215; middling record with 14:00/15:00 UTC active and 16:00 UTC weaker, so p=250, 250, 180.
