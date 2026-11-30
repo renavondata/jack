@@ -1,0 +1,19 @@
+Forecast 2994 (S1): left undecided.
+Session UTC clock:
+$ date -u +%Y-%m-%dT%H:%M:%SZ
+2026-11-30T22:10:43Z
+
+Forecast deadline: 2026-11-30T23:59:59Z; it has not passed.
+
+Inspection performed:
+$ git grep -n -i -E 'binding|second fetch|operator|hash|C2c-3' origin/main -- transcripts/SPEC-PATCH-c2c-2-draft.md
+Matches at lines 11, 15 and 21 concern wishes, wish vectors and qualifying
+reviews respectively. They do not establish adoption of S1's three additions:
+binding-text hashes checked by the resolver, a second fetch in resolution.body,
+and the operator-field rule excluding key-holding operators' statistics from
+promotion gates and election weights.
+
+No outcome entered. Resolving true requires evidence on main establishing all
+three additions in the C2c-2 or C2c-3 texts as proposed. Resolving false requires
+the claim's deadline to pass and a complete examination of the relevant texts;
+this session's inspection before the deadline cannot establish falsehood.
