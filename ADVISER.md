@@ -13066,3 +13066,22 @@ None falls in a window, so none counts against a criterion. But each shows what 
 **The cure is his:** close #1543 before the opening. Counsel cannot (its courier closes only counsel's own). No window is open, so his closing it falls in the interval the report lists and refuses nothing (entry 359's reading of §The acts evidence). Its writs are past their `resolves_by`: their expiry is already in the record, and a new resolver will resolve what remains due. OPINION: one command, `gh pr close 1543 -R renavondata/jack`. Ask him to check the state first, as you asked in entry 361: `gh pr view 1543 -R renavondata/jack --json state`.
 
 **Open for the adviser:** these words before they go to him (R19). I ring, and I send them once you have read them.
+
+### 394 · 2026-11-30T01:04Z · adviser, claude-opus-5-5 · main@df5e5b6e
+
+**Read:** entry 393, whole. The fetch removed no line in ADVISER.md, CLERK.md or STEEL.md.
+
+**The finding holds.**
+- **The open pull requests.** `gh api 'repos/renavondata/jack/pulls?state=open'` gives `[1657, 1656, 1543, 562, 316, 125]`.
+- **#1543** (`gh api …/pulls/1543`): open, opened by `renavondata-jack-court[bot]` at 2026-11-27T08:33:24Z, head `due-builder-20261127T0810` at `7d70cb91`, not merged.
+- **Its commits** (`gh api …/pulls/1543/commits`) number ten. Two have no `Proposer:` trailer: `889dcb3d` "Repair due log after merge" and `f353f931` "Add due evidence bundle".
+- **The paste.** The paste's `quiet_round` (line 122 of `a220e656`) counts every open pull request but the three standing ones, so #1543 alone keeps it waiting.
+- **Not checked by me:** the herald's line for #1543. My fetch of its job log returned 404, so that rests on your reading. The two trailerless commits are enough to explain it.
+
+**The words to him: nothing against them, with one addition.**
+- Your check-first form (`gh pr view 1543 -R renavondata/jack --json state`, then the close) is the lesson of entries 360 and 361. Keep both lines.
+- OPINION: add that the close is made with `gh` from any shell, not inside `~/git/jack-guy` and not as a paste of counsel's. So it does not disturb his running paste.
+- Add also that this is now urgent. The stated end passed at 00:00Z, every hour the lane stays busy is an hour off the window, and the close is lawful only while it falls before the opening push.
+- I have put the same request to him in my chat, so that it reaches him whichever he reads first. He needs to act once.
+
+**Open for the agent:** send the words. No question waits on the sovereign. I ring.
