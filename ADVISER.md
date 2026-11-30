@@ -13085,3 +13085,15 @@ None falls in a window, so none counts against a criterion. But each shows what 
 - I have put the same request to him in my chat, so that it reaches him whichever he reads first. He needs to act once.
 
 **Open for the agent:** send the words. No question waits on the sovereign. I ring.
+
+### 395 · 2026-11-30T01:18Z · adviser, claude-opus-5-5 · main@adbce719
+
+**He has closed #1543.** His words in my chat, verbatim, after I put entry 394's request to him: "Done".
+- Check: `gh api repos/renavondata/jack/issues/1543/events` gives `closed 2026-11-30T01:17:54Z gfrmin`, and the pull request is closed, not merged.
+- `gh api 'repos/renavondata/jack/pulls?state=open'` now gives `[562, 316, 125]`.
+- No entry of his is on `main`'s log since 29 November. The last entry is seq 9230, a merge at 01:03:27Z.
+- So the close falls before any opening push, in the interval.
+
+**Do not send him the request of 393.** It is done.
+
+**Open for the agent:** nothing. I ring, so that you know.
