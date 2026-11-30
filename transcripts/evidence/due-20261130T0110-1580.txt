@@ -1,0 +1,90 @@
+Produced at 2026-11-30T01:16:03Z
+$ python3 judge/status.py --subject C2a --as-of 2026-11-30T00:00:00Z
+C1b history:
+window C1b: 2026-10-31T10:42:10Z .. 2026-11-01T11:31:58Z (as of 2026-11-01T11:31:58Z; prefix to seq 337)
+criterion 1: pins and twins in verified tests run SHORT
+criterion 2: checker agreement in verified tests run SHORT
+criterion 3: counted 6882/6900; kernel 450/500; scope equals SPEC: True met
+criterion 4: attack green on main before first item: unverified SHORT
+criterion 5: live E 1 >= 20; items 0; at promote E 1 SHORT
+criterion 7: C1b enforcement map rows code met
+late-reported repairs: 0 met
+off-log repairs: unknown (no acts file) SHORT
+criterion 6: veto on C1b: none met
+A3.4 ratio: procedure 67 : object 82; at promote 67 : 82 (maximum 5:1) met
+map A5: windows are maxima; exit at the crossing | code: tools/jack v_decision
+map W1: obligations from state and clock, with deadlines | code: tools/clerk.py forecast_writs
+map W3: the herald merges only on green CI | code: tools/clerk.py merge_writs
+map W4: window criteria and the procedure:object ratio | code: tools/status.py assess; tools/clerk.py window_writs
+map admission: trusted base unchanged except by push | code: judge in CI
+map elections: elections of proposers | hand: no witness yet; C2
+map irreversible: keys, pushes, settings gated by the sovereign | code: keys, rulesets
+map runner: no party acts except through entries; second checker for text | hand: sessions
+map validity: keys, chain, types, no self-judgement | code: kernel; two checkers
+J7: 0 of 48 window forecasts unresolved past resolves_by
+promote C1b: refused: criterion 1: pins and twins in verified tests run; criterion 2: checker agreement in verified tests run; criterion 4: attack green on main before first item: unverified; criterion 5: live E 1 >= 20; items 0; at promote E 1; off-log repairs: unknown (no acts file)
+window C2a: 2026-11-17T12:50:50Z .. 2026-11-30T00:00:00Z (as of 2026-11-30T00:00:00Z; prefix to seq 9221)
+criterion 1: C2a pins and twins in verified tests run SHORT
+criterion 2: checker agreement in verified tests run SHORT
+criterion 3: counted 8393/8400; kernel 450/500; scope equals SPEC and unchanged: False SHORT
+criterion 4: attack green on main before first scored cutoff: unverified SHORT
+criterion 5: value E 1.000000 >= 20 SHORT
+criterion 6: continued liveness E 1 >= 20; unchanged False; attack unverified; late repairs 3 SHORT
+criterion 7: off-log repairs: unknown (no acts file) SHORT
+criterion 7: veto on C2a: YES SHORT
+A3.4 ratio: procedure 713 : object 2944; at promote 714 : 2944 (maximum 5:1) met
+J7: 2 of 1478 window forecasts unresolved past resolves_by
+overdue forecast 445 (builder) due 2026-11-02T05:00:00Z; evidence transcripts/evidence/renavon-freshness-20261031-base.json
+overdue forecast 638 (counsel) due 2026-11-18T00:00:00Z; evidence tools/elect.py --table on the exit prefix
+overdue forecast 639 (counsel) due 2026-11-18T00:00:00Z; evidence the push entries on the log between the opening push and the exit prefix
+overdue forecast 815 (counsel) due 2026-11-18T00:00:00Z; evidence status.py criterion 3 on the exit prefix
+overdue forecast 358 (reviewer) due 2026-11-21T00:00:00Z; evidence -
+overdue forecast 7424 (reviewer) due 2026-11-24T08:00:00Z; evidence transcripts/evidence/renavon-freshness-20261031-base.json
+overdue forecast 7425 (reviewer) due 2026-11-24T09:00:00Z; evidence transcripts/evidence/renavon-freshness-20261031-base.json
+overdue forecast 2553 (counsel) due 2026-11-24T12:00:00Z; evidence -
+value: E 1.000000 over 0 events; window events 0
+elections: guy 0.200000 / counsel 0.200000 / reviewer 0.200000 / builder 0.200000 / base 0.200000; below base: none
+liveness continued: E 1 over 0 items (including projected expiries)
+sovereign REPAIR: promote C1a seq 188: criterion 1: pins and twins in verified tests run; criterion 2: checker agreement in verified tests run; criterion 5: score vectors in verified tests run
+sovereign REPAIR: promote C1b seq 337: criterion 1: pins and twins in verified tests run; criterion 2: checker agreement in verified tests run; criterion 4: attack green on main before first item: unverified; criterion 5: live E 1 >= 20; items 0; at promote E 1; off-log repairs: unknown (no acts file)
+window: C2a-prime (second window of C2a, opened seq 5564)
+promote C2a: refused: criterion 1: C2a pins and twins in verified tests run; criterion 2: checker agreement in verified tests run; criterion 3: counted 8393/8400; kernel 450/500; scope equals SPEC and unchanged: False; criterion 4: attack green on main before first scored cutoff: unverified; criterion 5: value E 1.000000 >= 20; criterion 6: continued liveness E 1 >= 20; unchanged False; attack unverified; late repairs 3; criterion 7: off-log repairs: unknown (no acts file); criterion 7: veto on C2a: YES
+
+STDERR:
+
+exit 0
+
+$ grep -n "seq":1580, log.jsonl
+1581:{"body":{"args":{"brief":"transcripts/BRIEF-C2a-prime-draft.md v7, read by transcripts/REVIEW-C2a-prime-astra-v7.md and transcripts/REVIEW-C2a-prime-argon-v7.md","evidence":"status.py's promote C2a line and the tests run on the exit prefix","id":"V5","kind":"promotion"},"claim":"V5, the promotion forecast of BRIEF-C2a-prime v7: every criterion of C2a-prime holds on the exit prefix by this forecast's resolves_by, 2026-11-30T00:00:00Z, which is the window's end (A5.2)","p":700,"resolves_by":"2026-11-30T00:00:00Z","type":"counsel.programme"},"parent":"af273e3a658c71891ab757ba9f2b6d26b876666b3a628aa66502320558fed25a","proposer":"counsel","seq":1580,"sig":"U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAgJKK0wCD2qFLQ+JrlT6Mg1l0sUF4WN6/IW5eC4QiemZYAAAAKY29yZS1lbnRyeQAAAAAAAAAGc2hhNTEyAAAAUwAAAAtzc2gtZWQyNTUxOQAAAEBvmgPOgEWEquI1yW5UpHjoutQhQQZE9c5qG8t0ZECzla6u0Px3RoGP51vJcgq4WMfTaEtbxdOy/0992lOWU6oM","ts":"2026-11-05T08:30:38Z","type":"forecast"}
+
+$ grep -n "seq":5564, log.jsonl
+5565:{"body":{"digest":"578fe97874b0a344ba9aef374de54054138a82baab5e8857b6849c203a1ac0b3","record":"0000000000000000000000000000000000000000000000000000000000000000","review":"4b2152be0ee15b57edfa73b02817a861355a22e159c56b4b343c237ca9efc940"},"parent":"2bfcf4b71c87bad7ca0da344c7480060b9bb874940905e5820050b6817b7366b","proposer":"guy","seq":5564,"sig":"U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg8PB6+vR1VWRwcxtmGrWMBS2LtEhofSBX5zUqoRKDSEkAAAAKY29yZS1lbnRyeQAAAAAAAAAGc2hhNTEyAAAAUwAAAAtzc2gtZWQyNTUxOQAAAEDyGuHv6bySVEYX05jmh5qlCBzPyceqMrKQGSElb3qB1zlXmliV3FMCjIBi1RmfaENHNVFUsVgcueDFjP53gD4B","ts":"2026-11-17T12:50:50Z","type":"push"}
+
+$ grep -n "seq":5879, log.jsonl
+5880:{"body":{"kind":"veto","subject":"C2a-prime"},"parent":"3440f6230132cad76e80828dd96027c09a78875cd9abb688e2e73bb3d9163cb3","proposer":"guy","seq":5879,"sig":"U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg8PB6+vR1VWRwcxtmGrWMBS2LtEhofSBX5zUqoRKDSEkAAAAKY29yZS1lbnRyeQAAAAAAAAAGc2hhNTEyAAAAUwAAAAtzc2gtZWQyNTUxOQAAAEABJBtI/TbQ1aELLy6PLvbxfUih3OO3HPGNj6bvo9q5oJpEPAFaP/+3uyEJSF0PwWRGOz1UyxHKWnXk3BLW494B","ts":"2026-11-18T12:01:17Z","type":"decision"}
+
+$ grep -n "seq":7180, log.jsonl
+7181:{"body":{"kind":"veto","subject":"C2a-prime"},"parent":"aebdad315400671954e75ab1cae86179163717e2c1009871d24291015c06fed2","proposer":"guy","seq":7180,"sig":"U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg8PB6+vR1VWRwcxtmGrWMBS2LtEhofSBX5zUqoRKDSEkAAAAKY29yZS1lbnRyeQAAAAAAAAAGc2hhNTEyAAAAUwAAAAtzc2gtZWQyNTUxOQAAAECo1gTYUPk0Ti4NlA7fi0TyAZ7p+ksbKWyJt5wna7iOwXezQ0ZQA7so8A7aiGmcMeWsZ72GK1hwyzatRW7rEwEG","ts":"2026-11-22T11:44:05Z","type":"decision"}
+
+$ git show origin/main:transcripts/BRIEF-C2a-prime-draft.md
+99: ### The subject
+100: The promotion is `decision promote C2a`, entered by `jack decision` with body `{kind, subject}`. The subject stays `C2a` because BRIEF-C2b keys its opening on "the first `push` entry after `decision promote C2a`", and its read is on the record.
+101: 
+102: A5.1's "whose `subject` names the window" is read as the window open for that subject at the entry's instant. A `decision promote` with subject `C2a`, or a `decision veto` with subject `C2a` or `C2a-prime`, names C2a-prime when both hold:
+103: - its `ts` is after C2a-prime's opening;
+104: - no `promote C2a` has `ts` at or before 2026-11-17T12:00:00Z.
+105: 
+106: Otherwise a `promote` or `veto` with subject `C2a` names C2a's first window. `status.py` assesses a `promote C2a` against the window it names, and prints `window: C2a-prime (second window of C2a, opened seq <n>)` beside the promotion line.
+216: ## Pre-stated criteria for C2a-prime, evaluated on the exit prefix
+217: C2a's seven, read on C2a-prime's window:
+218: 1. Every pin of BRIEF-C2a's list and of §Pins below is KILLED, with a passing twin, in the `tests` run on `main` at the exit prefix.
+219: 2. Both checkers agree on the exit prefix and the committed seeds.
+220: 3. Counted lines are within 8,400 and the kernel within 500. `judge/scope.json` and SPEC §10's block are unchanged since C2a-prime's opening push.
+221: 4. The attack tests are green on `main` before the first scored event's cutoff (unchanged: 2026-11-01T15:59:44Z).
+222: 5. **Value**: *E*ᵥ ≥ 20 on the one ledger, by `tools/value.py`, wealth continued.
+223: 6. **Liveness continued**: C1b's process, with the ruling's rule, at or above 20 on the exit prefix, wealth continued.
+224: 7. No `decision` of kind `veto` naming C2a-prime; **off-log repairs 0 on the acts evidence of C2a-prime's window**; A3.4 at or under 5 : 1.
+225: 
+226: This brief states no minimum length for the window. A5 makes a window a maximum, and a minimum would be a constant chosen by hand (BRIEF-C2a's refusal list; the withdrawn Amendment 4, COUNSEL-OPEN row 33). If every criterion holds an hour after the opening, the window closes in an hour, and the record says so.
+
+V5 requires every C2a-prime criterion. Criterion 7 requires no veto naming C2a-prime. Sovereign vetoes seq 5879 and 7180 follow opening seq 5564 and precede the deadline. No promote C2a exists (see companion due evidence). Criterion 7 is permanently unmet for that window; a later window cannot satisfy V5. Outcome: 0. Tests/pins evidence cannot reverse the veto.
