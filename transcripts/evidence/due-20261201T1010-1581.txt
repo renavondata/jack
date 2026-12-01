@@ -1,0 +1,33 @@
+Forecast 1581, V6: the acts evidence of C2a-prime's window holds zero rows of class repair.
+Source prefix: origin/main dfe514db (read in this session).
+Window: opening push seq 5564, 2026-11-17T12:50:50Z, through the qualifying A6 veto seq 7180, 2026-11-22T11:44:05Z. Amendment A6 seq 7179 has activate_at 7180. This ended window's repair row is strictly inside both bounds.
+
+Commands run in this session, both exit 0:
+python3 transcripts/evidence/guy_acts3.py renavondata/jack . 2026-11-17T12:50:50Z 2026-11-22T11:44:05Z transcripts/evidence/acts-c2a2-20261122T114405Z-due-20261201T1010.csv
+python3 transcripts/evidence/guy_acts2.py renavondata/jack . 2026-11-17T12:50:50Z 2026-11-22T11:44:05Z transcripts/evidence/acts-c2a2-20261122T114405Z-due-20261201T1010-raw.csv
+
+Both commands printed:
+== renavondata/jack  2026-11-17T12:50:50Z .. 2026-11-22T11:44:05Z
+day (HKT)    decision repair  merges  repairs/merge  repair share
+Tue 17 Nov          0      0       4            0.0           0%
+Wed 18 Nov          1      1      33            0.0          50%
+Thu 19 Nov          0      0      32            0.0           0%
+Fri 20 Nov          0      0      31            0.0           0%
+Sat 21 Nov          0      0      21            0.0           0%
+total               1      1     121            0.0          50%
+free-text comments by gfrmin (not counted as acts): 0
+decision: 1 instruction filed
+repair: 1 label added (documentation)
+
+Attributed CSV, read after completion:
+repo,time_hkt,class,kind,ref,note
+renavondata/jack,2026-11-18 20:03,decision,instruction filed,#1124,F14. C2a's attack gate depends on which committed runs file is read: 1
+renavondata/jack,2026-11-18 20:03,repair,label added (documentation),#1124,
+
+The CSV's time_hkt 2026-11-18 20:03 is 2026-11-18T12:03Z (UTC), inside the ended window. It is one repair row, so outcome 0.
+
+sha256sum transcripts/evidence/guy_acts3.py transcripts/evidence/guy_acts2.py transcripts/evidence/acts-c2a2-20261122T114405Z-due-20261201T1010.csv transcripts/evidence/acts-c2a2-20261122T114405Z-due-20261201T1010-raw.csv
+ed0d37ba919412c32ab774ae5217a56e8cbf3c9c5ebe3632c687b18c96a1725b  transcripts/evidence/guy_acts3.py
+b5d387cacabf0377da05a17404ae0352e3ed602a12ddefa90708db25a70389d9  transcripts/evidence/guy_acts2.py
+ebda294bd664e7b0c2f3196a6a170bf3d0a74b72fed94e81c94d0752d6c8b68c  transcripts/evidence/acts-c2a2-20261122T114405Z-due-20261201T1010.csv
+ebda294bd664e7b0c2f3196a6a170bf3d0a74b72fed94e81c94d0752d6c8b68c  transcripts/evidence/acts-c2a2-20261122T114405Z-due-20261201T1010-raw.csv

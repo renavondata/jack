@@ -1,0 +1,12 @@
+Session decision point: 2026-12-01T10:20:57Z (date -u +%Y-%m-%dT%H:%M:%SZ).
+Read each full forecast entry from log.jsonl by its seq. Read origin/main's push and decision records by a filtered Python computation over git show origin/main:log.jsonl; source main dfe514db.
+
+2994 S1: expired 2026-11-30T23:59:59Z. The claim requires all three additions of an outside session's reply to appear in C2c-2 or C2c-3 texts "as proposed". Deciding substantive equivalence and placement is a judgment about text, for which this resolver has no complete mechanical procedure. Left undecided; requires a clause-by-clause adjudication against the full proposed additions and the applicable main texts at the deadline.
+
+1559 X7: deadline 2026-12-01T12:00:00Z is ahead. No C2b opening or exit is witnessed: no promote C2a-prime or promote C2b in the selected main decisions, and the pushes after C2a-prime are the move and CI fixes. No exit-prefix status line or tests run can decide the claim yet. Requires the actual C2b exit-prefix assessment and tests, or passage of the claim's deadline with the complete main history.
+
+2554 N3: deadline 2026-12-01T12:00:00Z is ahead; no C2c-1 opening/exit or promote C2c-1 in the main push/decision evidence. Requires the actual C2c-1 exit prefix, checking its tools/status.py and tools/window.py first-parent history against PR #604, or the deadline with a complete main history if no window has ended.
+
+2562 N11: deadline 2026-12-01T12:00:00Z is ahead and C2b has no witnessed exit. The seven-days-after-exit boundary is not available. Requires C2b's actual exit instant and the full stream forecast/election.invite inventory through the claim deadline; no cutoff is guessed from a draft date.
+
+Freshness method: each page was fetched independently with curl -sL --max-time 90 URL -o transcripts/evidence/renavon-freshness/20261201T1010/DATASET.html. No earlier tick was opened. fetched_at is the raw file's UTC mtime at curl completion. last_updated is the exact dateModified string printed in that raw page's JSON-LD; its precision determines the comparison, rather than the rounded Last refreshed label. Outcomes compare that instant with 2026-12-01T09:00:00Z.
