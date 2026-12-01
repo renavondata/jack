@@ -1,0 +1,31 @@
+Forecast 2562 (N11): LEFT UNDECIDED.
+Read the full forecast from its own log entry with:
+grep -nE '"seq":(2994|2562|9764|9765|9766|9767|9768|9769),' log.jsonl
+
+Current origin/main: e7fae1802d68eb7878e286e7d4c14ecf07499000
+Ran a Python computation reading git show origin/main:log.jsonl, printing push
+entries and decisions mentioning C2b. The latest push entries printed were:
+seq 7281, 2026-11-22T18:16:20Z, digest c77b07d7ec4d99298e3b47965aaa427aad358a6103672006d9fabfeb1e3d347b
+seq 7283, 2026-11-23T00:03:40Z, digest e1767212c648fd9e73c60b031abf622b0fd7f79f73bcf410914c76215ec5b188
+seq 7339, 2026-11-23T09:44:07Z, digest 4feeb7374069c7d5089b8aa6c9ce3f6d6cb85831f52005607ab1f7b8c405e300
+The C2b decisions printed were grants at seqs 4634, 4643, 4714, 4803;
+none supplied an exit instant.
+
+Ran:
+git ls-tree -r --name-only origin/main transcripts/windows
+Output:
+transcripts/windows/C2c-1.json
+
+Ran:
+git show origin/main:transcripts/world-types.json
+Relevant output, world.renavon.note:
+freshness stream: six datasets per tick, forecast two hours ahead by the reviewer, resolved by the builder (BRIEF-C2a §Scope; Amendment 2 hourly; three-hourly from C2b's exit per BRIEF-C2c-1)
+
+The deadline has passed, but no C2b exit instant has been established by this
+evidence. A continuing hourly stream alone does not refute a cutoff relative to
+an unestablished exit, and does not prove the cessation claim either.
+What would decide it: establish C2b's actual exit instant on main, then inventory
+all stream forecasts and election.invite entries on the claim's deadline prefix
+and compare their hourly window starts with exit plus seven days. If there is no
+exit, an authoritative disposition of that missing-event case is required.
+No outcome entered.

@@ -1,0 +1,25 @@
+Forecast 2994 (S1): LEFT UNDECIDED.
+Read the full forecast from its own log entry with:
+grep -nE '"seq":(2994|2562|9764|9765|9766|9767|9768|9769),' log.jsonl
+
+Current origin/main: e7fae1802d68eb7878e286e7d4c14ecf07499000
+Ran a Python computation using git ls-tree -r --name-only origin/main transcripts/,
+filtering paths for BRIEF-C2b, C2c-2, C2c-3 and world-types.
+Relevant output:
+["transcripts/BRIEF-C2b-draft.md", "transcripts/SPEC-PATCH-c2c-2-draft.md", "transcripts/world-types.json", "transcripts/world-types.md"]
+
+Ran:
+git grep -n -E '^#|operator|binding|second fetch|another path|hash' origin/main -- transcripts/SPEC-PATCH-c2c-2-draft.md transcripts/world-types.json transcripts/BRIEF-C2b-draft.md
+Relevant output:
+origin/main:transcripts/SPEC-PATCH-c2c-2-draft.md:1:# SPEC patch for C2c-2 (draft v3, counsel-3, 7 November 2026, after one read — runner issue #376, 16 findings — and a pre-read) — one kind, one ground
+origin/main:transcripts/SPEC-PATCH-c2c-2-draft.md:5:## 1. `wish`: the sovereign's directions and rulings as entries
+origin/main:transcripts/SPEC-PATCH-c2c-2-draft.md:17:## 2. `unread_text`: the read a text that claims force must carry
+origin/main:transcripts/SPEC-PATCH-c2c-2-draft.md:29:## 3. What the push carries, and what follows it by proposal
+origin/main:transcripts/SPEC-PATCH-c2c-2-draft.md:33:## 4. What this patch does not do
+
+The deadline has passed, but the requested "as proposed" comparison is a judgment
+about text, not a mechanical predicate this session can settle. No outcome entered.
+What would decide it: an authoritative comparison of all three additions in the
+9 November reply section 2 against the relevant C2c-2/C2c-3 texts on main, including
+their proposal status and the claim's intended scope. A filename or keyword search
+alone is not evidence of absence from every relevant text or of semantic equivalence.
