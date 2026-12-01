@@ -1,0 +1,51 @@
+Forecast 7175, A6F. Outcome 1.
+Read origin/main dfe514db in this session. The entry timestamps below are UTC; Git's displayed +0200 commit dates are not the log timestamps.
+
+Ran a Python computation over git show origin/main:log.jsonl, selecting push, decision and amendment records (the amendment's actual type is amend, obtained separately by grep below). Relevant output:
+seq 7132 ts 2026-11-22T08:40:56Z decision grant, subject begins A2.10 and AMEND-A6.
+seq 7180 ts 2026-11-22T11:44:05Z decision veto C2a-prime
+seq 7281 ts 2026-11-22T18:16:20Z push digest c77b07d7ec4d99298e3b47965aaa427aad358a6103672006d9fabfeb1e3d347b
+
+grep -n '"seq":7179,' log.jsonl
+7180: body {"activate_at":7180,"charter":"bb9b196d74f873e59056ad8c917689be0443125f395f0dfafe6993f629a334cd","id":"A6"}; proposer guy; seq 7179; ts 2026-11-22T11:42:15Z; type amend.
+
+git show --stat --oneline c9d2d9ba3cd340ac5911cb7cea84d4f5afb34ae7
+c9d2d9ba Move the promotion evaluator into the trusted base
+ judge/entries.py           | 29 +++++++++++++++++++++++++++++
+ {tools => judge}/status.py |  4 ++--
+ {tools => judge}/value.py  |  2 +-
+ tests/clerk_fixture.py     |  2 +-
+ tests/test_clerk.py        |  3 ++-
+ tests/test_jack.py         |  4 ++--
+ tests/test_promotion.py    |  3 ++-
+ tests/test_status.py       |  8 ++++----
+ tests/test_value.py        |  4 ++--
+ tools/clerk.py             |  4 ++--
+ tools/enforcement.json     |  2 +-
+ tools/entry.py             | 26 +-------------------------
+ tools/jack                 |  7 ++++---
+ 13 files changed, 53 insertions(+), 45 deletions(-)
+
+git log origin/main --first-parent --since=2026-11-21T00:00:00Z --until=2026-11-23T23:59:59Z --format='%H %cI %s'
+Relevant line:
+20c6b9ae1e1d17842b40ef5783b1679920d999db 2026-11-22T20:16:41+02:00 push: move-promotion-judge
+
+git show --format=fuller --stat 20c6b9ae1e1d17842b40ef5783b1679920d999db
+commit 20c6b9ae1e1d17842b40ef5783b1679920d999db
+Author: Guy Freeman <guy@publicdatamarket.com>
+CommitDate: Sun Nov 22 20:16:41 2026 +0200
+push: move-promotion-judge
+Proposer: guy guy-master
+ log.jsonl                                  |   1 +
+ transcripts/REVIEW-move-promotion-judge.md | 316 +++++++++++++++++++++++++++++
+ 2 files changed, 317 insertions(+)
+
+git show 20c6b9ae1e1d17842b40ef5783b1679920d999db -- log.jsonl
+Its one added entry is push seq 7281, ts 2026-11-22T18:16:20Z, digest c77b07d7ec4d99298e3b47965aaa427aad358a6103672006d9fabfeb1e3d347b, by guy. The digest is not a Git commit hash.
+
+git merge-base --is-ancestor c9d2d9ba3cd340ac5911cb7cea84d4f5afb34ae7 20c6b9ae1e1d17842b40ef5783b1679920d999db
+exit 0, no stdout
+git merge-base --is-ancestor 20c6b9ae1e1d17842b40ef5783b1679920d999db origin/main
+exit 0, no stdout
+
+The move's push is therefore on main, at 2026-11-22T18:16:20Z < 2026-11-30T00:00:00Z, after the qualifying veto seq 7180 >= A6 activate_at 7180. Every conjunct of A6F holds.
