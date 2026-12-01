@@ -1,0 +1,23 @@
+Forecast 2994 (S1): left undecided; no resolution entered.
+Deadline: 2026-11-30T23:59:59Z, already passed at this session.
+Main inspected: 0a3f3bda35ed97e7aeeab2270937831fe34d5922.
+
+The full forecast was read from its own canonical log entry using:
+grep -n '"seq":2994,' log.jsonl
+
+The claim is that all three additions in the outside session's reply of
+9 November section 2 appear in the C2c-2 or C2c-3 texts on main "as proposed":
+binding-text hashes fetched by the resolver and a mismatch refusal; a second
+fetch by another path in resolution.body; an operator field and exclusion rule.
+
+This is a judgment about correspondence between proposed and later normative
+texts, rather than a mechanical freshness, CI, count, or crossing claim.
+The source named by args was inspected with:
+git show origin/main:transcripts/RESEARCH-semantics-map-20261109.md
+It is a semantics map with 64 rows and notes; it is not the cited reply's
+section 2. Its final notes discuss attribution and changing the item rule.
+
+To decide S1 requires the exact cited reply section 2 and an authoritative
+textual comparison of all three additions against the relevant C2c-2/C2c-3
+texts on main at the claim's deadline. The absence of a mechanical decision
+procedure here is not evidence that S1 is false.
