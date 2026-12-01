@@ -1,0 +1,12 @@
+Executed at 2026-12-01T16:13:36Z
+$ git rev-parse origin/main
+25a436bd496d5809365cb891abec7374f8661008
+$ git ls-tree -r --name-only origin/main transcripts | Python: select C2c-2/C2c-3 paths outside evidence
+transcripts/SPEC-PATCH-c2c-2-draft.md
+$ git show origin/main:transcripts/SPEC-PATCH-c2c-2-draft.md | Python: select headings
+# SPEC patch for C2c-2 (draft v3, counsel-3, 7 November 2026, after one read — runner issue #376, 16 findings — and a pre-read) — one kind, one ground
+## 1. `wish`: the sovereign's directions and rulings as entries
+## 2. `unread_text`: the read a text that claims force must carry
+## 3. What the push carries, and what follows it by proposal
+## 4. What this patch does not do
+Left undecided: S1 requires judging whether three additions of an outside session reply appear in the C2c-2 or C2c-3 texts as proposed. The available tree inventory and headings do not establish equivalence or absence across all relevant texts and historical proposals. A complete, independently checked comparison of the three original additions against the C2c-2/C2c-3 texts on main by 2026-11-30T23:59:59Z would decide it. No resolution entered from keyword or filename absence.

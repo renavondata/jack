@@ -1,0 +1,11 @@
+Executed at 2026-12-01T16:13:16Z
+$ git rev-parse origin/main
+25a436bd496d5809365cb891abec7374f8661008
+$ git show origin/main:log.jsonl | Python: select ts <= 2026-12-01T12:00:00Z; count forecast entries with body.type == election.invite; select decision promote C2a/C2b
+election.invite forecasts: 0
+C2a/C2b promotions: []
+$ git show 0871f0ae:transcripts/BRIEF-C2b-draft.md | Python: select original criterion 7
+7. **Elections witnessed**: at least 24 rounds (one day of hours — an exercise budget the opening push
+   authorises, not a constant in any score) whose invite is on the log before the session, replays from the
+   prefix, and is resolved by its deadline; the four instances' rounds interleaved as stated.
+Decision: outcome 0. X7 was entered against Amendments 2-5; original criterion 7 requires at least 24 witnessed rounds. Zero election.invite entries by its deadline means that necessary criterion cannot hold by the deadline, independently of unverified criteria or the absence of a C2b exit prefix. Later amendments do not rewrite this forecast.
