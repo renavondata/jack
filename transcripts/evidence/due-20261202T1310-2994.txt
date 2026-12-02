@@ -1,0 +1,19 @@
+Forecast 2994 (S1): left undecided.
+Observed origin/main: facd3efbb17369c063e18800f94e7a56c9d85a6f.
+
+Command:
+git ls-tree -r --name-only origin/main transcripts/BRIEF-C2c-2-draft.md transcripts/BRIEF-C2c-3-draft.md transcripts/SPEC-PATCH-c2c-2-draft.md
+Exit: 0
+Output:
+transcripts/SPEC-PATCH-c2c-2-draft.md
+
+Command:
+git grep -n -E 'operator|second fetch|binding text|mismatch' origin/main -- transcripts/SPEC-PATCH-c2c-2-draft.md
+Exit: 1
+Output: (no matches)
+
+The full claim requires the three additions of an outside session's reply to
+appear in C2c-2 or C2c-3 texts "as proposed". A keyword absence in one draft
+does not decide that textual-equivalence judgment over the texts and their
+history. No resolution entered. A specified authoritative text comparison of
+all three additions against the relevant main-history texts would decide it.

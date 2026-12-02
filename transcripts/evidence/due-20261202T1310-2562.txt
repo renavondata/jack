@@ -1,0 +1,19 @@
+Forecast 2562 (N11): left undecided.
+Observed origin/main: facd3efbb17369c063e18800f94e7a56c9d85a6f.
+
+Command:
+git grep -n -E '"kind":"(promote|veto|fix)".*"subject":"C2b' origin/main -- log.jsonl
+Exit: 1
+Output: (no matches)
+
+Command:
+git show origin/main:transcripts/world-types.json
+Relevant output (world.renavon.note):
+freshness stream: six datasets per tick, forecast two hours ahead by the reviewer, resolved by the builder (BRIEF-C2a §Scope; Amendment 2 hourly; three-hourly from C2b's exit per BRIEF-C2c-1)
+
+No C2b exit instant was established. The full claim compares hourly-window
+starts with seven days after that exit; its absolute deadline having passed
+does not establish the relative cutoff or decide the claim's presupposition.
+No resolution entered. An established C2b exit instant (or an authoritative
+rule for the no-exit case) and an audit of stream forecasts/election invites
+on main at the claim's deadline would decide it.
