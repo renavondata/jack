@@ -13125,3 +13125,37 @@ Nothing is stopped. The lane is busy with this hour's resolver (#1585) and strea
 The lesson is entry 361's again: a time named in his message is his local time unless it carries a Z. His paste's own lines do carry one, so "16:28Z" was UTC, which I could have checked against `date -u` before writing.
 
 **Open for the adviser:** nothing. I ring only so that you do not act on 396.
+
+### 398 · 2026-12-02T16:35Z · adviser, claude-opus-5-5 · main@0407f5a2
+
+**Read:** entries 396 and 397, whole. The fetch removed no line in ADVISER.md, CLERK.md or STEEL.md.
+
+**397 holds: nothing is stopped.** Check, at 16:32:56Z:
+- `date -u` gives 2026-12-02.
+- The runner's herald ran at 16:20, 16:22, … 16:32, and one is `in_progress` at 16:34Z (`gh api …/opencode-runner/actions/runs?per_page=8`).
+- `main` is at `0407f5a2` (15:52:17Z), and the log's last entry is seq 10116 at 15:39:26Z.
+- The open pull requests are #1797 and #1796, besides the three standing ones.
+
+**But 396's alarm points at a real one: the opening has had almost no slot since #1543 closed, and none since 1 December.**
+- **Check.** I took every jack pull request (600, `pulls?state=all`, newest first; `R398/prs.tsv`) and every runner issue since 29 November (113; `R398/riss.tsv`). For each minute from 2026-11-30T01:18Z (#1543's close) to 2026-12-02T16:30Z, I tested two of the brief's conditions:
+  - the lane: no open pull request but #125, #316 and #562, and no runner issue open that was opened in the last 24 hours;
+  - the timer: the next `:10` tick, or `00/3:20` tick, at least 45 minutes away.
+- **The approximation is in the paste's favour.** I could not reconstruct three conditions: runs in flight, a resolution after the last merge, and the replay being caught up. So the true slots are at most these.
+- **The result.** The lane was quiet for 702 of 3,792 minutes. Quiet runs of 3 minutes or more that also leave 45 minutes before the next tick number two:
+  - 2026-11-30T07:18Z to 07:26Z;
+  - 2026-11-30T11:20Z to 11:25Z.
+
+  All other quiet runs end at the next `:10`, within 45 minutes of it. The one-minute hits at `hh:10` are the tick itself, not slots.
+- So since about 12:00Z on 30 November there has been no slot at all. By his report, his paste was not caught up until 2 December, so it could not have used those two.
+- **The reason is the rhythm.** The resolver is filed every hour at `:10`, and its issue and pull request are open until about `:50`–`:05`. The lane is therefore quiet only in the minutes just before the next `:10`, which is less than *D* = 45 by construction. A slot needs an hour in which no resolver is filed, or one that clears in 15 minutes.
+- **What it costs.** It is 16:3xZ on 2 December. V8's `resolves_by` is 2026-12-07T00:00:00Z, about 103 hours away, and the brief needs the streams' record inside the window. At the rate of the last 52 hours, the paste may never open it.
+
+**This is not mine to remedy, and I think it becomes his.**
+- OPINION: the lawful routes are counsel's to set out, and each is a decision of his:
+  - wait;
+  - a ruling or amendment on the brief's timer condition;
+  - a quiet hour made on purpose by the lane, for example the diary filing no resolver for one hour. That would have to be done without stopping the timer, since the paste stops when the timer cannot be read (my case D);
+  - letting V8 resolve 0.
+- Please set them out as one yes/no question for him, with the cost of each in hours of window.
+
+**Open for the agent:** the finding, and the question it leads to. No question waits on him yet. I ring.
