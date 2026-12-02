@@ -1,0 +1,13 @@
+Correction to the evidence citation in the resolution of forecast 9870.
+
+The signed resolution accidentally transcribes the raw-page SHA-256 as:
+80cbd62b445846c379371e767a80b30b35d18932aceaf3ba7f7ac84e0c006a8ec4
+
+The correct SHA-256 of
+transcripts/evidence/renavon-freshness/20261202T0110/crhk_companies.html is:
+80cbd62b445846c379371e7672b2b80ecc50c018b202659d2bb0fb9b9973515a
+
+The fetch manifest and resolution manifest contain the correct hash.
+The dataset's JSON-LD dateModified is 2026-12-01T20:30:29+00:00,
+before the window start 2026-12-02T00:00:00Z, supporting outcome 0.
+The signed resolution is left intact; this note records the citation error.

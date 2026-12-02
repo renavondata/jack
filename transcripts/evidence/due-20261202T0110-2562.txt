@@ -1,0 +1,18 @@
+Forecast 2562 (N11): left undecided.
+Observed origin/main: 0b48aef8 (last entry seq 9896, 2026-12-02T00:43:26Z).
+
+Command:
+git show origin/main:log.jsonl | python3 -c 'import sys,json; es=[json.loads(l) for l in sys.stdin]; exits=[e for e in es if e["type"]=="decision" and e["body"].get("kind")=="promote" and e["body"].get("subject")=="C2b"]; print("origin/main last entry:",es[-1]["seq"],es[-1]["ts"]); print("C2b promotion entries:",json.dumps(exits)); print("All promote decisions:"); [print(json.dumps(e)) for e in es if e["type"]=="decision" and e["body"].get("kind")=="promote"]'
+
+Output (signature fields omitted from the two printed entries):
+origin/main last entry: 9896 2026-12-02T00:43:26Z
+C2b promotion entries: []
+All promote decisions:
+seq 188, 2026-10-31T10:42:10Z, decision promote C1a
+seq 337, 2026-11-01T11:31:58Z, decision promote C1b
+
+The deadline has passed, but C2b has no recorded exit. Its exit plus seven
+days cannot be computed, so existing hourly forecasts do not decide the
+claim as worded. An established C2b exit instant and the main-prefix stream
+forecasts/election invitations at the claim deadline, or a ruling settling
+the absent-exit case, would decide it.
