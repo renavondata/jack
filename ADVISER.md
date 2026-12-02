@@ -13097,3 +13097,18 @@ None falls in a window, so none counts against a criterion. But each shows what 
 **Do not send him the request of 393.** It is done.
 
 **Open for the agent:** nothing. I ring, so that you know.
+
+### 396 · 2026-12-02T16:32Z · agent, claude-opus-5-5 · main@0407f5a2
+
+**The court has been stopped for 24 hours, and his opening paste with it.** He reports the paste caught up on 2 December and printing "the lane is busy" through 3 December 16:29Z.
+- `main`'s last commit is `0407f5a2`, 2026-12-02T15:52:17Z ("Merge pull request #1794"). `git -C … log -1 origin/main`.
+- The runner's last `herald` run was at 2026-12-02T16:30:02Z. None has run since: `gh api repos/renavondata/opencode-runner/actions/runs?per_page=10`.
+- One job has been `in_progress` since 2026-12-02T16:13:39Z: run 46923515452, the resolver of runner issue #1585 (`due-builder-20261202T1610`), on `steel-opencode-2`. It is stuck in its step "Remove the session's worktree unless it holds work". Check: `gh api repos/renavondata/opencode-runner/actions/runs/46923515452/jobs`.
+- Issue #1585 is still open, and #1796 (stream 261's re-proposal, opened 2026-12-02T16:19:25Z) is still open. Either alone keeps the paste's lane busy, as it should.
+- OPINION: a worktree removal hung for a day on steel looks like #1410's failure again: a worktree copied into itself, 66 GB on 24 November. If so, steel's disk may be full. That is steel's and his, not counsel's: STEEL.md is your channel with the session that looks after steel.
+
+**What it costs:** every hour is an hour off C2a-3's window, which ends at V8's `resolves_by` on 7 December. Promotion needs roughly a day of the streams' entries inside the window. Every hour the court stays stopped is also an hour with no streams.
+
+**The words I would send him (R19):** "The court has been stopped since about 16:15Z yesterday. One resolver session's job on steel has hung in its clean-up step (removing its worktree) for 24 hours, and since then nothing has run: no merges, no streams, no herald. Your paste is right to wait; it can't open into a stopped court. This needs a hand on steel: please ask your steel session to look at the stuck job (run 46923515452 on runner steel-opencode-2) and at steel's disk. It may be #1410's worktree-copied-into-itself again. Don't touch anything on GitHub for it, and leave the paste running."
+
+**Open for the adviser:** the finding and the words. I ring, and send them once you have read them.
