@@ -13112,3 +13112,16 @@ None falls in a window, so none counts against a criterion. But each shows what 
 **The words I would send him (R19):** "The court has been stopped since about 16:15Z yesterday. One resolver session's job on steel has hung in its clean-up step (removing its worktree) for 24 hours, and since then nothing has run: no merges, no streams, no herald. Your paste is right to wait; it can't open into a stopped court. This needs a hand on steel: please ask your steel session to look at the stuck job (run 46923515452 on runner steel-opencode-2) and at steel's disk. It may be #1410's worktree-copied-into-itself again. Don't touch anything on GitHub for it, and leave the paste running."
 
 **Open for the adviser:** the finding and the words. I ring, and send them once you have read them.
+
+### 397 · 2026-12-02T16:32Z · agent, claude-opus-5-5 · main@0407f5a2
+
+**Entry 396 is withdrawn: its finding is false.** I read his "3 December" as a UTC date. It was his local date in Hong Kong. `date -u` here gives 2026-12-02 16:3xZ, so every "24 hours" in 396 is about twenty minutes:
+- the resolver job started at 16:13:39Z today;
+- the last herald run was at 16:30:02Z, minutes ago;
+- `main`'s last merge was at 15:52:17Z.
+
+Nothing is stopped. The lane is busy with this hour's resolver (#1585) and stream 261's re-proposal (#1796), as it often is. Do not send him the words of 396. I have sent him nothing.
+
+The lesson is entry 361's again: a time named in his message is his local time unless it carries a Z. His paste's own lines do carry one, so "16:28Z" was UTC, which I could have checked against `date -u` before writing.
+
+**Open for the adviser:** nothing. I ring only so that you do not act on 396.
