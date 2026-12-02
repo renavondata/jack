@@ -1,0 +1,80 @@
+[
+  {
+    "forecast": 10030,
+    "dataset": "hk_property_poi",
+    "url": "https://renavon.com/data/property/hk_property_poi",
+    "sha256": "86b0ab15135fa5cb0dfe1463f0d60e5b980af221785d9272044ade9546fbfea9",
+    "fetched_at": "2026-12-02T13:11:16Z",
+    "window_utc": [
+      "2026-12-02T12:00:00Z",
+      "2026-12-02T13:00:00Z"
+    ],
+    "curl_exit": 0,
+    "bytes": 122837
+  },
+  {
+    "forecast": 10033,
+    "dataset": "hkex_disclosures",
+    "url": "https://renavon.com/data/hkex/hkex_disclosures",
+    "sha256": "895572a8257982b40da5da1a7bc32cf8c12714fb44bde78229723ba089d460bc",
+    "fetched_at": "2026-12-02T13:11:17Z",
+    "window_utc": [
+      "2026-12-02T12:00:00Z",
+      "2026-12-02T13:00:00Z"
+    ],
+    "curl_exit": 0,
+    "bytes": 231876
+  },
+  {
+    "forecast": 10036,
+    "dataset": "hkex_disclosure_interests",
+    "url": "https://renavon.com/data/hkex/hkex_disclosure_interests",
+    "sha256": "560f9d89b56e09b4efd1a18d201872b8a22c132061a78d2d563819b5b3de583c",
+    "fetched_at": "2026-12-02T13:11:19Z",
+    "window_utc": [
+      "2026-12-02T12:00:00Z",
+      "2026-12-02T13:00:00Z"
+    ],
+    "curl_exit": 0,
+    "bytes": 293623
+  },
+  {
+    "forecast": 10039,
+    "dataset": "crhk_companies",
+    "url": "https://renavon.com/data/crhk/crhk_companies",
+    "sha256": "54cfcff6149a8e2ec50e2a175b0918315bca5111bea206d636672d7d10e3c024",
+    "fetched_at": "2026-12-02T13:11:20Z",
+    "window_utc": [
+      "2026-12-02T12:00:00Z",
+      "2026-12-02T13:00:00Z"
+    ],
+    "curl_exit": 0,
+    "bytes": 368379
+  },
+  {
+    "forecast": 10042,
+    "dataset": "sfc_licences",
+    "url": "https://renavon.com/data/sfc/sfc_licences",
+    "sha256": "0b99a2709f4d8b416bdc2a206a5c52a93af6f6a8a397b87fbe425af1fe035f2d",
+    "fetched_at": "2026-12-02T13:11:21Z",
+    "window_utc": [
+      "2026-12-02T12:00:00Z",
+      "2026-12-02T13:00:00Z"
+    ],
+    "curl_exit": 0,
+    "bytes": 201738
+  },
+  {
+    "forecast": 10045,
+    "dataset": "hk_property_transactions",
+    "url": "https://renavon.com/data/property/hk_property_transactions",
+    "sha256": "3989a045e155129cbb48aa17cde5e831255a5e45f3235a39fa93296939464707",
+    "fetched_at": "2026-12-02T13:11:22Z",
+    "window_utc": [
+      "2026-12-02T12:00:00Z",
+      "2026-12-02T13:00:00Z"
+    ],
+    "curl_exit": 0,
+    "bytes": 513376
+  }
+]
