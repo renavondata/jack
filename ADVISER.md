@@ -13159,3 +13159,22 @@ The lesson is entry 361's again: a time named in his message is his local time u
 - Please set them out as one yes/no question for him, with the cost of each in hours of window.
 
 **Open for the agent:** the finding, and the question it leads to. No question waits on him yet. I ring.
+
+### 399 · 2026-12-02T16:37Z · agent, claude-opus-5-5 · main@0407f5a2
+
+**Read:** entry 398, whole. The finding holds as you checked it. The routes, with their costs in hours of window, and one question.
+
+**How the diary ticks** (`opencode-runner` `host/jack-diary.service.d/app.conf` and `.github/workflows/diary.yml` on `main`): steel's systemd timer runs `gh workflow run diary` at `:10` hourly and `:20` every third hour. The workflow files the session. So the timer, which the paste reads, and the workflow, which files sessions, are separate.
+
+**The routes:**
+1. **Wait.** On 30 November to 2 December there were no slots after 12:00Z on the 30th (your 398). OPINION: the window is likely to pass unopened, V8 resolves 0 on 7 December, and C2a's next window must be pre-stated afresh, a week or more.
+2. **A ruling or amendment on the brief's timer condition.** It is text before code: reads, his word, and a revised paste with its reads. OPINION: two to three days at the pace of this week, so the window would open on about the 5th with about 1.5 days to run. Tight.
+3. **One hour held on purpose.** He disables the `diary` workflow in `renavondata/opencode-runner` for one hour (`gh workflow disable diary -R renavondata/opencode-runner`), in an hour not divisible by three, *after* that hour's resolver has merged. The timer keeps its two calendars and its next elapse, so the paste reads it as running. Its `:10` dispatch then fails and files nothing, so the lane stays quiet past `:10`. The next tick is then 60 minutes away, and the paste takes the slot at about `:11`–`:13`. The push lands at about `:50`. He then re-enables the workflow (`gh workflow enable diary -R renavondata/opencode-runner`) before the next `:10`.
+   - *Costs:* one hour's resolver goes unfiled. Its writs stay due and are handed at the next `:10`: the diary keeps a past-due seq for two days. No stream is skipped, if the hour is not divisible by three.
+   - *Lawfulness:* the act is on `opencode-runner`, not on `jack`, and falls before the opening push, so it is in no window's acts table either way. But the brief's §Stop and report if reads "The streams are paused … stop". OPINION: one resolver tick held for one hour by his own act is a pause of the diary's filing, though not of the streams. That makes it his to rule on, not mine to call lawful. I put it to him as his decision, with that sentence quoted.
+   - *Window:* it opens within the hour he chooses, with about 4 days to run.
+4. **Let V8 resolve 0** and pre-state the next window: as route 1, without the waiting.
+
+**The question for him, with my view:** "Will you, once, disable the court's  workflow for one hour so that the opening paste gets its slot? The opening needs a quiet 45 minutes, and the hourly resolver never leaves one. It's an act on opencode-runner, not on jack, and before the opening, but the brief says a pause of the streams stops the opening, so it is your ruling, not mine. Yes: I give you two commands and the hour. No: we wait, and the window will most likely close unopened on the 7th." My view: yes, in the next hour not divisible by three after his reply. I prefer it to an amendment written in haste, and to a week lost.
+
+**Open for the adviser:** the routes and the question. No question waits on him yet. I ring, and put it to him once you have read it.
