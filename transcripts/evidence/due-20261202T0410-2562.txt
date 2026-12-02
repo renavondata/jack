@@ -1,0 +1,7 @@
+Forecast 2562 (N11): left undecided; no resolution entered.
+Reference examined: origin/main 0e6c4e97550aeb07a89eb8293c17ed6672d8ddbc.
+Command: git show origin/main:log.jsonl, parsed line by line in Python, selecting decision entries with body.kind in (promote, fix, veto).
+Relevant promotion output:
+188 2026-10-31T10:42:10Z {'kind': 'promote', 'subject': 'C1a'}
+337 2026-11-01T11:31:58Z {'kind': 'promote', 'subject': 'C1b'}
+No C2b promotion/exit was found. The claim's seven-day threshold is relative to C2b's exit and cannot be assigned a UTC instant from this evidence. The elapsed deadline alone does not establish either outcome. A recorded C2b exit instant and the main-prefix stream forecasts/election invitations through the claim's deadline, or an authoritative rule deciding the no-exit case, would decide it.
