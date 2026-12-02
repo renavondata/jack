@@ -1,0 +1,12 @@
+Forecast 2562 (N11): left undecided; no resolution entered.
+Evidence inspected in this session on origin/main at 0407f5a218da2dc9d378e6ad4dec2264670a8ce2.
+
+Command: git ls-tree -r --name-only origin/main transcripts/windows tools/status.py tools/elect.py transcripts/BRIEF-C2c-2-draft.md transcripts/BRIEF-C2c-3-draft.md
+Output:
+transcripts/windows/C2c-1.json
+
+Computation: parse git show origin/main:log.jsonl; print seq, ts, type and body for push/decision/promotion entries whose body contains C2b or C2c.
+Matching decision sequences: 4634, 4643, 4714, 4803, 6121.
+The C2b decisions are grants for the trusted-base change, the read and rebuild, and reads of Amendments 12 and 13. There is no C2b promotion or exit decision in this selection. No push names C2b or C2c in its body.
+
+N11 needs C2b's exit instant to define the seven-day boundary for hourly-window starts. This session cannot establish that instant from the record. The missing boundary prevents deciding the claim exactly as worded, despite its expired resolves_by. A recorded C2b exit, followed by examination of stream forecasts and election.invite entries on main at the claim's cutoff, would decide it.

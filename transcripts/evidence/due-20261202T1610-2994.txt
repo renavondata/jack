@@ -1,0 +1,12 @@
+Forecast 2994 (S1): left undecided; no resolution entered.
+Evidence inspected in this session on origin/main at 0407f5a218da2dc9d378e6ad4dec2264670a8ce2.
+
+Command: git ls-tree -r --name-only origin/main transcripts/BRIEF-C2c-2-draft.md transcripts/BRIEF-C2c-3-draft.md
+Output: no matching files.
+
+Read: transcripts/SPEC-PATCH-c2c-2-draft.md
+Its heading is draft v3 of 7 November. Its opening says it binds nothing until the opening push.
+Read: transcripts/BRIEF-C2c-draft.md
+This is the general draft, not the proposed C2c-2 or C2c-3 texts named by S1.
+
+The claim concerns the placement of three textual additions in C2c-2 or C2c-3 as proposed. The absence of final proposed texts is not sufficient evidence deciding that textual claim exactly as worded. It requires those proposed texts and a determination that each of the three additions appears as proposed; the resolver does not substitute a textual judgement from unfinished drafts or infer false solely from the expired resolves_by.
