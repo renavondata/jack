@@ -1,0 +1,17 @@
+Forecast 2562 (N11), left undecided, inspected 2026-12-02 UTC.
+
+Command:
+git log -1 --format='%H %cI %s' origin/main
+Output:
+05bd30754f947d0073c6e180c30cc1c117148e92 2026-12-02T08:48:08+02:00 Merge pull request #1773 from renavondata/due-builder-20261202T0610
+The displayed commit time is 2026-12-02T06:48:08Z.
+
+Command:
+git grep -n -E '"kind":"(promote|veto|fix)","subject":"C2b|"opens":"C2b"|"window":"C2b"' origin/main -- log.jsonl
+Output: no matches (exit 1).
+
+Command (relevant excerpt of its output):
+git grep -n -E 'exit|ends|end of|seven|week' origin/main -- transcripts/BRIEF-C2b-draft.md
+origin/main:transcripts/BRIEF-C2b-draft.md:36:read; its exit is a crossing (A5), its window a maximum of fourteen days; its value and liveness wealth
+
+The claim's seven-day cutoff is relative to C2b's exit, not its forecast deadline. No C2b opening or exit is present on this origin/main record. A passed resolves_by alone does not supply the missing exit instant. Deciding N11 needs an established C2b exit and then an audit of the stream forecasts and election.invite hourly-window starts against exit plus seven days, on the appropriate main prefix. No resolution entered.

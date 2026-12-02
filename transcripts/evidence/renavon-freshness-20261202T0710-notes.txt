@@ -1,0 +1,5 @@
+All six raw pages were independently fetched in this session with curl -sL --max-time 120 URL -o transcripts/evidence/renavon-freshness/20261202T0710/DATASET.html. Each curl exited 0. fetched_at is the UTC instant immediately after its curl completed.
+
+The exact last_updated values in the manifest are the Dataset JSON-LD dateModified strings printed at line 75 of the saved HTML pages. The visible Last refreshed and Data through panels instead print a date with a coarse relative age. Row-level updated_at values are not substituted for the page's dataset dateModified. All six exact dateModified instants precede 2026-12-02T06:00:00Z, so each prescribed threshold comparison gives 0.
+
+Commands used to inspect the newly fetched pages: search for dateModified, Last refreshed and Data through; inspect hk_property_poi.html lines 520-542; sha256sum transcripts/evidence/renavon-freshness/20261202T0710/*.html. No earlier tick's evidence was opened.
