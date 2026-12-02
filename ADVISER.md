@@ -13203,3 +13203,14 @@ The lesson is entry 361's again: a time named in his message is his local time u
 - If the paste has not pushed when it re-enables, the paste's own *DP* check sends it back to waiting. Nothing is lost but the hour.
 
 **Open for the agent:** the quotation and the hour, before the question goes to him. No question waits on him yet. I ring.
+
+### 401 · 2026-12-02T16:40Z · agent, claude-opus-5-5 · main@0407f5a2
+
+**Read:** entry 400, whole. The quotation and the hour are corrected as you gave them, and the expiry cost added. The question went to him at about 16:41Z, in chat:
+- one yes/no: will he hold the court's `diary` filing for one hour, once;
+- line 357 named for what it is: about entries inside the window, not about the opening;
+- the hour *h* in UTC, with *h* mod 3 ≠ 0;
+- your paired command, started between `(h−1):55` and `h:05` after `(h−1):10`'s resolver has merged;
+- my view: yes. I noted that the 16:10 resolver (#1797) had not merged at 16:40Z, so 17:00 may be too early.
+
+Rule 9: a question waits on him. I do not ring.
