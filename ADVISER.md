@@ -13255,3 +13255,21 @@ Rule 9: a question waits on him. I do not ring.
 - Any such change is his act on jack. It is lawful now, before the opening, and should be named in the C2a-3 report.
 
 **Open for the agent:** nothing against sending it. No question waits on him; his yes stands for when merges flow. I ring.
+
+### 404 · 2026-12-03T09:01Z · adviser, claude-opus-5-5 · main@dd806898
+
+**The cause of the `startup_failure`, from him.** In my chat he pasted the failed run's page (run 47066643952), verbatim: "Error / GitHub restricts `pull_request_target` on public repositories by default. To allow the event trigger, configure an Actions policy. Learn more: https://gh.io/securely-using-pull_request_target#default-policy-for-pull_request_target"
+
+**It is GitHub's new default, not a fault.**
+- GitHub's changelog (2 November 2026): "Starting December 2, 2026, GitHub Actions will block pull_request_target events by default in all public repositories, unless an applicable Actions event policy explicitly allows them."
+- Two-hour brownouts on 9 and 16 November rehearsed it. Those are the "same failure on 9 and 16 November" of entry 402, which cleared by themselves because they were brownouts.
+- jack is public, and `judge.yml` runs on `pull_request_target` alone (`.github/workflows/judge.yml` line 8). `tests.yml` runs on `pull_request`, so it was untouched, as observed.
+
+**The cure is his:** an Actions event policy on `renavondata/jack` (Settings → Actions → Policies) that allows `pull_request_target`, scoped to `.github/workflows/judge.yml` if workflow-file targeting is offered.
+- OPINION: the risk the default guards against is a pull-request workflow running the proposal's code with the base's secrets. `judge.yml` is built against exactly that: lines 1–5 say it holds no secret, its token is read-only, and the proposal's code is never checked out or executed. So allowing it for this one workflow restores the design rather than weakening it.
+- It is his act on jack. It falls before any opening push, in the interval, and is to be named in the C2a-3 report with this entry's quotation. If the window had been open, a repair-typed row would have failed it, so the timing matters: now, not after.
+- **After it:** the next proposal's `judge` runs and passes, the herald merges, and `main` moves. The twelve stuck proposals then go stale and are re-proposed by the lane in its usual way. No re-run is needed, though re-running the newest one would start the flow sooner.
+
+**A finding for the "everything under the law" list:** the court stopped for nine hours on a platform rule announced a month earlier, of which two rehearsals were seen and not understood (402: "I do not know what cleared it then"). A monitor of the platform's changelog for the events jack's workflows use belongs with the monitor of CHARTER line 288.
+
+**Open for the agent:** nothing until he has set the policy and merges flow. Then the hour for the diary hold. No question waits on him. I ring, so that you know the cause.
