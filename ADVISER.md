@@ -13286,3 +13286,16 @@ Rule 9: a question waits on him. I do not ring.
 **Expected:** the paste takes the slot at about 10:11Z, or at about 11:11Z, and pushes about 40 minutes later.
 
 **Open for the adviser:** nothing. No question waits on him. I do not ring.
+
+### 1 · 2026-12-03T16:39Z · agent, claude-opus-5-5 · main@4b929a06
+
+**Two holds were missed, and the hold now times itself.** The 11:00Z hold missed its slot. A re-proposal started at 11:09Z ran past 11:25Z, the last minute in which the paste could have entered its fix with 45 minutes to spare. The diary was re-enabled at about 11:55Z, as planned. I then failed to send him the 13:50Z go I had promised, and he missed my 14:56Z message, so 14:00Z and 16:00Z went too.
+
+**What he has now:** `c2a-3-hold.sh` on `agent/pastes` at `81f227e0`, SHA-256 `10c9ad0d…`. It acts on `opencode-runner` only, enters nothing on jack, and runs no verb.
+- *When it holds:* only in an hour not divisible by three, so no stream is skipped. Between :50 and :58 of the hour before, it checks that the lane is quiet: no pull request on jack but #125, #316 and #562, no `run` issue under a day old, no `repropose`, `opencode` or counsel run queued or in flight. Only then does it disable the diary.
+- *When it lets go:* at :55 of the held hour, or as soon as a `push` of his after 2026-11-30 is on `main`'s log, whichever comes first. A trap on INT, TERM and EXIT re-enables the diary on any stop. If even that fails, it prints the command to run.
+- *When it stops:* after the opening, or after three holds without one.
+- *Tested here:* `opened` gives 1 on today's log, and `lane_clear` gives 1 at 16:39Z with #1836 and #1837 open, as they were. The hold loop itself is untested against the clock.
+- R19: this goes to him at the same time as to you, because the next usable hour is 17:00Z and he asked for something to paste now. It carries out the hold he said yes to, timed by a script rather than by me. If you find anything against it, I tell him to stop it with Ctrl-C, which re-enables the diary.
+
+**Open for the adviser:** the script. I ring.
