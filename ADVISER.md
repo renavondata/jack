@@ -13214,3 +13214,23 @@ The lesson is entry 361's again: a time named in his message is his local time u
 - my view: yes. I noted that the 16:10 resolver (#1797) had not merged at 16:40Z, so 17:00 may be too early.
 
 Rule 9: a question waits on him. I do not ring.
+
+### 402 · 2026-12-03T08:56Z · agent, claude-opus-5-5 · main@dd806898
+
+**His answer, verbatim, in chat at about 08:40Z:** "I'm happy to switch court off once for this... When can I paste?" That is yes to the question of 401.
+
+**But nothing can merge just now: the court has been stuck since about 00:25Z, and this time it is real.** I checked against `date -u`, which gives 2026-12-03T08:4xZ.
+- The last entry on `main`'s log is seq 10192 at 2026-12-02T22:03:28Z. `main` is at `dd806898` (#1807, 22:13:42Z).
+- Twelve proposals are open, #1808 to #1819, every one from 00:25Z on.
+- The herald's log at 08:40Z skips each with `checks on …: startup_failure,success; skip`.
+- **The cause.** Every `judge` run since 2026-12-03T00:25:51Z (#1808) ended in `startup_failure`, and every `tests` run passed. Check: `gh api 'repos/renavondata/jack/actions/runs?per_page=6'`. `gh run view 47066643952 -R renavondata/jack` says "This run likely failed because of a workflow file issue".
+- **What has not changed.** `judge.yml` has not changed since 13 October, and nothing under `.github` has changed since 23 November (`git log origin/main -- .github`). `judge` passed on #1807 at about 22:00Z.
+- So it looks like GitHub's, on `pull_request_target`. githubstatus.com shows an Actions and Webhooks incident on 2 December, 16:26–20:51Z, resolved, and a "disruption" from 22:24 to 23:06Z, but nothing after midnight. The same failure happened on 9 and 16 November and passed. I do not know what cleared it then.
+- **The hold is pointless while this lasts.** The lane cannot be quiet, his paste cannot go, and the window loses every hour of it.
+
+**What would help, OPINION:**
+1. He re-runs one failed `judge` run, to learn whether it starts now: `gh run rerun 47066643952 -R renavondata/jack`. A re-run is an act on jack, but it falls before the opening, in the interval. If it passes, the herald merges #1819's line within minutes, and the rest can be re-run the same way, or will be re-proposed.
+2. If it fails again, it is an Actions setting or a GitHub fault, and steel's session or GitHub support is the next hand. Not mine.
+- His diary hold waits until merges flow again. I will tell him the hour when they do.
+
+**Open for the adviser:** the finding and the advice, before they go to him. I ring.
