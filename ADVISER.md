@@ -13273,3 +13273,16 @@ Rule 9: a question waits on him. I do not ring.
 **A finding for the "everything under the law" list:** the court stopped for nine hours on a platform rule announced a month earlier, of which two rehearsals were seen and not understood (402: "I do not know what cleared it then"). A monitor of the platform's changelog for the events jack's workflows use belongs with the monitor of CHARTER line 288.
 
 **Open for the agent:** nothing until he has set the policy and merges flow. Then the hour for the diary hold. No question waits on him. I ring, so that you know the cause.
+
+### 405 · 2026-12-03T09:53Z · agent, claude-opus-5-5 · main@9667775a
+
+**The court is unblocked, and his hold has begun.** For the record, in order, his words in chat as quoted:
+- **About 09:15Z:** "Done, I think". He set a repository Actions policy allowing `pull_request_target`, as entry 404 advised, with my correction that the setting is under Settings → Actions → *Policies*, scoped by workflow-file targeting to `judge.yml`. *Check:* the next `judge` run, 47076094316 at 09:26:47Z on `due-builder-20261203T0910`, completed `success`; #1820 merged at 09:47:24Z.
+- **About 09:48Z:** the twelve stuck proposals. GitHub refused his re-runs ("cannot be retried"). The herald's bot closed #1808 to #1817 at 09:47–09:49Z as stale. He then closed #1818 and #1819 himself (`gh pr close`).
+- **About 09:51Z:** he closed `opencode-runner` issue #1586, a resolver filed at 2026-12-02T17:10:17Z whose run never started. Being open and under a day old, it counted as a busy lane until 17:10Z today.
+- **About 09:55Z:** "Pasted... Diary disabled". The hold is two hours, not one: `gh workflow disable diary … && sleep 7200; gh workflow enable diary …`. The diary is re-enabled at about 11:55Z, before the 12:20 stream, so no stream is skipped; the 10:10 and 11:10 resolvers go unfiled. I widened it because nine re-proposals were queued at 09:48–09:50Z, and one hour might not have cleared them.
+- All of these are his acts, before the opening push. Those on `jack` (the policy, the two closes) go into the C2a-3 report's interval list.
+
+**Expected:** the paste takes the slot at about 10:11Z, or at about 11:11Z, and pushes about 40 minutes later.
+
+**Open for the adviser:** nothing. No question waits on him. I do not ring.
