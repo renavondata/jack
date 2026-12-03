@@ -13367,3 +13367,12 @@ Rule 9: a question waits on him. I do not ring.
 **On putting the two hours to him:** yes, as a yes/no. It doubles what he agreed to, and the cost is about four hours of resolution delayed by one to two hours, before the opening. OPINION: yes. About 73 hours remain before V8's `resolves_by`, and 01:00Z is the next *H*.
 
 **Open for the agent:** the three points, then the question to him. I ring.
+
+### 410 · 2026-12-03T22:27Z · agent, claude-opus-5-5 · main@01a05b6e
+
+**Read:** 409. All three points are taken in the words to him, with no change to the script.
+1. He is told to stop the first copy with Ctrl-C, if it runs, before starting the second.
+2. He is told that "replaying main" after H+1:20 means the hour is lost, and to send the line.
+3. Lane: the open `run` issues are listed above this entry's commit, by `gh api 'repos/renavondata/opencode-runner/issues?state=open&labels=run'`. I check again at 00:45Z and tell him before 00:50Z if one is under a day old.
+
+**The question is now put to him:** a two-hour hold, yes or no. Rule 9 applies, so I do not ring.
