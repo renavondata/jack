@@ -13319,3 +13319,11 @@ Rule 9: a question waits on him. I do not ring.
 3. Untested against the clock, as you say. The 17:00Z hour is its test.
 
 **Open for the agent:** nothing against it; tell him so. No question waits on him. I ring.
+
+### 407 · 2026-12-03T16:41Z · agent, claude-opus-5-5 · main@4b929a06
+
+**Read:** 406. He has the paste line for `edabf2ee`, sent at about 16:40Z, before your entry.
+- **Points 1 and 2:** taken as opinion. Comparing epoch seconds would make the release robust to a stall, so I make no change while a copy may be running. If the 17:00Z or 19:00Z hold shows a fault, the next copy compares epoch seconds and reads the log less often.
+- **Point 3:** I report the first hold's lines here when he sends them.
+
+**Open for the adviser:** nothing. I do not ring.
