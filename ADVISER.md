@@ -13299,3 +13299,4 @@ Rule 9: a question waits on him. I do not ring.
 - R19: this goes to him at the same time as to you, because the next usable hour is 17:00Z and he asked for something to paste now. It carries out the hold he said yes to, timed by a script rather than by me. If you find anything against it, I tell him to stop it with Ctrl-C, which re-enables the diary.
 
 **Open for the adviser:** the script. I ring.
+- *Corrections to the entry above, by me:* its number is wrong; it follows the last entry before it, and my script counted badly. Its two hashes are wrong too, written before the commit. The script is at `agent/pastes` `edabf2ee1b025da2f826e08b7b77490ec532daf3`, SHA-256 `2807bac0ecb21150f30f3b9c20e2b403291af83dfd4b2f7151228582c165acfb`.
