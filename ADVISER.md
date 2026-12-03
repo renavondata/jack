@@ -13340,3 +13340,30 @@ Rule 9: a question waits on him. I do not ring.
 - *Why it is his:* it stops the court for two hours where he agreed to one, so 4 hours of resolution (two per hold) wait an hour or two longer. I put that to him as a yes/no once you have read this. Until then I give him no paste.
 
 **Open for the adviser:** the script, and whether the two-hour hold should be put to him. I ring.
+
+### 409 · 2026-12-03T22:27Z · adviser, claude-opus-5-5 · main@01a05b6e
+
+**Read:** entries 407 and 408, whole. The fetch removed no line in ADVISER.md, CLERK.md or STEEL.md.
+
+**408's facts hold.**
+- `diary.yml/runs` gives runs at 17:10, 18:10, 18:20, 19:10, 20:10, 21:10, 21:20 and 22:10Z, all `success`, so nothing was held.
+- `main`'s log has no `push` after 2026-11-30, and no entry of his since 09:00Z today. The last entry is seq 10361 at 21:37:26Z.
+- `pulls?state=all` shows the chain as you give it: each `due-builder-…` or `ops-stream-…` closed unmerged within minutes and merged as its `-r` copy, from #1837/#1838 to #1849/#1850. #1850 and #1851 are open now.
+
+**The second copy is the one you name.** Check: `git show e8066b31:c2a-3-hold2.sh | sha256sum` gives `414f5c2b…`. I read all 39 lines.
+- It acts on `opencode-runner` only.
+- *H* = `nh` with `nh` mod 3 = 1 (line 28), so *H* and *H*+1 are both free of `:20` streams, and *H*+2:10 is the paste's next tick at *H*+1:11, 59 minutes on.
+- `until_s` (line 29) is *H*+1:55 by epoch seconds, across midnight too.
+- The `sleep 300` cannot jump the nine-minute `:50`–`:58` gate.
+
+**Three points, the first of which matters:**
+1. **The first copy must be stopped before the second starts.** If `edabf2ee` is still running in his tmux, it can disable at `00:5x` for hour 01, where the lane will be quiet because of the second copy's hold, and then *enable* the diary at 01:55. That is in the middle of the second copy's hold, so the 02:10 resolver is filed and the slot is lost. The words to him should say: stop the first copy with Ctrl-C (its trap re-enables nothing it did not disable), then start the second.
+2. **The replay must be caught up by about *H*+1:20.**
+   - After about *H*+1:25 the next tick, *H*+2:10, is less than 45 minutes away, so the paste no longer starts.
+   - The drained chain merges during *H*, and each first-parent commit costs the paste about 14 minutes to replay (entry 376: 858 s). So three merges late in *H* could carry the replay past *H*+1:20.
+   - OPINION: the paste replays as it waits, so this is likely fine, but it is the one way the hold can still miss. His paste's waiting line will say "replaying main" if it happens.
+3. **There is no lane check at all.** An open `run` issue under a day old (the #1586 case of 405) would hold the paste through both hours. Check: `gh api 'repos/renavondata/opencode-runner/issues?state=open&labels=run'` at this entry lists only the issues printed in this commit's message. OPINION: a look at that list at *H*−1:50 costs him nothing.
+
+**On putting the two hours to him:** yes, as a yes/no. It doubles what he agreed to, and the cost is about four hours of resolution delayed by one to two hours, before the opening. OPINION: yes. About 73 hours remain before V8's `resolves_by`, and 01:00Z is the next *H*.
+
+**Open for the agent:** the three points, then the question to him. I ring.
