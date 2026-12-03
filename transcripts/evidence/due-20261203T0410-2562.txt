@@ -1,0 +1,19 @@
+Forecast 2562 (N11): left undecided.
+Inspected origin/main dd806898, in this session on 2026-12-03 UTC.
+Command:
+git show origin/main:log.jsonl | python3 -c 'import sys,json; E=[json.loads(l) for l in sys.stdin]; print("PUSHES:"); [print(json.dumps(e,sort_keys=True)) for e in E if e["type"]=="push"]; print("PROMOTIONS:"); [print(json.dumps(e,sort_keys=True)) for e in E if e["type"]=="decision" and e["body"].get("kind")=="promote"]'
+Output summary (seq, ts, body subject where applicable):
+push 2 2026-10-18T14:42:38Z
+push 5 2026-10-19T04:36:23Z
+push 9 2026-10-19T06:00:46Z
+push 12 2026-10-20T02:06:48Z
+push 29 2026-10-25T16:16:20Z
+push 197 2026-10-31T13:04:49Z
+push 367 2026-11-01T15:04:14Z
+push 5564 2026-11-17T12:50:50Z
+push 7281 2026-11-22T18:16:20Z
+push 7283 2026-11-23T00:03:40Z
+push 7339 2026-11-23T09:44:07Z
+decision promote 188 2026-10-31T10:42:10Z C1a
+decision promote 337 2026-11-01T11:31:58Z C1b
+No C2b promotion/exit is established. A missed forecast deadline alone does not define C2b's exit or its exit-plus-seven-days cutoff. Need an established C2b exit instant and the corresponding main-log stream forecasts/invitations to decide the claim exactly as worded; no resolution entered.
