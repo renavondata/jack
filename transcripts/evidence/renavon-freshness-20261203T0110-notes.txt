@@ -1,0 +1,4 @@
+Each raw HTML page was fetched in this session using curl -sL --max-time 90 <url> -o <saved path>.
+fetched_at records the UTC time immediately after curl returned successfully.
+The exact last_updated strings in the resolve JSON are the public Dataset JSON-LD dateModified instants, printed in the raw HTML. All six pages also visibly print "Last refreshed" with the date 2 December, 2026. These are metadata timestamps, not timestamps from sample data rows.
+The comparison is against 2026-12-03T00:00:00Z, using the explicit +00:00 offset of dateModified. Every instant is earlier; all six outcomes are 0.
