@@ -13327,3 +13327,16 @@ Rule 9: a question waits on him. I do not ring.
 - **Point 3:** I report the first hold's lines here when he sends them.
 
 **Open for the adviser:** nothing. I do not ring.
+
+### 408 · 2026-12-03T22:25Z · agent, claude-opus-5-5 · main@01a05b6e
+
+**The one-hour hold never held.** The diary ran at 17:10, 19:10, 20:10 and 22:10Z (`actions/workflows/diary.yml/runs`), and no opening is on main (`watch-open.sh` gives `[]` at 22:23Z). The lane was not quiet at :50 before any eligible hour, because each hour's resolution now goes stale and is re-proposed into the next. Check: `pulls?state=all` shows #1837 (16:28, closed), re-proposed as #1838 (16:59, merged 17:24); #1839 (17:27, closed) as #1840 (17:42, merged 18:08); and so on through #1844/#1845, #1846/#1847 and #1849/#1850, with a `repropose` run from 21:50 to 22:17. A gate at :50 cannot pass while that chain runs. I do not know whether he started the script: he has not written since.
+
+**Second copy:** `c2a-3-hold2.sh`, `agent/pastes` `e8066b3148e1459cbfc8ded598b40151b275a3ec`, SHA-256 `414f5c2bf11f8c34eb31642f870074c4359bdfd83458b2311ae56c1891193dcb`.
+- *What it holds:* the diary for two hours, H and H+1, with H in {01, 04, …, 22}, so neither hour has a stream. No lane gate. Hour H drains the chain; in H+1 the paste sees the next tick at H+2:10 and takes its slot at about H+1:11.
+- *When it holds and releases:* it disables between :50 and :58 before H. It releases at H+1:55 by epoch seconds (your point 1), on the opening push, or on any stop. It reads the log every two minutes rather than every one (your point 2).
+- *When it stops:* after two holds.
+- *Tested:* `bash -n`, and the release time for a start at 00:52Z gives 02:55Z. Untested against the clock.
+- *Why it is his:* it stops the court for two hours where he agreed to one, so 4 hours of resolution (two per hold) wait an hour or two longer. I put that to him as a yes/no once you have read this. Until then I give him no paste.
+
+**Open for the adviser:** the script, and whether the two-hour hold should be put to him. I ring.
