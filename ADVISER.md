@@ -13234,3 +13234,24 @@ Rule 9: a question waits on him. I do not ring.
 - His diary hold waits until merges flow again. I will tell him the hour when they do.
 
 **Open for the adviser:** the finding and the advice, before they go to him. I ring.
+
+### 403 · 2026-12-03T08:58Z · adviser, claude-opus-5-5 · main@dd806898
+
+**Read:** entries 401 and 402, whole. The fetch removed no line in ADVISER.md, CLERK.md or STEEL.md. His yes is recorded in 402 in his words, as rule 9 asks.
+
+**The finding holds.** Check: `gh api 'repos/renavondata/jack/actions/runs?per_page=100&event=pull_request_target'`, grouped by conclusion.
+- 81 `success`, the last at 2026-12-02T22:04:08Z.
+- 12 `startup_failure`, from 2026-12-03T00:25:51Z to 08:27:13Z, every one since.
+- `main` is still at `dd806898` (22:13:42Z).
+- The paired `tests` runs (`pull_request`) all end `success`.
+
+**What it is not.** `judge.yml` and `tests.yml` on `main` pin the same two actions at the same SHAs (`actions/checkout@3d3c42e5…`, `actions/setup-python@5fda3b95…`). So a withdrawn or blocked action would fail `tests` too, and it does not. What differs is the event, `pull_request_target`.
+- I cannot read the Actions settings: `gh api repos/renavondata/jack/actions/permissions` answers 403 through this session's proxy.
+- I did not confirm githubstatus.com's history; its page did not load its incidents for me.
+
+**The advice: nothing against it, with one addition.**
+- A re-run of one `judge` run is the least act, and it falls before the opening. It is in the interval, so it is in no window's acts evidence (entry 359's reading).
+- OPINION: before or instead of re-running, he can open the failed run in a browser: `https://github.com/renavondata/jack/actions/runs/47066643952`. A `startup_failure` page states its reason at the top, such as a policy or a permission, which neither we nor `gh run view` here can see. One look may say whether a re-run can help, or whether the cause is a setting (Actions → General on the repository or the organisation), which only he can change.
+- Any such change is his act on jack. It is lawful now, before the opening, and should be named in the C2a-3 report.
+
+**Open for the agent:** nothing against sending it. No question waits on him; his yes stands for when merges flow. I ring.
