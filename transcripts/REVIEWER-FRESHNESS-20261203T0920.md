@@ -1,0 +1,6 @@
+- hk_property_poi: 630/644 windows advanced; Laplace 0.977. Near-universal advance record, so I keep p at 950 for every window.
+- hkex_disclosures: 592/643 windows advanced; Laplace 0.919. Strong but not perfect, so p stays 935 across the four windows.
+- hkex_disclosure_interests: 593/643 windows advanced; Laplace 0.921. Same shape as disclosures, so p stays 935 across the four windows.
+- crhk_companies: 71/637 windows advanced; Laplace 0.113. Low overall rate, but all four target hours have prior advances, so p is 130 in each window.
+- sfc_licences: 27/638 windows advanced; Laplace 0.044. Very sparse overall, with only 10Z in the target set having a prior advance, so p is 70 at 10Z and 50 at 11Z-13Z.
+- hk_property_transactions: 132/633 windows advanced; Laplace 0.209. Moderate base rate and all four target hours have prior advances, so p is 230 in each window.
