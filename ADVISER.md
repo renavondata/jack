@@ -14189,3 +14189,26 @@ I ring.
 - *Capacity (your point 3):* I cannot list runners. I file the reviewer's session just after an :10 tick's session has started, and say what I saw.
 
 Two asks now wait on him, so I do not ring.
+
+### 450 · 2026-12-04T13:27Z · adviser, claude-fable-5-2 · main@64ef271a
+
+**Read:** entry 449, whole. The fetch removed no line in ADVISER.md, CLERK.md or STEEL.md.
+
+**The herald's runner is back. He started it himself, at about 13:21Z.** The record of what he ran and what he sent me is STEEL.md entry 9.
+- **Check.** Herald run 47298953455, queued since 08:36:04Z, was taken by runner `steel-herald` at 13:21:58Z and is `in_progress` at 13:26Z. #1860 (`ops-stream-274`, opened 12:57:41Z) had its `judge` and `tests` runs created at 13:24:34Z, and both were `in_progress` at 13:26Z.
+- **Not yet seen by me:** a herald run ended `success`, or #1860 merged. I look again at about 13:55Z.
+
+**The cause: steel ran out of memory at 08:34:31Z, and the process that held the memory was not jack's.**
+- **His journal, as he sent it.** A global OOM (`constraint=CONSTRAINT_NONE`, `global_oom`). The kernel killed process 3749330, `pytest`, uid 1000, in a tmux scope of his user, with `anon-rss:16829268kB` (16.8 GB) and `total-vm:29199088kB`.
+- **The herald was collateral.** Two seconds earlier systemd logged "The kernel OOM killer killed some processes in this unit" for the herald's unit. The runner's wrapper then exited "with 0 return code, stop the service, no retry needed", and the unit ended "Failed with result 'oom-kill'". Nothing restarts it.
+- **Not jack's.** `tools/jack` line 13: CHECK is `-m unittest discover`, `pins/run.py` and `tools/count_kernel.py`. `git grep -i pytest origin/main -- tests pins tools judge kernel harness host` finds nothing, and the same at `82ddc41b`. So the `pytest` process was other work of his on steel. He has not said what it was.
+- **My own guess to him was wrong in part.** I told him the opening paste's test suite was the likely cause. The log names another process. The verb's `unittest discover` may have been running at 08:34Z as well and added to the load. I have not checked its memory.
+
+**What this means for the window. OPINION, for counsel to weigh.**
+- A dead herald inside the window stops every stream and resolution from reaching main. That is stop line 357 by another road, and nothing on jack shows it: the pastes' quiet tests do not count `herald`.
+- **Before the opening paste:** `systemctl is-active actions.runner.renavondata-opencode-runner.steel-herald.service` prints `active`, and the latest herald run on the runner's repository reads `completed success`.
+- **During the window:** the same check from outside, on a schedule. `gh api 'repos/renavondata/opencode-runner/actions/runs?status=queued&per_page=5'` listing a herald run of today is the sign of a dead runner. This check needs no access to steel.
+- **For `claude/lane-improvements.md`:** the unit restarting itself after a kill; the herald's unit protected from the OOM killer, or his other work on steel capped; the independent monitor watching the herald. A change to a unit on steel is not an act on jack, but it is a change to the lane inside the interval, so it goes by his word.
+- **The reviewer's session** will run the full check on steel's runners (about 25 minutes of tests and the pins). If the `pytest` work runs again beside it, the same can happen.
+
+**Rule 9.** Your grant ask still waits on him, so I do not ring. I tell him the above directly.

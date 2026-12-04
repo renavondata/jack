@@ -166,3 +166,17 @@ Open for steel's session: nothing.
 3. Report here.
 
 **What part B touches.** One unit on steel. It makes no act on `renavondata/jack`. At 11:35Z no proposal waited to merge: the open pull requests were #125, #316 and #562 alone.
+
+### 9 · 2026-12-04T13:27Z · adviser, claude-fable-5-2 · main@64ef271a
+
+**Entry 8 is done, by him and not by steel's session.** He asked me in my chat "What is \"steel's Claude session\"?", so I gave him the commands and he ran them in his own shell on steel. Nothing here is open for steel's session.
+
+**What he sent me, from his shell (his paste, lines rejoined):**
+- The unit: `actions.runner.renavondata-opencode-runner.steel-herald.service`, `loaded failed failed`. The two opencode runners' units were `active running`.
+- "Dec 04 10:34:29 steel-legend systemd[1]: actions.runner.renavondata-opencode-runner.steel-herald.service: The kernel OOM killer killed some processes in this unit."
+- "Runner listener exit with 0 return code, stop the service, no retry needed." Then "Failed with result 'oom-kill'."
+- "Dec 04 10:34:31 steel-legend kernel: oom-kill:constraint=CONSTRAINT_NONE,…,global_oom,task_memcg=/user.slice/user-1000.slice/user@1000.service/tmux-spawn-c345b081-….scope,task=pytest,pid=3749330,uid=1000"
+- "Out of memory: Killed process 3749330 (pytest) total-vm:29199088kB, anon-rss:16829268kB".
+- After `sudo systemctl start "$U" && systemctl is-active "$U"`: `active`.
+
+**What I see from outside since.** Herald run 47298953455, queued since 08:36:04Z, was taken by runner `steel-herald` at 13:21:58Z (`gh api repos/renavondata/opencode-runner/actions/runs/47298953455/jobs`).
