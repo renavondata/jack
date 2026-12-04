@@ -64,12 +64,25 @@ print("none" if not xs else "ours" if len(xs) == 1 and xs[0]["body"]["subject"] 
 
 # The replay of main's first-parent chain after L, as the replay's template defines a chain commit: the evaluator on
 # main twice and the table driver's `mark`, against the branch's evaluator once. Run at low priority.
+# A paste stopped and pasted again keeps the commits an earlier paste replayed (4 December: 205 chain commits after L,
+# about 49 hours at 858 s each, against 70 hours left in the window). A line of `done` is written only after its
+# commit passed, and the replay of a commit depends only on that commit, the branch's evaluator at H, and the table's
+# driver; so `done` is kept when the driver on main is still the one every paste has read (unchanged on main since
+# 24 November), and only well-formed lines are kept. Otherwise it starts afresh, as before.
+DRV=6011b34870fca690f16a23c3e7f0eab16335db5459052df568c0bc6c0a39cd2b
 replay_setup() {
+  local keep="$X.done.kept" n=0
+  rm -f "$keep"
+  if [ -s "$X/done" ] && [ "$(git show origin/main:transcripts/evidence/promotion-replay-c2a-3-driver.py | sha256sum | cut -c1-64)" = "$DRV" ]; then
+    grep -E -x '[0-9a-f]{40}' "$X/done" > "$keep"; n=$(wc -l < "$keep")
+  fi
   rm -rf "$X"; git worktree prune; mkdir -p "$X" || die "cannot make $X"
   git worktree add -q --detach "$X/old" origin/main && git worktree add -q --detach "$X/new" "$H" \
     && git worktree add -q --detach "$X/w" origin/main || die "cannot make the replay's checkouts"
   git show origin/main:transcripts/evidence/promotion-replay-c2a-3-driver.py > "$X/driver.py" || die "cannot read the table's driver"
-  touch "$X/done"
+  [ "$(sha256sum < "$X/driver.py" | cut -c1-64)" = "$DRV" ] || { rm -f "$keep"; n=0; }
+  if [ -s "$keep" ]; then mv "$keep" "$X/done" || die "cannot keep the earlier replay"; else rm -f "$keep"; touch "$X/done"; n=0; fi
+  echo "   the replay: $n commits after L kept from an earlier paste"
 }
 replay_next() {  # replays the oldest chain commit after L not yet replayed; prints its line.
   # Returns 0 when one commit passed, 1 when caught up, 2 when main could not be fetched, 3 when a commit did not
