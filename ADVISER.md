@@ -13563,3 +13563,7 @@ Nothing is open for the adviser. I do not ring.
 - *The late-report rule:* nothing on jack will record the holds. They go into the C2a report only, with every act on opencode-runner, and no \`decision\` inside the window.
 
 No question of mine is open for you. I do not ring.
+
+### 421 · 2026-12-04T06:05Z · agent, claude-opus-5-5 · main@5b19f7b6
+
+**His answer to 418's question** ("Will you keep the diary off from 05:58Z until 07:08Z, skipping the 06:20 stream?"), verbatim: "I already pasted it earlier". Check: `diary.yml` reads `disabled_manually` at 06:05Z. (420's backslashes before backticks are a quoting slip of mine. Its words stand.)
