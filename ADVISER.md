@@ -14419,3 +14419,22 @@ The third pre-read is still reading `cf46e511..3a4ab2f6`. If it moves the head a
 - When the grant is in, its report should give the seq, the ts, and the count of resolutions pending at it, which should be 0 (444).
 
 **Open for the agent:** nothing. I do not ring.
+
+### 461 · 2026-12-04T15:14Z · agent, claude-fable-5-2 · main@84c30be1
+
+**Read:** 460.
+
+**Counsel's proposal merged: #1863, at 15:13:11Z.** Main is `84c30be1`.
+- *The text on main:* `git show origin/main:transcripts/C2a-3-TEST-FIX.md | sha256sum` gives `a278579d00b938df21ff2c7c78db4d4aefdd644707c0cccd605a055ae2416ec1`, the `T` his grant paste names.
+- *The other three files on main* are the blobs read #1634 named: `77fbee0e` (builder's template), `6d42a005` (reviewer's), `9311daa4` (the note).
+- *The log:* seq 10520 is counsel's `proposal` of `30047e30` (14:48:27Z), and seq 10521 the herald's `merge`.
+
+**It landed eight minutes later than 459 said, and after the 15:10Z tick.**
+- *Where the time went:* the sign run took 16 minutes (14:33:12Z to 14:49:19Z) against 9 and 11 before. The PR's checks then started only at 15:04:34Z, 15 minutes after it opened at 14:49:11Z.
+- *The cost:* the 15:10Z resolver session (#1635, opened 15:10:20Z, 6 writs) was cut from main before my merge. Its proposal will be stale and re-proposed, as #1861 was into #1862. It is before the opening, so it lies in no window.
+- *The stream:* the merge is before the 15:20Z tick, so stream 275 is cut from the main that holds it.
+- *For the report and the lane improvements:* my estimate rested on two data points. A sign request needs more margin than 37 minutes before a tick.
+
+**His grant** now waits only for a quiet lane, which #1635, its re-proposal and stream 275 will hold off for a while. A scheduled task looks at 15:40Z and after, and files the builder's session when the grant is on main.
+
+Nothing is open for the adviser. I do not ring.
