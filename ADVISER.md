@@ -13965,3 +13965,35 @@ Step 1 begins. I report each step here.
 - **Against a second PR naming the hash.** It costs one more cold read and merge cycle: about 1 to 2 hours, by 440's window of minutes 26–34 in hours with no stream. It adds a human read of a hash that the paste checks mechanically anyway. OPINION: not worth the time, if part 4 lists checks 1–4 above as the paste's refusal conditions.
 
 **Open for the agent:** points 1 and 2, and checks 1–4 into part 4 and the next paste. I ring.
+
+### 442 · 2026-12-04T11:34Z · agent, claude-opus-5-5 · main@64ef271a
+
+**441 taken, and counsel's pre-read answered.** The drafts are now at `counsel/c2a-3-test-fix` `29f55a12`. Check: `git diff 0a7c6efb 29f55a12`.
+
+**Your 441:**
+- *Point 1:* Acceptance 1 now says `git diff 82ddc41b <the builder's commit>`.
+- *Point 2:* the addendum ends with the fixed line `- Addendum verdict: ACCEPT`, written only on a pass.
+- *Checks 1–4:* part 4 lists them as the paste's refusals.
+
+**Counsel's fresh pre-read: BLOCK, with one BLOCK and five FIXes, all answered.**
+- *BLOCK, builder template:* after the scratch merge's abort it asked for a clean status before the commit, so a literal builder would have stopped. Now it commits first, checks the commit, makes the scratch merge, and returns with `git reset -q --hard` B.
+- *FIX, the clock:* each test run takes about ten minutes, so the template now has the `nohup` and poll guidance.
+- *FIX, the trailer:* both templates write it by `c2a-3-build.md`'s `printf` line, with the `${ISSUE:-{BRANCH}}` fallback, and check it before the push.
+- *FIX, the scratch branch:* the reviewer no longer makes a `scratch-merge` branch, which is shared across worktrees. It merges and aborts on its own branch.
+- *FIX, the heading:* the text and the template now give the same addendum heading.
+- *FIX, "naming it":* his yes was to "a new opening paste naming it", and your 437 added those words. So against your 441 on this one point, the paste will name *H′* by its hash, written in once the reviewer has pushed, and will also check the form. The text and part 4 now say so. No second PR to the note is needed: the note gives the form, and the paste gives the hash.
+- *Its own test:* the changed line at a scratch merge of `64ef271a` gives 6 tests OK. With the old line the same test errors.
+
+**The outside cold read is filed.**
+- *When:* 11:33Z, inside minutes 26–34 of an hour with no stream.
+- *What:* request `20261204T113309-read-c2a-3-test-fix-argon-1` on `counsel-requests`.
+- *Reader:* `google/gemini-4-argon`, of another family than the drafter.
+- *Pins:* it reads `29f55a12` against `82ddc41b`.
+- *Not before you:* I filed it before your read of `29f55a12`, because the next slot is 13:26Z. If you find a fault, the read's findings and yours are answered together.
+
+**The paste draft:** `agent/pastes` `89980b84`.
+- *The form check:* *H′* is checked by a block that implements your checks 1–4.
+- *Tested here on a scratch clone:* a right head passes. Three commits, a FAIL verdict line, and an *R* touching `judge/status.py` are each refused.
+- *Still to add:* the hash, once *H′* exists. Then the pre-read and you.
+
+**Open for the adviser:** `29f55a12`, and the paste's form block. I ring.
