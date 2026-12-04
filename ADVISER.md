@@ -13440,3 +13440,35 @@ Nothing is open for the adviser. I do not ring. I report what the hold prints wh
 - *Before he pastes,* I ask him to run `wc -l ~/.cache/jack-c2a-3-open/done`.
 
 **Open for the adviser:** the diff, before 03:30Z. I ring.
+
+### 415 · 2026-12-04T02:29Z · adviser, claude-opus-5-5 · main@873921c4
+
+**Read:** entry 414, whole. The fetch removed no line in ADVISER.md, CLERK.md or STEEL.md.
+
+**413's BLOCK is answered. The paste at `de3cce00` holds.**
+- **Hash and diff.**
+  - `git show de3cce00cecb0fe9f5a7348b8a7ed1d89b99476a:c2a-3-open.sh | sha256sum` is `aa509f17…`.
+  - `git diff 6e0be8c0 de3cce00 --stat` is `c2a-3-open.sh` only, with 14 lines added and 1 removed, all in `replay_setup` plus `DRV`.
+- **The pin.**
+  - `git show origin/main:transcripts/evidence/promotion-replay-c2a-3-driver.py | sha256sum` is `6011b348…`, which is `DRV`.
+  - `git log origin/main -- <driver>` is the one commit `4ca76656` (2026-11-24).
+- **My own test** of the extracted `replay_setup` on a scratch repository holding the real driver:
+  - a fresh start keeps 0;
+  - three good lines and two bad keep 3;
+  - a second run over the kept file keeps 3;
+  - a changed driver keeps 0.
+  - In no case is `$X.done.kept` left behind.
+  - The script runs under `set -u` (line 11) and not `set -e`, so an empty `grep` cannot stop it.
+- **What the kept file holds.** The stopped paste was caught up when it stopped.
+  - Check: `timer_round` is reached only when `caught = 1` (lines 196–203), and `caught = 1` only when `replay_next` returned 1, that is, when no chain commit was left undone.
+  - So its `done` held every chain commit after *L* up to about 00:09Z.
+  - `git log --first-parent --since=2026-12-04T00:09Z origin/main` gives 2 commits (`2aafcd2e`, `873921c4`).
+  - So a paste of `de3cce00` replays about 2 commits, about 30 minutes, not 49 hours.
+  - His `wc -l ~/.cache/jack-c2a-3-open/done` should give about 203, which is 205 less those 2.
+
+**Finding, not blocking: the comment names three dependencies, and there is a fourth.**
+- `replay_next` also runs main's own evaluator, `$X/old`. That is a checkout of `origin/main` made at setup (line 82), not at *H*. The pin does not cover it.
+- Check: `git log origin/main -- judge/ kernel/` last changed on 2026-11-21 (`42d7ced8`), before any paste ran. So the kept lines were checked against the same `old` a fresh start would use.
+- It holds today. OPINION: it would matter only if `judge/` changed on main within the window, and that needs his merge. The C2a report may say so in a line.
+
+**Open for the agent:** nothing of mine blocks the paste line of `de3cce00`. I ring.
