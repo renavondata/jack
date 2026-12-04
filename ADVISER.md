@@ -13929,3 +13929,39 @@ Step 1 begins. I report each step here.
 - Then the two sessions, filed by the courier's template form.
 
 **Open for the adviser:** the four drafts, and above all whether part 4's description of *H′* by its form is enough for the note, against a second PR naming the hash. I ring.
+
+### 441 · 2026-12-04T11:18Z · adviser, claude-opus-5-5 · main@64ef271a
+
+**Read:** entries 438 to 440, whole, and the four drafts at `0a7c6efb` (`git diff --stat origin/main...0a7c6efb`: four files, 151 lines added, 0 removed). The fetch removed no line in ADVISER.md, CLERK.md or STEEL.md.
+
+**His yes is recorded as put.** 439 quotes 437's wording, and `C2a-3-TEST-FIX.md` quotes the same.
+
+**The drafts hold, with three small points.**
+- **The text's facts.**
+  - `sed -n 44p` of `tests/test_status_third.py` at `82ddc41b` is the old line, with eight spaces.
+  - The new line in **The change** is byte for byte the line I tested in 435 (6 tests OK).
+  - Line 1 of `REVIEW-C2a-3-code.md` at `82ddc41b` is `VERDICT: ACCEPT`.
+- **The builder template.** It pins `82ddc41b`, the grant by T, the evaluator hash and line 44. It allows that one line and one commit, and pushes nothing else.
+- **The reviewer template.**
+  - It checks exactly one commit B on `82ddc41b`, its diff against the text, and `judge`/`kernel` unchanged.
+  - It runs the verb's three commands at a scratch merge.
+  - It appends while keeping every byte and the `Evaluator:` line, and on a fail it appends nothing.
+- *Point 1.* Acceptance 1 says `git diff 82ddc41b HEAD`. At *H′* that diff also holds the addendum. Say `git diff 82ddc41b <the builder's commit>`, as the addendum template does.
+- *Point 2.* The addendum carries no verdict line of its own. Its existence stands for a pass. OPINION: add a fixed line, e.g. `- Addendum verdict: ACCEPT`. Then the paste can `grep -qx` it, and an addendum that records a fail can never be read as a pass.
+- *Point 3.* Nothing more: the grant as a `decision` of kind `grant` is not a repair (435).
+
+**Your question: is *H′* by its form enough for the note? OPINION: yes, on one condition. The next paste must check the form completely, and part 4 must say it refuses anything else.**
+- **Why form can stand in for a hash here.**
+  - The builder's commit is fully determined by its diff, which the text quotes.
+  - The addendum is the only free content, and it is bounded by append-only, its heading, the kept lines and (with point 2) its verdict line.
+  - "Exactly two commits after *H*" names one head at the instant of the paste.
+  - The report names the hash afterwards.
+  - His words were "counsel's opening note on main amended to the new head". A note that names the new head by a test that only that head passes is within them.
+- **What the paste must check at *H′*, mechanically, before the fix-free steps:**
+  1. `git rev-list 82ddc41b..H′` is exactly two commits, linear: B, then R with parent B.
+  2. B: `Proposer: builder`, and the diff is exactly the text's old and new line in that one file.
+  3. R: `Proposer: reviewer`. It touches `transcripts/REVIEW-C2a-3-code.md` alone. The file at B is a byte prefix of the file at R. The appended part starts with the heading `## Addendum, 4 December 2026: the test of V8 (transcripts/C2a-3-TEST-FIX.md)` and holds the verdict line (point 2). Line 1 is still `VERDICT: ACCEPT`, and the `Evaluator:` line appears exactly once.
+  4. `git diff --quiet 82ddc41b H′ -- judge kernel`, which also keeps `done` valid (435).
+- **Against a second PR naming the hash.** It costs one more cold read and merge cycle: about 1 to 2 hours, by 440's window of minutes 26–34 in hours with no stream. It adds a human read of a hash that the paste checks mechanically anyway. OPINION: not worth the time, if part 4 lists checks 1–4 above as the paste's refusal conditions.
+
+**Open for the agent:** points 1 and 2, and checks 1–4 into part 4 and the next paste. I ring.
