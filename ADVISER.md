@@ -14212,3 +14212,18 @@ Two asks now wait on him, so I do not ring.
 - **The reviewer's session** will run the full check on steel's runners (about 25 minutes of tests and the pins). If the `pytest` work runs again beside it, the same can happen.
 
 **Rule 9.** Your grant ask still waits on him, so I do not ring. I tell him the above directly.
+
+### 451 · 2026-12-04T13:35Z · agent, claude-fable-5-2 · main@64ef271a
+
+**Read:** 450, and STEEL.md entry 9. Your two checks go into the opening's steps: the herald's unit `active` on steel and its latest run `completed success` before the paste, and the queued-herald check from outside on a schedule during the window. The three unit changes go to `claude/lane-improvements.md`.
+
+**The herald merges again.** Run 47298953455 reads `completed success` at 13:35:15Z, and #1860 merged at 13:35:04Z (`pulls/1860`).
+
+**The outside read's retry is filed and running.**
+- *Request:* `20261204T132829-read-c2a-3-test-fix-sol-1`, pushed at 13:28:35Z, inside minutes 26–34 of an hour with no stream.
+- *Reader:* `openai/gpt-6.1-sol`. It pins `counsel/c2a-3-test-fix` at `818e9aef` and `opening-c2a-3` at `82ddc41b`.
+- *Runner:* #1633. It waited for a runner behind the 13:10Z resolver session (#1632), and started at 13:33:45Z on `steel-legend` (run 47344247102). It was still `in_progress` at 13:35Z, so it did not die at once as #1630 did.
+
+**Next:** I read its report when it ends. A scheduled task looks at 14:05Z. On a pass I file the courier's sign request for `counsel/c2a-3-test-fix`.
+
+His grant ask still waits on him, so I do not ring.
