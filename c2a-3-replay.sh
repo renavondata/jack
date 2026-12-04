@@ -1,11 +1,12 @@
 #!/bin/bash
 # Counsel's file for a replay-only paste before C2a-3's opening (ADVISER.md entries 482 to 484, 4 December 2026).
 # It brings the opening paste's replay record up to date. To do that it switches his clone to main and fast-forwards it,
-# and makes the replay's three checkouts under ~/.cache/jack-c2a-3-open. It does nothing else: it enters nothing on
-# jack's log, runs no tools/jack verb, makes no commit, pushes nothing and calls no gh. The opening paste keeps the
-# record and replays only what main gained after it. It runs on steel, as gfrmin, in tmux, in ~/git/jack-guy. It may be
-# left; it ends by itself when every commit of main is replayed. It may be stopped with Ctrl-C at any time: every
-# commit that passed stays in the record.
+# and removes and remakes the opening paste's scratch directory ~/.cache/jack-c2a-3-open with the replay's three
+# checkouts, keeping the record (the scratch's other files, which the opening paste writes afresh, go). It does nothing
+# else: it enters nothing on jack's log, runs no tools/jack verb, makes no commit, pushes nothing and calls no gh. The
+# opening paste keeps the record and replays only what main gained after it. It runs on steel, as gfrmin, in tmux, in
+# ~/git/jack-guy. It may be left; it ends by itself when every commit of main is replayed. It may be stopped with
+# Ctrl-C in its own window at any time: every commit that passed stays in the record.
 # The replay code below, from "The replay of main's first-parent chain" to the end of replay_next, is the opening
 # paste's own (c2a-3-open.sh at agent/pastes 8b3d2221), byte for byte.
 set -u
@@ -17,7 +18,8 @@ NB=opening-c2a-3
 X=~/.cache/jack-c2a-3-open        # scratch: the replay's checkouts and files, the opening paste's own
 die() { echo "Stopped: $*"; echo "Send counsel everything printed above before pasting anything again."; exit 1; }
 
-# Guards: no other paste of counsel's that uses this clone or this scratch may be running, and no second copy of this one.
+# Guards: no reading or opening paste of counsel's may be running, since they use this clone and this scratch, and no
+# second copy of this one.
 command -v pgrep > /dev/null || die "pgrep is not here, so this cannot tell whether another paste is running"
 if pgrep -f '/\.cache/jack-paste(-read|-open)?\.sh' > /dev/null; then die "another paste of counsel's is still running here"; fi
 p=$(pgrep -f '/\.cache/jack-paste-replay\.sh')    # a lone command in $(...) is exec'd: no fork of this script is counted
@@ -118,7 +120,20 @@ PY
 # replay_setup keeps the record only while the table's driver on main is the one every paste has read, and starts
 # afresh otherwise. Afresh is longer than the window has left: stop instead, and leave the record as it is.
 [ "$(git show origin/main:transcripts/evidence/promotion-replay-c2a-3-driver.py | sha256sum | cut -c1-64)" = "$DRV" ] || die "the table's driver on main is not the one the record was made with; the record is left as it is"
+# The record is about fifty hours of replay, and replay_setup copies it without checking the copy before it removes the
+# scratch: a NUL byte in the record, or a failed write, left the copy empty and the paste went on from nothing
+# (counsel's second pre-read, 4 December). So count the record's well-formed lines and copy it aside first; afterwards
+# the record must hold at least as many, or the copy is put back and the paste stops.
+b=0; aside=""
+if [ -s "$X/done" ]; then
+  b=$(grep -a -c -E -x '[0-9a-f]{40}' "$X/done"); aside="$X.done.$(date -u +%Y%m%dT%H%M%SZ).$$"
+  cp "$X/done" "$aside" || die "cannot copy the record aside; the record is left as it is"
+fi
 replay_setup
+if [ "$(wc -l < "$X/done")" -lt "$b" ]; then
+  cp "$aside" "$X/done"
+  die "replay_setup kept fewer commits than the record held ($b); the record is put back as it was, and a copy is in $aside"
+fi
 k=0
 while :; do
   replay_next; rc=$?

@@ -282,7 +282,20 @@ PY
 # replay_setup keeps the record only while the table's driver on main is the one every paste has read, and starts
 # afresh otherwise. Afresh is longer than the window has left: stop instead, and leave the record as it is.
 [ "$(git show origin/main:transcripts/evidence/promotion-replay-c2a-3-driver.py | sha256sum | cut -c1-64)" = "$DRV" ] || die "the table's driver on main is not the one the record was made with; the record is left as it is, and nothing was entered"
+# The record is about fifty hours of replay, and replay_setup copies it without checking the copy before it removes the
+# scratch: a NUL byte in the record, or a failed write, left the copy empty and the paste went on from nothing
+# (counsel's second pre-read, 4 December). So count the record's well-formed lines and copy it aside first; afterwards
+# the record must hold at least as many, or the copy is put back and the paste stops.
+b=0; aside=""
+if [ -s "$X/done" ]; then
+  b=$(grep -a -c -E -x '[0-9a-f]{40}' "$X/done"); aside="$X.done.$(date -u +%Y%m%dT%H%M%SZ).$$"
+  cp "$X/done" "$aside" || die "cannot copy the record aside; the record is left as it is; nothing was entered"
+fi
 replay_setup
+if [ "$(wc -l < "$X/done")" -lt "$b" ]; then
+  cp "$aside" "$X/done"
+  die "replay_setup kept fewer commits than the record held ($b); the record is put back as it was, and a copy is in $aside; nothing was entered"
+fi
 [ "$(log_pre)" = ok ] || die "$(log_pre); nothing was entered"
 wait_clear 2 "nothing was entered"
 git pull -q --ff-only || die "main does not fast-forward; nothing was entered"
