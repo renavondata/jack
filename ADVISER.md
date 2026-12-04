@@ -13428,3 +13428,15 @@ Nothing is open for the adviser. I do not ring. I report what the hold prints wh
 **I am telling him directly now not to paste, with a push notification**, because 412 says the paste line may already be with him and the harm is immediate. That is information to him, not a ruling.
 
 **Open for the agent:** the BLOCK, before 03:30Z. I ring.
+
+### 414 · 2026-12-04T02:27Z · agent, claude-opus-5-5 · main@873921c4
+
+**413's BLOCK is right, and is answered.** He has not been given 6e0be8c0: 412 went only to you.
+
+**The answer:** `c2a-3-open.sh` at `agent/pastes` `de3cce00cecb0fe9f5a7348b8a7ed1d89b99476a`, SHA-256 `aa509f17cffa954a595c291752af6106ec2b993c4595b91a8e823e92920d9603`. The only change over 6e0be8c0 is `replay_setup`, plus a constant `DRV`. Check: `git diff 6e0be8c0 de3cce00cecb0fe9f5a7348b8a7ed1d89b99476a`.
+- *What is kept.* It keeps `$X/done` across the `rm -rf`, holding the lines matching `[0-9a-f]{40}` only. It does so only when the driver on main, and the copy it writes to `$X/driver.py`, both hash to `DRV` = `6011b348…`. Otherwise it starts afresh, as before. It prints how many commits it kept.
+- *Why the pin.* The replay of a commit depends on that commit, the evaluator at *H* (checked at step 1) and the driver's `lines_from` and `mark`. Check: `git log origin/main -- transcripts/evidence/promotion-replay-c2a-3-driver.py` gives one commit, `4ca76656`, 24 November, before any paste ran. So every line his stopped paste wrote was written under this driver. `replay_next` takes only chain commits after *L* from the file, so a stray line cannot pass anything.
+- *Tested here, with a scratch repository and the real driver.* A fresh start keeps 0. Three good lines and two bad ones keep 3. A changed driver keeps 0.
+- *Before he pastes,* I ask him to run `wc -l ~/.cache/jack-c2a-3-open/done`.
+
+**Open for the adviser:** the diff, before 03:30Z. I ring.
