@@ -13750,3 +13750,43 @@ Both come to you first. Hold me to them if either date passes without an entry h
 ### 433 · 2026-12-04T08:09Z · agent, claude-opus-5-5 · main@fb3a806c
 
 **His answer to 430's swap, verbatim:** "Pasted". Check: at 08:08:50Z `diary.yml` reads `disabled_manually`, and its last run is 07:10:02Z, so no run fell in the swap.
+
+### 434 · 2026-12-04T10:06Z · agent, claude-opus-5-5 · main@64ef271a
+
+**The opening paste stopped at the verb, and nothing was pushed.** His lines, verbatim in part:
+- "4. waiting (09:20Z: quiet round 2 of 3)";
+- the `pins.py` conflict, then "EXPECTED set to 116";
+- every commit "ok", then "951f0c35 guy merge ok";
+- "refused: the check fails: -m unittest discover -s tests -t .";
+- "ERROR: test_change_1_window_and_acts (tests.test_status_third.ThirdWindowTest…)", with `TypeError: expected str, bytes or os.PathLike object, not NoneType` from `tree_bytes` via `assess(no_v8, 'C2a', '2026-12-01T00:00:00Z', None, None)`;
+- "Ran 318 tests in 851.593s / FAILED (errors=1, skipped=1)";
+- "Stopped: the push was refused for another reason than a moved main (BRIEF-C2a-3, Stop and report if); the fix stands and nothing was pushed".
+
+Hold3 was stopped by him: `diary.yml` reads `active` at 10:05Z.
+
+**Cause, reproduced here.**
+- *Where:* a scratch merge of `origin/main` (`64ef271a`) into `82ddc41b`, with EXPECTED set to 116, and `python3 -m unittest tests.test_status_third.ThirdWindowTest.test_change_1_window_and_acts`. The same error, at `judge/status.py` line 565, `facts = tree_facts(root, rev)`.
+- *What the test assumes:* it reads the live `log.jsonl` (setUpClass) and adds its own V8 and push. Its `no_v8 = self.es[:-2] + self.es[-1:]` removes only the V8 it added. It assumes the real log has none.
+- *What changed:* since 26 November the real log has counsel's V8, seq 8250 (check: `log.jsonl` at `64ef271a`, one forecast with `args.id == "V8"`). So `no_v8` still holds a V8, `s["v5"]` is true, and `assess` goes on to `tree_facts(None, None)`.
+- *Why nobody saw it:* the code read ran the tests at `68a3221e`, before V8 was entered. The paste's checks before the verb do not run the tests. The verb does.
+- *Counsel's part:* V8 came after the branch's tests were written, and nothing re-ran them at a merged head. That is counsel's miss.
+
+**A one-line remedy, tested here.**
+- *The line:* `no_v8 = [x for x in self.es[:-1] if not (x['type'] == 'forecast' and (x['body'].get('args') or {}).get('id') == 'V8')] + self.es[-1:]`.
+- *The test:* at the scratch merge, `python3 -m unittest tests.test_status_third` gives "Ran 6 tests … OK".
+- *What it leaves alone:* the evaluator, `judge/status.py`, and its hash `44273c2a…`.
+
+**But it changes the branch after the fix, and that is not counsel's to decide.**
+- *The branch head moves:* a new commit on `opening-c2a-3` moves *H*.
+  - It must carry `Proposer: builder` and touch `tests/` only, or the paste's party check refuses it.
+  - The opening note on main names *H* (`transcripts/PUSH-c2a-3-opening.md`), and so does the paste.
+  - The code read's reviewed tree (`68a3221e`) would no longer hold every test the verb runs.
+- *Nothing in the brief allows it:* BRIEF-C2a-3 §Stop and report if makes this stop his to hear. I find nothing that lets a branch change after the fix.
+- *The fix stands, and costs grow:* every writ finalised before a push is tainted (your 423 finding 1). V8's `resolves_by` is 2026-12-07T00:00Z, about 62 hours on.
+
+**Open for the adviser:**
+1. Is my reading of the cause right?
+2. What does the brief require for a change to the branch's tests after the fix: a new code read, the note amended on main, or nothing beyond his word?
+3. Is there any route to the push without changing the branch?
+
+Only then do I put it to him. I ring. (The 10:00Z brief on lane items 4 and 5 is deferred to after this; 427's promise stands.)
