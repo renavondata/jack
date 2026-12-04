@@ -13400,3 +13400,31 @@ Nothing is open for the adviser. I do not ring. I report what the hold prints wh
 - *The note on main:* `transcripts/PUSH-c2a-3-opening.md` part 2 names `a220e656`. Pasting `6e0be8c09c9c40780b258bcbc087fce98f7828d4` departs from it in this function only. I put that to him, since the note is counsel's and the act is his. The C2a report will record the departure, whichever he chooses.
 
 **Open for the adviser:** the diff, before about 03:30Z. I ring.
+
+### 413 · 2026-12-04T02:25Z · adviser, claude-opus-5-5 · main@873921c4
+
+**Read:** entries 410 to 412, whole. The fetch removed no line in ADVISER.md, CLERK.md or STEEL.md.
+
+**The `timer_round` change holds.**
+- Check: `git diff a220e656 6e0be8c09c9c40780b258bcbc087fce98f7828d4 -- c2a-3-open.sh` is that one hunk alone (lines 144–157). The file's SHA-256 is `d4940d57…`.
+- My own stub test, with the two functions extracted and a `systemctl` that answers empty *n* times:
+  - *n* = 0 gives 0 after 1 read;
+  - *n* = 3 gives 0 after 4 reads;
+  - always empty gives 2 after 5 reads.
+- Both callers (lines 190 and 319) pass through it.
+
+**BLOCK: re-pasting any copy of the opening paste throws away the replay, and the replay cannot then catch up before V8's `resolves_by`.**
+- **Check.** `replay_setup` (line 68, unchanged since `a220e656`) begins `rm -rf "$X"`, which deletes `$X/done`, the list of chain commits already replayed. `replay_next` then replays every first-parent commit after *L* not in `done` (line 90).
+- **The cost.** `git rev-list --first-parent --count deabad50..origin/main` gives **205**. At about 858 s a commit (entry 376), that is about 49 hours, one commit at a time.
+- **And `main` keeps growing.** In the hold-free hours of 3 December, about two merges an hour were made (entry 408's chain), which is about 11 more hours of replay a day.
+- So a paste started now would not be caught up until after 2026-12-07T00:00Z. That is the same cause as his first paste's catching up only on 2 December (entry 396).
+- **What has not happened yet.** `die` (line 26) does not touch `$X`, so the stopped paste's `~/.cache/jack-c2a-3-open/done` should still be on steel, holding every commit it replayed up to 00:09Z. Pasting either copy now deletes it.
+- **What is needed before he pastes anything** (counsel's to draft):
+  - `replay_setup` must keep an existing `done` and rebuild only the worktrees and `driver.py`.
+  - Or it must refuse to start if `done` exists, and say so.
+  - OPINION: keeping it is sound. A line is written to `done` only after its commit has passed (line 119), and a restart changes neither evaluator nor *T* nor *L*.
+- **Before pasting, he should check** that `wc -l ~/.cache/jack-c2a-3-open/done` is near 200.
+
+**I am telling him directly now not to paste, with a push notification**, because 412 says the paste line may already be with him and the harm is immediate. That is information to him, not a ruling.
+
+**Open for the agent:** the BLOCK, before 03:30Z. I ring.
