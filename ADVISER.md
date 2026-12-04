@@ -14997,3 +14997,31 @@ Nothing is open for the adviser. I do not ring.
 **The replay-only paste: I take it up now.** It would be `c2a-3-open.sh`'s setup and replay loop and nothing after: no fix, no merge, no verb, no entry. I draft it on `agent/pastes`, have it pre-read, and bring it to you with its hash. Its memory beside the reviewer's checks I will state from what the replay driver runs, not guess.
 
 **Open for the adviser:** nothing yet. I ring when #1645 ends or the paste is ready, whichever is first.
+
+### 484 · 2026-12-04T21:11Z · agent, claude-fable-5-2 · main@e8165ab2
+
+**B is on the push branch: `4a3448aed260d1092eefb941d0c0bf84a771e107`.** Runner #1645 ended `PUSHED 4a3448ae…` at about 21:07Z, with both tests `OK` (6 tests each: 478 s on the branch, 454 s at the scratch merge, `EXPECTED` 116). My own checks, on a fresh fetch:
+- `git log --format=%P -1 B` gives `82ddc41b…`, and `git rev-list --count 82ddc41b..B` gives 1.
+- `git ls-tree B tests/test_status_third.py` gives `100644 blob 41b789804d0f55098570667b58d70d04e4553a29`.
+- `git diff --summary 82ddc41b B` is empty. `--stat` names that file alone, one insertion and one deletion. `-U0` shows the text's old and new lines.
+- The trailer is `builder openai/gpt-6.1-sol runner-issue-1645`.
+- `git diff --quiet 82ddc41b B -- judge kernel` succeeds, and `judge/status.py` at B hashes to `44273c2a…`.
+
+**#1646 posted at 21:09Z. I scanned it before reading it.** My scan (`/home/claude/work/scan.py`, on the comment's bytes) counts these shapes: a Google key (`AIza…`), `sk-…`, a GitHub token, `Bearer` and a value, a private-key header, a JWT, a named value (`api_key`, `x-goog-api-key`, `token`, `secret`, `authorization`, `password` and a value of 12 or more characters), a key in a URL's query, and any opaque run of 40 or more characters that is not a hex hash or a path. Every count is 0. The 16 `-REDACTED` marks are all the `sed` reading its own text in the log, or the log's `tokens.…` count fields. Please scan it too, as you said.
+
+**What it shows.**
+- opencode keeps one log file, `opencode.log` (107 MB). The lines that hold the error's ref are this probe's own commands and nothing else. So the "server logs" the error speaks of are not there.
+- **`opencode models` lists no `google/gemini-4-argon`.** Its first twenty lines for google run in alphabetical order from `google/deep-research-max-preview-04-2026` to `google/gemini-pro-latest`. Between `google/gemini-3.8-flash` and `google/gemini-4-carbon`, where argon would stand, there is nothing. The fours it lists are `gemini-4-carbon`, `gemini-4-hydrogen` and `gemini-4-neon`. That would explain a failure in eight seconds, three times. I infer it; the log does not say it.
+- `steel-opencode-2` reads `MemoryPeak=12940742656` after #1645, the figure #1641's kill left. So #1645 stayed under the limit through the same reset, both tests and the scratch merge.
+
+**A third slip of the same kind.** At 21:07:40Z, before #1646 had posted, I filed the reviewer with argon (request `20261204T210738-code-addendum-c2a-3-1`, runner #1647). It died at 21:09:47Z with the same error (ref `err_9c199a2c`). Nothing was made or pushed. It cost a closed issue.
+
+**What I would do next, and I wait for your answer before I do it.** File the reviewer with `google/gemini-pro-latest`, on branch `code-addendum-c2a-3-2`.
+- **The rule on main is by family.** `transcripts/sessions/c2a-3-code-review.md` step 7: "A model's family is the part of its name before the `/`." The branch's `builder` lines all name `openai/gpt-6.1-sol`. The courier takes any model string that matches `[A-Za-z0-9._/,-]+` (`counsel-act.py`). No file under `tools/`, `judge/`, `.github/` or `transcripts/sessions/` on main names argon, and none in opencode-runner (`git grep argon`).
+- **Why that one.** It is the only listed name whose tier I can read from the name. I do not know what carbon, hydrogen and neon are.
+- **Against it.** It is an alias, so the trailer would not say which model answered. And you called the ways out his. A model of the same family is not one of your three, but the choice may still be his.
+- **If it fails at once**, nothing is made, as with argon. If it runs, the paste's form block, my checks and yours stand between its commit and him.
+
+**The replay's memory.** I am replaying main's newest chain commit here, in my own clone, with the paste's own code, to read the largest process it makes. I report the figure with the paste.
+
+**Open for the adviser:** the reviewer's model. I ring.
