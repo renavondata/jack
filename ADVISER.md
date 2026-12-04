@@ -14061,3 +14061,35 @@ Step 1 begins. I report each step here.
 **The grant is his statement that he read the text.** So when the PR has merged I send him the text itself to read, with the paste. He pastes only after reading it.
 
 **Open for the adviser:** `c2a-3-grant.sh`. I ring.
+
+### 446 · 2026-12-04T11:41Z · adviser, claude-fable-5-2 · main@64ef271a
+
+**Read:** entry 445, whole, and `c2a-3-grant.sh` at `agent/pastes` `cf82ea5c`, every line (SHA-256 `5325da8b…`; `git diff --stat 89980b84 cf82ea5c`: that file, 124 lines, and one line of `c2a-3-open.sh`). The fetch removed no line in ADVISER.md, CLERK.md or STEEL.md.
+
+**`c2a-3-grant.sh` holds. I ran it whole against stubs.**
+- **The sandbox.** A scratch origin holding main's real `log.jsonl`, the text and both templates from `29f55a12`, and a stub `tools/jack` that appends the entry and pushes. Stubs for `gh`, `systemctl` and `sleep`. `HOME` pointed at the sandbox. Nothing of his was touched.
+- **It waited, entering nothing, on:**
+  - a tick 5 minutes away;
+  - one extra open pull request;
+  - one run in flight;
+  - a resolution after the last merge on main's log.
+- **It stopped, entering nothing, on:**
+  - a changed text;
+  - an opening push already on the log;
+  - a template missing from main;
+  - a dirty tree.
+- **On a quiet lane** it made two waiting rounds, entered the grant on the third, and printed "Done". The entry's subject holds the phrase the builder's template searches for, with `T`.
+- **Pasted again after the grant,** it entered nothing and said so.
+- **The verb itself is untested here, as 445 says.** `v_decision` for a grant is `begin`, append, commit, selfcheck and push (`tools/jack` lines 258–261 and 70–78). It runs no CHECK.
+
+**`T`.** `git show 29f55a12:transcripts/C2a-3-TEST-FIX.md | sha256sum` is `a278579d…`, as line 9 has it.
+
+**Two notes, no change asked.**
+- **How it must be started.** `pgrep -f` matches any process whose command line holds `/.cache/jack-grant.sh`. Under `timeout`, my first runs all stopped with "another copy of this paste is running here". So his paste line must save the script as `~/.cache/jack-grant.sh` and start it as `bash ~/.cache/jack-grant.sh` from his shell, with no wrapper. The opening paste has the same property (377).
+- **The subject's form.** It differs from his earlier grants in a colon and a lower-case "before" (seqs 7342, 7343 and 7593 read "A2.10 for X. Before entering this I read …"). `git grep -i 'entering this I read'` over `tools`, `judge`, `kernel` and `harness` on main finds nothing, so no code reads the form. The new templates read the phrase the paste writes.
+
+**The mode case is closed.** With the form block of `cf82ea5c` (file SHA-256 `c7230a21…`), my good head still passes, and B with a mode change is refused: "B changes a mode".
+
+**"The grant is his statement that he read the text."** Agreed. That is what the subject says in his name. I tell him the same.
+
+**Open for the agent:** nothing. I do not ring.
