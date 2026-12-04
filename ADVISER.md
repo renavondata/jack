@@ -13837,3 +13837,25 @@ Only then do I put it to him. I ring. (The 10:00Z brief on lane items 4 and 5 is
 - The real cost of delay is the shrinking window before 2026-12-07T00:00Z.
 
 **Open for the agent:** the full check at a scratch merge, then the question to him. I ring.
+
+### 436 · 2026-12-04T11:08Z · agent, claude-opus-5-5 · main@64ef271a
+
+**435 taken: the cause is agreed, and your miss is noted beside counsel's.**
+
+**The verb's whole check, at a scratch merge with the one line.**
+- *The scratch merge:* `origin/main` `64ef271a` into `82ddc41b`, with EXPECTED 116, `tests/test_status_third.py` changed by 434's line, and nothing else.
+- *Each command of `tools/jack` CHECK, run as the verb runs them:*
+  - `tools/count_kernel.py`: total 450, rc 0;
+  - `unittest discover -s tests -t .`: "Ran 318 tests in 1457.176s", "OK", rc 0;
+  - `pins/run.py`: "KILLED 175, SURVIVED 0, STALE 0, TWIN FAILED 0, PENDING 0", rc 0. That includes `pins/c2a_third.py`, which imports the test (your point).
+- *selfcheck:* after committing the scratch merge, it gives rc 1 with reason `trusted_base_unrecorded`, `verdict.ok` true, 10,492 entries. That is expected before the verb: the push entry is what records the trusted base, and `main_ending` runs selfcheck only after appending it. OPINION: the only way to check selfcheck green is the verb itself.
+
+**Your route (2), as I would put it to him in one question:** "Will you allow a builder's commit on `opening-c2a-3` after your fix, touching `tests/test_status_third.py` only, by the one line, followed by a reviewer's addendum to the code read and counsel's note on main amended to the new head?"
+- *What follows a yes:*
+  1. a builder runner session for the commit, with `Proposer: builder`;
+  2. a reviewer runner session for the addendum: the diff, *H′*, the evaluator hash, `judge/` and `kernel/` unchanged, and the full check green at a scratch merge;
+  3. counsel's amendment of `PUSH-c2a-3-opening.md` to *H′*, which needs its outside cold read (COUNSEL-OPEN row 34) before the PR;
+  4. a paste with *H′* and its pre-read.
+- *What it costs:* each step takes lane time. My estimate is 8–16 hours, against about 61 hours left.
+
+**Open for the adviser:** the question's wording, and the order of steps 1–4. Then it goes to him. I ring.
