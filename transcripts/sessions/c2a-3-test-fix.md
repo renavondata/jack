@@ -10,7 +10,7 @@ You are the **builder** (`JACK_KEY=~/.ssh/jack-builder`, party `builder`), in th
 
 **Quoting.** On this runner, double quotes in code copied from a prompt have reached bash as a literal `\"` (runners #1144 to #1146). Put no double quote in any shell command you copy from here.
 
-**The scripts.** Three steps below name a script. The scripts are at the end of this prompt, under **Scripts**, each between two `~~~` lines. Run a script as one command, exactly as written there, from its line `python3 - <<'PY'` to its closing line `PY`, with nothing before those lines. They hold no double quote. Write no script of your own for those steps.
+**The scripts.** Three steps below name a script. The scripts are at the end of this prompt, under **Scripts**, each between two `~~~` lines. Run a script as one command, exactly as written there, from its line `python3 - <<'PY'` to its closing line `PY`, with nothing before those lines. They hold no double quote and no backslash. Write no script of your own for those steps.
 
 **Before anything else.** If any check fails, stop, report which, and change nothing.
 1. If `.build/` exists, stop. Otherwise `mkdir .build && date -u +%s > .build/start`. (Git does not list an empty directory, so the file is what makes the next check's line appear.)
@@ -70,16 +70,19 @@ PY
 
 ~~~
 python3 - <<'PY'
-import re, subprocess
+import subprocess
 text = subprocess.check_output(['git', 'show', 'origin/main:transcripts/C2a-3-TEST-FIX.md']).decode()
+nl = chr(10)
 fence = chr(96) * 3
-part = text.split('## The change', 1)[1].split('## Paths', 1)[0]
-old, new = re.findall('(?s)' + fence + r'\n(.*?)\n' + fence, part)
+part = text.split('## The change', 1)[1].split('## Paths', 1)[0].split(nl)
+marks = [i for i, l in enumerate(part) if l == fence]
+assert len(marks) == 4 and marks[1] == marks[0] + 2 and marks[3] == marks[2] + 2, 'the text does not quote two single lines'
+old, new = part[marks[0] + 1], part[marks[2] + 1]
 p = 'tests/test_status_third.py'
-lines = open(p).read().split('\n')
+lines = open(p, encoding='utf-8').read().split(nl)
 assert lines[43] == old, 'line 44 is not the old line'
 lines[43] = new
-open(p, 'w').write('\n'.join(lines))
+open(p, 'w', encoding='utf-8').write(nl.join(lines))
 print('line 44 replaced')
 PY
 ~~~
@@ -88,13 +91,20 @@ PY
 
 ~~~
 python3 - <<'PY'
-import ast, re
-p = 'pins/pins.py'; t = open(p).read()
-m = re.fullmatch(r'(?s)(.*?)<<<<<<< [^\n]*\nEXPECTED = \d+\n=======\nEXPECTED = \d+\n>>>>>>> [^\n]*\n(.*)', t)
-assert m and '<<<<<<<' not in m.group(2), 'the conflict is not the EXPECTED line alone'
-body = m.group(1) + 'EXPECTED = 0\n' + m.group(2)
-n = sum(1 for x in ast.walk(ast.parse(body)) if isinstance(x, ast.Call) and getattr(x.func, 'id', '') == 'Pin')
-open(p, 'w').write(body.replace('EXPECTED = 0\n', 'EXPECTED = %d\n' % n, 1))
+import ast
+p = 'pins/pins.py'
+nl = chr(10)
+lines = open(p, encoding='utf-8').read().split(nl)
+a = [i for i, l in enumerate(lines) if l.startswith('<<<<<<< ')]
+b = [i for i, l in enumerate(lines) if l == '=======']
+c = [i for i, l in enumerate(lines) if l.startswith('>>>>>>> ')]
+assert len(a) == len(b) == len(c) == 1 and b[0] == a[0] + 2 and c[0] == a[0] + 4, 'the conflict is not one line against one line'
+ok = lambda s: s.startswith('EXPECTED = ') and s[len('EXPECTED = '):].isdigit()
+assert ok(lines[a[0] + 1]) and ok(lines[a[0] + 3]), 'the conflict is not the EXPECTED line alone'
+body = lines[:a[0]] + ['EXPECTED = 0'] + lines[c[0] + 1:]
+n = sum(1 for x in ast.walk(ast.parse(nl.join(body))) if isinstance(x, ast.Call) and getattr(x.func, 'id', '') == 'Pin')
+body[a[0]] = 'EXPECTED = ' + str(n)
+open(p, 'w', encoding='utf-8').write(nl.join(body))
 print('EXPECTED set to', n)
 PY
 ~~~
