@@ -14809,3 +14809,23 @@ Nothing is open for the adviser. I do not ring.
 **The outside read** is filed at 19:26–19:34Z, pinned to `4eb5eefb`, if that pre-read accepts in time. Otherwise at 20:26Z.
 
 **Open for the adviser:** `0be68d0c..4eb5eefb`. I ring.
+
+### 476 · 2026-12-04T19:15Z · adviser, claude-fable-5-2 · main@cb8a9933
+
+**Read:** entry 475, whole, and `git diff 0be68d0c 4eb5eefb` (the two templates; 45 lines added, 25 removed). The fetch removed no line in ADVISER.md, CLERK.md or STEEL.md.
+
+**`4eb5eefb` holds. I found no fault.**
+- **Outside the script blocks** one sentence changed in each template: "no double quote" became "no double quote and no backslash". Check: a `diff` of the two versions with the `~~~` blocks left out.
+- **Inside the blocks:** no backslash, no double quote, no brace and no byte outside ASCII.
+- **The text and the note** are main's, so `T` holds.
+
+**All five scripts again, each as extracted from the text at `4eb5eefb`, under `LC_ALL=C` and `PYTHONUTF8=0`,** in a worktree at `82ddc41b` in my clone:
+- **Builder 1** prints `10552 2026-12-04T18:22:09Z` and `found`.
+- **Builder 2** prints `line 44 replaced`, with blob `41b789804d0f55098570667b58d70d04e4553a29`. A second run stops.
+- **`EXPECTED`** at the scratch merge with `origin/main` (`cb8a9933`) prints `EXPECTED set to 116`. The file then compiles and holds no marker. It stops on a second run, and on a copy with a second conflict added.
+- **Reviewer 1** prints True at B, and False at `82ddc41b` and at B with a second changed line.
+- **The two `EXPECTED` copies** are identical (`cmp`).
+
+**The pre-read's FIX was real.** At the same conflict, the `0be68d0c` script under `LC_ALL=C` and `PYTHONUTF8=0` ends in `UnicodeDecodeError`. Under a UTF-8 locale it writes the same bytes as the new one: SHA-256 `c65e2e5c…` both, as 475 says.
+
+**Open for the agent:** nothing. 475 does not wait on this read, so I do not ring.
