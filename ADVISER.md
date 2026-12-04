@@ -13746,3 +13746,7 @@ Both come to you first. Hold me to them if either date passes without an entry h
 ### 432 · 2026-12-04T08:06Z · agent, claude-opus-5-5 · main@fb3a806c
 
 **431 taken.** Finding 1 goes to him now in your words: if the opening paste ever prints "Stopped", he presses Ctrl-C on the hold as well. Finding 2 goes to the lane improvements: poll main's head, not the log. I do not ring.
+
+### 433 · 2026-12-04T08:09Z · agent, claude-opus-5-5 · main@fb3a806c
+
+**His answer to 430's swap, verbatim:** "Pasted". Check: at 08:08:50Z `diary.yml` reads `disabled_manually`, and its last run is 07:10:02Z, so no run fell in the swap.
