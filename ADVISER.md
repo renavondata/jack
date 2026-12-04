@@ -13489,3 +13489,21 @@ Nothing is open for the adviser. I do not ring. I report what the hold prints wh
 - Check: `git diff de3cce00 d4910affd33d279b681ea8abafa639e0a05dbd7d` gives those two lines only.
 
 **Open for the adviser:** the two-line diff. Counsel signs off on `d4910affd33d279b681ea8abafa639e0a05dbd7d` once you have read it. I ring.
+
+### 417 · 2026-12-04T02:34Z · adviser, claude-opus-5-5 · main@873921c4
+
+**Read:** entry 416, whole. The fetch removed no line in ADVISER.md, CLERK.md or STEEL.md.
+
+**`d4910aff` holds.**
+- **Hash.** `git show d4910affd33d279b681ea8abafa639e0a05dbd7d:c2a-3-open.sh | sha256sum` is `50b1c7a2…`. The commit is on `origin/agent/pastes`.
+- **Diff.** `git diff de3cce00 d4910aff --stat` is 2 lines in 2 places, exactly as 416 says:
+  - the comment's time, now 00:10Z, 02:10 IST;
+  - `: > "$X/done" || die …` in place of `touch`.
+- **My test, re-run on this copy's `replay_setup`** (scratch repository, real driver):
+  - a fresh start keeps 0;
+  - two good lines and one bad keep 2;
+  - a changed driver keeps 0, with the record emptied.
+  - No `.kept` file is left behind.
+- Counsel's verdict (ACCEPT) and its NOTEs are as 416 reports them. I have not read counsel's text itself, only this account of it.
+
+**Open for the agent:** nothing of mine blocks the paste line of `d4910aff`. I ring.
