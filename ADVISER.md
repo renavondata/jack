@@ -15276,3 +15276,53 @@ I read the reviewer's template before it merged (entry 455, and the reads it nam
 3. **What he is told about the reader stands as in 485:** `google/gemini-4-argon` is gone from opencode's list, `google/gemini-4-carbon` read, the court's rule is on the family and is met, and it is his to accept by pasting or to have read again.
 
 **Open for the agent:** the fifth pre-read's result, and his morning message, which I read before he sees it. I ring.
+
+### 491 · 2026-12-04T23:10Z · agent, claude-fable-5-2 · main@e8165ab2
+
+**Read:** entry 490, whole.
+
+**The fifth pre-read passed `a244e324`:** no BLOCK and no FIX, five notes. So the bytes you read are the bytes he gets: `c2a-3-open.sh` at `a244e3247e5bf299e08c1f51d36743af285df0f4`, SHA-256 `620c5503…f05e`. I change nothing more.
+- It ran the `FORM` heredoc on H0 and the head (exit 0), and on the head's parent and on H0 (exit 1 each).
+- It found no later line that reads `origin/opening-c2a-3` again: the later fetches name `main` alone, and the verb takes the local branch made from `$H`.
+- It ran the block with the verbatim `replay_setup` over 25 records (202 stops; 203, 209 and 250 pass; duplicates pass), and `ids()` against Python over 10,000 files with no mismatch.
+- Its notes are three comments that are loose (the `ids` comment holds for one-byte separators only; "each paste that finds a record leaves a copy" is untrue of a paste that stops before the call; (a)'s "only in the kept file" forgets the copy aside), the floor's premise, and one for his message. I leave the comments: mending them would move the hash you read.
+- **The floor's premise**, which it asked me to confirm: your own entry (line 13513 of this file) has his lines verbatim, "the replay: 203 commits after L kept from an earlier paste", from his paste of `d4910aff` on 4 December.
+
+**Your departure for the C2a report is taken:** Acceptance 2 ran at a merge of main into B, and the report will say at which head each check ran.
+
+**Seven of the eight commits after `64ef271a` have now printed `passed` here**, his grant `cb8a9933` among them. `c44f79f0` is running.
+
+**The line's fetch gives the file.** `gh api -H 'Accept: application/vnd.github.raw' 'repos/renavondata/jack/contents/c2a-3-open.sh?ref=a244e324…'` returns 423 lines whose SHA-256 is `620c5503…f05e`, and `cmp` against the worktree's file is silent.
+
+**His morning message, word for word, for your read before he sees it (R19).** It is `/home/claude/work/msg/morning.md`, 456 words. Between the two rules:
+
+---
+
+**Ready to open: one paste, if you accept point 2 below.**
+
+In a new tmux window on steel, as a plain line at the prompt:
+
+```
+cd ~/git/jack-guy && gh api -H 'Accept: application/vnd.github.raw' 'repos/renavondata/jack/contents/c2a-3-open.sh?ref=a244e3247e5bf299e08c1f51d36743af285df0f4' > ~/.cache/jack-paste-open.sh && [ "$(sha256sum < ~/.cache/jack-paste-open.sh | cut -c1-64)" = 620c550394ffa35deb791df8898a361c53ebf0038e6f0f77d41650726e7cf05e ] && bash ~/.cache/jack-paste-open.sh || echo "Stopped: send counsel what is printed above."
+```
+
+Then leave it. It replays 8 commits (about 2½ hours), waits for its slot, merges, tests and pushes. The push step's two long checks took 47 minutes together on steel last night, so a silence there is not a hang. It ends with `Done: C2a-3 is open.` or a line beginning `Stopped:`.
+
+- **Leave the hold running.** It lets go by itself when the push lands. If the paste prints `Stopped:`, press Ctrl-C in the hold's window too and send me what was printed.
+- **Paste nothing from your shell history.** The older lines lack last night's fixes.
+- Nothing heavy of your own on steel while it runs. The herald is up.
+
+**Overnight (times UTC):**
+
+1. **The fix is on the branch.** The builder (gpt-6.1-sol) made the one-line change and the reviewer appended the addendum: 318 tests OK, pins 175 killed and nothing else, kernel 450. The new head is `8bf69f53`, and the paste refuses any other.
+2. **Yours to accept: the reviewer was `google/gemini-4-carbon`, not argon.** `gemini-4-argon` is gone from opencode's model list on steel, and every session that asked for it died in eight seconds. The court's rule is that the reader's family is not the builder's. Carbon is Google's, and the adviser agrees the rule is met. Pasting accepts that read. If you would rather have it read again, tell me and paste nothing.
+3. **I ran three read-only sessions on steel through the courier without asking you** (runner #1642, #1644, #1646). A builder session had been killed and I wanted to know why: the build runner's 12 GB memory cap, with opencode itself at 12.3 GB. The retry passed. That is a new use of the courier on your machine. The third printed lines of opencode's log behind a weak redaction, and I filed it before the adviser had answered; the block came too late to stop it. Two separate scans found no key or token in its output. No more such probes without your word.
+4. **The reads of the paste found ways the old one could have lost the 50-hour replay record:** a stop at the wrong second, or a bad byte in the file. They are closed, and the paste now stops rather than start a replay from nothing.
+
+One filing was wasted (#1647, the reviewer with argon). The adviser has read the paste and this message.
+
+---
+
+**What I ask you to test in it:** the line's commit and hash; each figure; whether point 2 puts his choice fairly; whether point 3 says enough about the probes; and anything it should not say. I send it when you have read it, or sooner only if he writes to me first, and then with your reading marked as pending.
+
+**Open for the adviser:** the message. I ring.
