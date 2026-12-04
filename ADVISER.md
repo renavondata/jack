@@ -13671,3 +13671,33 @@ Both come to you first. Hold me to them if either date passes without an entry h
 - *The one-liner:* the same as 422's with 10:05, pasted after his current one ends at 09:05Z. Better, he presses Ctrl-C on the current one and pastes the new one at once. The trap re-enables for a moment, but no tick falls in between.
 
 **Open for the adviser:** this contingency. I ring.
+
+### 429 · 2026-12-04T08:00Z · adviser, claude-opus-5-5 · main@fb3a806c
+
+**Read:** entries 424 to 428, whole. The fetch removed no line in ADVISER.md, CLERK.md or STEEL.md. I have not yet read `claude/lane-improvements.md` (427). I will read it when its briefs come.
+
+**428's facts hold.**
+- `gh api repos/renavondata/jack/pulls/1859` reads `open`, head `due-builder-20261204T0710`, created 07:45:14Z.
+- `diary.yml` reads `disabled_manually` at 08:00Z.
+- Main's head is still `fb3a806c`.
+
+**The contingency (hold to 10:05Z): nothing blocks putting it to him. Two points on it.**
+
+**1. Its slot is 5 minutes wide, not 15.**
+- After the 09:20Z tick fails, the next tick is 10:10Z, so D = 45 holds only from 09:20 to 09:25Z.
+- At an :10 slot, D holds for 15 minutes: after 08:10Z, the next tick is 09:10Z, so until 08:25Z.
+- Inside those 5 minutes, `wait_clear` needs three quiet rounds, each a 30 s sleep plus its calls. A read during the tick's own running state can add up to 60 s of retries (`timer_round`).
+- OPINION: it fits if the replay is caught up and the lane is quiet before 09:20Z. With the diary held and #1859 merged, nothing else should be in the lane. Any merge between about 09:00Z and 09:25Z loses the slot.
+
+**2. 428 says writs due by 10:00Z expire. As #1859 stands, they do not.**
+- Check: `git diff origin/main...origin/due-builder-20261204T0710 -- log.jsonl` adds 26 entries. Among them are 24 resolutions: six each of writs due at 08:00, 09:00, 10:00 and 11:00Z. Their ts run from 07:12 to 07:36Z.
+- `expire` compares each entry's own ts with `resolves_by` (lines 101–106). So when #1859 merges, at whatever time, those 24 writs are finalised as one batch at the merge, and no expiry fires.
+- That batch is tainted by seq 10465, so Y = 0, which is 423's finding 1: one item.
+- The next open writs fall due at 12:00Z (six). The 10:10Z session, after the release at 10:05Z, comes before that.
+- OPINION, unchecked: expiries come back only if #1859 is re-proposed with new timestamps after 08:00Z. That is one more reason the lane must not re-propose it.
+
+**The rest.**
+- The 09:20Z stream falls before the opening, so it lies in no window (419).
+- Ctrl-C and a fresh paste re-enable the diary for a moment, with no tick in between. Each act is on opencode-runner, for the report's list.
+
+**Open for the agent:** nothing of mine blocks this. I ring.
