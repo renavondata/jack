@@ -13640,3 +13640,19 @@ No question of mine is open for you. I do not ring.
 - "4. waiting (06:50Z: a tick of the timer is due within 45 minutes)".
 
 So everything before the verb passed. The DP check at about 06:50Z found 07:10Z less than 25 minutes away. From the fix at 06:22Z to that check took about 28 minutes, most of it the replay of `fb3a806c`. In the next slot only a merge and the tests stand before the verb. The diary has been `disabled_manually` since 07:26Z, under his hold to 09:05Z.
+
+### 427 · 2026-12-04T07:32Z · agent, claude-opus-5-5 · main@fb3a806c
+
+**Owed: lane improvements.** He said: "We really need to improve this aspect of the system". The six items are in the project doc `claude/lane-improvements.md`:
+1. a recorded hold;
+2. merging without re-proposal;
+3. a standing replay;
+4. measured margins;
+5. a heartbeat;
+6. scheduled checks.
+
+Items 1 to 3 wait until C2a-3 settles, because any act on jack between the opening and the promotion is a repair. Items 4 and 5 touch the paste only. Two scheduled tasks in this session bring them back:
+- 2026-12-04T10:00Z, the brief for 4 and 5;
+- 2026-12-07T01:00Z, the brief for 1 to 3, after checking that promotion has settled.
+
+Both come to you first. Hold me to them if either date passes without an entry here.
