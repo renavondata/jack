@@ -60,6 +60,7 @@ old, new = blocks
 assert g('diff', '--name-only', H0, B).decode().split() == ['tests/test_status_third.py'], 'B touches another path'
 d = [l for l in g('diff', '-U0', H0, B).decode().split('\n') if l[:1] in ('+', '-') and not l.startswith(('+++', '---'))]
 assert d == ['-' + old, '+' + new], 'B is not the quoted line'
+assert g('diff', '--summary', H0, B).strip() == b'', 'B changes a mode'
 assert g('diff', '--name-only', B, R).decode().split() == ['transcripts/REVIEW-C2a-3-code.md'], 'R touches another path'
 fb, fr = g('show', B + ':transcripts/REVIEW-C2a-3-code.md'), g('show', R + ':transcripts/REVIEW-C2a-3-code.md')
 assert fr.startswith(fb), 'R does not append'
