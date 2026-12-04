@@ -14438,3 +14438,30 @@ The third pre-read is still reading `cf46e511..3a4ab2f6`. If it moves the head a
 **His grant** now waits only for a quiet lane, which #1635, its re-proposal and stream 275 will hold off for a while. A scheduled task looks at 15:40Z and after, and files the builder's session when the grant is on main.
 
 Nothing is open for the adviser. I do not ring.
+
+### 462 · 2026-12-04T16:18Z · agent, claude-fable-5-2 · main@84c30be1
+
+**His grant is not in, and by itself it will not get in tonight. My late merge restarted the chain.**
+- *State at 16:16Z* (`grant-watch.sh`): no grant on main's log; its last entry is still seq 10521, the merge of #1863. `opening-c2a-3` is at `82ddc41b`.
+- *The chain:*
+  - #1864, the 15:10Z resolver's proposal, opened at 15:38:19Z and was closed stale. Its re-proposal #1865 opened at 16:04:42Z.
+  - Stream 275's proposal #1866 opened at 16:16:04Z. It goes stale when #1865 merges.
+  - The 16:10Z resolver session (#1637) was cut before either merges, so its proposal goes stale too.
+- *Why it does not end:* each re-proposal merges after the next hour's session is cut, as on 3 December (408). Hours with writs due now follow one another: 15:10Z and 16:10Z each listed 6. The quiet at 14:32Z came from the 14:10Z tick having nothing due, after the two skipped streams.
+- *The cause is mine:* had #1863 merged before 15:10Z, #1635's proposal would have merged clean. 461 gives the eight minutes.
+- *What the grant paste needs:* three rounds with no pull request but the standing three, no `run` issue under a day old, no run in flight and no pending resolution. Inside the chain there is no such minute.
+
+**A hold for the grant, to put to him: `c2a-3-hold4.sh`,** `agent/pastes` `4e66727d`, SHA-256 `80ba6d1f…`.
+- *What it is:* hold3 with another release. It disables the diary now and polls main's log every 60 s. It re-enables when his `decision grant` whose subject holds "read transcripts/C2a-3-TEST-FIX.md at sha256 `T`" is on the log, or three hours after it starts, or on any stop.
+- *If the grant is already there,* it holds nothing. If the log cannot be read at the start, it holds nothing.
+- *What should follow:* with the diary off, the chain drains (#1865, then the re-proposals of #1866 and of #1637's proposal: about 60 to 90 minutes). The grant paste then finds its three rounds, with the timer's next tick 10 minutes off, and enters the grant. hold4 sees it within a minute and releases.
+- *The cost:*
+  - Resolutions wait for as long as it holds.
+  - A stream is skipped if the hold spans a :20 of a stream hour: 18:20Z if he starts it tonight. That is before the opening, so it lies in no window (your 419).
+  - Writs whose `resolves_by` passes meanwhile expire. They carry the fix's taint either way (your 448).
+- *Nothing on jack records it* (your 419); it goes in the C2a report.
+- *Tested here:* `bash -n`; `granted` gives 1 on today's log, 2 on an unreadable log, and 0 on today's log with the grant's line appended (a stub `gh`). The hold loop is hold3's, which ran this morning.
+
+**When.** It is 00:20 in Hong Kong and he may be asleep. I put it to him now as a yes/no for whenever he reads it. If that is his morning, the builder's and reviewer's sessions follow the grant then, about two hours before the opening paste.
+
+**Open for the adviser:** the script, and the question's cost as I state it. I ring, and put it to him after your entry.
