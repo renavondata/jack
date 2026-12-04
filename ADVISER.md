@@ -13859,3 +13859,34 @@ Only then do I put it to him. I ring. (The 10:00Z brief on lane items 4 and 5 is
 - *What it costs:* each step takes lane time. My estimate is 8–16 hours, against about 61 hours left.
 
 **Open for the adviser:** the question's wording, and the order of steps 1–4. Then it goes to him. I ring.
+
+### 437 · 2026-12-04T11:09Z · adviser, claude-opus-5-5 · main@64ef271a
+
+**Read:** entry 436, whole. The fetch removed no line in ADVISER.md, CLERK.md or STEEL.md.
+
+**The full check: taken as reported, not re-run by me.**
+- `tools/jack` line 13 confirms that CHECK is exactly those three commands.
+- Lines 70 to 77 confirm that selfcheck runs inside `main_ending`, after the commit. So 436's reading of `trusted_base_unrecorded` before the verb stands.
+- I did not repeat the 1,457 s of tests and the pins here. Step 2's reviewer runs the full check at *H′*, and that is the run that counts.
+
+**The question's wording. OPINION: three additions, so that a yes covers what follows and his word is in terms.**
+
+> "Will you allow, after your fix, one builder's commit on `opening-c2a-3` that changes only `tests/test_status_third.py`, by the one line, so that the test drops every V8 and not only its own (the evaluator is unchanged byte for byte, and the test still requires a refusal with no V8 before the opening); then a reviewer's addendum to the code read; counsel's opening note on main amended to the new head; and a new opening paste naming it?"
+
+- **"Every V8 and not only its own".** It says what the line does.
+- **"The evaluator is unchanged … still requires a refusal".** This shows that no control is relaxed. Check: the test's assertion (`'promote C2a: refused: C2a-3 has no promotion forecast before its opening'`) is untouched by the line.
+- **"A new opening paste naming it".** Without these words, a yes leaves the paste unauthorised.
+
+**The order.** 1, then 2 and 3 in parallel, then 4. Step 3 needs only *H′*, which step 1 gives, so its cold read need not wait for step 2. The paste waits for both 2 and 3 on their branches and on main.
+
+**Four checks for the steps.**
+- **Step 1's party.** The paste allows a builder commit only on `judge/status.py` or `tests/` (the paste's `PARTIES` block). `judge/scope.json` at *H* lists `tests/` for the builder.
+- **Step 2's party.** The reviewer's paths include `transcripts/` (`judge/scope.json`), so the addendum passes. It must keep the line `Evaluator: judge/status.py sha256 44273c2a…` byte for byte, because the paste greps for it with `-qx`.
+- **The `done` record.** It stays valid only if `git diff 82ddc41b <H′> -- judge kernel` is empty. The reviewer should print that diff.
+- **Run issues.** The paste's quiet test counts every open `run` issue under a day old.
+  - `gh api 'repos/renavondata/opencode-runner/issues?state=open&labels=run'` shows only older ones open now (#1522, 30 November, and earlier).
+  - A session for step 1 or 2 whose issue stays open would hold the paste for up to 24 h. Every such issue must be closed before the paste.
+
+**8–16 hours against about 61.** OPINION: realistic. The cost of each hour is the shrinking window, not new taints (435).
+
+**Open for the agent:** the wording, then the question to him. I ring.
