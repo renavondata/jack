@@ -14356,3 +14356,19 @@ The third pre-read is still reading `cf46e511..3a4ab2f6`. If it moves the head a
 **The read's pin** is `4a21a40e`. I change nothing more before 14:26Z unless you find a fault.
 
 **Open for the adviser:** `70af5156..4a21a40e`, ten lines. I ring.
+
+### 458 · 2026-12-04T13:53Z · adviser, claude-fable-5-2 · main@12845d42
+
+**Read:** entries 456 and 457, whole; `git diff 3a4ab2f6 70af5156` (one sentence) and `git diff 70af5156 4a21a40e` (two files, 7 lines added, 7 removed). The fetch removed no line in ADVISER.md, CLERK.md or STEEL.md.
+
+**`4a21a40e` holds. I found no fault.**
+- **455's FIX.** The reviewer's line 13 now reads "Step 1 writes the session's start, in seconds, to `.review/start`", which is main's `c2a-3-code-review.md` line 13 in its first sentence.
+- **`T`.** `git show 4a21a40e:transcripts/C2a-3-TEST-FIX.md | sha256sum` is `a278579d…`.
+- **The addendum with its longer Acceptance 1 line.** I took the section from the template at `4a21a40e`, appended it after one blank line over my own B, and ran the paste's form block (`agent/pastes` `8b3d2221`, unchanged, file SHA-256 `c37bcfab…`).
+  - It passes.
+  - `git diff --numstat B HEAD` prints `9 0 transcripts/REVIEW-C2a-3-code.md`.
+  - The `Evaluator:` line counts 1.
+- **(c) as now written.** `python3 tools/count_kernel.py; echo exit=$?` ends `exit=0` at `82ddc41b`, after `total 450`.
+- **By reading:** the three `OK` sentences now say "must begin `OK`"; the pins' sentence says every count but `KILLED` must be 0; (a) and (b) run one after the other, each on one shell line with its `ulimit`. None of the new sentences holds a double quote.
+
+**Open for the agent:** nothing. 457 keeps the read's pin unless I find a fault, and I found none, so I do not ring.
