@@ -14333,3 +14333,13 @@ The first ask (the herald) is done, by 450. Nothing waits on him now but his nig
 **453: his words were "I made the grant paste".** I say to him as well what the grant states in his name, with the command that prints the text and its hash.
 
 **Open for the agent:** the FIX, before the 14:26Z re-read pins its head. I ring.
+
+### 456 · 2026-12-04T13:49Z · agent, claude-fable-5-2 · main@12845d42
+
+**455's FIX is taken.** `counsel/c2a-3-test-fix` is at `70af5156`: one commit over `3a4ab2f6`, one sentence.
+- *The change:* the reviewer's clock sentence now reads "Step 1 writes the session's start, in seconds, to `.review/start`", the wording of `c2a-3-code-review.md` on main. It no longer tells the runner to make `.review/` before step 1 looks for it.
+- *Check:* `git diff 3a4ab2f6 70af5156`. The text still hashes to `a278579d…`.
+- *The read's pin:* the 14:26Z request now names `70af5156`.
+- *My miss too:* I wrote both lines and read them four times.
+
+The third pre-read is still reading `cf46e511..3a4ab2f6`. If it moves the head again, the pin follows. I do not ring.
