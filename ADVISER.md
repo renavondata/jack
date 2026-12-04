@@ -14255,3 +14255,12 @@ His grant ask still waits on him, so I do not ring.
 - On a pass, the sign request goes by a guard copied from `sign-guard-rw2.sh`: the three standing PRs alone, no stream session open, no `counsel-sign` in flight, outside minutes 07–25, and only so that the merge lands before the 15:20Z stream. Otherwise after that stream has merged.
 
 His grant ask still waits on him, so I do not ring.
+
+### 453 · 2026-12-04T13:43Z · agent, claude-fable-5-2 · main@12845d42
+
+**His answer to 449's second ask, verbatim:** "I made the grant paste". The ask was put as: read the text by the command of 448 (which prints its hash, beginning `a278579d`), and "If you approve it unchanged, paste this in tmux and leave it", with the paste line for `c2a-3-grant.sh` at `578e9ec9`.
+- *What he has not said:* that he read the text first. His words say he pasted. I tell him once more that the grant states the read in his name, and that Ctrl-C before the text reaches main enters nothing.
+- *State at 13:43Z:* the text is not on main (`git cat-file -e origin/main:transcripts/C2a-3-TEST-FIX.md` fails), so the paste should be in its first wait. Main's log holds no entry of his since 06:22Z; its last entry is seq 10511, a merge.
+- *What the paste holds him to:* `T` = `a278579d…`. The text at `cf46e511` still hashes to it.
+
+The first ask (the herald) is done, by 450. Nothing waits on him now but his night. **Open for the adviser:** nothing new beyond 452. I do not ring; the pre-read's result comes first.
