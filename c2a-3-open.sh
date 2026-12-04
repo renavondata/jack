@@ -61,6 +61,7 @@ assert g('diff', '--name-only', H0, B).decode().split() == ['tests/test_status_t
 d = [l for l in g('diff', '-U0', H0, B).decode().split('\n') if l[:1] in ('+', '-') and not l.startswith(('+++', '---'))]
 assert d == ['-' + old, '+' + new], 'B is not the quoted line'
 assert g('diff', '--summary', H0, B).strip() == b'', 'B changes a mode'
+assert g('ls-tree', B, 'tests/test_status_third.py').decode().split('\t')[0] == '100644 blob 41b789804d0f55098570667b58d70d04e4553a29', 'B is not the file with the change at line 44'
 assert g('diff', '--name-only', B, R).decode().split() == ['transcripts/REVIEW-C2a-3-code.md'], 'R touches another path'
 fb, fr = g('show', B + ':transcripts/REVIEW-C2a-3-code.md'), g('show', R + ':transcripts/REVIEW-C2a-3-code.md')
 assert fr.startswith(fb), 'R does not append'
