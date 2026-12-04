@@ -41,7 +41,7 @@ class ThirdWindowTest(unittest.TestCase):
         promoted = self.es[:-1] + [e(self.op, '2026-11-30T00:00:00Z', 'decision', 'guy', kind='promote', subject='C2a'),
                                   dict(self.es[-1], seq=self.op + 1)]
         self.assertIsNone(st.c2a_third_window(promoted))
-        no_v8 = self.es[:-2] + self.es[-1:]
+        no_v8 = [x for x in self.es[:-1] if not (x['type'] == 'forecast' and (x['body'].get('args') or {}).get('id') == 'V8')] + self.es[-1:]
         self.assertEqual(st.promotion_line(st.assess(no_v8, 'C2a', '2026-12-01T00:00:00Z', None, None)),
                          'promote C2a: refused: C2a-3 has no promotion forecast before its opening')
         self.assertFalse(st.status(no_v8 + [dict(self.es[-2], seq=self.op + 1)], 'A3', 14,
