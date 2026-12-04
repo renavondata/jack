@@ -35,7 +35,7 @@ It removes every V8 forecast before the opening push, the record's and the test'
 
 ## Acceptance
 
-1. `git diff 82ddc41b HEAD` is the one line above, in that file, and nothing else.
+1. `git diff 82ddc41b <the builder's commit>` is the one line above, in that file, and nothing else.
 2. At a scratch merge of `origin/main` into the new head, with the `EXPECTED` conflict in `pins/pins.py` set to the count of `Pin(` calls in the merged file (116 on 4 December), each command of the push verb's check succeeds: `python3 -m unittest discover -s tests -t .`, `python3 pins/run.py` (no mutant `SURVIVED`, `STALE`, `TWIN FAILED` or `PENDING`) and `python3 tools/count_kernel.py`. Counsel ran these on 4 December at a scratch merge of `64ef271a`: 318 tests OK, KILLED 175 and nothing else, kernel 450.
 
 ## The addendum
@@ -46,6 +46,7 @@ The reviewer then reads the change against this text and, on a pass, appends to 
 - that `judge/` and `kernel/` are unchanged;
 - the evaluator's hash;
 - each Acceptance check's result at a scratch merge of the `origin/main` it ran against.
+- and, last, the fixed line `- Addendum verdict: ACCEPT`, written only on a pass. An addendum that records a fail is never written (the reviewer pushes nothing), so the line's presence is the pass.
 
 ## The new head
 

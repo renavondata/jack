@@ -36,6 +36,7 @@ Then `git merge --abort`, `git switch -q {BRANCH}`, `git branch -D scratch-merge
 - judge/ and kernel/ unchanged from 82ddc41b; judge/status.py sha256 44273c2a53be1fd881ab2880132ac0e7543efe3c66285bbe63e8b1a324901fe0.
 - At a scratch merge of origin/main <M> with EXPECTED <the count>: unittest <the Ran line> OK; pins <the last line>; kernel total <the total>.
 - Reader: reviewer; model {MODEL}; <date -u +%Y-%m-%dT%H:%M:%SZ>
+- Addendum verdict: ACCEPT
 ```
 
 The first line of the file must still be `VERDICT: ACCEPT`, and `grep -cx 'Evaluator: judge/status.py sha256 44273c2a53be1fd881ab2880132ac0e7543efe3c66285bbe63e8b1a324901fe0' transcripts/REVIEW-C2a-3-code.md` must print 1. Commit that file alone, subject `REVIEW-C2a-3-code.md: addendum for the test of V8`, trailer paragraph `Proposer: reviewer {MODEL} runner-issue-<the value of $ISSUE>`. `git log -1 --format=%P` must print B. Publish: `git push -q origin HEAD:opening-c2a-3`.

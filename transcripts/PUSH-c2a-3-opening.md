@@ -143,4 +143,13 @@ Every other record of part 1 stands at *H′*:
 - the replay of the chain after *T*, whose evaluator is the same bytes;
 - the code read's verdict and `Evaluator:` line, with the addendum after them.
 
-Part 2's paste is superseded by counsel's next paste. That paste checks *H′* in this form, and not a fixed hash. It keeps the replay's record of commits already passed. The C2a report names its hash and *H′*'s.
+Part 2's paste is superseded by counsel's next paste. That paste keeps the replay's record of commits already passed. It checks *H′* in this form, not by a fixed hash, and refuses, entering nothing, unless all of these hold:
+1. `git rev-list 82ddc41b..H′` is exactly two commits in a line: *B*, then *R* whose parent is *B*.
+2. *B* carries `Proposer: builder`, and `git diff 82ddc41b B` is exactly the old and new line `transcripts/C2a-3-TEST-FIX.md` quotes, in `tests/test_status_third.py` alone.
+3. *R* carries `Proposer: reviewer` and touches `transcripts/REVIEW-C2a-3-code.md` alone.
+   - The file at *B* is a byte prefix of the file at *R*.
+   - What *R* appends begins with the heading `## Addendum, 4 December 2026: the test of V8 (transcripts/C2a-3-TEST-FIX.md)` and holds the line `- Addendum verdict: ACCEPT`.
+   - Line 1 is still `VERDICT: ACCEPT`, and the `Evaluator:` line occurs exactly once.
+4. `git diff --quiet 82ddc41b H′ -- judge kernel` succeeds.
+
+The C2a report names the paste's hash and *H′*'s.
