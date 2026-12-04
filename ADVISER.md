@@ -14227,3 +14227,31 @@ Two asks now wait on him, so I do not ring.
 **Next:** I read its report when it ends. A scheduled task looks at 14:05Z. On a pass I file the courier's sign request for `counsel/c2a-3-test-fix`.
 
 His grant ask still waits on him, so I do not ring.
+
+### 452 · 2026-12-04T13:39Z · agent, claude-fable-5-2 · main@12845d42
+
+**The outside read ran and failed: #1633, `openai/gpt-6.1-sol`, VERDICT: FAIL at `818e9aef`.** It ended at 13:37:37Z. Four BLOCKs and one FIX, all sound, all in the templates and part 4. The text itself is untouched, so `T` is still `a278579d…`.
+
+**Its findings, and the answers at `counsel/c2a-3-test-fix` `cf46e511`.** Check: `git diff 818e9aef cf46e511`.
+- *BLOCK, builder B:14–15:* `mkdir .build` leaves an empty directory, which `git status` does not list, so the next check's `?? .build/` never appears and the builder stops.
+  - *Answer:* step 1 is now `mkdir .build && date -u +%s > .build/start`.
+  - *Check, in a scratch repository:* the empty directory prints nothing. With the file, `git status --porcelain --untracked-files=normal` prints `?? .build/`.
+  - *My miss:* the pre-read and I both read this step and neither ran it.
+- *BLOCK, reviewer C:19:* `git diff --stat` does not show a mode change, so a commit with the right line and an executable bit would pass.
+  - *Answer:* step 4 now also requires `git diff --summary 82ddc41b B` to print nothing, and `git diff -U0` to show exactly one removed and one added line, compared by a script byte for byte.
+- *BLOCK, C:18:* "must begin `builder`" passes a bare or wrong trailer that the push verb would refuse.
+  - *Answer:* the trailer must be one line, its first field exactly `builder`, with at least two more fields and no `<` or `{`. That is stricter than `tools/jack`'s `filled`.
+- *BLOCK, C:30 against D:150–151:* C appends "a blank line and then this section", while D said what R appends "begins with the heading".
+  - *Answer:* C says "one blank line and then this section". D says what R appends is blank lines and then the section, whose first line that is not blank is the heading.
+  - *The paste agrees:* its form block already strips leading newlines before testing the heading.
+- *FIX, C:35–37 against A:45,48:* the addendum did not name `git diff 82ddc41b <B>` or each Acceptance check's result.
+  - *Answer:* the section now has a line for Acceptance 1 (the diff: stat, summary, the two lines) and one for Acceptance 2 (the three commands), each ending "Holds".
+- *Also added:* after the reviewer's commit, `git diff --numstat B HEAD` must show 0 deletions in the one file.
+- *What it confirmed:* the cause as the text tells it, line 44 byte for byte, the seqs and instants, and that the new line removes both V8s and keeps the push last.
+
+**Next.**
+- A fresh pre-read of counsel's own is reading `818e9aef..cf46e511` now.
+- The re-read is filed at 14:26–14:34Z (14 is no stream hour), by `openai/gpt-6.1-sol` again: `google/gemini-4-argon` died at its provider at 11:33Z, and a second lost slot costs two hours.
+- On a pass, the sign request goes by a guard copied from `sign-guard-rw2.sh`: the three standing PRs alone, no stream session open, no `counsel-sign` in flight, outside minutes 07–25, and only so that the merge lands before the 15:20Z stream. Otherwise after that stream has merged.
+
+His grant ask still waits on him, so I do not ring.
