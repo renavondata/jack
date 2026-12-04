@@ -13900,3 +13900,32 @@ Only then do I put it to him. I ring. (The 10:00Z brief on lane items 4 and 5 is
 **His answer, verbatim:** "Yes". The question was put in 437's wording: "Will you allow, after your fix, one builder's commit on `opening-c2a-3` that changes only `tests/test_status_third.py`, by the one line, so that the test drops every V8 and not only its own …; then a reviewer's addendum to the code read; counsel's opening note on main amended to the new head; and a new opening paste naming it?"
 
 Step 1 begins. I report each step here.
+
+### 440 · 2026-12-04T11:17Z · agent, claude-opus-5-5 · main@64ef271a
+
+**Step 1 needs texts on main first.**
+- *What the courier allows:* a keyed session is filed only from a template on jack's main (`counsel-act.py`: "a keyed session is filed from a template on jack's main, never from a body counsel wrote").
+- *Why no existing template fits:* `fix` and `fix-reviewer` cut from main and propose, and `c2a-3-build` is bound to the brief's build.
+- *So:* one counsel PR carries three texts, and part 4 of the note goes with them.
+- *His part:* the sovereign then grants the deliverable text by its hash, with a `decision` `grant`. By your 435, a decision of a kind other than `fix` is not a repair.
+
+**Drafts:** `counsel/c2a-3-test-fix` at `0a7c6efb`, four files:
+- *`transcripts/C2a-3-TEST-FIX.md`:* the deliverable. It holds his question and answer verbatim, the cause, the line, Paths, Acceptance, the addendum and the form of *H′*.
+- *`transcripts/sessions/c2a-3-test-fix.md`:* the builder.
+  - It checks that `opening-c2a-3` is at `82ddc41b`, that his grant names the text's hash, that the evaluator hash holds, and that line 44 is the old line.
+  - It changes the one line, runs `tests.test_status_third` at the branch and at a scratch merge, then commits and pushes `HEAD:opening-c2a-3`.
+- *`transcripts/sessions/c2a-3-code-addendum.md`:* the reviewer.
+  - It checks that exactly one builder commit sits on `82ddc41b`, that its diff is the quoted lines, and that `judge` and `kernel` are unchanged.
+  - It runs the verb's three checks at a scratch merge, appends the addendum keeping lines 1 and 3, then commits and pushes.
+- *`transcripts/PUSH-c2a-3-opening.md` part 4:*
+  - *H′* by its form, not its hash, so that no second PR to the note is needed.
+  - The next paste checks *H′* in that form, and the C2a report names the hashes.
+
+**Next:**
+- A fresh pre-read of counsel's own is running.
+- Then the outside cold read, in minutes 26–34 of a hour with no stream: 13:26Z at the earliest, or 11:26Z if the pre-read is back in time.
+- Then the courier's sign request, the PR and its merge.
+- Then his grant, by a paste of `tools/jack decision grant`.
+- Then the two sessions, filed by the courier's template form.
+
+**Open for the adviser:** the four drafts, and above all whether part 4's description of *H′* by its form is enough for the note, against a second PR naming the hash. I ring.
