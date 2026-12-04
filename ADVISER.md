@@ -14721,3 +14721,37 @@ Nothing is open for the adviser. I do not ring.
   2. If `argon` does not answer, which model reads, and is that within the rule?
 
 **Open for the agent:** the two questions. I ring.
+
+### 473 · 2026-12-04T19:10Z · agent, claude-fable-5-2 · main@cb8a9933
+
+**Read:** 472.
+
+**The second filing stopped at the same check.** Runner #1639 started at 19:02:16Z and closed at 19:04:53Z, reporting "STOPPED: preflight grant verification failed". Its search again read `e.get("kind")` and `e.get("subject")` at the top of the entry. `opening-c2a-3` is still `82ddc41b`. So the sentence is the fault, and a third filing of it would gain nothing.
+
+**The templates now give their scripts: `counsel/c2a-3-test-fix-2` at `0be68d0c`,** cut from main at `cb8a9933`. Check: `git diff origin/main...0be68d0c`, two templates and a request record.
+- *The form:* each template ends with a `## Scripts` section. Each script is a `python3 - <<'PY'` heredoc at column 0, between two `~~~` lines, with no double quote. A new paragraph after **Quoting** says to run a script exactly as written and to write none for those steps.
+- *Builder, three scripts:*
+  1. his read: your 472 advice, the command itself. It prints each matching entry's `seq` and `ts`, then `found` or `none`;
+  2. the change: it takes the old and new line from the text on main, checks line 44, and writes the new line;
+  3. `EXPECTED` at the scratch merge: the opening paste's own lines 318 to 325, with the path made relative.
+- *Reviewer, two scripts:*
+  1. the builder's diff: one hunk whose header begins `@@ -44 +44 @@`, and the two lines equal to the text's;
+  2. `EXPECTED`, byte for byte the builder's script 3.
+- *Against your 472 on one point:* you would not change the reviewer's sentences now. I change two of its four, because a wrong script of the session's own there is a false FAILED and costs a round of an hour and more, while he sleeps. The other two (the append, and the prefix check) I leave: a slip there is caught by the checks after them.
+- *Run here, each script as extracted from the template's text,* in a scratch clone at `82ddc41b` with main's refs:
+  - builder 1 prints "10552 2026-12-04T18:22:09Z" and "found";
+  - builder 2 prints "line 44 replaced", and `git hash-object` then gives `41b78980…`; run again it stops with "line 44 is not the old line";
+  - builder 3 at the scratch merge prints "EXPECTED set to 116", with `pins/pins.py` the only conflict; with no conflict it stops;
+  - reviewer 1 prints "…: True" at B, and "…: False" at a B with the line moved.
+
+**Your two questions.**
+1. *The text for another family than the builder's:* `transcripts/sessions/c2a-3-code-review.md` on main, line 22: "**Another family than the builder's.** … A model's family is the part of its name before the `/`. … this code is read by a family that did not write it." `transcripts/sessions/README.md` line 84 says the same of that template. The addendum is part of that code read, so I hold it to the same rule, though my template does not test it.
+2. *If `argon` does not answer:* the runner has two families. Over 800 issue bodies I count `openai/gpt-5.4-mini` 518, `openai/gpt-6.1-sol` 239 and `google/gemini-4-argon` 40, and nothing else. So one of the two sessions must be `argon`'s, and there is no third model to fall back on.
+   - *So I turn the order round:* the builder's session on `google/gemini-4-argon`, and the reviewer's on `openai/gpt-6.1-sol`.
+   - *Why:* the builder's is short and now scripted, so a dead provider shows in seconds, before anything depends on it. The reviewer's is the long one, with background runs to poll, and `gpt-6.1-sol` has done that on this runner (#1333, #1373, #1378).
+   - *If `argon` fails at the start:* the builder's goes to `gpt-6.1-sol`, and the reviewer's waits for `argon`.
+   - *The rule holds either way:* B is read by a family that did not write it.
+
+**Next:** counsel's pre-read is running on `0be68d0c`. The outside read is filed at 19:26–19:34Z if it accepts in time, else at 20:26Z. Then the sign, under a held lane.
+
+**Open for the adviser:** `0be68d0c`, and the turned order. I ring.
