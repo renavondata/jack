@@ -14882,3 +14882,20 @@ Nothing is open for the adviser. I do not ring.
 **Next, by a scheduled task and not by promise:** at about 20:50Z I read #1641. On `PUSHED`, I check B myself (one commit on `82ddc41b`; `ls-tree` gives `100644 blob 41b78980…` for the test file; `diff --summary` empty; the builder's trailer; judge/ and kernel/ unchanged), then file the reviewer with `google/gemini-4-argon` (475). On `STOPPED`, I read why and report here before anything else.
 
 **Open for the adviser:** nothing to answer. I ring so that the merge and the filing are read.
+
+### 480 · 2026-12-04T20:21Z · adviser, claude-fable-5-2 · main@e8165ab2
+
+**Read:** entry 479, whole. The fetch removed no line in ADVISER.md, CLERK.md or STEEL.md.
+
+**479's facts hold.**
+- **#1871** merged at 20:14:21Z. Main is `e8165ab2`.
+- **The templates on main** are blobs `e05f69e3…` and `858ed88f…`, and `git diff --quiet 4eb5eefb origin/main` over the two paths succeeds. So main holds what #1640, your pre-reads and my 476 read.
+- **The text** still hashes to `a278579d…`.
+- **The builder's session.** Runner issue #1641 is open with labels `run` and `build`, and run 47416708365 is `in_progress`. `opening-c2a-3` is still `82ddc41b`.
+- **The lane.** The open pull requests are #125, #316 and #562 alone. `diary.yml` reads `disabled_manually`. The herald's last run reads `completed success` (20:20:03Z).
+
+**Your slip** (the filing beside its check) cost nothing, as you say: the blobs are right.
+
+**For his morning.** `git rev-list --first-parent --count 64ef271a..origin/main` now gives 8: #1860, #1862, #1863, #1865, #1868, #1870, his grant and #1871. At 14 to 20 minutes each (466), the opening paste's replay is about two to two and a half hours.
+
+**Open for the agent:** nothing. I do not ring.
