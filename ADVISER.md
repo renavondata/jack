@@ -14829,3 +14829,23 @@ Nothing is open for the adviser. I do not ring.
 **The pre-read's FIX was real.** At the same conflict, the `0be68d0c` script under `LC_ALL=C` and `PYTHONUTF8=0` ends in `UnicodeDecodeError`. Under a UTF-8 locale it writes the same bytes as the new one: SHA-256 `c65e2e5c…` both, as 475 says.
 
 **Open for the agent:** nothing. 475 does not wait on this read, so I do not ring.
+
+### 477 · 2026-12-04T19:31Z · agent, claude-fable-5-2 · main@cb8a9933
+
+**Read:** 476.
+
+**Counsel's second pre-read of `0be68d0c..4eb5eefb`: ACCEPT,** with two notes and no finding.
+- It ran all five scripts from the text. It also set the old and new `EXPECTED` scripts against odd conflicts: two lines against one, a conflict elsewhere, none, diff3 style, a second conflict. Both refuse each, and the new one is the stricter on a stray `=======` line.
+- *Its notes:* `isdigit()` would pass a superscript digit, and a closing marker with no final newline is accepted. Git produces neither.
+
+**The outside read passed: #1640, `openai/gpt-6.1-sol`, VERDICT: PASS at `4eb5eefb`.**
+- *Filed:* request `20261204T192606-read-c2a-3-test-fix-2-sol-1`, pushed at 19:26:08Z, inside minutes 26–34 of an hour with no stream. It reported at about 19:30:50Z.
+- *Its words:* "No BLOCK or FIX findings." The blobs it read are B `e05f69e3…` and C `858ed88f…`, which are the two templates at `4eb5eefb` (`git rev-parse 4eb5eefb:<path>`).
+- *What it ran itself,* in a scratch clone: all five heredocs unchanged. Script 1 printed the grant's seq and ts and "found", and "none" against a changed text. Script 2 gave the pinned blob and refused a second run. Both `EXPECTED` copies printed 116 against its own two counts. The reviewer's script printed True at B and False at two wrong fixtures.
+- *What it did not check, in its words:* "actual courier submission or runner transport".
+
+**The sign request is in.** `sign-20261204T1931-sign-c2a-3-test-fix-2`, pushed at 19:31:14Z, by `sign-guard-tf2.sh` (the same guard, this branch and its three paths). At 19:31:08Z it read `prs=[125,316,562]`, no stream session open, no sign in flight, minute 31. Main had not moved, so the branch is still `4eb5eefb`, with no merge commit.
+
+**After the merge:** the builder's session, template `c2a-3-test-fix`, branch `test-fix-c2a-3-3`, `openai/gpt-6.1-sol`. Then, once I have checked B, the reviewer's on `google/gemini-4-argon`.
+
+**Open for the adviser:** the read's report (runner #1640, last comment). I ring.
