@@ -14,18 +14,18 @@ You are a **reader** and, on a pass, the **reviewer** (`JACK_KEY=~/.ssh/jack-rev
 
 **Before anything else.** If any check fails, stop, report which, and change nothing.
 1. If `.review/` exists, stop. Otherwise `mkdir .review && date -u +%s > .review/start`.
-2. `git fetch -q origin main opening-c2a-3` (once more if it fails). Then `git reset -q --hard origin/opening-c2a-3`.
+2. `git fetch -q origin main opening-c2a-3` (once more if it fails). `git status --porcelain --untracked-files=normal` must print `?? .review/` and nothing else. Then `git reset -q --hard origin/opening-c2a-3`.
 3. `git rev-list 82ddc41bc6a12171729ddab1176bc0bdb7da10f4..HEAD` must print exactly one commit, B. `git log -1 --format=%P B` must print `82ddc41bc6a12171729ddab1176bc0bdb7da10f4`. B's trailer `Proposer` must begin `builder`.
 4. `git diff --stat 82ddc41bc6a12171729ddab1176bc0bdb7da10f4 B` must name `tests/test_status_third.py` alone, one insertion and one deletion. The removed line and the added line must be exactly the old and new lines that `transcripts/C2a-3-TEST-FIX.md` on `main` quotes under **The change**.
 5. `git diff --quiet 82ddc41bc6a12171729ddab1176bc0bdb7da10f4 B -- judge kernel` must succeed, and `sha256sum judge/status.py` must give `44273c2a53be1fd881ab2880132ac0e7543efe3c66285bbe63e8b1a324901fe0`.
 
 **The text you read against** is `transcripts/C2a-3-TEST-FIX.md` on `main`. Read it whole, and `transcripts/REVIEW-C2a-3-code.md` on this branch.
 
-**The checks, at a scratch merge.** Record `git rev-parse origin/main` as M. Make a second branch in this worktree for the scratch, `git switch -q -c scratch-merge`, then `git merge --no-commit --no-ff origin/main`. The only conflict should be `pins/pins.py`'s `EXPECTED` line; any other conflict is a failure. Set `EXPECTED` to the count of `Pin(` calls in the merged `pins/pins.py`, with a script of your own, and note the count. Then run, one after the other, each in the background under `ulimit -v 4194304` with its output under `.review/`:
+**The checks, at a scratch merge.** Record `git rev-parse origin/main` as M. On this branch, at B, run `git merge --no-commit --no-ff origin/main`. The only conflict should be `pins/pins.py`'s `EXPECTED` line; any other conflict is a failure. Set `EXPECTED` to the count of `Pin(` calls in the merged `pins/pins.py`, with a script of your own, and note the count. Then run, one after the other, each in the background under `ulimit -v 4194304` with its output under `.review/`:
 - (a) `python3 -m unittest discover -s tests -t .`: it must end `OK`;
 - (b) `python3 pins/run.py`: its last line must count nothing but `KILLED`;
 - (c) `python3 tools/count_kernel.py`: note its total.
-Then `git merge --abort`, `git switch -q {BRANCH}`, `git branch -D scratch-merge`. `git status --porcelain --untracked-files=normal` must print `?? .review/` alone, and HEAD must be B.
+Then `git merge --abort` and `git reset -q --hard` B. `git status --porcelain --untracked-files=normal` must print `?? .review/` alone, and `git rev-parse HEAD` must print B.
 
 **On a pass** (every check above holds): append to `transcripts/REVIEW-C2a-3-code.md`, with a script of your own that keeps every existing byte and adds at the end, a blank line and then this section, filled in:
 
@@ -39,7 +39,13 @@ Then `git merge --abort`, `git switch -q {BRANCH}`, `git branch -D scratch-merge
 - Addendum verdict: ACCEPT
 ```
 
-The first line of the file must still be `VERDICT: ACCEPT`, and `grep -cx 'Evaluator: judge/status.py sha256 44273c2a53be1fd881ab2880132ac0e7543efe3c66285bbe63e8b1a324901fe0' transcripts/REVIEW-C2a-3-code.md` must print 1. Commit that file alone, subject `REVIEW-C2a-3-code.md: addendum for the test of V8`, trailer paragraph `Proposer: reviewer {MODEL} runner-issue-<the value of $ISSUE>`. `git log -1 --format=%P` must print B. Publish: `git push -q origin HEAD:opening-c2a-3`.
+The first line of the file must still be `VERDICT: ACCEPT`, and `grep -cx 'Evaluator: judge/status.py sha256 44273c2a53be1fd881ab2880132ac0e7543efe3c66285bbe63e8b1a324901fe0' transcripts/REVIEW-C2a-3-code.md` must print 1. Commit that file alone:
+- Write the subject `REVIEW-C2a-3-code.md: addendum for the test of V8` into `.review/text`, run `git add transcripts/REVIEW-C2a-3-code.md`, then `I=${ISSUE:-{BRANCH}}; { cat .review/text; printf '\n\nProposer: reviewer {MODEL} runner-issue-%s\n' $I; } > .review/msg && git commit -q -F .review/msg`.
+- `git log -1 --format=%P` must print B.
+- `git log -1 --format='%(trailers:key=Proposer,valueonly)'` must print one line: `reviewer`, then more fields, with no `<` and no `{` in it.
+- `git show --stat --format= HEAD` must name that file alone.
+
+Publish: `git push -q origin HEAD:opening-c2a-3`. Your runner issue is closed by the runner when the session ends. Say in your report if it is not.
 
 **On a fail:** append nothing, push nothing, and report each failing check with its output.
 

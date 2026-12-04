@@ -40,7 +40,7 @@ It removes every V8 forecast before the opening push, the record's and the test'
 
 ## The addendum
 
-The reviewer then reads the change against this text and, on a pass, appends to `transcripts/REVIEW-C2a-3-code.md` on `opening-c2a-3` one section, `## Addendum, 4 December 2026: the test of V8`. It keeps every existing line, the first (`VERDICT: ACCEPT`) and `Evaluator: judge/status.py sha256 44273c2a…` above all. The section names:
+The reviewer then reads the change against this text and, on a pass, appends to `transcripts/REVIEW-C2a-3-code.md` on `opening-c2a-3` one section headed `## Addendum, 4 December 2026: the test of V8 (transcripts/C2a-3-TEST-FIX.md)`. It keeps every existing line, the first (`VERDICT: ACCEPT`) and `Evaluator: judge/status.py sha256 44273c2a…` above all. The section names:
 - the builder's commit;
 - `git diff 82ddc41b <that commit>`;
 - that `judge/` and `kernel/` are unchanged;
@@ -54,4 +54,4 @@ The new head *H′* of `opening-c2a-3` is *H* = `82ddc41b` with exactly two comm
 1. the builder's, touching `tests/test_status_third.py` alone, by the change above, with trailer `Proposer: builder …`;
 2. the reviewer's, touching `transcripts/REVIEW-C2a-3-code.md` alone, by appending the addendum, with trailer `Proposer: reviewer …`.
 
-Counsel's opening note on `main` records *H′* in this form. The new opening paste checks it in this form, and the C2a report names its hash.
+Counsel's opening note on `main` records *H′* in this form. The new opening paste names *H′* by its hash, written into the paste once the reviewer has pushed. It refuses unless `origin/opening-c2a-3` is at that hash and the hash is of this form. Counsel's pre-read and the adviser read that paste before it goes to him.

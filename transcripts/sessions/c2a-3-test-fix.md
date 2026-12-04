@@ -20,13 +20,26 @@ You are the **builder** (`JACK_KEY=~/.ssh/jack-builder`, party `builder`), in th
 
 **The text you build to** is `transcripts/C2a-3-TEST-FIX.md` on `main`. Read it whole. Build its **The change** and nothing else.
 
+**The clock.** The job stops at 180 minutes, and a single command at 15. Each test run below takes about ten minutes: start it with `nohup` in the background, in the same shell line as its `ulimit`, with its output in a file under `.build/`, and poll that file in calls of at most ten minutes until the process has ended.
+
 **What you do.**
 - Replace line 44 of `tests/test_status_third.py` by the new line the text quotes, with a short `python3` script of your own that reads the file, checks that line 44 is the old line exactly, writes the new line in its place, and writes the file back. Then `python3 -m py_compile tests/test_status_third.py`.
-- `git diff --stat` must name that file alone, one line changed. `git diff` must show the old line removed and the new line added, and nothing else.
-- Run `ulimit -v 4194304 && python3 -m unittest tests.test_status_third` on this tree. It must pass.
-- **At a scratch merge**, which you do not keep: `git merge --no-commit --no-ff origin/main`. The only conflict should be `pins/pins.py`'s `EXPECTED` line. If any other file conflicts, `git merge --abort`, stop and report. Resolve it with a script of your own that sets `EXPECTED` to the count of `Pin(` calls in the merged `pins/pins.py`. Run `ulimit -v 4194304 && python3 -m unittest tests.test_status_third`; it must pass. Then `git merge --abort`. `git status --porcelain --untracked-files=normal` must again print `?? .build/` alone, and `git diff --stat` must again name your one file.
-- Commit that file alone: `git add tests/test_status_third.py`, then `git commit -q` with the subject `C2a-3: test_change_1_window_and_acts drops every V8 (transcripts/C2a-3-TEST-FIX.md)` and the trailer paragraph `Proposer: builder {MODEL} runner-issue-<the value of $ISSUE>`.
-- `git log --format=%P -1` must print `82ddc41bc6a12171729ddab1176bc0bdb7da10f4`. Then publish: `git push -q origin HEAD:opening-c2a-3`.
+- `git diff --stat` must name that file alone, one insertion and one deletion. `git diff` must show the old line removed and the new line added, and nothing else.
+- Run `ulimit -v 4194304 && python3 -m unittest tests.test_status_third` on this tree, as **The clock** says. It must end `OK`.
+- **Commit** that file alone. Write the subject `C2a-3: test_change_1_window_and_acts drops every V8 (transcripts/C2a-3-TEST-FIX.md)` into `.build/text`. Then run `git add tests/test_status_third.py` and `I=${ISSUE:-{BRANCH}}; { cat .build/text; printf '\n\nProposer: builder {MODEL} runner-issue-%s\n' $I; } > .build/msg && git commit -q -F .build/msg`. Keep `git rev-parse HEAD` as B.
+- **Check the commit.**
+  - `git log --format=%P -1` must print `82ddc41bc6a12171729ddab1176bc0bdb7da10f4`.
+  - `git log -1 --format='%(trailers:key=Proposer,valueonly)'` must print one line: `builder`, then more fields, with no `<` and no `{` in it.
+  - `git show --stat --format= HEAD` must name `tests/test_status_third.py` alone.
+  - `git status --porcelain --untracked-files=normal` must print `?? .build/` alone.
+- **At a scratch merge**, which you do not keep:
+  - Run `git merge --no-commit --no-ff origin/main`.
+  - The only conflict should be `pins/pins.py`'s `EXPECTED` line. If any other file conflicts, run `git merge --abort` and `git reset -q --hard` B, then stop and report.
+  - Resolve the conflict with a script of your own that sets `EXPECTED` to the count of `Pin(` calls in the merged `pins/pins.py`.
+  - Run `ulimit -v 4194304 && python3 -m unittest tests.test_status_third` as **The clock** says. It must end `OK`.
+  - Then run `git merge --abort` and `git reset -q --hard` B. `git rev-parse HEAD` must print B, and `git status --porcelain --untracked-files=normal` must print `?? .build/` alone.
+- **Publish** with `git push -q origin HEAD:opening-c2a-3`.
+- Your runner issue is closed by the runner when the session ends. Say in your report if it is not.
 
 **What you do not do.** Change no other path or line. Run no full test suite and no pins: the reviewer runs them next.
 

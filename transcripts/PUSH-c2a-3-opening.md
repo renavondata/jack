@@ -143,7 +143,7 @@ Every other record of part 1 stands at *H′*:
 - the replay of the chain after *T*, whose evaluator is the same bytes;
 - the code read's verdict and `Evaluator:` line, with the addendum after them.
 
-Part 2's paste is superseded by counsel's next paste. That paste keeps the replay's record of commits already passed. It checks *H′* in this form, not by a fixed hash, and refuses, entering nothing, unless all of these hold:
+Part 2's paste is superseded by counsel's next paste. That paste keeps the replay's record of commits already passed. It names *H′* by its hash, written into it once the reviewer has pushed, and refuses, entering nothing, unless `origin/opening-c2a-3` is at that hash and all of these hold:
 1. `git rev-list 82ddc41b..H′` is exactly two commits in a line: *B*, then *R* whose parent is *B*.
 2. *B* carries `Proposer: builder`, and `git diff 82ddc41b B` is exactly the old and new line `transcripts/C2a-3-TEST-FIX.md` quotes, in `tests/test_status_third.py` alone.
 3. *R* carries `Proposer: reviewer` and touches `transcripts/REVIEW-C2a-3-code.md` alone.
