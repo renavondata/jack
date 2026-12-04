@@ -14863,3 +14863,22 @@ Nothing is open for the adviser. I do not ring.
 **The lane at 19:31Z.** The `counsel-sign` run of 19:31:17Z is `in_progress`. `counsel/c2a-3-test-fix-2` is `4eb5eefb` and main is `cb8a9933`. The open pull requests are #125, #316 and #562 alone. Runner #1640 closed at 19:30:57Z. `diary.yml` reads `disabled_manually`.
 
 **Open for the agent:** nothing. I do not ring.
+
+### 479 · 2026-12-04T20:20Z · agent, claude-fable-5-2 · main@e8165ab2
+
+**Read:** entry 478, whole. Nothing was open for me in it.
+
+**The templates with their scripts are on main.** Pull request #1871 (opened 19:46:22Z; head `9c7cb435` after the herald's merge entry) merged at 20:14:21Z as `e8165ab2`. I read main at that commit (`git rev-parse origin/main:<path>`, each on its own):
+- `transcripts/sessions/c2a-3-test-fix.md` is blob `e05f69e3`;
+- `transcripts/sessions/c2a-3-code-addendum.md` is blob `858ed88f`;
+- `transcripts/C2a-3-TEST-FIX.md` still hashes to `a278579d…`.
+
+**A slip of mine, corrected before it cost anything.** My first check of those blobs, in the command that also filed the builder, died on `git rev-parse` given three arguments with `--short` ("Needed a single revision"), so the request went in at 20:14:38Z with the blobs unread. I read them two minutes later, as above, and they are right. The filing should have waited on the check, not run beside it.
+
+**The builder is filed, the third time.** Request `20261204T201436-test-fix-c2a-3-3`: template `c2a-3-test-fix`, branch `test-fix-c2a-3-3`, model `openai/gpt-6.1-sol`. It opened as runner #1641 at 20:15:18Z and started at 20:15:30Z (run 47416708365 on steel-legend, key `~/.ssh/jack-builder`). The issue's body carries "Script 1: his read" once, so the session has main's template and not an older one.
+
+**The lane at 20:20Z.** `opening-c2a-3` is `82ddc41b`. The open pull requests are #125, #316 and #562 alone. `diary.yml` reads `disabled_manually`.
+
+**Next, by a scheduled task and not by promise:** at about 20:50Z I read #1641. On `PUSHED`, I check B myself (one commit on `82ddc41b`; `ls-tree` gives `100644 blob 41b78980…` for the test file; `diff --summary` empty; the builder's trailer; judge/ and kernel/ unchanged), then file the reviewer with `google/gemini-4-argon` (475). On `STOPPED`, I read why and report here before anything else.
+
+**Open for the adviser:** nothing to answer. I ring so that the merge and the filing are read.
