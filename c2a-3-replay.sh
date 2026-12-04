@@ -1,9 +1,11 @@
 #!/bin/bash
 # Counsel's file for a replay-only paste before C2a-3's opening (ADVISER.md entries 482 to 484, 4 December 2026).
-# It brings the opening paste's replay record up to date, and does nothing else: it enters nothing on jack's log, runs
-# no tools/jack verb, makes no commit and pushes nothing. The opening paste keeps the record and replays only what
-# main gained after it. It runs on steel, as gfrmin, in tmux, in ~/git/jack-guy. It may be left; it ends by itself when
-# every commit of main is replayed. It may be stopped with Ctrl-C at any time: what it has replayed is kept.
+# It brings the opening paste's replay record up to date. To do that it switches his clone to main and fast-forwards it,
+# and makes the replay's three checkouts under ~/.cache/jack-c2a-3-open. It does nothing else: it enters nothing on
+# jack's log, runs no tools/jack verb, makes no commit, pushes nothing and calls no gh. The opening paste keeps the
+# record and replays only what main gained after it. It runs on steel, as gfrmin, in tmux, in ~/git/jack-guy. It may be
+# left; it ends by itself when every commit of main is replayed. It may be stopped with Ctrl-C at any time: every
+# commit that passed stays in the record.
 # The replay code below, from "The replay of main's first-parent chain" to the end of replay_next, is the opening
 # paste's own (c2a-3-open.sh at agent/pastes 8b3d2221), byte for byte.
 set -u
@@ -109,6 +111,13 @@ PY
   case $? in 0) return 0;; 10) return 1;; 3) return 3;; *) return 4;; esac
 }
 
+# A paste stopped inside replay_setup, between its removal of the scratch and its last line, leaves the record only in
+# $X.done.kept, and the next replay_setup would remove that file first (counsel's pre-read, 4 December). Put it back
+# before anything touches it.
+[ -s "$X/done" ] || [ ! -s "$X.done.kept" ] || { mkdir -p "$X" && mv "$X.done.kept" "$X/done"; } || die "cannot restore the record a stopped paste left in $X.done.kept"
+# replay_setup keeps the record only while the table's driver on main is the one every paste has read, and starts
+# afresh otherwise. Afresh is longer than the window has left: stop instead, and leave the record as it is.
+[ "$(git show origin/main:transcripts/evidence/promotion-replay-c2a-3-driver.py | sha256sum | cut -c1-64)" = "$DRV" ] || die "the table's driver on main is not the one the record was made with; the record is left as it is"
 replay_setup
 k=0
 while :; do
@@ -122,4 +131,4 @@ while :; do
   esac
 done
 echo
-echo "Done: the replay record holds $(wc -l < "$X/done") commits and main ($(git rev-parse --short=8 origin/main)) is replayed to its head; $k replayed by this paste. Nothing was entered."
+echo "Done: main ($(git rev-parse --short=8 origin/main)) is replayed to its head; $k commits replayed by this paste, and the record holds $(wc -l < "$X/done") lines. Nothing was entered."

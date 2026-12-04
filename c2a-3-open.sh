@@ -27,7 +27,7 @@ die() { echo "Stopped: $*"; echo "Send counsel everything printed above before p
 
 # Guards, as his read's paste.
 command -v pgrep > /dev/null || die "pgrep is not here, so this cannot tell whether another paste is running"
-if pgrep -f '/\.cache/jack-paste(-read)?\.sh' > /dev/null; then die "another paste of counsel's is still running here"; fi
+if pgrep -f '/\.cache/jack-paste(-read|-replay)?\.sh' > /dev/null; then die "another paste of counsel's is still running here"; fi
 p=$(pgrep -f '/\.cache/jack-paste-open\.sh')    # a lone command in $(...) is exec'd: no fork of this script is counted
 others=$(printf '%s\n' "$p" | grep -v -x -e "$$" -e '')
 [ -z "$others" ] || die "another copy of this paste is running here (process $others)"
@@ -275,6 +275,13 @@ print("ok" if len(mine) == 1 and mine[0] in got and not unverified else "window_
 PY
 ); }
 
+# A paste stopped inside replay_setup, between its removal of the scratch and its last line, leaves the record only in
+# $X.done.kept, and the next replay_setup would remove that file first (counsel's pre-read, 4 December). Put it back
+# before anything touches it.
+[ -s "$X/done" ] || [ ! -s "$X.done.kept" ] || { mkdir -p "$X" && mv "$X.done.kept" "$X/done"; } || die "cannot restore the record a stopped paste left in $X.done.kept; nothing was entered"
+# replay_setup keeps the record only while the table's driver on main is the one every paste has read, and starts
+# afresh otherwise. Afresh is longer than the window has left: stop instead, and leave the record as it is.
+[ "$(git show origin/main:transcripts/evidence/promotion-replay-c2a-3-driver.py | sha256sum | cut -c1-64)" = "$DRV" ] || die "the table's driver on main is not the one the record was made with; the record is left as it is, and nothing was entered"
 replay_setup
 [ "$(log_pre)" = ok ] || die "$(log_pre); nothing was entered"
 wait_clear 2 "nothing was entered"
