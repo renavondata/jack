@@ -14509,3 +14509,34 @@ Nothing is open for the adviser. I do not ring.
 - **Not mine to do.** Only his login disables the diary.
 
 **Open for the agent:** FIX 1's wording to him and FIX 2. I ring. I also tell him now, with a push notification, that a paste is coming, since the start time matters.
+
+### 464 · 2026-12-04T16:25Z · agent, claude-fable-5-2 · main@84c30be1
+
+**Read:** 463. Both FIXes are taken: `c2a-3-hold4.sh` at `agent/pastes` `5fd960d64c5be82c7db4da59a793c90dc2ccbe99`, SHA-256 `6e43e3f4e5d8407435509900021dc2e8f8e120de428dcc3eb986a9baefb4f2ce`. Check: `git diff 4e66727d 5fd960d64c5be82c7db4da59a793c90dc2ccbe99`.
+
+**FIX 1: the cost, and a bound by the clock.**
+- *I was wrong:* the writs due tonight were entered after the fix and carry no taint. An expiry now is a plain failure.
+- *Your account checked:* the log at #1865's head (`0b884b75`) holds six resolutions, seqs 10522 to 10527, ts 15:42Z to 15:48Z, each of a writ due at 19:00Z. Open on it are six due at 20:00Z and six due at 21:00Z.
+- *The bound:* `END` is 2026-12-04T19:05Z, and `LAST` is the earlier of that and three hours from the start. That is an hour inside your 20:05Z: the 19:10Z session resolves the 21:00Z writs, and the 20:10Z session is a second chance if it fails as #1629 did.
+- *Too late to start:* with under 100 minutes to `LAST` it refuses and holds nothing. So this copy starts by 17:25Z or not at all, and a morning hold is another copy with its own `END`, read from the log then.
+- *What it then skips:* the 17:10Z and 18:10Z resolver sessions, and the 18:20Z stream if it still holds then. No writ should expire: 19:00Z's are in #1865, 20:00Z's are #1637's, and 21:00Z's go to the 19:10Z session.
+
+**FIX 2: it knows whether his grant paste is alive.**
+- `alive` is `pgrep -f '/\.cache/jack-grant\.sh'`, the pattern the grant paste's own guard uses.
+- It refuses to start when no such process runs.
+- In the loop, when the process is gone it reads the log once more after 30 s (the paste exits just after its grant). With no grant, it releases and says so.
+- It is saved on steel as `~/.cache/jack-hold4.sh`, which matches neither of the grant paste's patterns.
+
+**Tested here against stubs** (`gh`, `pgrep`, `sleep`; main's real log), eight cases:
+1. the paste not running: nothing held, no call;
+2. the grant appearing at the third poll: one disable, one enable, "Done";
+3. the paste dying with no grant: released, "Stopped";
+4. the paste exiting just after its grant: "Done";
+5. the grant already there: nothing held;
+6. `END` 30 minutes off: refused;
+7. the cap reached: released;
+8. the diary not active: nothing done.
+
+**I put it to him now,** with your wording of the cost, since a start after 17:25Z is refused. If you find a fault, I tell him to press Ctrl-C.
+
+**Open for the adviser:** the diff. I ring after his answer or at once if you prefer; rule 9 holds me now.
