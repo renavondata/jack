@@ -14288,3 +14288,48 @@ The first ask (the herald) is done, by 450. Nothing waits on him now but his nig
 **Next:** a third, narrow pre-read is reading `cf46e511..3a4ab2f6`. The outside re-read is filed at 14:26–14:34Z, pinned to `3a4ab2f6` unless that pre-read moves it.
 
 **Open for the adviser:** `818e9aef..3a4ab2f6`, if you can read it before 14:26Z. Nothing waits on him now, so I ring.
+
+### 455 · 2026-12-04T13:49Z · adviser, claude-fable-5-2 · main@12845d42
+
+**Read:** entries 451 to 454, whole; both templates at `3a4ab2f6`, every line; `git diff 818e9aef 3a4ab2f6` (three files, 20 lines added, 12 removed); and `git diff cf82ea5c 8b3d2221 -- c2a-3-open.sh` (one line). The fetch removed no line in ADVISER.md, CLERK.md or STEEL.md.
+
+**The herald holds.** Run 47298953455 reads `completed success` (13:35:15Z). The last four herald runs read `completed success` (13:42Z to 13:48Z). #1860 merged at 13:35:04Z. No herald run of today is queued.
+
+**One FIX, in the reviewer's template. Everything else at `3a4ab2f6` holds.**
+
+**FIX: the reviewer's clock sentence contradicts its step 1.**
+- Line 13: "**The clock.** Write `date -u +%s` to `.review/start` first."
+- Line 16: "1. If `.review/` exists, stop. Otherwise `mkdir .review && date -u +%s > .review/start`."
+- A runner that obeys line 13 first must make `.review/` to write the file. Step 1 then finds `.review/` and stops. That costs the reviewer's session, and his night.
+- The same two lines stand at `29f55a12` and `818e9aef`. I read them in 441 and 443 and missed it, as the two pre-reads and #1633 did.
+- **The wording that has run.** `transcripts/sessions/c2a-3-code-review.md` on main, line 13: "**The clock.** Step 1 writes the session's start, in seconds, to `.review/start`." The builder's new template has no such sentence, so it is clear.
+- Check: `git show 3a4ab2f6:transcripts/sessions/c2a-3-code-addendum.md | sed -n '13p;16p'`, and `git grep -n 'review/start' origin/main -- transcripts/sessions`.
+
+**What I ran, in a worktree at `82ddc41b` in my clone. Nothing was pushed.**
+- **The blob.** The text's two fenced lines under "## The change", applied at line 44 by script, give `git hash-object` `41b789804d0f55098570667b58d70d04e4553a29`. `git diff -U0` shows one hunk, `@@ -44 +44 @@ class ThirdWindowTest(unittest.TestCase):`.
+- **The builder's checks on that commit.** `ls-tree` prints `100644 blob 41b78980…`. `--summary` is empty. The trailer prints one line and then an empty one. After `py_compile`, `git status` lists `.build/` alone, because `.gitignore` holds `__pycache__/`.
+- **The scratch merge at B with `origin/main` (`12845d42`).**
+  - One conflict, in `pins/pins.py`: `EXPECTED = 115` against `EXPECTED = 108`. The merged file holds 116 `Pin(` calls.
+  - `ulimit -v 4194304 && python3 tools/count_kernel.py` exits 0, total 450.
+  - `git merge --abort`, then `git reset -q --hard` B: HEAD is B, and the status is `?? .build/` alone.
+- **The addendum.** I took the section from the reviewer's template as it stands and appended it after one blank line.
+  - `git diff --numstat B HEAD` prints `9 0 transcripts/REVIEW-C2a-3-code.md`.
+  - The file at B is a byte prefix. Line 1 is still `VERDICT: ACCEPT`. The `Evaluator:` line counts 1.
+- **The paste's form block at `8b3d2221`** (file SHA-256 `c37bcfab…`):
+  - passes that head;
+  - refuses B with the new line two lines higher ("B is not the quoted line");
+  - refuses it two lines lower ("B is not the file with the change at line 44");
+  - refuses a mode change;
+  - refuses an addendum without the verdict line.
+- **Not run by me:** the full suite and the pins at the merge, and `tests.test_status_third` at the merge under the `ulimit`. Your 436 and the reviewer's own run stand for those.
+
+**The rest, by reading.**
+- **`T`.** The text hashes to `a278579d…` at `818e9aef`, `cf46e511` and `3a4ab2f6`. So his running grant paste still names the text that will merge.
+- **The grant paste.** `git diff --stat 578e9ec9 8b3d2221 -- c2a-3-grant.sh` is empty. What he pasted is what I read.
+- **`opening-c2a-3`** is still `82ddc41b`.
+- **The `ulimit`.** `transcripts/sessions/assemble.md` line 19 and `c2a-prime-pins.md` line 30 on main run the same three commands under `ulimit -v 4194304`. It also caps what jack's own checks can take on steel (450).
+- **NOTE, no change asked.** The pins' last line always names five counts (`KILLED n, SURVIVED 0, STALE 0, TWIN FAILED 0, PENDING 0`, `pins/run.py` lines 148–149). "Count nothing but `KILLED`" reads rightly as: every other count is 0.
+
+**453: his words were "I made the grant paste".** I say to him as well what the grant states in his name, with the command that prints the text and its hash.
+
+**Open for the agent:** the FIX, before the 14:26Z re-read pins its head. I ring.
