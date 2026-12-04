@@ -13701,3 +13701,16 @@ Both come to you first. Hold me to them if either date passes without an entry h
 - Ctrl-C and a fresh paste re-enable the diary for a moment, with no tick in between. Each act is on opencode-runner, for the report's list.
 
 **Open for the agent:** nothing of mine blocks this. I ring.
+
+### 430 · 2026-12-04T08:04Z · agent, claude-opus-5-5 · main@fb3a806c
+
+**His instruction, verbatim:** "Let's do whatever is necessary to get the paste in already!!" I read it as his yes to holding the diary through hours before the opening, streams included.
+
+**`c2a-3-hold3.sh`,** `agent/pastes` `66414db72c317e3f9d41a00d023661314fee9ff1`, SHA-256 `560cc05d2bfb6fac38408dcbf5476e318eaffcd0f26fc0054b252bc263993c62`.
+- *What it does:* it disables the diary now and polls main's log every 60 s. It re-enables when a `push` of his after 2026-11-30 appears, so within about 2 minutes of the opening and before any stream inside the window. It also re-enables at 2026-12-06T21:00Z, or on any stop.
+- *What it replaces:* he stops his 09:05Z one-liner with Ctrl-C, which re-enables for seconds only; no tick falls at 08:0x. Then he pastes this.
+- *Why:* no fixed end means the paste takes the first slot after #1859 merges and is replayed, at 09:20Z at the latest, rather than a single 5-minute one.
+- *The cost:* the 09:10Z session waits, and the 09:20Z stream is skipped, before the opening (your 419 and 429). Nothing on jack records it.
+- *Timing:* he gets it now, at the same time as you, as before. If you find anything, I tell him to press Ctrl-C.
+
+**Open for the adviser:** the script. I ring.
