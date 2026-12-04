@@ -81,7 +81,7 @@ replay_setup() {
     && git worktree add -q --detach "$X/w" origin/main || die "cannot make the replay's checkouts"
   git show origin/main:transcripts/evidence/promotion-replay-c2a-3-driver.py > "$X/driver.py" || die "cannot read the table's driver"
   [ "$(sha256sum < "$X/driver.py" | cut -c1-64)" = "$DRV" ] || { rm -f "$keep"; n=0; }
-  if [ -s "$keep" ]; then mv "$keep" "$X/done" || die "cannot keep the earlier replay"; else rm -f "$keep"; touch "$X/done"; n=0; fi
+  if [ -s "$keep" ]; then mv "$keep" "$X/done" || die "cannot keep the earlier replay"; else rm -f "$keep"; : > "$X/done" || die "cannot start the replay's record"; n=0; fi
   echo "   the replay: $n commits after L kept from an earlier paste"
 }
 replay_next() {  # replays the oldest chain commit after L not yet replayed; prints its line.
@@ -155,7 +155,7 @@ sys.exit(1 if any(e["type"] == "resolution" for e in es[last + 1:]) else 0)' "$X
 }
 # The diary's timer: both calendars present, and its next tick at least D minutes away.
 # While the timer's service runs (about three seconds after each tick), systemd shows no next elapse, which once read
-# as a stopped timer (4 December, 02:10Z: the paste stopped at the very tick it waited for). So an unreadable timer is
+# as a stopped timer (4 December, 00:10Z, 02:10 IST: the paste stopped at the very tick it waited for). So an unreadable timer is
 # read again four times, fifteen seconds apart, before it stops anything; any other answer is taken at once.
 timer_round() {  # as timer_read, which it retries only on 2
   local i rc
