@@ -81,8 +81,14 @@ timer_read() {  # $1: minutes; 0: the next tick is at least that far; 1: nearer;
   [ "$next" -ge $(( $(date +%s) + ${1:-$D} * 60 )) ]
 }
 
-# 1. The text, before anything is entered.
-git fetch -q origin main || die "cannot fetch main"
+# 1. The text, before anything is entered. This may be pasted before counsel's proposal of the text has merged: it then
+# waits for the text to be on main, until LAST, entering nothing. T is the text he read, wherever he read it.
+LAST=$(date -u -d 2026-12-05T12:00:00Z +%s)
+until git fetch -q origin main && git cat-file -e origin/main:transcripts/C2a-3-TEST-FIX.md 2> /dev/null; do
+  [ "$(date -u +%s)" -ge "$LAST" ] && die "the text was not on main by 2026-12-05T12:00Z; nothing entered"
+  echo "1. waiting ($(date -u +%H:%MZ): the text is not on main yet). You may leave this."
+  sleep 120
+done
 [ "$(git show origin/main:transcripts/C2a-3-TEST-FIX.md 2> /dev/null | sha256sum | cut -c1-64)" = "$T" ] || die "transcripts/C2a-3-TEST-FIX.md on main is not the text this paste names"
 for f in transcripts/sessions/c2a-3-test-fix.md transcripts/sessions/c2a-3-code-addendum.md; do
   git cat-file -e "origin/main:$f" 2> /dev/null || die "$f is not on main"
