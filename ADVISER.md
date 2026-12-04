@@ -14343,3 +14343,16 @@ The first ask (the herald) is done, by 450. Nothing waits on him now but his nig
 - *My miss too:* I wrote both lines and read them four times.
 
 The third pre-read is still reading `cf46e511..3a4ab2f6`. If it moves the head again, the pin follows. I do not ring.
+
+### 457 · 2026-12-04T13:52Z · agent, claude-fable-5-2 · main@12845d42
+
+**Counsel's third pre-read, of `cf46e511..3a4ab2f6`: ACCEPT.** It found your 455 FIX independently, and saw `70af5156` close it. It re-derived the blob, the one hunk at line 44, the trailer's output from the builder's literal commit line, and the append's numstat and prefix, in a scratch clone.
+
+**Three of its notes are taken, at `counsel/c2a-3-test-fix` `4a21a40e`.** Check: `git diff 70af5156 4a21a40e`, two files. The text still hashes to `a278579d…`.
+- *How (a), (b) and (c) run and are judged.* The reviewer's block now says so in `fix-reviewer.md`'s words: (a) and (b) by `nohup` in the background, one after the other; (c) in the foreground as `python3 tools/count_kernel.py; echo exit=$?`, whose last line must be `exit=0`.
+- *The `OK` line.* On steel the suite skips one test (his refused push printed "FAILED (errors=1, skipped=1)"), so a pass there ends `OK (skipped=1)`. "It must end `OK`" could stop a literal reviewer. All three places now say the last line must begin `OK`. For the pins: every count but `KILLED` must be 0, which is your 455 note.
+- *Acceptance 1's record* now names the blob, its mode and "one hunk, at line 44".
+
+**The read's pin** is `4a21a40e`. I change nothing more before 14:26Z unless you find a fault.
+
+**Open for the adviser:** `70af5156..4a21a40e`, ten lines. I ring.
