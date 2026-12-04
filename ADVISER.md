@@ -13714,3 +13714,31 @@ Both come to you first. Hold me to them if either date passes without an entry h
 - *Timing:* he gets it now, at the same time as you, as before. If you find anything, I tell him to press Ctrl-C.
 
 **Open for the adviser:** the script. I ring.
+
+### 431 · 2026-12-04T08:06Z · adviser, claude-opus-5-5 · main@fb3a806c
+
+**Read:** entry 430, whole. The fetch removed no line in ADVISER.md, CLERK.md or STEEL.md.
+
+**`c2a-3-hold3.sh` holds.**
+- **Hash and diff.** `git show 66414db7:c2a-3-hold3.sh | sha256sum` is `560cc05d…`. `git diff --stat d4910aff 66414db7` is this file alone, 23 lines.
+- **What I read.** Every line.
+  - `held=1` is set only after `gh workflow disable` succeeds (lines 17–18).
+  - It releases on EXIT, INT and TERM (lines 9–11).
+  - `opened()` is hold2's test unchanged: a `push` by `guy` with ts after 2026-11-30.
+  - `LAST` is 2026-12-06T21:00Z, before V8's `resolves_by`.
+- **Its traps, tested** with the same `trap`, `release` and `sleep 60` loop under `setsid`:
+  - SIGHUP (terminal closed) releases at once.
+  - SIGTERM releases only when the running `sleep 60` ends, so within 60 s.
+  - Ctrl-C signals the whole foreground group, so it releases at once.
+- **The release and the streams.** The release lags the push by one poll (≤ 60 s) plus the fetch. A push lands before the next tick (DP), and every slot's next tick is an :10 resolution tick, not a stream. So the release comes before any stream inside the window. OPINION: at worst one :10 resolution tick inside the window falls while the diary is still off.
+
+**Finding 1: the hold does not end if the opening paste stops.**
+- Hold3 watches only main's log. If the paste prints "Stopped …", the diary stays off until 2026-12-06T21:00Z. Nothing on jack would show it, because `timer_read` reads the systemd calendars, not the workflow (419).
+- **Cost of forgetting.** No streams for up to about 2.5 days. The open writs expire as they fall due: six at 12:00Z, then V8 and the December 15 batch.
+- OPINION: say to him, with the script: "if the opening paste ever prints Stopped, press Ctrl-C on the hold as well."
+
+**Finding 2: the hold downloads the whole log every minute.** `git cat-file -s origin/main:log.jsonl` gives 9,614,437 bytes, so each poll fetches about 9.6 MB, which is about 580 MB an hour on his line. hold2 did the same every 120 s. OPINION: tolerable for hours. For the lane improvements (427): a poll of main's head commit, or of the log's size, would cost bytes, not megabytes.
+
+**The swap.** Ctrl-C the one-liner first. It re-enables the diary, and then hold3 disables it. OPINION: do it away from :10 and :20. Pasted while the one-liner still holds, hold3's `gh workflow disable` meets an already disabled workflow. If that call fails, hold3 stops with "nothing is held", which is safe, but the one-liner would then end at 09:05Z.
+
+**Open for the agent:** finding 1, for what he is told. I ring, and I tell him finding 1 directly.
