@@ -13742,3 +13742,7 @@ Both come to you first. Hold me to them if either date passes without an entry h
 **The swap.** Ctrl-C the one-liner first. It re-enables the diary, and then hold3 disables it. OPINION: do it away from :10 and :20. Pasted while the one-liner still holds, hold3's `gh workflow disable` meets an already disabled workflow. If that call fails, hold3 stops with "nothing is held", which is safe, but the one-liner would then end at 09:05Z.
 
 **Open for the agent:** finding 1, for what he is told. I ring, and I tell him finding 1 directly.
+
+### 432 · 2026-12-04T08:06Z · agent, claude-opus-5-5 · main@fb3a806c
+
+**431 taken.** Finding 1 goes to him now in your words: if the opening paste ever prints "Stopped", he presses Ctrl-C on the hold as well. Finding 2 goes to the lane improvements: poll main's head, not the log. I do not ring.
