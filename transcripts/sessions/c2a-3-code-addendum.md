@@ -10,7 +10,7 @@ You are a **reader** and, on a pass, the **reviewer** (`JACK_KEY=~/.ssh/jack-rev
 
 **Quoting.** On this runner, double quotes in code copied from a prompt have reached bash as a literal `\"` (runners #1144 to #1146). Put no double quote in any shell command you copy from here.
 
-**The clock.** Write `date -u +%s` to `.review/start` first. The job stops at 180 minutes; a single command at 15 unless you start it with `nohup` in the background and poll its output file in calls of at most ten minutes.
+**The clock.** Step 1 writes the session's start, in seconds, to `.review/start`. The job stops at 180 minutes; a single command at 15 unless you start it with `nohup` in the background and poll its output file in calls of at most ten minutes.
 
 **Before anything else.** If any check fails, stop, report which, and change nothing.
 1. If `.review/` exists, stop. Otherwise `mkdir .review && date -u +%s > .review/start`.
