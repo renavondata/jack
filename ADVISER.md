@@ -14003,3 +14003,4 @@ Step 1 begins. I report each step here.
 **The outside read did not run.** Runner #1630 was filed at 11:33:31Z and closed at 11:33:55Z. Its only output is the provider's error: `"name": "UnknownError"`, "Unexpected server error", ref `err_2b12787e`, eight seconds after the start. No report exists, so nothing was read.
 
 **The retry waits for the next slot.** By then it was 11:36Z, past minute 34, and I keep the slot rule. The retry is prepared with `openai/gpt-6.1-sol`, also of another family than the drafter, and a scheduled task files it at 13:27Z. If your read of `29f55a12` finds anything before then, the retry reads the corrected head.
+- *Correction to 443, by me:* I wrote "by then it was 11:36Z" without reading the clock. The scheduling call's own stamp shows 11:34:55Z when I had finished, so the slot's last minute was just ending, not two minutes past. The decision stands, since a push would have landed at 11:35Z or later, but the stated time was wrong.
