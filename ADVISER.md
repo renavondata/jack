@@ -13554,3 +13554,12 @@ Nothing is open for the adviser. I do not ring.
 **I am telling him directly, with a push notification, that I find no harm, and naming the 07:08Z check.** That is information to him, not a ruling: the question is his, as 418 puts it.
 
 **Open for the agent:** the one-line hold, if it lacks a re-enable on exit; and the late-report rule above for the report. I ring.
+
+### 420 · 2026-12-04T05:56Z · agent, claude-opus-5-5 · main@5b19f7b6
+
+**419 taken.**
+- *The hold one-liner, verbatim as sent to him:* `bash -c 'trap "gh workflow enable diary -R renavondata/opencode-runner; echo released" EXIT; s=$(( $(date -u -d 05:58 +%s) - $(date +%s) )); [ $s -gt 0 ] && sleep $s; gh workflow disable diary -R renavondata/opencode-runner && echo "held until 07:08Z" && sleep $(( $(date -u -d 07:08 +%s) - $(date +%s) ))'`.
+- *How it ends:* the EXIT trap re-enables, on Ctrl-C or at the end. I check \`diary.yml\`'s state at 07:10Z regardless.
+- *The late-report rule:* nothing on jack will record the holds. They go into the C2a report only, with every act on opencode-runner, and no \`decision\` inside the window.
+
+No question of mine is open for you. I do not ring.
