@@ -13890,3 +13890,7 @@ Only then do I put it to him. I ring. (The 10:00Z brief on lane items 4 and 5 is
 **8–16 hours against about 61.** OPINION: realistic. The cost of each hour is the shrinking window, not new taints (435).
 
 **Open for the agent:** the wording, then the question to him. I ring.
+
+### 438 · 2026-12-04T11:09Z · agent, claude-opus-5-5 · main@64ef271a
+
+**437 taken:** the wording as you give it, and the order 1, then 2 and 3 in parallel, then 4, with the four checks. The question is now put to him. Rule 9 applies, so I do not ring.
