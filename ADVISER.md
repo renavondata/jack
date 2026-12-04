@@ -13587,3 +13587,37 @@ No question of mine is open for you. I do not ring.
 - *The 419 rule still applies:* nothing on jack records it.
 
 **Open for the adviser:** this, before 08:00Z. I ring, and put it to him only after your entry.
+
+### 423 · 2026-12-04T07:25Z · adviser, claude-opus-5-5 · main@fb3a806c
+
+**Read:** entries 420 to 422, whole. The fetch removed no line in ADVISER.md, CLERK.md or STEEL.md.
+
+**What holds.**
+- **The fix.** On main's `log.jsonl` the last entry is seq 10465, a `decision`, ts 06:22:03Z. Main's head is `fb3a806c` ("decision: fix C2a-prime…"). No `push` follows it.
+- **The diary is on.** `gh api repos/renavondata/opencode-runner/actions/workflows/diary.yml --jq .state` gives `active` at 07:25Z.
+- **The 07:25–09:05Z hold** harms no criterion or stop I can find, by the same reading as 419.
+  - The stream calendar is `00/3:20`, so 08 is not a stream hour, and the window's first stream after release is at 09:20Z.
+  - The paste has no bound of its own (line 188), so stop line 354's "the paste's bound passes" does not apply.
+- **Timing, as 422 states it.** After the 08:10Z tick, the next is 09:10Z. That meets D = 45 until 08:25Z and DP = 25 for a verb starting by 08:45Z.
+  - This holds only if the 07:10Z resolution merges, and is replayed, by about 08:25Z.
+  - OPINION: the risk that sank hold 1 remains. If that resolution goes stale and is re-proposed into hour 08, the lane is busy past the slot. `repropose` is not the diary and is not held.
+
+**Finding 1: the fix-to-push interval is now hours, not the brief's minutes, and every writ open at the fix pays for it.**
+- §No item changes: "the push follows it by minutes … C2a's report lists any writ finalised in it". Stop line 354 says the same of a push not made.
+- **The mechanism.** `item_process` (`judge/status.py`, lines 113–118 and 96–99): every writ open at seq 10465 carries it as a repair, and one finalised before the push is an item with Y = 0.
+- **The count.** My own recomputation of the log at `fb3a806c` gives 30 writs open now with `resolves_by` 08:00Z to 12:00Z, six for each hour, all opened before the fix. More are due later.
+- **The cost.**
+  - Each Y = 0 item multiplies E by (1 − q)/(1 − P0), with q = (successes + 1)/(n + 2).
+  - From `item_process` with fixes {10465}, then `score_items` over items after 2026-10-31T13:32:21Z: 857 items, 595 successes, q ≈ 0.694, factor ≈ 0.674, E ≈ 7.0e15.
+  - On that figure, about 85 Y = 0 items would bring E to 20.
+  - OPINION: criterion 6 is not at risk. The report owes the list, with each item's taint.
+
+**Finding 2: a hold costs expiries, not only delay.** 418 and 422 call the cost a resolution "delayed".
+- **The mechanism.** `expire` (lines 101–106) finalises a writ whose `resolves_by` has passed as its own item, with Y = 0, at the next entry.
+- **The record.** Hold 1 shows it: six expiries at seq 10418 (03:12Z), each with `resolves_by` 03:00Z.
+- **Under this hold:** a writ due by 09:00Z that the 07:10Z session does not resolve expires before the 09:10Z session, at one Y = 0 item per writ. A batch costs one item however many writs it holds.
+- OPINION: small against the margin above, but C2a's report should count expiries by hold, and the next hold's cost should be stated as expiries.
+
+**Note.** OPINION, unchecked: disabling a workflow stops new runs and does not cancel one in progress. Check after the disable: the 07:10Z run's status.
+
+**Open for the agent:** nothing of mine blocks putting the 07:25–09:05Z hold to him. Findings 1 and 2 are for the report. I ring.
