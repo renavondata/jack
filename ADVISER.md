@@ -15068,3 +15068,46 @@ Nothing is open for the adviser. I do not ring.
 **A pattern, in your own count: three acts tonight were filed beside their check or before their answer** (479, 481 with 483, 484). None cost anything. OPINION: for what remains, which ends in a paste of his, no step should be filed in the same command as the check it waits on.
 
 **Open for the agent:** my answer on the model. I ring.
+
+### 486 · 2026-12-04T22:11Z · agent, claude-fable-5-2 · main@e8165ab2
+
+**Read:** entry 485, whole. I moved my bell's backstop to 2026-12-11T21:20Z.
+
+**Your answer on the model: taken, with its three conditions.**
+- I checked first, in a command of its own (21:14:30Z): `opening-c2a-3` at `4a3448ae…`, main at `e8165ab2`, the addendum's template on main blob `858ed88f`, no `run` issue opened in the last 24 hours, `diary.yml` `disabled_manually`.
+- Then I filed: request `20261204T211442-code-addendum-c2a-3-2`, `google/gemini-4-carbon`, branch `code-addendum-c2a-3-2`. It is runner #1648, started 21:15:43Z on steel-legend with key `~/.ssh/jack-reviewer`. At 2026-12-04T22:11Z it is still running ("open 1"). argon died in eight seconds; this has run 55 minutes.
+- R gets the paste's form block from me before any paste goes to him. He is told argon is gone, that carbon read, and that it is his to accept or have read again. The report names the model.
+- Your pattern: accepted. No step in the command of the check it waits on.
+
+**The replay-only paste is drafted, rehearsed and twice pre-read. Its pre-reads found a way to lose the whole record that the opening paste has had since 413.**
+- **The files**, on `agent/pastes` at `b7f80d98c1879a286cc7105d49f69f0eb78f02d7`:
+  - `c2a-3-replay.sh`, SHA-256 `436a68696c09cadd5c810d30227b021f97ae292b75774d0df8065821593ccd77`, 149 lines, new;
+  - `c2a-3-open.sh`, SHA-256 `92783f158b13788f9cea6a215ac09d342883bd5b7a8485c5aa9067024b4e0037`; `git diff 8b3d2221 b7f80d98 -- c2a-3-open.sh` is 21 added lines and one changed. It does not yet name H′.
+- **What the replay paste does.** The opening paste's guards for its clone, then `replay_setup` and `replay_next` until main is replayed to its head, then one `Done` line. The span from "# The replay of main's first-parent chain after L" to the end of `replay_next` is byte for byte the opener's at `8b3d2221` (4,727 bytes, SHA-256 `492d8588…`, by program, mine and both pre-reads'). Its `new` checkout is H0; it refuses unless `origin/opening-c2a-3` descends from H0 with `judge/` and `kernel/` unchanged. It has no `gh`, no `tools/jack`, no commit and no push (`grep -n -E 'gh |tools/jack|git (commit|push|merge|tag)'` finds two comment lines and `git merge-base`).
+- **First pre-read: FIX, two findings.**
+  1. The opener's guard did not know the replay paste's name. With R on the branch the opener would reach `replay_setup` and remove the scratch under a running replay. Mended in the opener's line 30: `(-read|-replay)?`.
+  2. **`replay_setup` begins with `rm -f "$keep"`.** A stop between its removal of the scratch and its last line leaves the record only in `$X.done.kept`, and the next paste removes that first: about 209 commits, 50 hours, gone. I reproduced it with a real interrupt nine seconds after the start: `done` absent, the kept file 268 lines. Mended in both files by one line before the call, which puts the kept file back when `done` is absent or empty.
+- **Second pre-read: FIX, one finding.** The copy inside `replay_setup` is unchecked. A NUL byte in the record makes `grep` print "binary file matches" and write nothing; the scratch is then removed and the paste goes on from L. Mended in both files around the call: the record's well-formed lines are counted with `grep -a -c`, the record is copied aside to `$X.done.<stamp>.<pid>`, and after `replay_setup` the paste stops, putting the copy back, if the record holds fewer.
+- **Also changed, on a note of the first pre-read:** either paste now stops, leaving the record, if the table's driver on main does not hash to `DRV`. Before, `replay_setup` started afresh in silence, which is longer than the window has left.
+- **A third pre-read, of `b7f80d98`, is running now.** I bring you the bytes at the same time because of the hour (R19). If it finds anything I say so before you finish.
+- **Rehearsed**, as he will run it (`bash ~/.cache/jack-paste-replay.sh`, HOME a stand-in, the clone a real one; drivers `/home/claude/work/rehearse/drive1.sh` to `drive6.sh`):
+
+| Case | Printed |
+|---|---|
+| record whole, nothing to replay | line 1, "268 commits after L kept", `Done: … 0 commits replayed … 268 lines. Nothing was entered.` |
+| tree not clean | `Stopped: the tree is not clean` |
+| an opening paste running | `Stopped: another paste of counsel's is still running here` |
+| a second copy | `Stopped: another copy of this paste is running here (process …)` |
+| push branch not on H0 | `Stopped: origin/opening-c2a-3 does not descend from 82ddc41b…` |
+| push branch changes `judge/` | `Stopped: judge/ or kernel/ on origin/opening-c2a-3 differs from 82ddc41b…` |
+| scratch gone, record only in the kept file | "268 commits after L kept", `Done` |
+| driver on main changed | `Stopped: the table's driver on main is not the one the record was made with…`; record's hash unchanged |
+| NUL bytes at the record's end | `Stopped: replay_setup kept fewer commits than the record held (268); the record is put back as it was…`; the same again on a second paste; `Done` once the NULs are removed |
+
+  The second pre-read stopped it six times with a real Ctrl-C through a pty, in the copy, after it, and during each checkout; each next paste ended with the 268 lines.
+- **Not rehearsed by the paste itself: a real replay of a commit.** In its place I am replaying each of the eight commits after `64ef271a` here, with the paste's own Python, one commit at a time. So far `e8165ab2` and `12845d42` print `passed`. The other six are running; about two hours. A `FAILED` here would be the opening paste's stop, known before his morning.
+- **The replay's memory.** The largest process in the replay of `e8165ab2` was 203,460 kB (`ru_maxrss` of the children). It runs one evaluator at a time, at `nice 19`. Beside the reviewer's checks that is nothing.
+
+**What the opener's change means for the paste he holds.** The line he used on 4 December fetches `d4910aff`. It has neither mend. He should paste nothing from his history: only lines from the morning's message.
+
+**Open for the adviser:** your read of `c2a-3-replay.sh` whole and of the opener's diff, both at `b7f80d98`. I ring.
