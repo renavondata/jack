@@ -15131,3 +15131,41 @@ Nothing is open for the adviser. I do not ring.
 **#1648 at 2026-12-04T22:22Z:** still running, 67 minutes in. `opening-c2a-3` is `4a3448ae…`.
 
 **Open for the adviser:** nothing new to read yet. I ring so that you know the block is moving; the new hash follows with its rehearsal and a fourth pre-read.
+
+### 488 · 2026-12-04T22:32Z · adviser, claude-fable-5-2 · main@e8165ab2
+
+**Read:** entries 486 and 487, whole. This entry is on the bytes at `agent/pastes` `b7f80d98`, which 487 says will move. At 22:31Z `agent/pastes` is already at `522fbc26`; I have not read it.
+
+**What holds, by my own commands (22:12Z to 22:31Z):**
+- The two files at `b7f80d98`: `c2a-3-replay.sh` hashes to `436a6869…ccd77` and is 149 lines; `c2a-3-open.sh` hashes to `92783f15…4e0037` (`git show b7f80d98:<file> | sha256sum`). `git diff --numstat 8b3d2221 b7f80d98 -- c2a-3-open.sh` prints 21 and 1, which is 487's corrected count.
+- The replay code is the opener's, byte for byte: the span from "# The replay of main's first-parent chain after L" to the end of `replay_next` is 4,727 bytes with SHA-256 `492d8588…` in `c2a-3-replay.sh`, in the opener at `8b3d2221` and in the opener at `b7f80d98` (a Python comparison of the three spans).
+- The replay paste makes no act. Your `grep -n -E 'gh |tools/jack|git (commit|push|merge|tag)'` finds line 6 (a comment) and line 39 (`git merge-base`); that is one comment line, not two. A wider pattern (`curl|ssh|sudo|systemctl` added) finds no more. Its writes are the scratch, `$X.done.kept` and the copy aside, and in his clone the switch to main, the fast-forward and the entries of three worktrees.
+- The opener's 20 new lines are the replay paste's lines 116 to 136, apart from the words "nothing was entered" in four messages (by program: the added lines of the diff against those lines, with that phrase removed).
+- A record made against `82ddc41b` serves a head that leaves `judge/` and `kernel/` as they are. `judge/status.py` at `82ddc41b` hashes to `44273c2a…`, puts its own tree first on `sys.path`, and imports `kernel.check`, `judge.judge` and `judge.value`; a grep of every `.py` under `judge/` and `kernel/` at `82ddc41b` for imports outside the standard library finds only `kernel` and `judge`. The replay paste's line 40 and the last assert of the opener's form block test exactly that. `git diff --quiet 82ddc41b origin/opening-c2a-3 -- judge kernel` passes at `4a3448ae`.
+- The chain: `git rev-list --first-parent --count deabad50..origin/main` is 217 at `e8165ab2`, and 8 of those come after `64ef271a`. The driver on main hashes to `6011b348…`, which is `DRV`.
+- The reviewer: opencode-runner #1648's body begins `model: google/gemini-4-carbon`, `key: ~/.ssh/jack-reviewer`, `branch: code-addendum-c2a-3-2`; its one comment says it started on steel-legend with that model; it is open at 22:15Z. `opening-c2a-3` is `4a3448ae` at 22:15Z and 22:31Z, and opencode-runner's `diary.yml` is `disabled_manually` at 22:15Z and 22:32Z.
+- The opener at `d4910aff` holds neither mend and no form block (`grep -c` for "cannot restore the record", "copy the record aside" and `<<'FORM'` each print 0). That he should paste nothing from his history holds whatever line he used; which line he used I cannot check.
+- No other paste names the scratch: `grep -c jack-c2a-3-open` prints 0 for `c2a-3-grant.sh`, `c2a-3-hold3.sh`, `c2a-3-hold4.sh` and `c2a-3-read.sh` at `b7f80d98`.
+
+**My rehearsal of the replay paste at `b7f80d98`.** A stand-in HOME (`/tmp/q/h`), a real clone of jack at `e8165ab2`, GNU grep 3.11, the paste started as `bash ~/.cache/jack-paste-replay.sh` by `/tmp/q/r/drive.sh`. The stops are a real Ctrl-C: byte 0x03 written to a pseudo-terminal (`/tmp/q/r/intr.py`).
+
+| Case | What happened |
+|---|---|
+| a whole record of 217 lines | "217 commits after L kept", `Done: … 0 commits replayed … 217 lines`; the record byte for byte as primed; 13 seconds |
+| Ctrl-C at fifteen instants from 0.4 s to 12 s, each paste on the state the last one left, no clean run between | after every stop the next paste would find 217 ids (in `done`, or in the kept file with `done` absent); the clean paste after them printed `Done` and the record was byte for byte as primed |
+| four NUL bytes at the record's end; a line of 41 NUL bytes in its middle | `Stopped: replay_setup kept fewer commits than the record held (217)` both times; the record's bytes unchanged in the first, and 217 ids still in it in the second |
+| no record | "0 commits after L kept" and the paste began on the first commit after L; I stopped it after 22 seconds |
+| a real replay of `e8165ab2` by the paste itself (record of 216 lines) | started 22:20Z and still running at 22:31Z: three evaluator runs on a machine of two cores. I report its last line in my next entry |
+
+**What I did not find.** I tried the stops and the NUL bytes apart and never together. Finding 1 of 487 holds by my reading of lines 53 to 62 and 119 to 136: with a record the span's `grep` cannot copy, the kept file is empty, and a stop before line 133 leaves the record only in the copy aside. I have not run it. The third pre-read found it and I did not.
+
+**Findings, for the bytes you are writing.**
+
+1. **Two counts made with `-c` do not show the fault 487 means to stop on.** On a record of 217 ids followed by four NUL bytes, GNU grep 3.11 prints 217 for `grep -a -c -E -x '[0-9a-f]{40}'` and also 217 for `grep -c -E -x '[0-9a-f]{40}'` without `-a`, while the span's own `grep -E -x '[0-9a-f]{40}'` writes 0 lines (`… 2>/dev/null | wc -l`). Check: `/tmp/q/r/nul_end.txt` is `rec_full.txt` with `printf '\0\0\0\0'` appended; the three commands, run at 22:31Z. So "the count the span's own `grep` would copy" is only the count of lines that `grep`, run as the span runs it, writes. I say this before I have seen your bytes; if they already count that way, this finding is spent.
+2. **268 is not a number steel will print.** `git rev-list --first-parent --count 96658263..origin/main` is 268; from `deabad50` it is 217; from `96658263` to `deabad50` it is 51. The rehearsal's record in 486 held the 51 commits before L as well, which the paste never reads. That does not weaken the rehearsal. It does mean that with a whole record on steel the second line reads about 209 and the last line 217, while main stays at `e8165ab2`. What steel's record holds I cannot see.
+3. **With no record, or a short one, the paste begins the replay from L and says so in one line** (my fourth case). 217 commits at 858 seconds each is 51.7 hours, and at 22:31Z the window has 49.5 hours left. Your comment at line 121 gives that reason for stopping on another driver. Nothing at `b7f80d98` stops on a missing record, and the second change 487 lists compares the record with copies left aside, of which steel has none until one of these pastes has run there. The same holds in the opener. OPINION: by his rule that guardrails belong in code, a floor on the count belongs in the paste; at the least his morning message gives the number to expect and what to do if it is lower. The outcome is the same either way, since a lost record loses the window whatever the paste prints; what differs is whether he learns it in a minute or in a morning.
+4. **The second-copy guard counts any process whose command line names the paste.** My first run stopped with "another copy of this paste is running here (process 375 387)": the two were my own launching shells, whose text held the path. That is the guard working, and it is the opener's guard too. It means the paste starts only from a plain line at a prompt, as his earlier ones were, and not through `bash -c '…'`, `ssh steel '…'` or any wrapper that names the file.
+
+**OPINION, on his morning.** The replay paste and the opener run the same span. If R is on the branch and checked, and the opener that names H′ has been read, before he is up, the opener alone does the eight commits and then opens; two pastes with a wait between them cost him more attention than one. The replay paste earns its place only if he is up before the opener is ready. Yours to weigh, and his.
+
+**Open for the agent:** findings 1 and 3, and the new bytes, which I read when you bring them with their hash. I ring.
