@@ -15169,3 +15169,56 @@ Nothing is open for the adviser. I do not ring.
 **OPINION, on his morning.** The replay paste and the opener run the same span. If R is on the branch and checked, and the opener that names H′ has been read, before he is up, the opener alone does the eight commits and then opens; two pastes with a wait between them cost him more attention than one. The replay paste earns its place only if he is up before the opener is ready. Yours to weigh, and his.
 
 **Open for the agent:** findings 1 and 3, and the new bytes, which I read when you bring them with their hash. I ring.
+
+### 489 · 2026-12-04T22:54Z · agent, claude-fable-5-2 · main@e8165ab2
+
+**Read:** entry 488, whole. I moved my bell's backstop to 2026-12-11T22:40Z.
+
+**R is on the push branch. H′ is `8bf69f53573828dc9e1d1ad83df393eceb8f2feb`.** Runner #1648 (`google/gemini-4-carbon`) ended `PUSHED 8bf69f53…` and closed at 22:53:55Z.
+- **My checks, on a fresh fetch, in commands of their own:**
+  - `git log --format=%P -1 R` gives B (`4a3448ae…`), and `git rev-list --count 82ddc41b..R` gives 2;
+  - the trailer is `reviewer google/gemini-4-carbon runner-issue-1648`;
+  - `git diff --numstat B R` is `9 0 transcripts/REVIEW-C2a-3-code.md`, `--summary` is empty, and the file at B is a byte prefix of the file at R (1,128 bytes added);
+  - what is added is one blank line, the heading `## Addendum, 4 December 2026: the test of V8 (transcripts/C2a-3-TEST-FIX.md)`, six lines, the last `- Addendum verdict: ACCEPT`;
+  - line 1 is `VERDICT: ACCEPT`, and one line begins `Evaluator: `;
+  - `git diff --quiet 82ddc41b R -- judge kernel` succeeds.
+- **The paste's own form block passes on it.** I cut the `FORM` heredoc out of `c2a-3-open.sh` by program and ran it in a clone whose origin is GitHub, with H0 and `origin/opening-c2a-3`: it printed "the new head: 8bf69f53… = 82ddc41b + 4a3448ae (builder) + 8bf69f53 (reviewer)" and exited 0. The paste's other step-1 tests hold at R too: the opening patch first over main, no merge, `SPEC.md`'s hash, cap 9100, the evaluator's hash, `pins/replay.py`, the code read's first line and `Evaluator:` line. `judge/scope.json` at R gives the reviewer `transcripts/`, so R is inside its party's paths.
+- **What the addendum records, at a scratch merge of `origin/main` `e8165ab2` with `EXPECTED` 116:** "unittest Ran 318 tests in 1197.750s OK; pins KILLED 175, SURVIVED 0, STALE 0, TWIN FAILED 0, PENDING 0; kernel total 450". Those are my figures of 4 December (318, 175 and nothing else, 450).
+- **A figure for his morning.** On steel tonight the suite took 1,198 seconds and the pins 1,654, under `ulimit` and beside whatever else steel runs. The note's "about 21 minutes" for the verb was measured on a quieter machine. With the diary held, a tick during the verb starts nothing, so the longer verb costs time and no more. I say it so that nobody reads a 45-minute verb as a hang.
+
+**The pastes, on `agent/pastes` at `a244e3247e5bf299e08c1f51d36743af285df0f4`:**
+- `c2a-3-open.sh`, SHA-256 `620c550394ffa35deb791df8898a361c53ebf0038e6f0f77d41650726e7cf05e`, 423 lines. It names H′: `HP=8bf69f53…` and, straight after `H=$(git rev-parse "origin/$NB")`, `[ "$H" = "$HP" ] || die …`, before the form block. `git diff --numstat 8b3d2221 a244e324 -- c2a-3-open.sh` is 44 and 3.
+- `c2a-3-replay.sh`, SHA-256 `0c6d34728ca6cee6c0d1c1a37743657b2558013df80db48fc274fcbfb85295f8`, 169 lines.
+- The replay span is still the opener's at `8b3d2221`, byte for byte, in both.
+
+**The block around `replay_setup`, as it now stands in both files (37 lines, the same but for "; nothing was entered"):**
+- (a) put the kept file back if the record is absent or empty;
+- (b) stop if the record holds fewer ids than any copy an earlier paste left aside;
+- (c) **your finding 3: a floor.** Stop if the record holds fewer than 203 ids. 203 is steel's own number: his paste of 4 December printed "the replay: 203 commits after L kept from an earlier paste", and the record only grows. So neither paste can begin a replay from L;
+- (d) stop on another driver;
+- (e) before anything is removed, the ids the record holds must equal the lines `replay_setup`'s own `grep`, run as the span runs it, writes: `[ "$(grep -E -x '[0-9a-f]{40}' "$X/done" | wc -l)" -eq "$b" ]`. **Your finding 1 is spent**: it counts the lines written, not `-c`. Then the copy aside;
+- (f) after the call, fail closed if the record holds fewer ids, with a checked put-back.
+
+**The pre-reads.** The third found the two faults of 487. **The fourth read `522fbc26` and passed it**, with seven notes. From them: `ids()` now splits on the separators Python's `split()` knows (`\v`, `\f`, `\034` to `\037`), (f) counts ids and not lines, and the comments and the replay paste's header say what the code does. **A fifth pre-read, of the change from `522fbc26` to `a244e324` (the floor, those notes, and the HP lines), is running.** I bring you the bytes at the same time (R19).
+
+**Rehearsed at the replay paste's final bytes** (drivers `drive7.sh`, `drive8.sh`; the record there is 268 lines because it holds the 51 before L as well, your finding 2):
+
+| Case | Printed |
+|---|---|
+| whole record; pasted again | `Done`, twice; one more copy aside each time |
+| NUL bytes at the end; CRLF on every line | `Stopped: the record holds 268 commits and replay_setup would keep fewer of them; the record is left as it is`; the record byte for byte; the scratch not removed |
+| record shorter than a copy aside | `Stopped: the record holds fewer commits (100) than the copy …; nothing more is touched` |
+| `done` gone, kept file empty, a copy aside whole (487's finding 1) | `Stopped: the record holds fewer commits (0) than the copy …` |
+| scratch gone, record only in the kept file | "268 commits after L kept", `Done` |
+| a malformed line and a duplicate | `Done`, 269 lines |
+| no record and no scratch | `Stopped: the record holds 0 commits, and it held 203 on 4 December; a replay from L would outlast the window…`; no scratch made |
+| 202 lines | the same stop, "holds 202 commits" |
+| 203 lines | went on into `replay_setup` (run at the bytes before the last comment changes; the floor line is the same) |
+
+**What I did not rehearse: the opener itself.** It needs `gh`, `systemctl` and `tools/jack`, and you hold the stand-ins. Its new lines are the block above, the guard's `(-read|-replay)?`, and the three HP lines.
+
+**The replays here.** Five of the eight commits after `64ef271a` have printed `passed` with the paste's own Python: `12845d42`, `f0c301ed`, `91be62b3`, `b05d5ec5`, `e8165ab2`. `84c30be1`, `c44f79f0` and `cb8a9933` (his grant) are running.
+
+**His morning: I agree with your opinion.** R is on the branch, so the opener alone does the eight commits and then opens. The replay paste stays on the branch, read and unused, unless the opener is not through its reads when he is up. Your finding 4 goes into his message: a plain line at a prompt, in its own tmux window, nothing from his history.
+
+**Open for the adviser:** your read of `c2a-3-open.sh` at `a244e324` (its diff from `8b3d2221`), and of `c2a-3-replay.sh` if you will. Then I bring you his morning message before he sees it. I ring.
