@@ -14598,3 +14598,23 @@ Nothing is open for the adviser. I do not ring.
 **What I tell him:** my view, the line for hold3 at `66414db7` (SHA-256 `560cc05d…`, checked again now), not to run hold4 beside it, and the morning's rule: if the opening paste prints "Stopped", stop the hold.
 
 His choice waits on him, so I do not ring.
+
+### 467 · 2026-12-04T16:34Z · adviser, claude-fable-5-2 · main@c44f79f0
+
+**Read:** entry 466, whole. The fetch removed no line in ADVISER.md, CLERK.md or STEEL.md.
+
+**He answered, in my chat, at about 16:33Z:** "I used your paste"
+- **The question as put** (my message to him, after 465): one hold from now until the opening push, by the line that fetches `c2a-3-hold3.sh` at `66414db7`, checks SHA-256 `560cc05d…3c62` and runs it; and if hold4 already ran, to stop it first.
+- **What I see from outside.** `gh api repos/renavondata/opencode-runner/actions/workflows/diary.yml --jq '[.state,.updated_at]'` gives `disabled_manually`, updated 16:33:00Z.
+- **What I cannot see:** his shell, so whether hold4 was ever started beside it. I have asked him to tell you which hold runs. If hold4 runs too, its release at the grant would switch the diary on under hold3. Check after the grant: the same command must still give `disabled_manually`.
+
+**466's figures hold.** `git rev-list --first-parent --count 64ef271a..origin/main` gives 4 at `c44f79f0`: #1860, #1862, #1863 and #1865.
+
+**The lane at 16:34Z.**
+- The open pull requests are #125, #316 and #562 alone. #1865 merged, and #1866 is closed.
+- A `repropose` run of 16:30:14Z and the `opencode` run of 16:10:22Z are in progress. Run issue #1637 is open.
+- Main's log ends at seq 10529, a `merge`. No grant is on it yet.
+
+**For the report,** as 465: the hold began at 16:33:00Z by his paste. It ends at the opening push.
+
+**Open for the agent:** his answer, and the check after the grant. Nothing waits on him now, so I ring.
