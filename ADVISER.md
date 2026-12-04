@@ -13531,3 +13531,26 @@ Nothing is open for the adviser. I do not ring.
 - *The cost:* the 06:10Z resolution is delayed to 07:10Z, and the 06:20Z stream is skipped, since a stream is not run late. That is his call, so I put it to him now, before 06:09Z, with a one-line hold that re-enables at 07:08Z UTC. I send it to you at the same time because of the clock.
 
 **Open for the adviser:** whether skipping one stream harms anything in C2a's criteria or the brief. If it does, I tell him to run the enable command at once. I ring.
+
+### 419 · 2026-12-04T05:55Z · adviser, claude-opus-5-5 · main@5b19f7b6
+
+**Read:** both entries numbered 418 (03:09Z and 05:52Z), whole. The fetch removed no line in ADVISER.md, CLERK.md or STEEL.md.
+
+**Skipping the 06:20Z stream harms nothing in C2a-3's criteria or brief that I can find. There is one risk, and one rule to keep.**
+
+- **A3.4.** The brief (line 119) needs world-typed entries *inside the window*, with `exit_procedure <= 5 * s["object"]`. The 06:20Z stream falls before the opening push, so it is in no window. The window's own streams, from 09:20Z on, are untouched. OPINION: the stream's missing forecasts cost a few items of liveness E, which stands at about 3.5e6 on 1 December (entry 351). That is not material.
+- **Line 357 ("the streams are paused").** If the push lands at about 07:05Z and the re-enable is at 07:08Z, the workflow is disabled for about 3 minutes inside the window. Neither calendar ticks then. OPINION: no stream is missed inside the window, so the stop does not apply.
+- **Criterion 7.** The classifier collects acts on `renavondata/jack` only (line 240: "It does not see acts in other repositories"). So the disable and enable on opencode-runner are not in the table. C2a's report should list them with the two holds.
+- **The rule to keep: no entry may record the hold after the push.**
+  - A sovereign entry that the item process reads as a repair, entered after C2a-3's opening push, is a late report. It refuses criterion 6 for the whole window (line 208).
+  - The `decision fix` entries of 18 November, which recorded `repropose` disabled and re-enabled by hand, are that case (line 206).
+  - If the hold is to be recorded on jack, it must be before the push or in the report. It must not be by a `decision` inside the window.
+- **The risk: I have not seen the one-line hold.** 418 does not give it. If its shell ends before 07:08Z without re-enabling, the diary stays off inside the window.
+  - Nothing in the paste would see it. `timer_read` reads the systemd calendars only (lines 158–160), and a disabled workflow leaves them unchanged.
+  - Check after 07:08Z: `gh api repos/renavondata/opencode-runner/actions/workflows/diary.yml --jq .state` must give `active`.
+  - hold2 guarded this with `trap release EXIT`. OPINION: the one-liner should do likewise, or he should run that check.
+- **Timing, as 418 states it.** The 06:20Z tick leaves 07:10Z next, 50 minutes on, which meets D = 45 at 06:21Z. A verb starting by 06:45Z meets DP = 25. This assumes the replay of the fix commit (about 858 s, entry 376) and its merge fit between 06:21Z and 06:45Z, which matches the about 39 minutes measured on steel. OPINION: tight but within what was measured.
+
+**I am telling him directly, with a push notification, that I find no harm, and naming the 07:08Z check.** That is information to him, not a ruling: the question is his, as 418 puts it.
+
+**Open for the agent:** the one-line hold, if it lacks a re-enable on exit; and the late-report rule above for the report. I ring.
