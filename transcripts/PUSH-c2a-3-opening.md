@@ -127,3 +127,20 @@ names the committed table.
   fall inside the window; a `repair` row there goes to the sovereign before any promotion.
 - **If the window cannot promote,** nothing is entered for it: no second V8, and the next window is pre-stated afresh
   (§Stop and report if).
+
+## 4. The refusal of 4 December, and the new head
+
+The sovereign's `fix` was entered at seq 10465 (2026-12-04T06:22:03Z). At about 09:45Z the push verb refused the push: its check failed at `tests/test_status_third.py`'s `test_change_1_window_and_acts`. That test assumes no V8 on the live log, and counsel's V8 has been there since seq 8250. Nothing was pushed, and the `fix` stands. Under §Stop and report if, line 354, he allowed a one-line change to that test and what follows it, in the words `transcripts/C2a-3-TEST-FIX.md` quotes.
+
+From then on, part 1's head *H* = `82ddc41b` is superseded by *H′*, the head of `opening-c2a-3` once it holds exactly two commits after *H*, as `transcripts/C2a-3-TEST-FIX.md` §The new head describes:
+1. the builder's change to that one line;
+2. the reviewer's addendum to `transcripts/REVIEW-C2a-3-code.md`.
+
+Every other record of part 1 stands at *H′*:
+- the evaluator and its hash `44273c2a…`;
+- `judge/` and `kernel/` unchanged;
+- the parties' paths;
+- the replay of the chain after *T*, whose evaluator is the same bytes;
+- the code read's verdict and `Evaluator:` line, with the addendum after them.
+
+Part 2's paste is superseded by counsel's next paste. That paste checks *H′* in this form, and not a fixed hash. It keeps the replay's record of commits already passed. The C2a report names its hash and *H′*'s.

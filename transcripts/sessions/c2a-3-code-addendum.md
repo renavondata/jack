@@ -1,0 +1,45 @@
+model: {MODEL}
+key: ~/.ssh/jack-reviewer
+branch: {BRANCH}
+
+# reviewer: read the one-line test change on `opening-c2a-3` and, on a pass, append the addendum to the code read (transcripts/C2a-3-TEST-FIX.md)
+
+You are a **reader** and, on a pass, the **reviewer** (`JACK_KEY=~/.ssh/jack-reviewer`, party `reviewer`), in the worktree `~/git/worktrees/jack/{BRANCH}` on branch `{BRANCH}`, cut from `origin/main` now. Do not read `~/git/jack` or anything outside this worktree; never `Read` or `Glob` a path outside it. Name no path outside the worktree in any command, `/tmp` included. Your scratch directory is `.review/` at the top of the worktree. Never `git add` that directory. Do not set `TMPDIR`, `TEMP` or `TMP`. Never edit `log.jsonl`.
+
+**The push branch.** You run no `tools/jack` verb and open no pull request. You change no file of the code, its tests or its pins. On a pass you append one section to `transcripts/REVIEW-C2a-3-code.md`, in one commit, and publish it with `git push -q origin HEAD:opening-c2a-3`. You push nothing else, and never with force. If that push fails, stop and report git's message; do not pull, merge or rebase.
+
+**Quoting.** On this runner, double quotes in code copied from a prompt have reached bash as a literal `\"` (runners #1144 to #1146). Put no double quote in any shell command you copy from here.
+
+**The clock.** Write `date -u +%s` to `.review/start` first. The job stops at 180 minutes; a single command at 15 unless you start it with `nohup` in the background and poll its output file in calls of at most ten minutes.
+
+**Before anything else.** If any check fails, stop, report which, and change nothing.
+1. If `.review/` exists, stop. Otherwise `mkdir .review && date -u +%s > .review/start`.
+2. `git fetch -q origin main opening-c2a-3` (once more if it fails). Then `git reset -q --hard origin/opening-c2a-3`.
+3. `git rev-list 82ddc41bc6a12171729ddab1176bc0bdb7da10f4..HEAD` must print exactly one commit, B. `git log -1 --format=%P B` must print `82ddc41bc6a12171729ddab1176bc0bdb7da10f4`. B's trailer `Proposer` must begin `builder`.
+4. `git diff --stat 82ddc41bc6a12171729ddab1176bc0bdb7da10f4 B` must name `tests/test_status_third.py` alone, one insertion and one deletion. The removed line and the added line must be exactly the old and new lines that `transcripts/C2a-3-TEST-FIX.md` on `main` quotes under **The change**.
+5. `git diff --quiet 82ddc41bc6a12171729ddab1176bc0bdb7da10f4 B -- judge kernel` must succeed, and `sha256sum judge/status.py` must give `44273c2a53be1fd881ab2880132ac0e7543efe3c66285bbe63e8b1a324901fe0`.
+
+**The text you read against** is `transcripts/C2a-3-TEST-FIX.md` on `main`. Read it whole, and `transcripts/REVIEW-C2a-3-code.md` on this branch.
+
+**The checks, at a scratch merge.** Record `git rev-parse origin/main` as M. Make a second branch in this worktree for the scratch, `git switch -q -c scratch-merge`, then `git merge --no-commit --no-ff origin/main`. The only conflict should be `pins/pins.py`'s `EXPECTED` line; any other conflict is a failure. Set `EXPECTED` to the count of `Pin(` calls in the merged `pins/pins.py`, with a script of your own, and note the count. Then run, one after the other, each in the background under `ulimit -v 4194304` with its output under `.review/`:
+- (a) `python3 -m unittest discover -s tests -t .`: it must end `OK`;
+- (b) `python3 pins/run.py`: its last line must count nothing but `KILLED`;
+- (c) `python3 tools/count_kernel.py`: note its total.
+Then `git merge --abort`, `git switch -q {BRANCH}`, `git branch -D scratch-merge`. `git status --porcelain --untracked-files=normal` must print `?? .review/` alone, and HEAD must be B.
+
+**On a pass** (every check above holds): append to `transcripts/REVIEW-C2a-3-code.md`, with a script of your own that keeps every existing byte and adds at the end, a blank line and then this section, filled in:
+
+```
+## Addendum, 4 December 2026: the test of V8 (transcripts/C2a-3-TEST-FIX.md)
+
+- Builder's commit: <B>, parent 82ddc41bc6a12171729ddab1176bc0bdb7da10f4; tests/test_status_third.py, one line, as the text's The change quotes.
+- judge/ and kernel/ unchanged from 82ddc41b; judge/status.py sha256 44273c2a53be1fd881ab2880132ac0e7543efe3c66285bbe63e8b1a324901fe0.
+- At a scratch merge of origin/main <M> with EXPECTED <the count>: unittest <the Ran line> OK; pins <the last line>; kernel total <the total>.
+- Reader: reviewer; model {MODEL}; <date -u +%Y-%m-%dT%H:%M:%SZ>
+```
+
+The first line of the file must still be `VERDICT: ACCEPT`, and `grep -cx 'Evaluator: judge/status.py sha256 44273c2a53be1fd881ab2880132ac0e7543efe3c66285bbe63e8b1a324901fe0' transcripts/REVIEW-C2a-3-code.md` must print 1. Commit that file alone, subject `REVIEW-C2a-3-code.md: addendum for the test of V8`, trailer paragraph `Proposer: reviewer {MODEL} runner-issue-<the value of $ISSUE>`. `git log -1 --format=%P` must print B. Publish: `git push -q origin HEAD:opening-c2a-3`.
+
+**On a fail:** append nothing, push nothing, and report each failing check with its output.
+
+**Report.** Give B, M, each check's result and elapsed time, and your commit's hash. End with one line: `PUSHED <hash>` or `FAILED: <reason>`.

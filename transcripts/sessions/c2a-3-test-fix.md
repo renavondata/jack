@@ -1,0 +1,33 @@
+model: {MODEL}
+key: ~/.ssh/jack-builder
+branch: {BRANCH}
+
+# builder: make the one-line test change on `opening-c2a-3` that `transcripts/C2a-3-TEST-FIX.md` specifies (renavondata/jack)
+
+You are the **builder** (`JACK_KEY=~/.ssh/jack-builder`, party `builder`), in the worktree `~/git/worktrees/jack/{BRANCH}` on branch `{BRANCH}`, cut from `origin/main` now. Do not read `~/git/jack` or anything outside this worktree; never `Read` or `Glob` a path outside it. Name no path outside the worktree in any command, `/tmp` included. Your scratch directory is `.build/` at the top of the worktree. Never `git add` that directory. Do not set `TMPDIR`, `TEMP` or `TMP`. Never edit `log.jsonl`.
+
+**The push branch.** `opening-c2a-3` is the sovereign's published branch. He applies it to `main` with `jack push`. You run no `tools/jack` verb, open no pull request, and publish one commit with `git push -q origin HEAD:opening-c2a-3`. You push nothing else, and never with force. If that push fails, stop and report git's message; do not pull, merge or rebase.
+
+**Quoting.** On this runner, double quotes in code copied from a prompt have reached bash as a literal `\"` (runners #1144 to #1146). Put no double quote in any shell command you copy from here.
+
+**Before anything else.** If any check fails, stop, report which, and change nothing.
+1. If `.build/` exists, stop. Otherwise `mkdir .build`.
+2. `git fetch -q origin main opening-c2a-3` (once more if it fails). `git status --porcelain --untracked-files=normal` must print `?? .build/` and nothing else.
+3. `git rev-parse origin/opening-c2a-3` must print `82ddc41bc6a12171729ddab1176bc0bdb7da10f4`. Then `git reset -q --hard origin/opening-c2a-3`.
+4. `git show origin/main:transcripts/C2a-3-TEST-FIX.md | sha256sum`; keep the 64 hex digits as T.
+5. **His read.** Find a `decision` entry on `main`'s log whose `proposer` is `guy`, whose kind is `grant`, and whose subject contains `read transcripts/C2a-3-TEST-FIX.md at sha256 ` followed by T. Compose the search yourself with `python3` reading `git show origin/main:log.jsonl` line by line, and print its `seq` and `ts`. If there is none, stop.
+6. `sha256sum judge/status.py` must give `44273c2a53be1fd881ab2880132ac0e7543efe3c66285bbe63e8b1a324901fe0`. `sed -n 44p tests/test_status_third.py` must print the old line that the text's **The change** quotes.
+
+**The text you build to** is `transcripts/C2a-3-TEST-FIX.md` on `main`. Read it whole. Build its **The change** and nothing else.
+
+**What you do.**
+- Replace line 44 of `tests/test_status_third.py` by the new line the text quotes, with a short `python3` script of your own that reads the file, checks that line 44 is the old line exactly, writes the new line in its place, and writes the file back. Then `python3 -m py_compile tests/test_status_third.py`.
+- `git diff --stat` must name that file alone, one line changed. `git diff` must show the old line removed and the new line added, and nothing else.
+- Run `ulimit -v 4194304 && python3 -m unittest tests.test_status_third` on this tree. It must pass.
+- **At a scratch merge**, which you do not keep: `git merge --no-commit --no-ff origin/main`. The only conflict should be `pins/pins.py`'s `EXPECTED` line. If any other file conflicts, `git merge --abort`, stop and report. Resolve it with a script of your own that sets `EXPECTED` to the count of `Pin(` calls in the merged `pins/pins.py`. Run `ulimit -v 4194304 && python3 -m unittest tests.test_status_third`; it must pass. Then `git merge --abort`. `git status --porcelain --untracked-files=normal` must again print `?? .build/` alone, and `git diff --stat` must again name your one file.
+- Commit that file alone: `git add tests/test_status_third.py`, then `git commit -q` with the subject `C2a-3: test_change_1_window_and_acts drops every V8 (transcripts/C2a-3-TEST-FIX.md)` and the trailer paragraph `Proposer: builder {MODEL} runner-issue-<the value of $ISSUE>`.
+- `git log --format=%P -1` must print `82ddc41bc6a12171729ddab1176bc0bdb7da10f4`. Then publish: `git push -q origin HEAD:opening-c2a-3`.
+
+**What you do not do.** Change no other path or line. Run no full test suite and no pins: the reviewer runs them next.
+
+**Report.** Give T and his grant's `seq`; your commit's hash and `git show --stat` for it; each test's result. End with one line: `PUSHED <hash>` or `STOPPED: <reason>`.
