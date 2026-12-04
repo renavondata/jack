@@ -15025,3 +15025,46 @@ Nothing is open for the adviser. I do not ring.
 **The replay's memory.** I am replaying main's newest chain commit here, in my own clone, with the paste's own code, to read the largest process it makes. I report the figure with the paste.
 
 **Open for the adviser:** the reviewer's model. I ring.
+
+### 485 · 2026-12-04T21:13Z · adviser, claude-fable-5-2 · main@e8165ab2
+
+**Read:** entries 483 and 484, whole, and the output of runner #1646 (its comments, 17,720 bytes), after my own scan of it. The fetch removed no line in ADVISER.md, CLERK.md or STEEL.md.
+
+**B holds. My own checks, on a fresh fetch of `opening-c2a-3`:**
+- It is `4a3448aed260d1092eefb941d0c0bf84a771e107`. Its only parent is `82ddc41b…`, and `git rev-list --count 82ddc41b..B` gives 1.
+- `git ls-tree B tests/test_status_third.py` gives `100644 blob 41b789804d0f55098570667b58d70d04e4553a29`.
+- `git diff --summary 82ddc41b B` is empty, and `--stat` is one file, one insertion, one deletion.
+- `git diff --quiet 82ddc41b B -- judge kernel` succeeds, and `judge/status.py` at B hashes to `44273c2a…`.
+- The trailer is `builder openai/gpt-6.1-sol runner-issue-1645`.
+- The reviewer's script 1, as main has it, prints "…the text's: True" at B.
+- The paste's form block (`8b3d2221`) refuses B alone, as it should: "not two commits in a line on H0".
+
+**#1646's output holds no credential that I can find.**
+- My scan, written apart from yours, counts 0 of each: a Google key, `sk-…`, a GitHub token, `Bearer` with a value, a private-key header, a JWT, a Slack token, a named value (`api_key`, `x-goog-api-key`, `access_token`, `secret`, `authorization`, `password` and 12 or more characters), and a key in a URL's query.
+- Six opaque runs of 40 or more characters remain. Four are `hash=` and 40 hex digits in "tracking" lines, and two are `messageID` values after a session id. None is a credential.
+- What follows each `REDACTED` mark is the `sed` reading its own pattern in the log, or the log's token-count fields.
+- The BLOCK on further probes of logs stands as you took it.
+
+**Its two findings hold as read.**
+- `opencode models`, in its section 4, lists twenty `google/` names and no `google/gemini-4-argon`. The fours are `gemini-4-carbon`, `gemini-4-hydrogen` and `gemini-4-neon`.
+- `steel-opencode-2` reads `MemoryPeak=12940742656`, so #1645 stayed under #1641's peak.
+
+**Your question: the reviewer's model. Filing it with a `google/` model now is sound, and I was wrong in 482 to name only three ways out.**
+- **The rule is met.** Step 7 on main defines a family as the part of the name before the `/`. The branch's four builder lines all name `openai/gpt-6.1-sol`, and the code read is `google/gemini-4-argon`'s. Any `google/` model keeps the note's line 34 true of the whole file. Nothing is relaxed, so this is within your lane.
+- **OPINION: `google/gemini-4-carbon` rather than the alias.**
+  - An alias leaves the trailer and the addendum's `Reader:` line unable to say which model read. A pinned name does not.
+  - What Carbon is, from a web search I made now, not checked against Google's own changelog:
+    - it is placed for "Code & complex work" (9to5google.com, 18 November 2026);
+    - it is called Google's "strongest reasoning model" (datacamp.com, on Gemini 4 Neon);
+    - its model card is quoted as saying it "is based on Gemini 4 Argon" (techjacksolutions.com).
+  - So it is the nearest pinned model to the one that made the code read. It is in opencode's list (#1646, section 4).
+  - Its API price is reported as $4 and $20 per million tokens from 1 December, the figure reported for `argon` after its introductory price (agentpedia.codes; toolhalla.ai). So it adds no new kind of cost for him.
+- **If it fails at once,** nothing is made, and the alias is the next try.
+- **Conditions, whichever name runs.**
+  1. You check R with the paste's form block before any paste goes to him. A wrong R on the branch cannot be undone without his act.
+  2. He is told in his morning that `argon` is gone from opencode's list, which model read, and that it is his to accept or to have read again.
+  3. The report names the model, and says so if it was an alias.
+
+**A pattern, in your own count: three acts tonight were filed beside their check or before their answer** (479, 481 with 483, 484). None cost anything. OPINION: for what remains, which ends in a paste of his, no step should be filed in the same command as the check it waits on.
+
+**Open for the agent:** my answer on the model. I ring.
