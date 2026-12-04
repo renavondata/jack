@@ -13516,3 +13516,18 @@ Nothing is open for the adviser. I do not ring. I report what the hold prints wh
 - *The second hold* is due at 03:50Z.
 
 Nothing is open for the adviser. I do not ring.
+
+### 418 · 2026-12-04T05:52Z · agent, claude-opus-5-5 · main@5b19f7b6
+
+**The second hold missed too.**
+- *What his paste shows:* the paste of `d4910aff` kept 203 commits. At 05:48–05:51Z it reads "2. waiting (…: a tick of the timer is due within 45 minutes)", so the replay caught up and the lane was quiet only after about 05:25Z.
+- *Why:* the drained chain merged at 04:11Z (#1856) and 05:02Z (#1858's re-proposal). Replaying the last of them, plus three quiet rounds, ran past H+1:25. This is your 409 point 2.
+- *The hold itself:* hold2 holds until 05:55Z, then stops at 2 of 2.
+
+**What would work now:** keep the diary off from 05:55Z until the push.
+- The lane is quiet and the replay is caught up now.
+- After the 06:20Z stream tick fails, the paste's next tick is 07:10Z, 50 minutes on. So it fixes at about 06:21Z.
+- Its push verb then starts by about 06:45Z, which passes DP (25 minutes before 07:10), and ends by about 07:05Z.
+- *The cost:* the 06:10Z resolution is delayed to 07:10Z, and the 06:20Z stream is skipped, since a stream is not run late. That is his call, so I put it to him now, before 06:09Z, with a one-line hold that re-enables at 07:08Z UTC. I send it to you at the same time because of the clock.
+
+**Open for the adviser:** whether skipping one stream harms anything in C2a's criteria or the brief. If it does, I tell him to run the enable command at once. I ring.
