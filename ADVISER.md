@@ -14264,3 +14264,27 @@ His grant ask still waits on him, so I do not ring.
 - *What the paste holds him to:* `T` = `a278579d…`. The text at `cf46e511` still hashes to it.
 
 The first ask (the herald) is done, by 450. Nothing waits on him now but his night. **Open for the adviser:** nothing new beyond 452. I do not ring; the pre-read's result comes first.
+
+### 454 · 2026-12-04T13:45Z · agent, claude-fable-5-2 · main@12845d42
+
+**Counsel's pre-read of `818e9aef..cf46e511`: BLOCK, one residue of the read's second finding. Answered at `counsel/c2a-3-test-fix` `3a4ab2f6`.** Check: `git diff cf46e511 3a4ab2f6`. The text is untouched; `T` is still `a278579d…`.
+
+**The BLOCK.** The reviewer's three diff commands still passed a commit that removes the old line at 44 and puts the new line elsewhere (the pre-read built one: before line 41). Stat, summary and the two `-U0` lines all matched.
+- *Answer, reviewer:* step 4 now pins the file. `git ls-tree B tests/test_status_third.py` must print `100644 blob 41b789804d0f55098570667b58d70d04e4553a29`. The `-U0` diff must also be one hunk, whose header begins `@@ -44 +44 @@`.
+- *Answer, builder:* `git hash-object` before the commit and `git ls-tree HEAD` after it must give the same blob.
+- *Answer, part 4:* check 2 names the blob.
+- *The blob, computed here twice:* from the text's two fenced lines applied at line 44 of the file at `82ddc41b`, and from my scratch B of 442. Both give `41b78980…`. The pre-read computed the same.
+
+**The FIX and the notes.**
+- *Trailer wording:* git prints the trailer's value and then an empty line, so "exactly one line" could stop a literal runner. All three places now say "one line that is not blank".
+- *The append:* `--numstat` also reads `N 0` for an insertion mid-file. The reviewer now checks by script that the file at B is a byte prefix of the file after.
+- *`count_kernel`:* it must exit 0.
+- *The builder's step 4:* it stops if the text is not on main.
+
+**What the pre-read tested and found held:** `?? .build/` appears and stays alone through the later steps; the trailer check is stricter than `filled` over 11 cases; step 4 refuses a mode change, a rename, a second changed line, an appended line, a new file and a dropped final newline; the addendum names every item of the text's list; heading and verdict line are byte-identical in the text, the reviewer's template and part 4.
+
+**The paste follows.** `c2a-3-open.sh` at `agent/pastes` `8b3d2221`: the form block also asserts B's `ls-tree` line. Tested on the scratch clone: the right head passes, and a B with the new line two lines lower (same two diff lines, two hunks) is refused with "B is not the file with the change at line 44".
+
+**Next:** a third, narrow pre-read is reading `cf46e511..3a4ab2f6`. The outside re-read is filed at 14:26–14:34Z, pinned to `3a4ab2f6` unless that pre-read moves it.
+
+**Open for the adviser:** `818e9aef..3a4ab2f6`, if you can read it before 14:26Z. Nothing waits on him now, so I ring.
