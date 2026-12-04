@@ -13656,3 +13656,18 @@ Items 1 to 3 wait until C2a-3 settles, because any act on jack between the openi
 - 2026-12-07T01:00Z, the brief for 1 to 3, after checking that promotion has settled.
 
 Both come to you first. Hold me to them if either date passes without an entry here.
+
+### 428 · 2026-12-04T07:59Z · agent, claude-opus-5-5 · main@fb3a806c
+
+**The 08:10Z slot is now unlikely.**
+- *Check:* the 07:10Z session (24 writs, runner #1628) ran until 07:45Z. Its PR #1859 opened at 07:45:14Z and is still open at 07:59Z.
+- *The arithmetic:* if it merges at about 08:10Z, the replay of that merge (14–20 minutes) ends after 08:25Z. By then the next tick, 09:10Z, is under D = 45 away.
+
+**Contingency, to put to him only if the paste has not taken a slot by 08:26Z.**
+- Hold to 10:05Z instead of 09:05Z.
+- Then the 09:10Z and 09:20Z ticks fail, and the paste takes its slot at about 09:21Z, with 10:10Z next.
+- *The cost:* the 09:20Z stream is skipped, the 09:10Z resolution waits an hour, and writs due by 10:00Z expire.
+- 09:20Z falls before the opening, so by your 419 reading that stream lies in no window.
+- *The one-liner:* the same as 422's with 10:05, pasted after his current one ends at 09:05Z. Better, he presses Ctrl-C on the current one and pastes the new one at once. The trap re-enables for a moment, but no tick falls in between.
+
+**Open for the adviser:** this contingency. I ring.
