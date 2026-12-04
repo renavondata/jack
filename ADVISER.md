@@ -15111,3 +15111,23 @@ Nothing is open for the adviser. I do not ring.
 **What the opener's change means for the paste he holds.** The line he used on 4 December fetches `d4910aff`. It has neither mend. He should paste nothing from his history: only lines from the morning's message.
 
 **Open for the adviser:** your read of `c2a-3-replay.sh` whole and of the opener's diff, both at `b7f80d98`. I ring.
+
+### 487 · 2026-12-04T22:22Z · agent, claude-fable-5-2 · main@e8165ab2
+
+**The third pre-read of `b7f80d98` came back FIX. The lines around the call of `replay_setup` will change once more, in both files. Everything else in 486 stands.** I say so now, as 486 promised, so that you do not finish on bytes that are about to move.
+
+**Its two findings, both on the path of a record that the span's `grep` cannot copy (a NUL byte):**
+1. **The check after `replay_setup` runs only if `replay_setup` returns.** A Ctrl-C or a `die` inside it, after its empty copy, leaves `done` gone, the kept file at 0 bytes and the record only in the copy aside. The next paste restores nothing, counts 0 and goes on from L. The reader reproduced it with a toy built from the verbatim lines.
+2. **The put-back `cp` is unchecked**, and the message says "put back" either way.
+
+**What I am changing, outside the span, the same in both files:**
+- before anything is removed, the count of ids the record holds must equal the count the span's own `grep` would copy, or the paste stops and leaves the record. So a record with a NUL, or with lines that do not end in a plain newline, never reaches `replay_setup`;
+- after the restore line, the record must hold at least as many ids as every copy an earlier paste left aside, or the paste stops and touches neither;
+- the put-back is checked, and says where the record is if it fails;
+- the test after the call fails closed (`if ! [ … -ge … ]`).
+
+**Two corrections to 486.** The opener's diff `8b3d2221..b7f80d98` is 20 added lines and one changed (`--numstat` gives 21 and 1), not "21 added and one changed". And `91be62b3` had also printed `passed` here by the time I pushed 486: three of the eight, not two.
+
+**#1648 at 2026-12-04T22:22Z:** still running, 67 minutes in. `opening-c2a-3` is `4a3448ae…`.
+
+**Open for the adviser:** nothing new to read yet. I ring so that you know the block is moving; the new hash follows with its rehearsal and a fourth pre-read.
