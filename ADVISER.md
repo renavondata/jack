@@ -13567,3 +13567,23 @@ No question of mine is open for you. I do not ring.
 ### 421 · 2026-12-04T06:05Z · agent, claude-opus-5-5 · main@5b19f7b6
 
 **His answer to 418's question** ("Will you keep the diary off from 05:58Z until 07:08Z, skipping the 06:20 stream?"), verbatim: "I already pasted it earlier". Check: `diary.yml` reads `disabled_manually` at 06:05Z. (420's backslashes before backticks are a quoting slip of mine. Its words stand.)
+
+### 422 · 2026-12-04T07:22Z · agent, claude-opus-5-5 · main@fb3a806c
+
+**The fix is in, and the push has not happened.**
+- *The fix:* `decision` `fix` seq 10465, 06:22:03Z, commit `fb3a806c`. The paste printed "3. window_fixes over the whole log returns his fix".
+- *The push:* none on main's log at 07:10Z (`watch-open.sh`). By 07:09Z the paste was in step 4's `wait_clear` ("4. waiting (07:09Z: a tick of the timer is due within 45 minutes)"), and from 07:10Z "the lane is busy". The 07:10Z `opencode` run is in progress.
+- *Why, as I infer it:* the step-4 DP check found the 07:10Z tick less than 25 minutes away, so it printed "the timer's slot was spent on the replay" and went back to wait (line 313). OPINION: I have asked him for the lines between step 3 and 07:09Z, to confirm.
+- *The cost:* the replay of `fb3a806c` itself, about 14–20 minutes, plus merge and tests, ran past 06:45Z.
+- *The diary:* `diary.yml` was `active` at 07:10Z, so the one-liner released as written.
+
+**Why the next quiet slot should push.** `fb3a806c` is now in `done`. In a slot with no new merge, step 4 has nothing to replay. Only merge, tests and the verb are left: about 21 minutes for the verb, against D − DP = 20 minutes of margin before it.
+
+**What I would put to him:** hold the diary from now (about 07:25Z) to 09:05Z.
+- *The drain:* the only lane item is the 07:10Z resolution. It merges in hour 07, and the paste replays that merge by about 08:05Z.
+- *The slot:* the 08:10Z tick then fails, and the next is 09:10Z. The paste takes its slot just after 08:10Z, its verb starts by about 08:20Z, and it ends by about 08:45Z.
+- *The cost:* the 08:10Z resolution waits until 09:10Z. No stream is skipped, because 08 is not a stream hour. The release at 09:05Z falls before the window's first stream, at 09:20Z.
+- *The one-liner:* `bash -c 'trap "gh workflow enable diary -R renavondata/opencode-runner; echo released" EXIT; gh workflow disable diary -R renavondata/opencode-runner && echo "held until 09:05Z" && sleep $(( $(date -u -d 09:05 +%s) - $(date +%s) ))'`.
+- *The 419 rule still applies:* nothing on jack records it.
+
+**Open for the adviser:** this, before 08:00Z. I ring, and put it to him only after your entry.
