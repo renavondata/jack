@@ -10,7 +10,7 @@
 #   4. replays what is left, merges main into the branch with his trailer, tests, and pushes with --opens C2a-3.
 set -u
 R=renavondata/jack; RR=renavondata/opencode-runner
-H=82ddc41bc6a12171729ddab1176bc0bdb7da10f4   # the head of opening-c2a-3 that the opening note records
+H0=82ddc41bc6a12171729ddab1176bc0bdb7da10f4  # the head the opening note's part 1 records; H, the head of part 4, is found below
 S=44273c2a53be1fd881ab2880132ac0e7543efe3c66285bbe63e8b1a324901fe0   # judge/status.py on the branch
 SP=c4a5b44b8465f4be9cd4a5bbeb294cfd5c56a7397319e7f1c167853d7fd628a7  # SPEC.md as counsel's patch leaves it
 T=96658263399ec7eeb815fc07210ce09b8e5ca3a4                           # the table's T
@@ -39,7 +39,38 @@ git pull -q --ff-only || die "main does not fast-forward"
 git fetch -q origin main "$NB" || die "cannot fetch main and $NB"
 
 # 1. The branch, before anything is entered.
-[ "$(git rev-parse "origin/$NB")" = "$H" ] || die "$NB is not at the head the opening note names"
+# The new head H' of the opening note's part 4 (transcripts/C2a-3-TEST-FIX.md, his yes of 4 December): H0 and exactly two
+# commits after it, the builder's one line and the reviewer's addendum, checked by their form; anything else is refused.
+H=$(git rev-parse "origin/$NB")
+git show origin/main:transcripts/C2a-3-TEST-FIX.md > /dev/null 2>&1 || die "transcripts/C2a-3-TEST-FIX.md is not on main"
+python3 - "$H0" "$H" <<'FORM' || die "$NB is not of the form the opening note's part 4 names (two commits after $H0); nothing was entered"
+import re, subprocess, sys
+H0, H = sys.argv[1:3]
+g = lambda *a: subprocess.check_output(['git', *a])
+cs = g('rev-list', '--reverse', '--parents', H0 + '..' + H).decode().split('\n')
+cs = [c.split() for c in cs if c.strip()]
+assert len(cs) == 2 and cs[0][1:] == [H0] and cs[1][1:] == [cs[0][0]], 'not two commits in a line on H0'
+B, R = cs[0][0], cs[1][0]
+party = lambda c: (g('log', '-1', '--format=%(trailers:key=Proposer,valueonly)', c).decode().split() or ['none'])[0]
+assert party(B) == 'builder' and party(R) == 'reviewer', 'parties'
+text = g('show', 'origin/main:transcripts/C2a-3-TEST-FIX.md').decode()
+blocks = re.findall(r'(?s)```\n(.*?)\n```', text.split('## The change', 1)[1].split('## Paths', 1)[0])
+assert len(blocks) == 2, 'the text does not quote two lines'
+old, new = blocks
+assert g('diff', '--name-only', H0, B).decode().split() == ['tests/test_status_third.py'], 'B touches another path'
+d = [l for l in g('diff', '-U0', H0, B).decode().split('\n') if l[:1] in ('+', '-') and not l.startswith(('+++', '---'))]
+assert d == ['-' + old, '+' + new], 'B is not the quoted line'
+assert g('diff', '--name-only', B, R).decode().split() == ['transcripts/REVIEW-C2a-3-code.md'], 'R touches another path'
+fb, fr = g('show', B + ':transcripts/REVIEW-C2a-3-code.md'), g('show', R + ':transcripts/REVIEW-C2a-3-code.md')
+assert fr.startswith(fb), 'R does not append'
+add = fr[len(fb):].decode()
+assert add.lstrip('\n').startswith('## Addendum, 4 December 2026: the test of V8 (transcripts/C2a-3-TEST-FIX.md)\n'), 'heading'
+assert '\n- Addendum verdict: ACCEPT\n' in '\n' + add + ('' if add.endswith('\n') else '\n'), 'verdict line'
+lines = fr.decode().split('\n')
+assert lines[0] == 'VERDICT: ACCEPT' and sum(1 for l in lines if l.startswith('Evaluator: ')) == 1, 'head of the read'
+assert subprocess.run(['git', 'diff', '--quiet', H0, H, '--', 'judge', 'kernel']).returncode == 0, 'judge or kernel changed'
+print('   the new head: ' + H + ' = ' + H0[:8] + ' + ' + B[:8] + ' (builder) + ' + R[:8] + ' (reviewer)')
+FORM
 P=$(git rev-list --reverse origin/main.."$H" | head -1)
 git log -1 --format=%s "$P" | grep -q '^push: C2a-3 opening' || die "the branch's first commit over main is not the opening patch"
 [ -z "$(git rev-list --merges origin/main.."$H")" ] || die "the branch holds a merge before the opening's"
@@ -49,7 +80,7 @@ git log -1 --format=%s "$P" | grep -q '^push: C2a-3 opening' || die "the branch'
 git show "$H:pins/replay.py" | grep -qF "$S" || die "pins/replay.py does not hold the evaluator's hash"
 git show "$H:transcripts/REVIEW-C2a-3-code.md" | head -1 | grep -qE '^VERDICT: ACCEPT( WITH OBLIGATIONS)?$' || die "the code read does not accept"
 git show "$H:transcripts/REVIEW-C2a-3-code.md" | grep -qx "Evaluator: judge/status.py sha256 $S" || die "the code read names another evaluator"
-echo "1. the branch: $NB at $H, as the opening note records it"
+echo "1. the branch: $NB at $H, of the form the opening note's part 4 records"
 
 # The fixes that name C2a-prime on main's log, by the sovereign. Ours, first and alone: skip the `fix`. Any other: stop.
 # main's log, read into a file and checked: no reading of the log takes an empty or failed read for an empty log.
