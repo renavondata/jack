@@ -10,12 +10,14 @@ You are the **builder** (`JACK_KEY=~/.ssh/jack-builder`, party `builder`), in th
 
 **Quoting.** On this runner, double quotes in code copied from a prompt have reached bash as a literal `\"` (runners #1144 to #1146). Put no double quote in any shell command you copy from here.
 
+**The scripts.** Three steps below name a script. The scripts are at the end of this prompt, under **Scripts**, each between two `~~~` lines. Run a script as one command, exactly as written there, from its line `python3 - <<'PY'` to its closing line `PY`, with nothing before those lines. They hold no double quote. Write no script of your own for those steps.
+
 **Before anything else.** If any check fails, stop, report which, and change nothing.
 1. If `.build/` exists, stop. Otherwise `mkdir .build && date -u +%s > .build/start`. (Git does not list an empty directory, so the file is what makes the next check's line appear.)
 2. `git fetch -q origin main opening-c2a-3` (once more if it fails). `git status --porcelain --untracked-files=normal` must print `?? .build/` and nothing else.
 3. `git rev-parse origin/opening-c2a-3` must print `82ddc41bc6a12171729ddab1176bc0bdb7da10f4`. Then `git reset -q --hard origin/opening-c2a-3`.
 4. `git cat-file -e origin/main:transcripts/C2a-3-TEST-FIX.md` must succeed: if the text is not on `main`, stop. Then `git show origin/main:transcripts/C2a-3-TEST-FIX.md | sha256sum`; keep the 64 hex digits as T.
-5. **His read.** Find a `decision` entry on `main`'s log whose `proposer` is `guy`, whose kind is `grant`, and whose subject contains `read transcripts/C2a-3-TEST-FIX.md at sha256 ` followed by T. Compose the search yourself with `python3` reading `git show origin/main:log.jsonl` line by line, and print its `seq` and `ts`. If there is none, stop.
+5. **His read.** `main`'s log must hold a `decision` entry whose `proposer` is `guy`, whose `body` has `kind` equal to `grant`, and whose `body`'s `subject` contains `read transcripts/C2a-3-TEST-FIX.md at sha256 ` followed by T. The kind and the subject are inside the entry's `body`. Run **script 1**. It prints each such entry's `seq` and `ts`, and then `found` or `none`. If it ends `none`, or fails, stop.
 6. `sha256sum judge/status.py` must give `44273c2a53be1fd881ab2880132ac0e7543efe3c66285bbe63e8b1a324901fe0`. `sed -n 44p tests/test_status_third.py` must print the old line that the text's **The change** quotes.
 
 **The text you build to** is `transcripts/C2a-3-TEST-FIX.md` on `main`. Read it whole. Build its **The change** and nothing else.
@@ -23,7 +25,7 @@ You are the **builder** (`JACK_KEY=~/.ssh/jack-builder`, party `builder`), in th
 **The clock.** The job stops at 180 minutes, and a single command at 15. Each test run below takes about ten minutes: start it with `nohup` in the background, in the same shell line as its `ulimit`, with its output in a file under `.build/`, and poll that file in calls of at most ten minutes until the process has ended.
 
 **What you do.**
-- Replace line 44 of `tests/test_status_third.py` by the new line the text quotes, with a short `python3` script of your own that reads the file, checks that line 44 is the old line exactly, writes the new line in its place, and writes the file back. Then `python3 -m py_compile tests/test_status_third.py`.
+- Replace line 44 of `tests/test_status_third.py` by the new line the text quotes: run **script 2**. It takes the old and the new line from the text on `main`, checks that line 44 is the old line exactly, and writes the new line in its place. It must print `line 44 replaced`. Then `python3 -m py_compile tests/test_status_third.py`.
 - `git diff --stat` must name that file alone, one insertion and one deletion. `git diff` must show the old line removed and the new line added, and nothing else. `git hash-object tests/test_status_third.py` must print `41b789804d0f55098570667b58d70d04e4553a29`: that is the file with the text's change at line 44 and nowhere else.
 - Run `ulimit -v 4194304 && python3 -m unittest tests.test_status_third` on this tree, as **The clock** says. The last line of its output must begin `OK`.
 - **Commit** that file alone. Write the subject `C2a-3: test_change_1_window_and_acts drops every V8 (transcripts/C2a-3-TEST-FIX.md)` into `.build/text`. Then run `git add tests/test_status_third.py` and `I=${ISSUE:-{BRANCH}}; { cat .build/text; printf '\n\nProposer: builder {MODEL} runner-issue-%s\n' $I; } > .build/msg && git commit -q -F .build/msg`. Keep `git rev-parse HEAD` as B.
@@ -36,7 +38,7 @@ You are the **builder** (`JACK_KEY=~/.ssh/jack-builder`, party `builder`), in th
 - **At a scratch merge**, which you do not keep:
   - Run `git merge --no-commit --no-ff origin/main`.
   - The only conflict should be `pins/pins.py`'s `EXPECTED` line. If any other file conflicts, run `git merge --abort` and `git reset -q --hard` B, then stop and report.
-  - Resolve the conflict with a script of your own that sets `EXPECTED` to the count of `Pin(` calls in the merged `pins/pins.py`.
+  - Resolve the conflict: run **script 3**, which sets `EXPECTED` to the count of `Pin(` calls in the merged `pins/pins.py`. It must print `EXPECTED set to` and the count. If it fails, run `git merge --abort` and `git reset -q --hard` B, then stop and report.
   - Run `ulimit -v 4194304 && python3 -m unittest tests.test_status_third` as **The clock** says. The last line of its output must begin `OK`.
   - Then run `git merge --abort` and `git reset -q --hard` B. `git rev-parse HEAD` must print B, and `git status --porcelain --untracked-files=normal` must print `?? .build/` alone.
 - **Publish** with `git push -q origin HEAD:opening-c2a-3`.
@@ -45,3 +47,54 @@ You are the **builder** (`JACK_KEY=~/.ssh/jack-builder`, party `builder`), in th
 **What you do not do.** Change no other path or line. Run no full test suite and no pins: the reviewer runs them next.
 
 **Report.** Give T and his grant's `seq`; your commit's hash and `git show --stat` for it; each test's result. End with one line: `PUSHED <hash>` or `STOPPED: <reason>`.
+
+## Scripts
+
+**Script 1: his read.**
+
+~~~
+python3 - <<'PY'
+import hashlib, json, subprocess
+text = subprocess.check_output(['git', 'show', 'origin/main:transcripts/C2a-3-TEST-FIX.md'])
+want = 'read transcripts/C2a-3-TEST-FIX.md at sha256 ' + hashlib.sha256(text).hexdigest()
+log = subprocess.check_output(['git', 'show', 'origin/main:log.jsonl']).decode()
+entries = [json.loads(line) for line in log.splitlines() if line.strip()]
+found = [e for e in entries if e['type'] == 'decision' and e['proposer'] == 'guy' and e['body'].get('kind') == 'grant' and want in str(e['body'].get('subject', ''))]
+for e in found:
+    print(e['seq'], e['ts'])
+print('found' if found else 'none')
+PY
+~~~
+
+**Script 2: the change.**
+
+~~~
+python3 - <<'PY'
+import re, subprocess
+text = subprocess.check_output(['git', 'show', 'origin/main:transcripts/C2a-3-TEST-FIX.md']).decode()
+fence = chr(96) * 3
+part = text.split('## The change', 1)[1].split('## Paths', 1)[0]
+old, new = re.findall('(?s)' + fence + r'\n(.*?)\n' + fence, part)
+p = 'tests/test_status_third.py'
+lines = open(p).read().split('\n')
+assert lines[43] == old, 'line 44 is not the old line'
+lines[43] = new
+open(p, 'w').write('\n'.join(lines))
+print('line 44 replaced')
+PY
+~~~
+
+**Script 3: `EXPECTED`, at the scratch merge.**
+
+~~~
+python3 - <<'PY'
+import ast, re
+p = 'pins/pins.py'; t = open(p).read()
+m = re.fullmatch(r'(?s)(.*?)<<<<<<< [^\n]*\nEXPECTED = \d+\n=======\nEXPECTED = \d+\n>>>>>>> [^\n]*\n(.*)', t)
+assert m and '<<<<<<<' not in m.group(2), 'the conflict is not the EXPECTED line alone'
+body = m.group(1) + 'EXPECTED = 0\n' + m.group(2)
+n = sum(1 for x in ast.walk(ast.parse(body)) if isinstance(x, ast.Call) and getattr(x.func, 'id', '') == 'Pin')
+open(p, 'w').write(body.replace('EXPECTED = 0\n', 'EXPECTED = %d\n' % n, 1))
+print('EXPECTED set to', n)
+PY
+~~~

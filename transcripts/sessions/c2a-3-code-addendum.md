@@ -10,6 +10,8 @@ You are a **reader** and, on a pass, the **reviewer** (`JACK_KEY=~/.ssh/jack-rev
 
 **Quoting.** On this runner, double quotes in code copied from a prompt have reached bash as a literal `\"` (runners #1144 to #1146). Put no double quote in any shell command you copy from here.
 
+**The scripts.** Two steps below name a script. The scripts are at the end of this prompt, under **Scripts**, each between two `~~~` lines. Run a script as one command, exactly as written there, from its line `python3 - <<'PY'` to its closing line `PY`, with nothing before those lines. They hold no double quote. Write no script of your own for those steps.
+
 **The clock.** Step 1 writes the session's start, in seconds, to `.review/start`. The job stops at 180 minutes; a single command at 15 unless you start it with `nohup` in the background and poll its output file in calls of at most ten minutes.
 
 **Before anything else.** If any check fails, stop, report which, and change nothing.
@@ -20,12 +22,12 @@ You are a **reader** and, on a pass, the **reviewer** (`JACK_KEY=~/.ssh/jack-rev
    - `git ls-tree B tests/test_status_third.py` must print `100644 blob 41b789804d0f55098570667b58d70d04e4553a29`, then a tab and the path. That blob is the file at `82ddc41b` with the text's change at line 44 and nowhere else.
    - `git diff --stat 82ddc41bc6a12171729ddab1176bc0bdb7da10f4 B` must name `tests/test_status_third.py` alone, one insertion and one deletion.
    - `git diff --summary 82ddc41bc6a12171729ddab1176bc0bdb7da10f4 B` must print nothing: no mode change, no rename, no file made or removed.
-   - `git diff -U0 82ddc41bc6a12171729ddab1176bc0bdb7da10f4 B` must show, after its header lines, exactly one hunk, whose header begins `@@ -44 +44 @@`, with one removed line and one added line. They must be exactly the old and new lines that `transcripts/C2a-3-TEST-FIX.md` on `main` quotes under **The change**, byte for byte: compare them with a script of your own, not by eye.
+   - `git diff -U0 82ddc41bc6a12171729ddab1176bc0bdb7da10f4 B` must show, after its header lines, exactly one hunk, whose header begins `@@ -44 +44 @@`, with one removed line and one added line. They must be exactly the old and new lines that `transcripts/C2a-3-TEST-FIX.md` on `main` quotes under **The change**, byte for byte. Do not compare them by eye: run **script 1**, with HEAD at B. It must print `one hunk at line 44, and the two lines are the text's: True`.
 5. `git diff --quiet 82ddc41bc6a12171729ddab1176bc0bdb7da10f4 B -- judge kernel` must succeed, and `sha256sum judge/status.py` must give `44273c2a53be1fd881ab2880132ac0e7543efe3c66285bbe63e8b1a324901fe0`.
 
 **The text you read against** is `transcripts/C2a-3-TEST-FIX.md` on `main`. Read it whole, and `transcripts/REVIEW-C2a-3-code.md` on this branch.
 
-**The checks, at a scratch merge.** Record `git rev-parse origin/main` as M. On this branch, at B, run `git merge --no-commit --no-ff origin/main`. The only conflict should be `pins/pins.py`'s `EXPECTED` line; any other conflict is a failure. Set `EXPECTED` to the count of `Pin(` calls in the merged `pins/pins.py`, with a script of your own, and note the count. Then run these three. (a) and (b) each take long: start each with `nohup` in the background, in the same shell line as its `ulimit`, with its output going to a file under `.review/`, and poll that file in calls of at most ten minutes until the process has ended. Run (a) and (b) one after the other, not together.
+**The checks, at a scratch merge.** Record `git rev-parse origin/main` as M. On this branch, at B, run `git merge --no-commit --no-ff origin/main`. The only conflict should be `pins/pins.py`'s `EXPECTED` line; any other conflict is a failure. Set `EXPECTED` to the count of `Pin(` calls in the merged `pins/pins.py`: run **script 2**, which must print `EXPECTED set to` and the count, and note the count. If it fails, that is a failure: run `git merge --abort` and `git reset -q --hard` B, and report. Then run these three. (a) and (b) each take long: start each with `nohup` in the background, in the same shell line as its `ulimit`, with its output going to a file under `.review/`, and poll that file in calls of at most ten minutes until the process has ended. Run (a) and (b) one after the other, not together.
 - (a) `ulimit -v 4194304 && python3 -m unittest discover -s tests -t .`: the last line of its output must begin `OK` (it may read `OK (skipped=1)`);
 - (b) `ulimit -v 4194304 && python3 pins/run.py`: on its last line every count but `KILLED` must be 0;
 - (c) in the foreground, `python3 tools/count_kernel.py; echo exit=$?`: the last line must be `exit=0`. Note the total it prints.
@@ -57,3 +59,38 @@ Publish: `git push -q origin HEAD:opening-c2a-3`. Your runner issue is closed by
 **On a fail:** append nothing, push nothing, and report each failing check with its output.
 
 **Report.** Give B, M, each check's result and elapsed time, and your commit's hash. End with one line: `PUSHED <hash>` or `FAILED: <reason>`.
+
+## Scripts
+
+**Script 1: the builder's diff, with HEAD at B.**
+
+~~~
+python3 - <<'PY'
+import re, subprocess
+g = lambda *a: subprocess.check_output(['git', *a]).decode()
+text = g('show', 'origin/main:transcripts/C2a-3-TEST-FIX.md')
+fence = chr(96) * 3
+part = text.split('## The change', 1)[1].split('## Paths', 1)[0]
+old, new = re.findall('(?s)' + fence + r'\n(.*?)\n' + fence, part)
+diff = g('diff', '-U0', '82ddc41bc6a12171729ddab1176bc0bdb7da10f4', 'HEAD').split('\n')
+hunks = [l for l in diff if l.startswith('@@')]
+changed = [l for l in diff if l[:1] in ('+', '-') and not l.startswith(('+++', '---'))]
+ok = len(hunks) == 1 and hunks[0].startswith('@@ -44 +44 @@') and changed == ['-' + old, '+' + new]
+print('one hunk at line 44, and the two lines are the text' + chr(39) + 's:', ok)
+PY
+~~~
+
+**Script 2: `EXPECTED`, at the scratch merge.**
+
+~~~
+python3 - <<'PY'
+import ast, re
+p = 'pins/pins.py'; t = open(p).read()
+m = re.fullmatch(r'(?s)(.*?)<<<<<<< [^\n]*\nEXPECTED = \d+\n=======\nEXPECTED = \d+\n>>>>>>> [^\n]*\n(.*)', t)
+assert m and '<<<<<<<' not in m.group(2), 'the conflict is not the EXPECTED line alone'
+body = m.group(1) + 'EXPECTED = 0\n' + m.group(2)
+n = sum(1 for x in ast.walk(ast.parse(body)) if isinstance(x, ast.Call) and getattr(x.func, 'id', '') == 'Pin')
+open(p, 'w').write(body.replace('EXPECTED = 0\n', 'EXPECTED = %d\n' % n, 1))
+print('EXPECTED set to', n)
+PY
+~~~
