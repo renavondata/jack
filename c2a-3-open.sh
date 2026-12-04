@@ -15,6 +15,7 @@ S=44273c2a53be1fd881ab2880132ac0e7543efe3c66285bbe63e8b1a324901fe0   # judge/sta
 SP=c4a5b44b8465f4be9cd4a5bbeb294cfd5c56a7397319e7f1c167853d7fd628a7  # SPEC.md as counsel's patch leaves it
 T=96658263399ec7eeb815fc07210ce09b8e5ca3a4                           # the table's T
 L=deabad5082b88e1332a9ed56d5ca8fcae06cadb5   # the last chain commit the reviewer's record holds
+FLOOR=203                  # the commits the record held when the paste of 4 December began on steel; it only grows
 END=1795996800             # 2026-11-30T00:00:00Z
 DP=25                      # minutes the next tick must still lie ahead when the push verb starts (about 21 measured)
 D=45                       # minutes the diary's next tick must lie ahead: about 39 measured on steel (opening note, part 2)
@@ -279,22 +280,26 @@ PY
 # handles it unguarded: it removes $X.done.kept first, copies the record there without checking the copy, and then
 # removes the scratch. Counsel's three pre-reads of 4 December found three ways to lose the record so. The lines from
 # here to the check after the call close them, and leave the replay code as it is.
-ids() { tr -s ' \t\r' '\n' 2> /dev/null < "$1" | grep -a -c -E -x '[0-9a-f]{40}'; }   # the commit ids a file holds, as the replay's Python reads them
+ids() { tr -s ' \t\r\v\f\034-\037' '\n' 2> /dev/null < "$1" | grep -a -c -E -x '[0-9a-f]{40}'; }   # the commit ids a file holds, as the replay's Python reads them
 # (a) A paste stopped inside replay_setup, between its removal of the scratch and its last line, leaves the record only
 # in $X.done.kept, and the next replay_setup would remove that file first. Put it back before anything touches it.
 [ -s "$X/done" ] || [ ! -s "$X.done.kept" ] || { mkdir -p "$X" && mv "$X.done.kept" "$X/done"; } || die "cannot restore the record a stopped paste left in $X.done.kept; nothing was entered"
-# (b) Every paste copies the record aside before the call, at (d). The record only grows, so if it now holds fewer ids
-# than a copy does, something was lost: stop, and touch neither.
+# (b) Every paste copies the record aside before the call, at (e). The record only grows, so if it now holds fewer ids
+# than a copy does, something was lost: stop, and touch nothing more.
 r=$(ids "$X/done"); r=${r:-0}
 for a in "$X".done.2*; do
-  [ ! -e "$a" ] || [ "$r" -ge "$(ids "$a")" ] || die "the record holds fewer commits ($r) than the copy $a that an earlier paste left; neither is touched; nothing was entered"
+  [ ! -e "$a" ] || [ "$r" -ge "$(ids "$a")" ] || die "the record holds fewer commits ($r) than the copy $a that an earlier paste left; nothing more is touched; nothing was entered"
 done
-# (c) replay_setup keeps the record only while the table's driver on main is the one every paste has read, and starts
+# (c) The record held 203 commits when the paste of 4 December began on steel (that paste's own line: "203 commits
+# after L kept"), and it only grows. Fewer now means it was lost or is not there, and a replay from L is longer than
+# the window has left (217 commits at about 858 seconds each): stop, and let counsel find the record.
+[ "$r" -ge "$FLOOR" ] || die "the record holds $r commits, and it held $FLOOR on 4 December; a replay from L would outlast the window, so nothing is replayed and the record is left as it is; nothing was entered"
+# (d) replay_setup keeps the record only while the table's driver on main is the one every paste has read, and starts
 # afresh otherwise. Afresh is longer than the window has left: stop instead, and leave the record as it is.
 [ "$(git show origin/main:transcripts/evidence/promotion-replay-c2a-3-driver.py | sha256sum | cut -c1-64)" = "$DRV" ] || die "the table's driver on main is not the one the record was made with; the record is left as it is; nothing was entered"
-# (d) replay_setup's own grep must be able to copy every id the record holds (it copies none of a file with a NUL byte
-# in it, and no line that does not end in a plain newline): if it could not, stop before anything is removed. Then
-# copy the record aside.
+# (e) replay_setup's own grep must be able to copy every id the record holds. Of a record this size with a NUL byte in
+# it, it copies nothing; and it copies no id that a carriage return follows, that blanks pad, or that shares its line
+# with another. If it would not copy them all, stop before anything is removed. Then copy the record aside.
 b=0; aside=""
 if [ -s "$X/done" ]; then
   b=$r
@@ -304,8 +309,8 @@ if [ -s "$X/done" ]; then
   sync "$aside" 2> /dev/null
 fi
 replay_setup
-# (e) After the call the record must hold at least as many lines as it held ids; if not, put the copy back and stop.
-if ! [ "$(wc -l < "$X/done")" -ge "$b" ]; then
+# (f) After the call the record must hold at least as many ids as it held; if not, put the copy back and stop.
+if ! [ "$(ids "$X/done")" -ge "$b" ]; then
   cp "$aside" "$X/done" || die "replay_setup kept fewer commits than the record held ($b), and the record could NOT be put back: it is in $aside; nothing was entered"
   die "replay_setup kept fewer commits than the record held ($b); the record is put back as it was, and a copy is in $aside; nothing was entered"
 fi
