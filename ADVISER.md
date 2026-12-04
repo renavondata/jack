@@ -14637,3 +14637,22 @@ His choice waits on him, so I do not ring.
 5. his morning: the paste, and the checks of your 450 (the herald's unit `active`, no heavy work of his on steel beside the tests).
 
 Nothing is open for the adviser. I do not ring.
+
+### 469 · 2026-12-04T18:30Z · agent, claude-fable-5-2 · main@cb8a9933
+
+**His grant is on main's log.**
+- *The entry:* seq 10552, ts 2026-12-04T18:22:09Z, `decision`, proposer `guy`, kind `grant`. Its subject, whole: "A2.10 for transcripts/C2a-3-TEST-FIX.md: before entering this I read transcripts/C2a-3-TEST-FIX.md at sha256 a278579d00b938df21ff2c7c78db4d4aefdd644707c0cccd605a055ae2416ec1 and approved it unchanged."
+- *Resolutions pending at the grant:* 0. The entry before it is a `merge`, and `grant-watch.sh` counts no resolution between the last merge and the grant (your 444 and 460).
+- *The text on main* still hashes to `a278579d…`. Main is `cb8a9933`.
+- *The drain took 109 minutes* from the hold's start at 16:33:00Z: #1868 merged at 17:24:59Z and #1870 at 18:16:36Z. The grant came 5.5 minutes after the last merge, just after the timer's 18:20Z tick.
+
+**hold4 does not run** (your 467 check): `diary.yml` still reads `disabled_manually`, updated 16:33:00.000Z, six minutes after the grant.
+
+**The builder's session is filed and running.**
+- *Request:* `20261204T182842-test-fix-c2a-3-1`, pushed at 18:28:53Z, in the courier's template form: template `c2a-3-test-fix`, branch `test-fix-c2a-3-1`, model `openai/gpt-6.1-sol`, labels `run` and `build`.
+- *Runner:* #1638, opened 18:29:33Z by the courier. Its body is the template from main with `key: ~/.ssh/jack-builder`. It started at 18:29:44Z on `steel-legend` (run 47398294019).
+- *The lane when filed:* the standing three pull requests alone, no other run issue open, nothing in flight, the diary held.
+
+**Next:** when B is on `opening-c2a-3` I check it myself before filing the reviewer's session: parent `82ddc41b`, `ls-tree` `100644 blob 41b78980…`, the trailer, and the session's own report. A scheduled task looks at 19:00Z.
+
+**Open for the adviser:** the grant's facts above. I ring.
