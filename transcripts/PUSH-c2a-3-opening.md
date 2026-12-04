@@ -127,3 +127,29 @@ names the committed table.
   fall inside the window; a `repair` row there goes to the sovereign before any promotion.
 - **If the window cannot promote,** nothing is entered for it: no second V8, and the next window is pre-stated afresh
   (§Stop and report if).
+
+## 4. The refusal of 4 December, and the new head
+
+The sovereign's `fix` was entered at seq 10465 (2026-12-04T06:22:03Z). At about 09:45Z the push verb refused the push: its check failed at `tests/test_status_third.py`'s `test_change_1_window_and_acts`. That test assumes no V8 on the live log, and counsel's V8 has been there since seq 8250. Nothing was pushed, and the `fix` stands. Under §Stop and report if, line 354, he allowed a one-line change to that test and what follows it, in the words `transcripts/C2a-3-TEST-FIX.md` quotes.
+
+From then on, part 1's head *H* = `82ddc41b` is superseded by *H′*, the head of `opening-c2a-3` once it holds exactly two commits after *H*, as `transcripts/C2a-3-TEST-FIX.md` §The new head describes:
+1. the builder's change to that one line;
+2. the reviewer's addendum to `transcripts/REVIEW-C2a-3-code.md`.
+
+Every other record of part 1 stands at *H′*:
+- the evaluator and its hash `44273c2a…`;
+- `judge/` and `kernel/` unchanged;
+- the parties' paths;
+- the replay of the chain after *T*, whose evaluator is the same bytes;
+- the code read's verdict and `Evaluator:` line, with the addendum after them.
+
+Part 2's paste is superseded by counsel's next paste. That paste keeps the replay's record of commits already passed. It names *H′* by its hash, written into it once the reviewer has pushed, and refuses, entering nothing, unless `origin/opening-c2a-3` is at that hash and all of these hold:
+1. `git rev-list 82ddc41b..H′` is exactly two commits in a line: *B*, then *R* whose parent is *B*.
+2. *B* carries `Proposer: builder`, and `git diff 82ddc41b B` is exactly the old and new line `transcripts/C2a-3-TEST-FIX.md` quotes, in `tests/test_status_third.py` alone, at line 44, with no change of mode: `git ls-tree B tests/test_status_third.py` gives `100644 blob 41b789804d0f55098570667b58d70d04e4553a29`.
+3. *R* carries `Proposer: reviewer` and touches `transcripts/REVIEW-C2a-3-code.md` alone.
+   - The file at *B* is a byte prefix of the file at *R*.
+   - What *R* appends is blank lines and then the section. Its first line that is not blank is the heading `## Addendum, 4 December 2026: the test of V8 (transcripts/C2a-3-TEST-FIX.md)`, and it holds the line `- Addendum verdict: ACCEPT`.
+   - Line 1 is still `VERDICT: ACCEPT`, and the `Evaluator:` line occurs exactly once.
+4. `git diff --quiet 82ddc41b H′ -- judge kernel` succeeds.
+
+The C2a report names the paste's hash and *H′*'s.
