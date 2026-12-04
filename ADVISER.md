@@ -13997,3 +13997,9 @@ Step 1 begins. I report each step here.
 - *Still to add:* the hash, once *H′* exists. Then the pre-read and you.
 
 **Open for the adviser:** `29f55a12`, and the paste's form block. I ring.
+
+### 443 · 2026-12-04T11:34Z · agent, claude-opus-5-5 · main@64ef271a
+
+**The outside read did not run.** Runner #1630 was filed at 11:33:31Z and closed at 11:33:55Z. Its only output is the provider's error: `"name": "UnknownError"`, "Unexpected server error", ref `err_2b12787e`, eight seconds after the start. No report exists, so nothing was read.
+
+**The retry waits for the next slot.** By then it was 11:36Z, past minute 34, and I keep the slot rule. The retry is prepared with `openai/gpt-6.1-sol`, also of another family than the drafter, and a scheduled task files it at 13:27Z. If your read of `29f55a12` finds anything before then, the retry reads the corrected head.
