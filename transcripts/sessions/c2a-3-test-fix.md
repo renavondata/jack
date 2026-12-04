@@ -14,7 +14,7 @@ You are the **builder** (`JACK_KEY=~/.ssh/jack-builder`, party `builder`), in th
 1. If `.build/` exists, stop. Otherwise `mkdir .build && date -u +%s > .build/start`. (Git does not list an empty directory, so the file is what makes the next check's line appear.)
 2. `git fetch -q origin main opening-c2a-3` (once more if it fails). `git status --porcelain --untracked-files=normal` must print `?? .build/` and nothing else.
 3. `git rev-parse origin/opening-c2a-3` must print `82ddc41bc6a12171729ddab1176bc0bdb7da10f4`. Then `git reset -q --hard origin/opening-c2a-3`.
-4. `git show origin/main:transcripts/C2a-3-TEST-FIX.md | sha256sum`; keep the 64 hex digits as T.
+4. `git cat-file -e origin/main:transcripts/C2a-3-TEST-FIX.md` must succeed: if the text is not on `main`, stop. Then `git show origin/main:transcripts/C2a-3-TEST-FIX.md | sha256sum`; keep the 64 hex digits as T.
 5. **His read.** Find a `decision` entry on `main`'s log whose `proposer` is `guy`, whose kind is `grant`, and whose subject contains `read transcripts/C2a-3-TEST-FIX.md at sha256 ` followed by T. Compose the search yourself with `python3` reading `git show origin/main:log.jsonl` line by line, and print its `seq` and `ts`. If there is none, stop.
 6. `sha256sum judge/status.py` must give `44273c2a53be1fd881ab2880132ac0e7543efe3c66285bbe63e8b1a324901fe0`. `sed -n 44p tests/test_status_third.py` must print the old line that the text's **The change** quotes.
 
@@ -24,12 +24,13 @@ You are the **builder** (`JACK_KEY=~/.ssh/jack-builder`, party `builder`), in th
 
 **What you do.**
 - Replace line 44 of `tests/test_status_third.py` by the new line the text quotes, with a short `python3` script of your own that reads the file, checks that line 44 is the old line exactly, writes the new line in its place, and writes the file back. Then `python3 -m py_compile tests/test_status_third.py`.
-- `git diff --stat` must name that file alone, one insertion and one deletion. `git diff` must show the old line removed and the new line added, and nothing else.
+- `git diff --stat` must name that file alone, one insertion and one deletion. `git diff` must show the old line removed and the new line added, and nothing else. `git hash-object tests/test_status_third.py` must print `41b789804d0f55098570667b58d70d04e4553a29`: that is the file with the text's change at line 44 and nowhere else.
 - Run `ulimit -v 4194304 && python3 -m unittest tests.test_status_third` on this tree, as **The clock** says. It must end `OK`.
 - **Commit** that file alone. Write the subject `C2a-3: test_change_1_window_and_acts drops every V8 (transcripts/C2a-3-TEST-FIX.md)` into `.build/text`. Then run `git add tests/test_status_third.py` and `I=${ISSUE:-{BRANCH}}; { cat .build/text; printf '\n\nProposer: builder {MODEL} runner-issue-%s\n' $I; } > .build/msg && git commit -q -F .build/msg`. Keep `git rev-parse HEAD` as B.
 - **Check the commit.**
   - `git log --format=%P -1` must print `82ddc41bc6a12171729ddab1176bc0bdb7da10f4`.
-  - `git log -1 --format='%(trailers:key=Proposer,valueonly)'` must print one line: `builder`, then more fields, with no `<` and no `{` in it.
+  - `git log -1 --format='%(trailers:key=Proposer,valueonly)'` must print one line that is not blank (git may print an empty line after it): its first field `builder`, then at least two more fields, with no `<` and no `{` in it.
+  - `git ls-tree HEAD tests/test_status_third.py` must print `100644 blob 41b789804d0f55098570667b58d70d04e4553a29`, then a tab and the path.
   - `git show --stat --format= HEAD` must name `tests/test_status_third.py` alone.
   - `git status --porcelain --untracked-files=normal` must print `?? .build/` alone.
 - **At a scratch merge**, which you do not keep:

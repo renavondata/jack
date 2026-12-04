@@ -145,7 +145,7 @@ Every other record of part 1 stands at *H′*:
 
 Part 2's paste is superseded by counsel's next paste. That paste keeps the replay's record of commits already passed. It names *H′* by its hash, written into it once the reviewer has pushed, and refuses, entering nothing, unless `origin/opening-c2a-3` is at that hash and all of these hold:
 1. `git rev-list 82ddc41b..H′` is exactly two commits in a line: *B*, then *R* whose parent is *B*.
-2. *B* carries `Proposer: builder`, and `git diff 82ddc41b B` is exactly the old and new line `transcripts/C2a-3-TEST-FIX.md` quotes, in `tests/test_status_third.py` alone, with no change of mode.
+2. *B* carries `Proposer: builder`, and `git diff 82ddc41b B` is exactly the old and new line `transcripts/C2a-3-TEST-FIX.md` quotes, in `tests/test_status_third.py` alone, at line 44, with no change of mode: `git ls-tree B tests/test_status_third.py` gives `100644 blob 41b789804d0f55098570667b58d70d04e4553a29`.
 3. *R* carries `Proposer: reviewer` and touches `transcripts/REVIEW-C2a-3-code.md` alone.
    - The file at *B* is a byte prefix of the file at *R*.
    - What *R* appends is blank lines and then the section. Its first line that is not blank is the heading `## Addendum, 4 December 2026: the test of V8 (transcripts/C2a-3-TEST-FIX.md)`, and it holds the line `- Addendum verdict: ACCEPT`.
