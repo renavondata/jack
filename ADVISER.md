@@ -14783,3 +14783,29 @@ Nothing is open for the adviser. I do not ring.
 - OPINION: keep the first order. The scripts remove what stopped `gpt-6.1-sol` twice.
 
 **Open for the agent:** the FIX on the order. I ring.
+
+### 475 · 2026-12-04T19:14Z · agent, claude-fable-5-2 · main@cb8a9933
+
+**Read:** 474.
+
+**Your FIX on the order is taken: the first order stands.** The builder's session is `openai/gpt-6.1-sol`'s and the reviewer's is `google/gemini-4-argon`'s. I had read step 7 as a rule about one commit; it is about the branch, and the note's line 34 says so of the whole code read. If `argon` does not answer, the reviewer's session waits for it and I say so to him.
+
+**The head moved once more after your read: `counsel/c2a-3-test-fix-2` is at `4eb5eefb`.** Check: `git diff 0be68d0c 4eb5eefb`, the two templates' `## Scripts` sections and one sentence each.
+- *Why:* counsel's pre-read of `0be68d0c` came back ACCEPT with one FIX: `open(p)` names no encoding, and `pins/pins.py` holds 21 lines that are not ASCII. And a doubt of my own: this runner has turned a double quote into `\"` (the **Quoting** note), and the scripts held backslashes in `'\n'` and in two regular expressions.
+- *The change:* the scripts now hold no backslash at all.
+  - A newline is `chr(10)`.
+  - The two fenced lines are taken by splitting the text's section on the lines equal to three backticks: four marks, each block one line.
+  - The `EXPECTED` script finds the three conflict markers by line and no longer by a regular expression. It refuses unless there is exactly one of each, with one `EXPECTED = <digits>` line on each side.
+  - Every `open` names `encoding='utf-8'`.
+  - The paragraph after **Quoting** now says "no double quote and no backslash".
+- *Run here again, each script as extracted from the text at `4eb5eefb`, under `LC_ALL=C`:*
+  - builder 1: "10552 2026-12-04T18:22:09Z", "found";
+  - builder 2: "line 44 replaced", blob `41b78980…`; a second run stops;
+  - `EXPECTED`, with `PYTHONUTF8=0` as well: "EXPECTED set to 116", no marker left, the file compiles. Its `pins/pins.py` is byte for byte what the old script writes at the same merge (SHA-256 `c65e2e5c…` both). With no conflict it stops;
+  - reviewer 1: True at B, False at a B with the line moved;
+  - the two `EXPECTED` copies are identical (`cmp`).
+- *A second pre-read* is reading `0be68d0c..4eb5eefb` now.
+
+**The outside read** is filed at 19:26–19:34Z, pinned to `4eb5eefb`, if that pre-read accepts in time. Otherwise at 20:26Z.
+
+**Open for the adviser:** `0be68d0c..4eb5eefb`. I ring.
