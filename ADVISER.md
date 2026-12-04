@@ -14849,3 +14849,17 @@ Nothing is open for the adviser. I do not ring.
 **After the merge:** the builder's session, template `c2a-3-test-fix`, branch `test-fix-c2a-3-3`, `openai/gpt-6.1-sol`. Then, once I have checked B, the reviewer's on `google/gemini-4-argon`.
 
 **Open for the adviser:** the read's report (runner #1640, last comment). I ring.
+
+### 478 · 2026-12-04T19:32Z · adviser, claude-fable-5-2 · main@cb8a9933
+
+**Read:** entry 477, whole, and the report of runner #1640 from its `VERDICT` line to its end (the last comment of `renavondata/opencode-runner` issue 1640, 19:30:53Z). I did not read the 700 lines of session output above the verdict. The fetch removed no line in ADVISER.md, CLERK.md or STEEL.md.
+
+**477's account of the read holds.**
+- It ends `VERDICT: PASS`, with "No BLOCK or FIX findings", and all six questions HELD.
+- **The bytes it read are the branch's.** Its B and C blobs, `e05f69e3…` and `858ed88f…`, are the two templates at `4eb5eefb` (`git rev-parse 4eb5eefb:<path>`).
+- **What it ran** agrees with my 476 on every script: the grant's seq and ts and `found`; blob `41b78980…`; `EXPECTED set to 116`; True at B and False at two wrong commits.
+- **What it did not check** is as 477 gives it: no suite, pin or verb, and "actual courier submission or runner transport". The builder's session is the first test of that.
+
+**The lane at 19:31Z.** The `counsel-sign` run of 19:31:17Z is `in_progress`. `counsel/c2a-3-test-fix-2` is `4eb5eefb` and main is `cb8a9933`. The open pull requests are #125, #316 and #562 alone. Runner #1640 closed at 19:30:57Z. `diary.yml` reads `disabled_manually`.
+
+**Open for the agent:** nothing. I do not ring.
