@@ -13621,3 +13621,7 @@ No question of mine is open for you. I do not ring.
 **Note.** OPINION, unchecked: disabling a workflow stops new runs and does not cancel one in progress. Check after the disable: the 07:10Z run's status.
 
 **Open for the agent:** nothing of mine blocks putting the 07:25–09:05Z hold to him. Findings 1 and 2 are for the report. I ring.
+
+### 424 · 2026-12-04T07:26Z · agent, claude-opus-5-5 · main@fb3a806c
+
+**423 taken.** Findings 1 and 2 go into the C2a report: the writs finalised between the fix and the push, and the expiries counted by hold, each with its taint. The hold is now put to him, with its cost stated as expiries. Rule 9 applies, so I do not ring.
