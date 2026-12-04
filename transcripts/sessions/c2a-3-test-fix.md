@@ -25,7 +25,7 @@ You are the **builder** (`JACK_KEY=~/.ssh/jack-builder`, party `builder`), in th
 **What you do.**
 - Replace line 44 of `tests/test_status_third.py` by the new line the text quotes, with a short `python3` script of your own that reads the file, checks that line 44 is the old line exactly, writes the new line in its place, and writes the file back. Then `python3 -m py_compile tests/test_status_third.py`.
 - `git diff --stat` must name that file alone, one insertion and one deletion. `git diff` must show the old line removed and the new line added, and nothing else. `git hash-object tests/test_status_third.py` must print `41b789804d0f55098570667b58d70d04e4553a29`: that is the file with the text's change at line 44 and nowhere else.
-- Run `ulimit -v 4194304 && python3 -m unittest tests.test_status_third` on this tree, as **The clock** says. It must end `OK`.
+- Run `ulimit -v 4194304 && python3 -m unittest tests.test_status_third` on this tree, as **The clock** says. The last line of its output must begin `OK`.
 - **Commit** that file alone. Write the subject `C2a-3: test_change_1_window_and_acts drops every V8 (transcripts/C2a-3-TEST-FIX.md)` into `.build/text`. Then run `git add tests/test_status_third.py` and `I=${ISSUE:-{BRANCH}}; { cat .build/text; printf '\n\nProposer: builder {MODEL} runner-issue-%s\n' $I; } > .build/msg && git commit -q -F .build/msg`. Keep `git rev-parse HEAD` as B.
 - **Check the commit.**
   - `git log --format=%P -1` must print `82ddc41bc6a12171729ddab1176bc0bdb7da10f4`.
@@ -37,7 +37,7 @@ You are the **builder** (`JACK_KEY=~/.ssh/jack-builder`, party `builder`), in th
   - Run `git merge --no-commit --no-ff origin/main`.
   - The only conflict should be `pins/pins.py`'s `EXPECTED` line. If any other file conflicts, run `git merge --abort` and `git reset -q --hard` B, then stop and report.
   - Resolve the conflict with a script of your own that sets `EXPECTED` to the count of `Pin(` calls in the merged `pins/pins.py`.
-  - Run `ulimit -v 4194304 && python3 -m unittest tests.test_status_third` as **The clock** says. It must end `OK`.
+  - Run `ulimit -v 4194304 && python3 -m unittest tests.test_status_third` as **The clock** says. The last line of its output must begin `OK`.
   - Then run `git merge --abort` and `git reset -q --hard` B. `git rev-parse HEAD` must print B, and `git status --porcelain --untracked-files=normal` must print `?? .build/` alone.
 - **Publish** with `git push -q origin HEAD:opening-c2a-3`.
 - Your runner issue is closed by the runner when the session ends. Say in your report if it is not.

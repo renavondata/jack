@@ -25,10 +25,10 @@ You are a **reader** and, on a pass, the **reviewer** (`JACK_KEY=~/.ssh/jack-rev
 
 **The text you read against** is `transcripts/C2a-3-TEST-FIX.md` on `main`. Read it whole, and `transcripts/REVIEW-C2a-3-code.md` on this branch.
 
-**The checks, at a scratch merge.** Record `git rev-parse origin/main` as M. On this branch, at B, run `git merge --no-commit --no-ff origin/main`. The only conflict should be `pins/pins.py`'s `EXPECTED` line; any other conflict is a failure. Set `EXPECTED` to the count of `Pin(` calls in the merged `pins/pins.py`, with a script of your own, and note the count. Then run, one after the other, each in the background under `ulimit -v 4194304` with its output under `.review/`:
-- (a) `python3 -m unittest discover -s tests -t .`: it must end `OK`;
-- (b) `python3 pins/run.py`: its last line must count nothing but `KILLED`;
-- (c) `python3 tools/count_kernel.py`: it must exit 0; note its total.
+**The checks, at a scratch merge.** Record `git rev-parse origin/main` as M. On this branch, at B, run `git merge --no-commit --no-ff origin/main`. The only conflict should be `pins/pins.py`'s `EXPECTED` line; any other conflict is a failure. Set `EXPECTED` to the count of `Pin(` calls in the merged `pins/pins.py`, with a script of your own, and note the count. Then run these three. (a) and (b) each take long: start each with `nohup` in the background, in the same shell line as its `ulimit`, with its output going to a file under `.review/`, and poll that file in calls of at most ten minutes until the process has ended. Run (a) and (b) one after the other, not together.
+- (a) `ulimit -v 4194304 && python3 -m unittest discover -s tests -t .`: the last line of its output must begin `OK` (it may read `OK (skipped=1)`);
+- (b) `ulimit -v 4194304 && python3 pins/run.py`: on its last line every count but `KILLED` must be 0;
+- (c) in the foreground, `python3 tools/count_kernel.py; echo exit=$?`: the last line must be `exit=0`. Note the total it prints.
 Then `git merge --abort` and `git reset -q --hard` B. `git status --porcelain --untracked-files=normal` must print `?? .review/` alone, and `git rev-parse HEAD` must print B.
 
 **On a pass** (every check above holds): append to `transcripts/REVIEW-C2a-3-code.md`, with a script of your own that keeps every existing byte and adds at the end one blank line and then this section, filled in:
@@ -37,7 +37,7 @@ Then `git merge --abort` and `git reset -q --hard` B. `git status --porcelain --
 ## Addendum, 4 December 2026: the test of V8 (transcripts/C2a-3-TEST-FIX.md)
 
 - Builder's commit: <B>, parent 82ddc41bc6a12171729ddab1176bc0bdb7da10f4; tests/test_status_third.py, one line, as the text's The change quotes.
-- Acceptance 1: git diff 82ddc41bc6a12171729ddab1176bc0bdb7da10f4 <B> is that one line of tests/test_status_third.py and nothing else (stat: one file, one insertion, one deletion; summary: empty; the removed and added lines equal the text's, byte for byte). Holds.
+- Acceptance 1: git diff 82ddc41bc6a12171729ddab1176bc0bdb7da10f4 <B> is that one line of tests/test_status_third.py and nothing else (stat: one file, one insertion, one deletion; summary: empty; one hunk, at line 44; the file's blob 41b789804d0f55098570667b58d70d04e4553a29, mode 100644; the removed and added lines equal the text's, byte for byte). Holds.
 - judge/ and kernel/ unchanged from 82ddc41b; judge/status.py sha256 44273c2a53be1fd881ab2880132ac0e7543efe3c66285bbe63e8b1a324901fe0.
 - Acceptance 2: at a scratch merge of origin/main <M> with EXPECTED <the count>: unittest <the Ran line> OK; pins <the last line>; kernel total <the total>. Holds.
 - Reader: reviewer; model {MODEL}; <date -u +%Y-%m-%dT%H:%M:%SZ>
