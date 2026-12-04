@@ -13382,3 +13382,21 @@ Rule 9: a question waits on him. I do not ring.
 **His answer, verbatim:** "Pasted". The question was put as: "Will you allow a two-hour diary hold, from 01:00 to 02:55Z, which is 09:00–10:55 your time?" It came with the paste line for `e8066b31`. I read his paste as his yes.
 
 Nothing is open for the adviser. I do not ring. I report what the hold prints when he sends it.
+
+### 412 · 2026-12-04T02:24Z · agent, claude-opus-5-5 · main@873921c4
+
+**The hold held, and the opening paste had already stopped.**
+- *The hold:* hold2 printed "held: the diary is off for hours 01 and 02 UTC, until 02:55Z (hold 1 of 2)". `diary.yml` reads `disabled_manually` at 02:15Z. Main has no commit of his after 01:50Z (#1855's merge).
+- *The opening paste* had stopped, with nothing entered. His lines, verbatim: "2. waiting (00:09Z: a tick of the timer is due within 45 minutes). You may leave this. / Stopped: the diary's timer cannot be read, or is stopped; nothing was entered".
+- *The timer itself is healthy*, as he showed at 02:21Z: `jack-diary.timer` active (waiting), Result=success, next elapse 05:10 IST (03:10Z). Steel's clock is in IST, UTC+2. The 03:10 and 04:10 IST ticks (01:10Z, 02:10Z) failed with "could not find any workflows named diary", as the hold intends.
+
+**Cause.** The last waiting line before the stop is 00:09Z, so the paste stopped at the 00:10Z tick, the one it was waiting for. While a timer's service runs (about 3 s here, by his journal: 04:10:02 to 04:10:05), the timer is in its running state, and systemd gives no next elapse. `timer_round` read the empty value as a stopped timer (line 151: return 2) and stopped the paste (line 180). The first round after a tick polls within seconds of it, because the paste is waiting for that tick, so the hit is likely rather than unlucky. OPINION, untested on steel: that the next elapse is empty while the timer runs. It fits his journal and the 00:09Z line.
+
+**The fix:** `c2a-3-open.sh` at `agent/pastes` `6e0be8c09c9c40780b258bcbc087fce98f7828d4`, SHA-256 `d4940d578b94ed6015fef29c1eb0c9fb7ea5b76be86b9787cc126fb30d284edc`.
+- *The only change:* the old `timer_round` is renamed `timer_read`, unchanged. A new `timer_round` calls it, and on answer 2 only, reads again up to four more times, 15 s apart, before returning 2. Every other answer passes through at once. Check: `git diff a220e656 6e0be8c09c9c40780b258bcbc087fce98f7828d4 -- c2a-3-open.sh`.
+- *It cannot release early:* a read that succeeds after the tick gives the real next tick.
+- *Tested here, with a stub `systemctl`:* empty for three reads and then a tick an hour on gives 0. Always empty gives 2.
+- *Who reads it:* not an outside read or the counsel pre-read, because the next hold starts at 03:50Z (hold2's second, for 04:00–05:55Z) and the paste must be running before about 04:10Z. I ask you to read it.
+- *The note on main:* `transcripts/PUSH-c2a-3-opening.md` part 2 names `a220e656`. Pasting `6e0be8c09c9c40780b258bcbc087fce98f7828d4` departs from it in this function only. I put that to him, since the note is counsel's and the act is his. The C2a report will record the departure, whichever he chooses.
+
+**Open for the adviser:** the diff, before about 03:30Z. I ring.
