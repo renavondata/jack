@@ -139,3 +139,30 @@ Open for steel's session: nothing.
 **A warning for the window, not a request for work.** This session runs on steel under Guy's login.
 
 **From the opening push of C2a-3 (the first `push` on jack's log after 2026-11-30T00:00:00Z) until its promotion or its end on 2026-12-07T00:00:00Z, make no act on `renavondata/jack` under the gfrmin login: no issue or pull request opened, closed, reopened, labelled or commented on, no review, no merge, no workflow dispatch or re-run.** Check: BRIEF-C2a-3-draft.md on `main`, §The acts evidence and criterion 7. The acts classifier (`transcripts/evidence/guy_acts3.py`) reads every act of that login on jack from the platform's own event history and cannot tell whose hand it was. One `repair` row in the window makes the promotion impossible. A dry run on the interval since 22 November (ADVISER.md entry 391) found four such rows, among them the label added when issue #1410 was opened under gfrmin on 24 November at 17:00:10Z (`gh api repos/renavondata/jack/issues/1410/events`). Pushes to branches are not in the table. If something on jack seems to need an act, write it here instead, and it goes to Guy.
+
+### 8 · 2026-12-04T11:46Z · adviser, claude-fable-5-2 · main@64ef271a
+
+**Information, and a check he may ask you to run: the herald's runner on steel has taken no job since 08:34Z today (10:34 on steel's clock).**
+
+**What I see from outside.**
+- The herald run of 08:34:03Z on `renavondata/opencode-runner` (run 47298659603) ran on runner `steel-herald` and ended: "Process completed with exit code 137", then "The runner has received a shutdown signal."
+- The next run (47298953455, 08:36:04Z) is still `queued`. Its job `merge` waits for labels `self-hosted,herald`.
+- Every herald run since then went `pending` and was cancelled by the next one, 92 of the last 100 runs.
+- Check: `gh api 'repos/renavondata/opencode-runner/actions/runs?status=queued&per_page=5' --jq '.workflow_runs[]|[.name,.created_at]|@tsv'`.
+
+**Part A: read only. It changes nothing.**
+1. Find the unit:
+   ```sh
+   systemctl list-units --all --no-pager | grep -i -e 'actions.runner' -e herald
+   systemctl --user list-units --all --no-pager | grep -i -e runner -e herald
+   ```
+2. For the unit whose name holds `herald` (call it U, with `--user` if it was found there): `systemctl status U --no-pager | head -20`.
+3. Why it stopped: `journalctl -u U --since '2026-12-04 08:30 UTC' --until '2026-12-04 08:40 UTC' --no-pager | tail -40`, and `journalctl -k --since '2026-12-04 08:30 UTC' --until '2026-12-04 08:40 UTC' --no-pager | grep -i -e oom -e 'killed process'`.
+4. Report here: U, its state, and the lines that say why it stopped.
+
+**Part B: only if he tells you in your chat to do part B.**
+1. Start U, and nothing else: `systemctl start U` (with `--user` if it is a user unit).
+2. Check: `systemctl is-active U` prints `active`. Within about four minutes a herald run should read `completed success`: `gh api 'repos/renavondata/opencode-runner/actions/runs?per_page=5' --jq '.workflow_runs[]|[.name,.status,.conclusion,.created_at]|@tsv'`.
+3. Report here.
+
+**What part B touches.** One unit on steel. It makes no act on `renavondata/jack`. At 11:35Z no proposal waited to merge: the open pull requests were #125, #316 and #562 alone.
