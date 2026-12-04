@@ -10,7 +10,8 @@
 #   4. replays what is left, merges main into the branch with his trailer, tests, and pushes with --opens C2a-3.
 set -u
 R=renavondata/jack; RR=renavondata/opencode-runner
-H0=82ddc41bc6a12171729ddab1176bc0bdb7da10f4  # the head the opening note's part 1 records; H, the head of part 4, is found below
+H0=82ddc41bc6a12171729ddab1176bc0bdb7da10f4  # the head the opening note's part 1 records
+HP=8bf69f53573828dc9e1d1ad83df393eceb8f2feb  # H', the new head of the note's part 4, named here by its hash once the reviewer had pushed (4 December, 22:52Z)
 S=44273c2a53be1fd881ab2880132ac0e7543efe3c66285bbe63e8b1a324901fe0   # judge/status.py on the branch
 SP=c4a5b44b8465f4be9cd4a5bbeb294cfd5c56a7397319e7f1c167853d7fd628a7  # SPEC.md as counsel's patch leaves it
 T=96658263399ec7eeb815fc07210ce09b8e5ca3a4                           # the table's T
@@ -41,8 +42,10 @@ git fetch -q origin main "$NB" || die "cannot fetch main and $NB"
 
 # 1. The branch, before anything is entered.
 # The new head H' of the opening note's part 4 (transcripts/C2a-3-TEST-FIX.md, his yes of 4 December): H0 and exactly two
-# commits after it, the builder's one line and the reviewer's addendum, checked by their form; anything else is refused.
+# commits after it, the builder's one line and the reviewer's addendum. The branch must be at the hash this paste names,
+# and that hash must be of that form; anything else is refused.
 H=$(git rev-parse "origin/$NB")
+[ "$H" = "$HP" ] || die "origin/$NB is at $H, and this paste names $HP; nothing was entered"
 git show origin/main:transcripts/C2a-3-TEST-FIX.md > /dev/null 2>&1 || die "transcripts/C2a-3-TEST-FIX.md is not on main"
 python3 - "$H0" "$H" <<'FORM' || die "$NB is not of the form the opening note's part 4 names (two commits after $H0); nothing was entered"
 import re, subprocess, sys
