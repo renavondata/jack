@@ -1,0 +1,125 @@
+#!/bin/bash
+# Counsel's file for a replay-only paste before C2a-3's opening (ADVISER.md entries 482 to 484, 4 December 2026).
+# It brings the opening paste's replay record up to date, and does nothing else: it enters nothing on jack's log, runs
+# no tools/jack verb, makes no commit and pushes nothing. The opening paste keeps the record and replays only what
+# main gained after it. It runs on steel, as gfrmin, in tmux, in ~/git/jack-guy. It may be left; it ends by itself when
+# every commit of main is replayed. It may be stopped with Ctrl-C at any time: what it has replayed is kept.
+# The replay code below, from "The replay of main's first-parent chain" to the end of replay_next, is the opening
+# paste's own (c2a-3-open.sh at agent/pastes 8b3d2221), byte for byte.
+set -u
+H0=82ddc41bc6a12171729ddab1176bc0bdb7da10f4  # the head the opening note's part 1 records
+S=44273c2a53be1fd881ab2880132ac0e7543efe3c66285bbe63e8b1a324901fe0   # judge/status.py on the branch
+T=96658263399ec7eeb815fc07210ce09b8e5ca3a4                           # the table's T
+L=deabad5082b88e1332a9ed56d5ca8fcae06cadb5   # the last chain commit the reviewer's record holds
+NB=opening-c2a-3
+X=~/.cache/jack-c2a-3-open        # scratch: the replay's checkouts and files, the opening paste's own
+die() { echo "Stopped: $*"; echo "Send counsel everything printed above before pasting anything again."; exit 1; }
+
+# Guards: no other paste of counsel's that uses this clone or this scratch may be running, and no second copy of this one.
+command -v pgrep > /dev/null || die "pgrep is not here, so this cannot tell whether another paste is running"
+if pgrep -f '/\.cache/jack-paste(-read|-open)?\.sh' > /dev/null; then die "another paste of counsel's is still running here"; fi
+p=$(pgrep -f '/\.cache/jack-paste-replay\.sh')    # a lone command in $(...) is exec'd: no fork of this script is counted
+others=$(printf '%s\n' "$p" | grep -v -x -e "$$" -e '')
+[ -z "$others" ] || die "another copy of this paste is running here (process $others)"
+cd ~/git/jack-guy || die "there is no ~/git/jack-guy"
+git switch -q main || die "cannot switch to main"
+git pull -q --ff-only || die "main does not fast-forward"
+[ -z "$(git status --porcelain)" ] || die "the tree is not clean"
+git fetch -q origin main "$NB" || die "cannot fetch main and $NB"
+
+# The evaluator the replay runs against is the branch's at H0. The opening paste will run against the branch's new head,
+# so the record is only worth keeping if that head still descends from H0 with judge/ and kernel/ unchanged.
+H=$H0
+git cat-file -e "$H^{commit}" 2> /dev/null || die "$H0 is not in this clone"
+[ "$(git show "$H:judge/status.py" | sha256sum | cut -c1-64)" = "$S" ] || die "the evaluator at $H0 is not the one the code read accepted"
+git merge-base --is-ancestor "$H" "origin/$NB" || die "origin/$NB does not descend from $H0"
+git diff --quiet "$H" "origin/$NB" -- judge kernel || die "judge/ or kernel/ on origin/$NB differs from $H0"
+echo "1. the evaluator: judge/status.py at $H0, and origin/$NB ($(git rev-parse --short=8 "origin/$NB")) has the same judge/ and kernel/"
+
+# The replay of main's first-parent chain after L, as the replay's template defines a chain commit: the evaluator on
+# main twice and the table driver's `mark`, against the branch's evaluator once. Run at low priority.
+# A paste stopped and pasted again keeps the commits an earlier paste replayed (4 December: 205 chain commits after L,
+# about 49 hours at 858 s each, against 70 hours left in the window). A line of `done` is written only after its
+# commit passed, and the replay of a commit depends only on that commit, the branch's evaluator at H, and the table's
+# driver; so `done` is kept when the driver on main is still the one every paste has read (unchanged on main since
+# 24 November), and only well-formed lines are kept. Otherwise it starts afresh, as before.
+DRV=6011b34870fca690f16a23c3e7f0eab16335db5459052df568c0bc6c0a39cd2b
+replay_setup() {
+  local keep="$X.done.kept" n=0
+  rm -f "$keep"
+  if [ -s "$X/done" ] && [ "$(git show origin/main:transcripts/evidence/promotion-replay-c2a-3-driver.py | sha256sum | cut -c1-64)" = "$DRV" ]; then
+    grep -E -x '[0-9a-f]{40}' "$X/done" > "$keep"; n=$(wc -l < "$keep")
+  fi
+  rm -rf "$X"; git worktree prune; mkdir -p "$X" || die "cannot make $X"
+  git worktree add -q --detach "$X/old" origin/main && git worktree add -q --detach "$X/new" "$H" \
+    && git worktree add -q --detach "$X/w" origin/main || die "cannot make the replay's checkouts"
+  git show origin/main:transcripts/evidence/promotion-replay-c2a-3-driver.py > "$X/driver.py" || die "cannot read the table's driver"
+  [ "$(sha256sum < "$X/driver.py" | cut -c1-64)" = "$DRV" ] || { rm -f "$keep"; n=0; }
+  if [ -s "$keep" ]; then mv "$keep" "$X/done" || die "cannot keep the earlier replay"; else rm -f "$keep"; : > "$X/done" || die "cannot start the replay's record"; n=0; fi
+  echo "   the replay: $n commits after L kept from an earlier paste"
+}
+replay_next() {  # replays the oldest chain commit after L not yet replayed; prints its line.
+  # Returns 0 when one commit passed, 1 when caught up, 2 when main could not be fetched, 3 when a commit did not
+  # pass, and 4 for anything else (a crash, a failed checkout, a mark that raises): only 1 lets the paste go on.
+  git fetch -q origin main || return 2
+  nice -n 19 python3 - "$X" "$T" "$L" <<'PY'
+import ast, json, os, subprocess, sys
+X, T, L = sys.argv[1:4]
+src = open(os.path.join(X, 'driver.py')).read()
+ns = {}
+for node in ast.parse(src).body:
+    if isinstance(node, ast.FunctionDef) and node.name in ('lines_from', 'mark'):
+        exec(compile(ast.Module([node], []), 'driver.py', 'exec'), ns)
+chain = subprocess.check_output(['git', 'rev-list', '--first-parent', '--reverse', T + '..origin/main']).decode().split()
+done = set(open(os.path.join(X, 'done')).read().split())
+if L not in chain:
+    print('the record\'s last chain commit', L, 'is not on main\'s first-parent chain'); sys.exit(4)
+todo = [c for c in chain[chain.index(L) + 1:] if c not in done]
+if not todo:
+    sys.exit(10)
+c = todo[0]
+ENV = {k: v for k, v in os.environ.items() if not k.startswith('GIT_')}
+w = os.path.join(X, 'w')
+subprocess.run(['git', '-c', 'core.autocrlf=false', '-c', 'core.eol=lf', '-C', w, 'checkout', '-q', '--detach', c], check=True, env=ENV)
+ledger = open(os.path.join(w, 'log.jsonl'), 'rb').read().splitlines()
+as_of, updated = json.loads(ledger[-1])['ts'], json.loads(ledger[0])['ts']
+assert len(ledger) > 7181, c
+ev = os.path.join(X, 'ev'); os.makedirs(ev, exist_ok=True)
+run = {'path': '.github/workflows/tests.yml', 'event': 'push', 'head_branch': 'main', 'head_sha': c,
+       'conclusion': 'success', 'updated_at': updated}
+open(os.path.join(ev, 'run.json'), 'w').write(json.dumps(run))
+open(os.path.join(ev, 'runs.json'), 'w').write('[]\n')
+open(os.path.join(ev, 'acts.csv'), 'w').write('repo,time_hkt,class,kind,ref,note\n')
+def run_with(evaluator, at):
+    argv = ['python3', '-I', os.path.join(X, evaluator, 'judge', 'status.py'), '--subject', 'C2a', '--as-of', at,
+            '--log', os.path.join(w, 'log.jsonl'), '--root', w, '--run', os.path.join(ev, 'run.json'),
+            '--runs', os.path.join(ev, 'runs.json'), '--acts', os.path.join(ev, 'acts.csv')]
+    r = subprocess.run(argv, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, env=ENV)
+    return r.returncode, ns['lines_from'](r.stdout)
+e1, R = run_with('old', as_of)
+_, V = run_with('old', '2026-11-22T11:44:05Z')
+expected = ns['mark'](c, R, V)
+e3, new = run_with('new', as_of)
+if (e3, new) != (e1, expected):
+    print('FAILED', c, json.dumps({'exit': [e1, e3], 'expected': expected, 'printed': new}))
+    sys.exit(3)
+open(os.path.join(X, 'done'), 'a').write(c + '\n')
+print('passed', c)
+PY
+  case $? in 0) return 0;; 10) return 1;; 3) return 3;; *) return 4;; esac
+}
+
+replay_setup
+k=0
+while :; do
+  replay_next; rc=$?
+  case $rc in
+    0) k=$((k+1));;
+    1) break;;
+    2) echo "2. could not fetch main for the replay; trying again in 30 seconds"; sleep 30;;
+    3) die "a commit of main does not replay as the brief says; nothing was entered";;
+    *) die "the replay could not run; nothing was entered";;
+  esac
+done
+echo
+echo "Done: the replay record holds $(wc -l < "$X/done") commits and main ($(git rev-parse --short=8 origin/main)) is replayed to its head; $k replayed by this paste. Nothing was entered."
