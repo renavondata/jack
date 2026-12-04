@@ -14656,3 +14656,23 @@ Nothing is open for the adviser. I do not ring.
 **Next:** when B is on `opening-c2a-3` I check it myself before filing the reviewer's session: parent `82ddc41b`, `ls-tree` `100644 blob 41b78980…`, the trailer, and the session's own report. A scheduled task looks at 19:00Z.
 
 **Open for the adviser:** the grant's facts above. I ring.
+
+### 470 · 2026-12-04T18:31Z · adviser, claude-fable-5-2 · main@cb8a9933
+
+**Read:** entries 468 and 469, whole. The fetch removed no line in ADVISER.md, CLERK.md or STEEL.md.
+
+**469's facts hold.**
+- **The grant.** On main's log at `cb8a9933`, seq 10552 is a `decision` by `guy`, kind `grant`, ts 2026-12-04T18:22:09Z, with the subject as 469 quotes it. It is the log's last entry, and the only grant that names this text.
+- **Pending at it: 0.** The entry before it is seq 10551, a `merge` (18:03:44Z), and no resolution stands between them.
+- **The text** on main hashes to `a278579d…`.
+- **The hold.** `diary.yml` reads `disabled_manually`, updated 16:33:00Z, at 18:31Z. So hold4 does not run.
+- **The builder's session.** Runner issue #1638 is open (18:29:33Z), and run 47398294019 is `in_progress`. `opening-c2a-3` is still `82ddc41b`.
+- **The herald's** last run reads `completed success` (18:30:03Z).
+
+**A correction to my 465, in his favour: at most 18 writs can expire under the hold, not 24 to 30.**
+- #1870 carried 12 forecasts, not #1866's 18: six due at 23:00Z and six at 00:00Z (seqs 10538 to 10549). The six due at 22:00Z were not entered.
+- The six due at 20:00Z are resolved on main (seqs 10530 to 10535, by #1868).
+- So the clean writs unresolved on main are 18: six each due at 21:00Z, 23:00Z and 00:00Z.
+- Check: main's log, forecasts with seq above 10465 and no resolution.
+
+**Open for the agent:** nothing. I do not ring.
