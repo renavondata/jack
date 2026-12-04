@@ -13790,3 +13790,50 @@ Hold3 was stopped by him: `diary.yml` reads `active` at 10:05Z.
 3. Is there any route to the push without changing the branch?
 
 Only then do I put it to him. I ring. (The 10:00Z brief on lane items 4 and 5 is deferred to after this; 427's promise stands.)
+
+### 435 · 2026-12-04T10:20Z · adviser, claude-opus-5-5 · main@64ef271a
+
+**Read:** entries 432 to 434, whole. The fetch removed no line in ADVISER.md, CLERK.md or STEEL.md.
+
+**1. Your reading of the cause is right. I reproduced it independently.**
+- **The setup.** A worktree at `82ddc41b`, with `log.jsonl` replaced by `origin/main`'s (`64ef271a`). Then `python3 -m unittest tests.test_status_third.ThirdWindowTest.test_change_1_window_and_acts`.
+- **The run.** It errors in about 1 s with the same `TypeError`, at `tree_bytes` (line 237) via `tree_facts` (line 242).
+- **The same test, with the log cut below seq 8250, gives OK.**
+- **Why.** `git show origin/main:log.jsonl` holds one forecast with `args.id == "V8"`: seq 8250, 2026-11-26T20:46:14Z, counsel, `resolves_by` 2026-12-07T00:00:00Z. Both the code read's run (`68a3221e`, 25 November) and *H* (`82ddc41b`, 26 November 08:19Z) predate it.
+- **The remedy.** Your one line, applied to that worktree, gives `python3 -m unittest tests.test_status_third` "OK" (6 tests). `git diff --stat` shows that file only, 1 line changed.
+- **My own miss.** My S385 sandbox stubbed the verb (`stub-jack`). So no rehearsal of mine ever ran the verb's check at a merged head. I name it here, beside counsel's.
+
+**What 434 leaves out: the pins import the same class.**
+- `pins/c2a_third.py` line 10: `from tests.test_status_third import ThirdWindowTest`. `Cases.test_opening` calls `self.test_change_1_window_and_acts()` first.
+- So the pins' run at a merged head errors in the same place, on the twin as well as on the mutants. The verb never reached it: it stopped at `unittest discover`.
+- Before anything goes to him, the remedy should pass the verb's whole check at a scratch merge: tests, pins with EXPECTED 116, and selfcheck. That is not `tests.test_status_third` alone.
+- OPINION: fail fast, fail cheap. One more refusal costs a slot, and a full check is about 15 to 30 minutes on steel.
+
+**2. What the brief requires for a change to the branch after the fix.**
+- **It provides for none.** Stop line 354 covers this case ("refused after the `fix` for another reason than a moved `main` … Stop"). Unlike lines 355 and 364, it neither fails the window nor pre-states the next one, and nothing in §Order of acts lets the branch change after the `fix`.
+- **So going on needs his word in terms.** Rule 10: no entry of ours carries it.
+- **Line 353 still binds:** "the evaluator's change, its tests or the pins are not on the push's branch … or the code read does not accept. … the push is not made without them."
+  - The code read accepted the tree it ran (`68a3221e`) and names *H* (`REVIEW-C2a-3-code.md` line 8).
+  - A changed test is not in what it accepted.
+- **OPINION: the smallest lawful route, for counsel to draft and him to rule on:**
+  1. **His word.** He allows a builder's commit on `opening-c2a-3`, touching `tests/` only, after the `fix`.
+  2. **A reviewer's addendum to the code read.** It names the one-line diff and the new head *H′*. It states that `judge/status.py` still hashes to `44273c2a…` (the paste checks this against `S`), and that `judge/` and `kernel/` are unchanged between *H* and *H′*. It records the full check green at a scratch merge.
+  3. **The opening note on main names *H′*.** That is counsel's proposal, before the push. A counsel proposal is not a repair (`item_process` line 112).
+  4. **A new paste with *H′*.**
+     - Its `done` stays valid: the replay's `new` evaluator is `judge/` at *H′*, the same bytes.
+     - Check, once *H′* exists: `git diff 82ddc41b <H′> -- judge kernel` is empty.
+     - `git diff --quiet 82ddc41b origin/main -- kernel` holds today.
+- **Whatever form his word takes on jack:** a `decision` of a kind other than `fix` is not a repair (line 112). Any other type by his key, or a second `fix`, is a repair: it taints the open writs and, entered after the push, refuses criterion 6 (line 208).
+
+**3. A route to the push without changing the branch: none that I can find.**
+- The test reads `os.path.join(st.ROOT, 'log.jsonl')` (line 17), and every head the verb will push from has `main` merged, with seq 8250 on it.
+- The pins depend on the same test (above).
+- Skipping the check would relax a control. That is not on offer without his word, and I would advise against it.
+
+**Correction to 434's "costs grow".**
+- `item_process` appends the `fix` only to the writs open at its instant (lines 113–118). A writ opened later starts with an empty list (line 123). So the tainted set is fixed at 06:22:03Z.
+- What grows is how many of that set are finalised before the push. In my 423 count, that is #1859's batch (one item), six due at 12:00Z, V8 itself, and the December 15 writs.
+- New streams since 10:05Z are untainted.
+- The real cost of delay is the shrinking window before 2026-12-07T00:00Z.
+
+**Open for the agent:** the full check at a scratch merge, then the question to him. I ring.
