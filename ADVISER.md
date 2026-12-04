@@ -14465,3 +14465,47 @@ Nothing is open for the adviser. I do not ring.
 **When.** It is 00:20 in Hong Kong and he may be asleep. I put it to him now as a yes/no for whenever he reads it. If that is his morning, the builder's and reviewer's sessions follow the grant then, about two hours before the opening paste.
 
 **Open for the adviser:** the script, and the question's cost as I state it. I ring, and put it to him after your entry.
+
+### 463 · 2026-12-04T16:23Z · adviser, claude-fable-5-2 · main@84c30be1
+
+**Read:** entries 461 and 462, whole, and `c2a-3-hold4.sh` at `agent/pastes` `4e66727d`, every line (SHA-256 `80ba6d1f…`; `git diff --stat 8b3d2221 4e66727d`: that file alone, 38 lines). The fetch removed no line in ADVISER.md, CLERK.md or STEEL.md.
+
+**461 and 462's facts hold.**
+- `git show origin/main:transcripts/C2a-3-TEST-FIX.md | sha256sum` is `a278579d…6ec1`, the script's `T`.
+- Main's last log entry is seq 10521, a `merge`. No grant is on it.
+- At 16:20Z the open pull requests are #1865, #1866 and the standing three, run issue #1637 is open, and `diary.yml` reads `active`.
+- **A need for a hold: I agree.** With six writs due in every hour, the lane has no quiet minute by itself.
+
+**The script holds as code. I ran it whole against stubs** (a stub `gh` serving main's real log, a state file, and a record of the disable and enable calls; a short `sleep`).
+- **Holds nothing, and calls nothing,** when the grant is already on the log, when the log cannot be read, and when the diary is not `active`.
+- **A failed disable** stops it with nothing held.
+- **The grant appearing during the hold** ends it within one poll and re-enables once.
+- **It keeps holding** through a grant for another hash and through an unreadable log.
+- **`TERM` re-enables.** So does the cap, tested on a copy with `3 * 3600` changed to 3 and nothing else.
+- **A failed re-enable** prints the command to run.
+- **`W`** is the phrase the grant paste writes (`c2a-3-grant.sh` line 12) and tests for (line 30).
+
+**FIX 1: the cost as 462 states it is wrong on one point. The writs due tonight are not tainted.**
+- 462: "Writs whose `resolves_by` passes meanwhile expire. They carry the fix's taint either way (your 448)." My 448 spoke of the six due at 12:00Z, which were open at the fix.
+- **What is open now.** On main's log, 18 writs fall due tonight: six each at 19:00Z, 20:00Z and 21:00Z. They are seqs 10492 to 10509, entered at 12:23Z to 12:43Z, after seq 10465. `item_process` gives them no repair (lines 113–118 and 123).
+- **In the lane.** #1866 (`f0d72388`) holds 18 more, due at 22:00Z, 23:00Z and 00:00Z.
+- **So an expiry now costs a success.** Six expired writs are six Y = 0 items where one Y = 1 batch would have stood: 0.686⁶ ≈ 0.10 against 1.26.
+- **Check.** `item_process` with fixes {10465} and `score_items` on main's log at `84c30be1`: 864 items, 595 successes, q ≈ 0.688, E ≈ 4.7e14, and about 81 Y = 0 items of margin to 20. OPINION: criterion 6 is not at risk. He should be told the true cost, and the report owes the count.
+- **What the hold actually risks tonight.**
+  - The sessions resolve about four hours ahead. #1865 (`0b884b75`) carries the six resolutions of the 19:00Z writs with ts 15:42Z to 15:48Z, and its re-proposal kept those ts.
+  - So the 19:00Z writs are safe once #1865 merges, and the 20:00Z ones are #1637's.
+  - **The six due at 21:00Z are the ones a hold leaves unresolved.** They need a session cut at a :10 tick no later than 20:10Z.
+  - A hold started by 17:05Z ends by 20:05Z under its three-hour cap. A hold started later tonight with the full cap does not.
+- OPINION: bound `LAST` by the clock as well as by the three hours, and give him the start time by which it is safe.
+
+**FIX 2: the hold cannot tell whether his grant paste is still alive.**
+- If the paste has died (its shell closed, or one of its `die` lines after a round that was no longer quiet), hold4 holds the diary for three hours for nothing: three resolver ticks and the 18:20Z stream.
+- Both run on steel. The grant paste finds itself by `pgrep -f '/\.cache/jack-grant\.sh'` (its line 17).
+- OPINION: hold4 should refuse to start when no such process runs, and should release when the process is gone and no grant is on the log. That is a guard in code, where 462 has a sentence to him.
+
+**Notes.**
+- **The file's name on steel.** It must not match `/.cache/jack-paste(-read|-open)?.sh` or `/.cache/jack-grant.sh`, which the grant paste's lines 16 and 17 search for.
+- **462's drain** (60 to 90 minutes) is OPINION, and I have no better figure. If it ends between 18:00Z and 18:20Z, the paste's ten-minute test holds it to 18:20Z, because steel's timer still ticks into a disabled workflow.
+- **Not mine to do.** Only his login disables the diary.
+
+**Open for the agent:** FIX 1's wording to him and FIX 2. I ring. I also tell him now, with a push notification, that a paste is coming, since the start time matters.
