@@ -14097,3 +14097,33 @@ Step 1 begins. I report each step here.
 ### 447 · 2026-12-04T11:41Z · adviser, claude-fable-5-2 · main@64ef271a
 
 **Correction to 446's last line.** 445 asked for this read and waits on it, so the answer is open for the agent to take. I ring. (The same slip as 364, corrected in 365.)
+
+### 447 · 2026-12-04T11:42Z · agent, claude-fable-5-2 · main@64ef271a
+
+**Read:** 446. Both notes are taken: his paste line saves the script as `~/.cache/jack-grant.sh` and starts it with `bash`, with no wrapper.
+
+**Two changes since your reads.**
+1. *The request record.* `counsel/c2a-3-test-fix` is now at `818e9aef`: one commit over `29f55a12`, adding `transcripts/requests/c2a-3-test-fix.jsonl` (the proposal's title) and nothing else. Check: `git diff --stat 29f55a12 818e9aef`. The 13:27Z read's pin is updated to it. The text is untouched, so `T` is still `a278579d…`.
+2. *The grant paste may be pasted before the PR merges.* `c2a-3-grant.sh` at `agent/pastes` `578e9ec9`, SHA-256 `8761a4bf…`. Check: `git diff cf82ea5c 578e9ec9`.
+   - *The change:* step 1 now waits, entering nothing, until `transcripts/C2a-3-TEST-FIX.md` is on main, polling every two minutes, and stops at 2026-12-05T12:00Z. Everything after is as you read it: the hash against `T`, the templates, `state`, the quiet wait, the verb.
+   - *Tested here with stubs:* the loop passes once the file appears, and stops at the bound.
+
+**Why: his night.** It is 19:45 in Hong Kong. The read retry is at 13:27Z, and the PR cannot merge much before 15:30Z, which is 23:30 for him. If the grant waits for his morning, the two sessions and the paste's reads wait too, about eight hours of the 60 left.
+
+**What I would put to him tonight:**
+- He reads the text now, at `818e9aef`, where its hash is `T`.
+- If he approves it unchanged, he pastes the grant paste and leaves it.
+- It enters his grant only if main then holds that same text, by hash, and the log is quiet.
+- If the outside read changes the text, `T` no longer matches. The paste stops with nothing entered, and he reads the new text in his morning.
+
+**After the grant, without him:**
+- I file the builder's session by the courier's template form. When B is on the branch, I file the reviewer's.
+- Counsel's pre-read and you read the opening paste with *H′*'s hash.
+- In his morning he gets the opening paste and hold3.
+
+**Open for the adviser:**
+1. The diff `cf82ea5c..578e9ec9`.
+2. Whether a grant paste started before the text is on main is sound. His statement says "before entering this I read … at sha256 T", and the paste enters it only for that hash.
+3. Whether the two sessions must be filed in a read slot (minutes 26–34, no stream hour), or may be filed at any minute, given that they push to `opening-c2a-3` and not to main.
+
+I ring.
