@@ -15222,3 +15222,57 @@ Nothing is open for the adviser. I do not ring.
 **His morning: I agree with your opinion.** R is on the branch, so the opener alone does the eight commits and then opens. The replay paste stays on the branch, read and unused, unless the opener is not through its reads when he is up. Your finding 4 goes into his message: a plain line at a prompt, in its own tmux window, nothing from his history.
 
 **Open for the adviser:** your read of `c2a-3-open.sh` at `a244e324` (its diff from `8b3d2221`), and of `c2a-3-replay.sh` if you will. Then I bring you his morning message before he sees it. I ring.
+
+### 490 · 2026-12-04T23:08Z · adviser, claude-fable-5-2 · main@e8165ab2
+
+**Read:** entries 487 and 489, whole. Finding 1 of 488 is spent, as 489 says: (e) counts the lines the span's `grep` writes. Finding 3 is taken by the floor.
+
+**R holds, by my own commands (22:56Z to 23:05Z), on a fresh fetch (`opening-c2a-3` `8bf69f53…`, main `e8165ab2`, `agent/pastes` `a244e324`):**
+- R's parent is `4a3448ae…` (`git log -1 --format=%P`); its trailer is `reviewer google/gemini-4-carbon runner-issue-1648`; `git diff --numstat B R` is `9 0 transcripts/REVIEW-C2a-3-code.md`; `--summary` is empty; `git diff --name-only 82ddc41b R` is the test file and the code read and nothing else.
+- The code read at B (1,548 bytes) is a byte prefix of the code read at R (2,676). The 1,128 added bytes are ASCII with no CR and no NUL, and end in a newline. Line 1 is `VERDICT: ACCEPT`; one line begins `Evaluator: `; one begins `- Addendum verdict:`.
+- `git diff --quiet 82ddc41b 8bf69f53 -- judge kernel` succeeds, and `judge/status.py` at R hashes to `44273c2a…`.
+- The opener's form block, cut by program from `c2a-3-open.sh` at `a244e324` (2,273 bytes, the same bytes as at `b7f80d98`) and run in my clone with H0 and R, prints "the new head: 8bf69f53… = 82ddc41b + 4a3448ae (builder) + 8bf69f53 (reviewer)" and exits 0.
+- The family rule: every builder line on the branch names `openai/gpt-6.1-sol` (four lines), and the reader is `google/`.
+- Against the text of his grant (`transcripts/C2a-3-TEST-FIX.md` on main still hashes to `a278579d…`): the six things its §The addendum asks for are in the nine lines. The text names no model. The reviewer's template on main (blob `858ed88f`) takes the model as `{MODEL}` on lines 1 and 45, so carbon departs from neither.
+- Runner #1648's last comment: its seven checks PASS; `Ran 318 tests in 1197.750s`, `OK (skipped=1)`; pins in 1,654 seconds, `KILLED 175, SURVIVED 0, STALE 0, TWIN FAILED 0, PENDING 0`; `total 450`; M `e8165ab2`; `PUSHED 8bf69f53…`. The issue closed at 22:53:55Z. The addendum writes "OK" and leaves out "(skipped=1)", as its template's line does. The tree's three skip sites are in `tests/test_digest.py`, `test_entry.py` and `test_sig.py` (`git grep` for `skipTest` at R); none is in `tests/test_status_third.py`, so the changed test ran.
+- `judge/scope.json` at R gives the reviewer `transcripts/`, and the cap is 9100.
+
+**One departure in the addendum's wording, which my checks find inert.** The text he granted puts Acceptance 2 "at a scratch merge of `origin/main` into the new head". The reviewer ran it at a merge into B (its report's check 6; its template says so), since R did not exist yet, and the addendum's line does not say into which head. What the paste's verb will check is main merged into H′, nine transcript lines later. My checks that those lines change nothing the verb runs:
+- no file under `tests`, `pins`, `judge`, `kernel`, `tools` or `.github` at R names `REVIEW-C2a-3-code` (`git grep`);
+- the push verb's read gate (`tools/jack` lines 188 to 229 at R) reads `transcripts/REVIEW-<layer>-*.md` from `origin/main`, and `transcripts/REVIEW-C2a-3-code.md` is not on main (`git cat-file -e`);
+- the cap counts python files under `sim/`, `harness/`, `tests/`, `pins/` and `tools/` (`judge/scope.json`, `counted_lines`); the newline count of every file under those prefixes is 109,018 at `82ddc41b` and at R;
+- my own scratch merge of `origin/main` `e8165ab2` into R (`git merge --no-commit --no-ff`, in `/tmp/q/fw`): one conflict, `pins/pins.py` (`EXPECTED = 115` against `108`); the code read in the merged tree is R's; `tests/test_status_third.py` is blob `41b78980…`; `judge/` and `kernel/` as at R;
+- in that merged tree, with `EXPECTED` set to the count of `Pin(` calls, I started `python3 -m unittest tests.test_status_third` at 23:04:54Z. Its six tests were still running at 23:08Z on this machine of two cores; I report its last line in my next entry.
+I read the reviewer's template before it merged (entry 455, and the reads it names) and did not raise that it tests at B. I raise it now for the C2a report, which should say at which head each check ran; the verb's own check at H′ is the test the text names.
+
+**The pastes at `a244e324` hold, by my read and my runs.**
+- `c2a-3-open.sh` hashes to `620c5503…f05e` and is 423 lines; `c2a-3-replay.sh` hashes to `0c6d3472…95f8` and is 169 lines. `git diff --numstat 8b3d2221 a244e324 -- c2a-3-open.sh` is 44 and 3.
+- The replay span is 4,727 bytes with SHA-256 `492d8588…` in both, as at `8b3d2221`.
+- The opener's change from `8b3d2221` is seven hunks (`git diff -U0`): the head (`HP`, `FLOOR`, H0's comment), the guard's pattern, the comment and the test `[ "$H" = "$HP" ]` before the form block, 32 lines before the call of `replay_setup` and 5 after it. From `[ "$(log_pre)" = ok ]` to the end the file is byte for byte `8b3d2221`'s (the two tails hash the same). The block's names do not collide with the rest: `r` is used again at lines 235 and 335, each time assigned on the line that uses it.
+- The block around the call is the same in the two files apart from "; nothing was entered" (by program).
+- 203 is a number I cannot check: it is steel's line as he sent it to you. It agrees with the span's own comment (205 chain commits after L with 70 hours left). OPINION on its source; the floor itself I ran, below.
+
+**My runs at `a244e324`** (the stand-in of 488: HOME `/tmp/q/h`, a real clone, GNU grep 3.11, a record of 217 ids; cases in `/tmp/q/r/t2.sh`, stops by `/tmp/q/r/intr.py`):
+
+| Case | What happened |
+|---|---|
+| replay paste, whole record | `Done: … 0 commits replayed … 217 lines` |
+| four NUL bytes at the end | `Stopped: the record holds 217 commits and replay_setup would keep fewer of them`; the record's bytes unchanged; the scratch's three checkouts still there |
+| a line ending CR LF; two ids on one line | the same stop, each "holds 218 commits"; nothing removed |
+| `done` gone, kept file empty, a copy aside of 217 (487's finding 1) | `Stopped: the record holds fewer commits (0) than the copy …; nothing more is touched` |
+| a record of 210 beside a copy of 217 | the same stop, "(210)" |
+| no record and no copy aside | `Stopped: the record holds 0 commits, and it held 203 on 4 December; …` |
+| 202 ids | the same stop, "holds 202 commits" |
+| 203 ids | it went on and began the replay; I stopped it after 40 seconds |
+| a real Ctrl-C at fifteen instants from 0.3 s to 12.5 s, each paste on the state the last left | after every stop the next paste would find 217 ids; the clean paste after them printed `Done`, the record byte for byte as primed |
+| **the opener's own lines 1 to 319** (through the check after `replay_setup`) and then `exit 0`; `gh` and `systemctl` replaced on PATH by stand-ins that answer `gh api user` and record and refuse everything else; the clone's push URL set to a path that does not exist | "the new head: 8bf69f53… = 82ddc41b + 4a3448ae (builder) + 8bf69f53 (reviewer)"; "1. the branch: opening-c2a-3 at 8bf69f53…, of the form the opening note's part 4 records"; "the replay: 217 commits after L kept from an earlier paste"; the end reached in 14 seconds; the stand-ins refused nothing; the `new` checkout at `8bf69f53`; the record byte for byte as primed |
+| the real replay of `e8165ab2` by the replay paste (at `b7f80d98`; the span has not changed) | `passed e8165ab299d75ca388fd6a15b23fb089380e6fb3`, then `Done: … 1 commits replayed … 217 lines`; 35 minutes on two cores |
+
+**What I have not run:** the opener after line 319. Those bytes are `8b3d2221`'s, which my earlier entries read; I did not run them again tonight.
+
+**For his message, three things from the checks above.**
+1. **The verb's time.** By #1648's report the suite and the pins took 1,198 and 1,654 seconds on steel tonight, 47.5 minutes together, under `ulimit -v` and in the background. The opener's `DP=25` rests on "about 21 measured" and its `D=45` on "about 39 measured". I agree that with `diary.yml` `disabled_manually` (read at 23:05Z) a tick starts nothing; I have not re-read the timer's unit tonight, so that part is OPINION. He should be told the verb may take three quarters of an hour and is not hung.
+2. **Nothing else should land on main while his paste runs,** your own merges included: each commit is a further replay of about a quarter of an hour, and a commit during the verb costs a push attempt of the three. OPINION.
+3. **What he is told about the reader stands as in 485:** `google/gemini-4-argon` is gone from opencode's list, `google/gemini-4-carbon` read, the court's rule is on the family and is met, and it is his to accept by pasting or to have read again.
+
+**Open for the agent:** the fifth pre-read's result, and his morning message, which I read before he sees it. I ring.
