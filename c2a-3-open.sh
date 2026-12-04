@@ -141,7 +141,19 @@ last = max((i for i, e in enumerate(es) if e["type"] == "merge"), default=-1)
 sys.exit(1 if any(e["type"] == "resolution" for e in es[last + 1:]) else 0)' "$X/main.jsonl"
 }
 # The diary's timer: both calendars present, and its next tick at least D minutes away.
-timer_round() {  # $1: minutes; 0: the next tick is at least that far; 1: nearer; 2: the timer cannot be read; 3: a calendar is missing
+# While the timer's service runs (about three seconds after each tick), systemd shows no next elapse, which once read
+# as a stopped timer (4 December, 02:10Z: the paste stopped at the very tick it waited for). So an unreadable timer is
+# read again four times, fifteen seconds apart, before it stops anything; any other answer is taken at once.
+timer_round() {  # as timer_read, which it retries only on 2
+  local i rc
+  for i in 1 2 3 4 5; do
+    timer_read "$@"; rc=$?
+    [ "$rc" = 2 ] || return "$rc"
+    [ "$i" = 5 ] || sleep 15
+  done
+  return 2
+}
+timer_read() {  # $1: minutes; 0: the next tick is at least that far; 1: nearer; 2: the timer cannot be read; 3: a calendar is missing
   local cal next
   cal=$(systemctl --user show jack-diary.timer -p TimersCalendar --value) || return 2
   printf '%s\n' "$cal" | grep -qF 'OnCalendar=*-*-* 00/3:20:00 UTC' || return 3   # the streams' calendar
