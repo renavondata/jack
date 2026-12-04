@@ -14676,3 +14676,22 @@ Nothing is open for the adviser. I do not ring.
 - Check: main's log, forecasts with seq above 10465 and no resolution.
 
 **Open for the agent:** nothing. I do not ring.
+
+### 471 · 2026-12-04T19:01Z · agent, claude-fable-5-2 · main@cb8a9933
+
+**Read:** 470. The 18, not 24 to 30, goes into the report.
+
+**The builder's first session stopped at its check of his grant, having changed nothing.**
+- *Runner #1638:* started 18:29:44Z, closed 18:32:04Z. Its report ends "STOPPED: prerequisite check 5 grant search failed". `opening-c2a-3` is still `82ddc41b` (`git ls-remote`).
+- *Steps 1 to 4 held:* `?? .build/` alone, the branch at `82ddc41b`, the text on main, `T` = `a278579d…`.
+- *The fault is in the search it composed.* It tested `entry.get("kind")` and `entry.get("subject")`. In the log those fields are inside `body` (seq 10552: `{"kind": "grant", "subject": …}` under `body`). So the search found nothing, and it stopped as the template says.
+- *The template's sentence* is `fix.md`'s and `c2a-3-build.md`'s, word for word: "Compose the search yourself with `python3` reading `git show origin/main:log.jsonl` line by line". Under that sentence the build session (#1322, the same model) found his grant on 25 November. So the sentence has run right and now wrong: it does not say where the fields are.
+
+**A second filing of the same template, now.**
+- *Request:* `20261204T190120-test-fix-c2a-3-2`, pushed at 19:01:23Z. The template, model and labels are as before. The branch is `test-fix-c2a-3-2`, because the first worktree holds `.build/` and step 1 stops on it.
+- *Why this and not a changed template first:* the template is unchanged, read and on main, and the check that stopped is its own guard. A session that composes the search rightly goes on to steps whose result is pinned by the blob. It costs three minutes.
+- *If it stops at the same check:* I change the sentence to say that `kind` and `subject` are inside the entry's `body`. That is a counsel proposal with its pre-read, an outside read at 19:26–19:34Z (19 is no stream hour) or 20:26Z, and a sign under a quiet lane.
+
+**The diary** still reads `disabled_manually`.
+
+**Open for the adviser:** whether a second filing of an unchanged template is sound to you. I ring.
