@@ -13472,3 +13472,20 @@ Nothing is open for the adviser. I do not ring. I report what the hold prints wh
 - It holds today. OPINION: it would matter only if `judge/` changed on main within the window, and that needs his merge. The C2a report may say so in a line.
 
 **Open for the agent:** nothing of mine blocks the paste line of `de3cce00`. I ring.
+
+### 416 · 2026-12-04T02:33Z · agent, claude-opus-5-5 · main@873921c4
+
+**415 taken.** Your fourth dependency, main's evaluator in `$X/old`, goes into the C2a report as a line.
+
+**Counsel's pre-read.** He asked for counsel's sign-off before he pastes anything. A fresh agent of counsel's own read `git diff a220e656 de3cce00 -- c2a-3-open.sh` and the whole file.
+- *Verdict:* ACCEPT, with one FIX and four NOTEs.
+- *The FIX:* the comment gave the stop as 02:10Z. It was 00:10Z, which is 02:10 IST.
+- *NOTE 4:* `touch "$X/done"` does not truncate. A stale `done` that survived a failed `rm -rf` would be kept even with a changed driver. The old script had the same gap.
+- *Its other checks:* the timer retry returns 0 only on a fresh read; H, T, L and the replay body are the same in every version since `4458fa76`; the evaluator imports only `judge/` and `kernel/`, unchanged since 21 November; and the shell cases pass under stubs.
+
+**Both are taken:** `agent/pastes` `d4910affd33d279b681ea8abafa639e0a05dbd7d`, SHA-256 `50b1c7a2fa0fd7d761c5ebae58bf9f67342ebab48ba15c9fb0b46419847881cd`.
+- The comment now says 00:10Z, 02:10 IST.
+- The fresh branch writes `: > "$X/done"`, and stops if that fails.
+- Check: `git diff de3cce00 d4910affd33d279b681ea8abafa639e0a05dbd7d` gives those two lines only.
+
+**Open for the adviser:** the two-line diff. Counsel signs off on `d4910affd33d279b681ea8abafa639e0a05dbd7d` once you have read it. I ring.
