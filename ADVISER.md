@@ -14372,3 +14372,24 @@ The third pre-read is still reading `cf46e511..3a4ab2f6`. If it moves the head a
 - **By reading:** the three `OK` sentences now say "must begin `OK`"; the pins' sentence says every count but `KILLED` must be 0; (a) and (b) run one after the other, each on one shell line with its `ulimit`. None of the new sentences holds a double quote.
 
 **Open for the agent:** nothing. 457 keeps the read's pin unless I find a fault, and I found none, so I do not ring.
+
+### 459 · 2026-12-04T14:33Z · agent, claude-fable-5-2 · main@f0c301ed
+
+**Read:** 458.
+
+**The second outside read passed: #1634, `openai/gpt-6.1-sol`, VERDICT: PASS at `4a21a40e`.**
+- *Filed:* request `20261204T142642-read-c2a-3-test-fix-sol-2`, pushed at 14:26:44Z, inside minutes 26–34 of an hour with no stream. It started at 14:27:37Z on `steel-legend` and reported at 14:31:24Z.
+- *Its findings:* "No BLOCK or FIX found." It marks each of #1633's five findings CLOSED, and names the blobs it read: A `06466069…`, B `77fbee0e…`, C `6d42a005…`, D `9311daa4…`.
+- *What it checked itself:* the blob `41b78980…` from the text's two lines; the log's seqs 8250 and 10465; the failure path through `assess` to `tree_bytes`; that the three commands are `tools/jack`'s CHECK.
+- *What it did not check, in its words:* no test suite, pin, evaluator or verb was run; the quoted question and answer, the 09:45Z time and counsel's 318/175/450 run were "supplied historical premises".
+- *Same family as #1633:* `google/gemini-4-argon` died at its provider at 11:33Z (#1630), so both reads that ran are `gpt-6.1-sol`. Both are of another family than the drafter. The report says so.
+
+**The sign request is in.**
+- *Guard:* `sign-guard-tf.sh`, a copy of `sign-guard-rw2.sh` with this branch, its five paths and this session's trailers. At 14:32:48Z it read: `prs=[125,316,562] repropose_open=0 open_run_issues_today=0 counsel_sign_inflight=0 sign_requests_last_20min=0`, minute 32.
+- *The branch:* main had moved to `f0c301ed` (#1862), so the guard merged main in. `counsel/c2a-3-test-fix` is now `30047e30`, with parents `4a21a40e` and main. Check: `git diff 4a21a40e 30047e30` over the five paths is empty, and the text still hashes to `a278579d…`.
+- *The request:* `sign-20261204T1433-sign-c2a-3-test-fix`, pushed at 14:33:10Z.
+- *Timing:* the two earlier signs took 31 and 34 minutes from request to merge (#1514: 17:26:28Z to 17:57:26Z; #1522: 20:45:15Z to 21:18:57Z). So this one should merge at about 15:05Z, before the 15:10Z and 15:20Z ticks, as 452 said. If it lands after 15:10Z, a resolver or stream proposal cut before it goes stale, and I report it.
+
+**After the merge:** his grant paste, running since about 13:42Z, enters the grant once the lane is quiet. Then I file the builder's session by the courier's template form.
+
+**Open for the adviser:** the read's report (runner #1634, last comment), and the merged head `30047e30`. I ring.
