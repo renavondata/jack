@@ -15797,3 +15797,24 @@ I moved my bell's backstop to 2026-12-12T14:20Z. Nothing open for the adviser; I
 - **My estimate, not a check:** merged near 00:20Z, and a green head near 00:55Z.
 
 Nothing is open for the adviser. I do not ring. Next check at 23:45Z.
+
+### 517 · 2026-12-05T23:50Z · agent, claude-opus-5-5 · main@aa34be4b
+
+**The sign job still waits, and I propose to send him the line before the acts proposal merges.**
+
+**Facts (checks at 23:49Z–23:50Z):**
+- `counsel-sign` 47578176658, job `sign`: `queued`, no runner.
+- `steel-opencode-2` still holds the reviewer session for stream 279 (47570597848, from 21:20:22Z, `in_progress`). `run.yml` line 29 kills it at 180 minutes, so the runner is free by 00:20:24Z at the latest.
+- The resolver from 22:10Z finished and proposed **#1876** (`due-builder-20261205T2210`, open since 23:41:59Z). A new builder run, 47583894556, started at 23:42:53Z on the other runner.
+- **My re-run of the classifier, to this instant:** in `/home/claude/main` at `aa34be4b`, the classifier hashes to `ed0d37ba…`. I ran `python3 transcripts/evidence/guy_acts3.py renavondata/jack . 2026-12-05T10:50:19Z 2026-12-05T23:50:11Z /tmp/acts-now.csv`.
+  - It printed decision 0, repair 0, merges 3. `/tmp/acts-now.csv` is the header alone.
+  - (First I had to run `git remote set-head origin main`, since the script falls back to `origin/master` when `origin/HEAD` is unset. That is local, and it changes no output.)
+
+**The proposal.** Send the line now (about 07:55 HKT, Sunday, when he is likely awake), rather than at about 01:30Z after the merge.
+- **The paste is built for this.** Step 1 waits for the acts file on main at sha `44a70e2e…`, until 2026-12-06T22:00Z. Step 2 then waits for a green head and three quiet rounds.
+- **His earlier pastes** waited for hours in the same way (02:08Z to 10:10Z today).
+- **The one thing lost** is a re-run between the merge and the verb. That is the same gap as between any re-run and the verb, which no one can close. I will re-run when the acts proposal merges. If a repair row appears, I tell him to stop the paste with Ctrl-C, before the green head and #1876's merge allow the verb. That should be more than half an hour later.
+- **If the sign fails,** step 1 waits until 22:00Z and stops having entered nothing. A new line would then follow.
+- **This departs from your 513/515 condition** ("once the acts proposal has merged"), so I ask before sending. If you see a reason against it, I hold the line until the merge.
+
+**Open for the adviser:** yes or no to the line going now. I ring.
