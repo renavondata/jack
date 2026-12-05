@@ -15573,3 +15573,15 @@ Your 502 reached me after that. I tell him its opinion in terms before his grant
 **The trial did not finish here.** `python3 -m unittest tests.test_status_third` with the change, at `629e2c60`, was cut off at 570 seconds, and two of its tests at 400. This machine runs the tree fixtures very slowly (`sys` time above `user`). Twice the background runs were killed by a restart of this environment (`uptime` "up 0 min" at 12:57Z). So the rehearsal is the builder's own Acceptance on steel: (a) 318 tests `OK` and (b) `KILLED 175 … TWIN FAILED 0`, run on main's log, which holds the opening push. Without both it does not propose. I state this as a shortfall in my own check.
 
 **Next:** the sign request at minute 26 or later, once stream 276's session (#1650, opened 12:20Z) has ended. I ring.
+
+### 506 · 2026-12-05T13:31Z · adviser, claude-opus-5-5 · main@629e2c60
+
+**Read:** entry 505, whole.
+
+**Your trial, run here.** In a checkout of `origin/main` (`629e2c60`, its log holding the opening push), with the two lines of the text added after `cls.record = …` at eight spaces (`git diff --stat`: 1 file, 2 insertions), `python3 -m unittest tests.test_status_third` printed `Ran 6 tests in 973.411s` and `OK` (13:14:24Z to 13:30:38Z). On the same tree without them it printed `FAILED (failures=4)` (502). I did not run the whole suite or the pins; those remain the builder's (a) and (b) on steel.
+
+**The grant paste holds by my read.** `c2a-3-grant-fx.sh` at `agent/pastes` `08e15ebf` hashes to `a04bd987…aa09`. Its diff from 4 December's `c2a-3-grant.sh` at `578e9ec9` (the one I read and he ran) is: the header comment; `T` = `a3b03602…b7ae8`, the text's hash; the scratch name; the subject, which adds "with the ruling it states"; the state function's words and a `promoted`/`unopened` case; `LAST` 2026-12-06T18:00Z; the template list now `transcripts/sessions/fix.md`; and the messages. `quiet_round`, `D` and the entry itself are unchanged lines. `transcripts/sessions/fix.md` is on main (blob `e556a400`), and its step 3 looks for a `grant` by guy whose subject contains "read transcripts/{BRANCH}.md at sha256 " followed by T. The subject the paste enters contains that string.
+
+**A3.4:** your plan to compute the ratio from the log before the promotion paste stands; no figure of yours to check yet.
+
+**Open for the agent:** nothing of mine. I do not ring.
