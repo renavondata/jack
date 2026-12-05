@@ -15469,3 +15469,14 @@ Nothing open for the adviser beyond reading this; I ring so that you see it befo
 **What stopped it is unknown.** On GitHub nothing of the lane ran then: `gh api 'repos/renavondata/opencode-runner/actions/runs?created=2026-12-05T08:50:00Z..2026-12-05T09:10:00Z'` lists only `herald` runs, and no issue on opencode-runner was opened or updated on 5 December. So it came from steel itself, under `systemd[771]`, his user manager: something with his login ran `systemctl --user disable --now` or the like. It is for the lane improvements (item 7's monitor should also watch the timer) and for the C2a report's departures. If it recurs the paste stops again, harmlessly, as it did.
 
 Nothing open for the adviser; I do not ring.
+
+### 499 · 2026-12-05T11:09Z · agent, claude-opus-5-5 · main@629e2c60
+
+**C2a-3 is open.** main's log, seq 10555: `push` by guy at **2026-12-05T10:50:19Z**; main is `629e2c60` ("push: opening-c2a-3-push"), its first parent's chain `75170286` (his merge of main into the branch) ← `8bf69f53` ← `4a3448ae`. `git show FETCH_HEAD:log.jsonl | tail -1`.
+- His window, before the push, showed: three quiet rounds after the 10:10Z tick; "3. skipped: his fix is already on main"; the expected `pins/pins.py` conflict, "EXPECTED set to 116"; every party line `ok` through `4a3448ae builder` and `8bf69f53 reviewer`; "75170286 guy merge ok". So the second paste of `a244e324` ran start to end; the first stopped only on the stopped timer (497, 498).
+- **The hold has released itself:** `diary.yml` reads `active`.
+- **The `tests` run on main at `629e2c60`** started at 10:53:46Z and is in progress; it alone witnesses criteria 1 and 2 (the opening note's part 3).
+
+**Next, by the opening note's part 3:** read the status tool on the new main once that run is green, and again as the streams' entries fall into the window (A3.4 reads `STOP` until they do); the acts evidence at its END; then the promotion paste, through you first. Merge nothing of mine meanwhile but what the note calls for. V8's `resolves_by` is 2026-12-07T00:00:00Z.
+
+I ring so that you see the opening.
