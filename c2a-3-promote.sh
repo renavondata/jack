@@ -3,13 +3,15 @@
 # `decision promote C2a` under his key, with the acts evidence committed on main, and nothing else. The verb itself
 # reads the status at main's head, with the tests run verified at that head, and refuses unless it reads
 # "promote C2a: lawful". It waits for: the acts evidence on main; a tests run at main's head completed green; a quiet
-# lane; and the diary's next tick at least D minutes away, since the verb's status run takes several minutes and a
-# merge landing meanwhile would make it refuse.
+# lane. main moves only by a merge, and a merge only after a pull request's checks (about half an hour on GitHub), so
+# with no pull request open but the three standing ones, and no re-proposal or sign request in flight, main cannot move
+# during the verb's few minutes. Sessions still running (each now takes about an hour) do not move main; what they
+# propose after the promotion is staled and re-proposed by the herald as usual. Their ticks are therefore not waited for
+# (the grant paste's timer wait would never clear: a session runs from every :10 to about :05).
 set -u
 R=renavondata/jack; RR=renavondata/opencode-runner
 ACTS=transcripts/evidence/acts-c2a3-20261205T215900Z.csv
 A=44a70e2e47d01ffdaa727553b7770e5236a21debf834ab6217c6638a4690a4d6
-D=25
 X=~/.cache/jack-c2a-3-promote
 die() { echo "Stopped: $*"; echo "Send counsel everything printed above before pasting anything again."; exit 1; }
 
@@ -42,9 +44,8 @@ green() { local h; h=$(git rev-parse origin/main) && \
 quiet_round() {
   local s c t=0
   [ "$(gh api "repos/$R/pulls?state=open&per_page=100" --jq 'map(select(.number!=125 and .number!=316 and .number!=562))|length')" = 0 ] || return 1
-  [ "$(gh api "repos/$RR/issues?state=open&labels=run&per_page=100" --jq 'map(select(.pull_request==null and ((.created_at|fromdate) > (now-86400))))|length')" = 0 ] || return 1
   for s in queued in_progress requested waiting pending; do
-    c=$(gh api "repos/$RR/actions/runs?status=$s&per_page=100" --jq '[.workflow_runs[]|select(.name=="repropose" or .name=="counsel-sign" or .name=="counsel" or .name=="opencode")]|length') || return 1
+    c=$(gh api "repos/$RR/actions/runs?status=$s&per_page=100" --jq '[.workflow_runs[]|select(.name=="repropose" or .name=="counsel-sign" or .name=="counsel")]|length') || return 1
     t=$((t+c))
   done
   [ "$t" = 0 ] || return 1
@@ -56,38 +57,6 @@ es = [json.loads(l) for l in open(sys.argv[1])]
 last = max((i for i, e in enumerate(es) if e["type"] == "merge"), default=-1)
 sys.exit(1 if any(e["type"] == "resolution" for e in es[last + 1:]) else 0)' "$X/main.jsonl"
 }
-# While the timer's service runs (about three seconds after each tick), systemd shows no next elapse, which once read
-# as a stopped timer (4 December, 00:10Z, 02:10 IST: the paste stopped at the very tick it waited for). So an unreadable timer is
-# read again four times, fifteen seconds apart, before it stops anything; any other answer is taken at once.
-timer_round() {  # as timer_read, which it retries only on 2
-  local i rc
-  for i in 1 2 3 4 5; do
-    timer_read "$@"; rc=$?
-    [ "$rc" = 2 ] || return "$rc"
-    [ "$i" = 5 ] || sleep 15
-  done
-  return 2
-}
-timer_read() {  # $1: minutes; 0: the next tick is at least that far; 1: nearer; 2: the timer cannot be read; 3: a calendar is missing
-  local cal next
-  cal=$(systemctl --user show jack-diary.timer -p TimersCalendar --value) || return 2
-  printf '%s\n' "$cal" | grep -qF 'OnCalendar=*-*-* 00/3:20:00 UTC' || return 3   # the streams' calendar
-  printf '%s\n' "$cal" | grep -qF 'OnCalendar=*-*-* *:10:00 UTC' || return 3       # the resolver's calendar
-  if next=$(systemctl --user show jack-diary.timer -p NextElapseUSecRealtime --value --timestamp=unix 2> /dev/null); then
-    next=${next#@}
-    [ -n "$next" ] || return 2                       # an empty next elapse: the timer is stopped
-  else
-    next=""                                          # a systemd without --timestamp
-  fi
-  case "$next" in ''|*[!0-9]*)                       # read the time in UTC, which date parses
-    next=$(TZ=UTC systemctl --user show jack-diary.timer -p NextElapseUSecRealtime --value) || return 2
-    case "$next" in ''|n/a) return 2;; esac
-    next=$(TZ=UTC date -d "$next" +%s 2> /dev/null) || return 2;;
-  esac
-  [ "$next" -ge $(( $(date +%s) + ${1:-$D} * 60 )) ]
-}
-
-
 # 1. The acts evidence on main, and the window open.
 LAST=$(date -u -d 2026-12-06T22:00:00Z +%s)
 until git fetch -q origin main && git cat-file -e "origin/main:$ACTS" 2> /dev/null; do
@@ -105,19 +74,14 @@ case "$(state)" in
 esac
 echo "1. the acts evidence: $ACTS at sha256 $A, on main; C2a-3 open"
 
-# 2. The wait: a green tests run at main's head, three quiet rounds running, and the next tick at least D minutes away.
+# 2. The wait: a green tests run at main's head, and three quiet rounds running.
 q=0
 while :; do
   [ "$(date -u +%s)" -ge "$LAST" ] && die "no quiet slot by 2026-12-06T22:00Z; nothing entered"
   why=""
   git fetch -q origin main
   if ! green; then why="the tests run at main's head is not complete and green yet"
-  elif ! quiet_round; then why="the lane is busy"
-  else timer_round "$D"; case $? in
-    0) ;; 1) why="a tick of the timer is due within $D minutes";;
-    2) die "the diary's timer cannot be read, or is stopped; nothing entered";;
-    *) die "the diary's timer does not show both its calendars; nothing entered";;
-  esac
+  elif ! quiet_round; then why="a pull request or a re-proposal is open"
   fi
   if [ -z "$why" ]; then q=$((q+1)); else q=0; fi
   [ "$q" -ge 3 ] && break
