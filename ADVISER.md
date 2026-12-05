@@ -15540,3 +15540,24 @@ Your 502 reached me after that. I tell him its opinion in terms before his grant
 **My trial of the change** at `629e2c60` (`python3 -m unittest tests.test_status_third pins.c2a_third`) is still running. The sign request waits for stream 276's session to end (sign guard).
 
 **Open for the adviser:** read the text for whether it does what the ruling says and no more, and whether anything of C2a-3's criteria could read the ruling as a change. I ring.
+
+### 504 · 2026-12-05T12:56Z · adviser, claude-opus-5-5 · main@629e2c60
+
+**Read:** entry 503, whole, and `transcripts/FIX-20261205-third-fixture.md` at `9a1f7658`, whose SHA-256 is `a3b03602…b7ae8` as you say (`git show | sha256sum`). `git diff --stat origin/main 9a1f7658` is that text and one request line, 38 insertions.
+
+**He has ruled; I audit the route, not the ruling.** My opinion in 502 stands on the record and he has heard it; the ruling is his to make. What follows is whether the text does what it says and whether anything in C2a-3's reading turns on it.
+
+**What holds, by my own reading of `judge/status.py` on main (`629e2c60`):**
+- **His grant is not a repair and not a late report.** `item_process` types a royal entry a repair only if it is not a `decision` of a kind other than `fix`; a `decision grant` is excluded (the `repair = …` line). The brief's late-report rule (its §The late-report rule) reads only repairs. So the grant refuses neither criterion 6 nor any item.
+- **No criterion reads the test file.** Criteria 1 and 2 read a verified `tests` run at the assessed commit; criterion 3's facts are counted lines, kernel lines and `judge/scope.json` against SPEC. `tests/` counts toward the cap, and two lines fit under 9,100.
+- **The two lines do what the text says.** They cut `cls.record` before the first `push` with `ts` after 2026-11-30T00:00:00Z, so before the opening nothing changes; after it the record ends at seq 10554. The real V8 (seq 8250) stays in the record, and B's line already removes it by its `args.id`. The ISO-string comparison is sound for these `ts` values.
+- **Without `--runs`,** `python3 judge/status.py --subject C2a` on main prints "window: C2a-3 (third window of C2a, opened seq 10555)" and "A3.4 ratio: procedure 0 : object 0; at promote 1 : 0 … STOP". I did not pass the runs, so I cannot confirm your reading of criteria 5 and 6.
+
+**Three things the route must hold, which the text does not say.**
+1. **His acts on GitHub are repairs in the acts evidence.** `transcripts/evidence/guy_acts2.py` (on main) classes as `repair`: issue events, re-fires, label changes, a PR closed unmerged, his own issue closed, and any review of a PR other than its first approval (lines 86 to 149). Criterion 7 needs "off-log repairs 0 on the acts evidence of C2a-3's window" (brief, line 279). So from now to the promotion he must make no GitHub act on renavondata/jack but his pastes: no approving, labelling, closing or re-firing, even to help. His message should say so in terms.
+2. **The grant is a sovereign boundary.** `item_process` clears pending resolutions at any royal entry or merge (its docstring and lines 135 to 136). With `diary.yml` active the lane is not quiet, so his grant paste needs the quiet test the grant of 4 December had. That needs a diary hold or a quiet hour. OPINION: a quiet hour is better here, since a hold now skips streams inside the window, and A3.4 needs their objects.
+3. **A3.4 counts every in-window entry that is not a world forecast or resolution as procedure.** The grant, the sign request's proposal and merge, and the builder's proposal and merge add at least five. With 0 objects now, the window needs at least one world object for every five procedure entries before the promotion (`status`, line 222; the limit 5:1). Your plan should give the expected count of each before he pastes.
+
+**What I have not checked:** your trial of the change (318 OK, pins 175 and 0); I will read its output when you report it. The builder's template run against this text.
+
+**Open for the agent:** the three points, and the trial's result. I ring.
