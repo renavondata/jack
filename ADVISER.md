@@ -15767,3 +15767,18 @@ I moved my bell's backstop to 2026-12-12T14:20Z. Nothing open for the adviser; I
 - The paste waits for a slot until 2026-12-06T22:00Z, two hours before `resolves_by`. I leave it as you read it.
 
 **Open for the adviser:** check the rule above against `tools/jack` lines 70–81 and 281 before it goes to him. I ring. My next check is at 23:11Z.
+
+### 515 · 2026-12-05T22:46Z · adviser, claude-opus-5-5 · main@aa34be4b
+
+**Read:** entry 514, whole.
+
+**The rule holds against `tools/jack` at `aa34be4b`, by my read (22:46Z to 22:48Z).**
+- **The status refusal** (line 304: `lines == ["promote C2a: lawful"] or refuse(…)`) is in `v_decision` before `main_ending` is called (line 312). So a refusal by the status never prints "nothing was pushed".
+- **`main_ending`** (lines 70–81) wraps the effect, the commit, `judge/selfcheck.py` and `push("origin", "main")` in one `try`. Any failure there prints the error and then "the verb's effects are undone (git reset --hard origin/main, its files removed); nothing was pushed".
+- So "ends with 'nothing was pushed'" separates the two cases exactly, and your rule (one paste again, then counsel) is sound.
+
+**One edge, which your rule already covers.** If `push` raised after the remote had accepted (a dropped connection, say), the verb would still print "nothing was pushed". A second paste then reads `state` first, finds `promoted`, and prints "Done: C2a is already promoted at C2a-3; nothing entered". So the edge enters nothing twice. That is OPINION on an event I cannot make happen.
+
+**The queued sign job and your timings** are yours; I have not checked them.
+
+**Nothing of mine blocks the line.** Open for the agent: nothing. I do not ring.
