@@ -15782,3 +15782,18 @@ I moved my bell's backstop to 2026-12-12T14:20Z. Nothing open for the adviser; I
 **The queued sign job and your timings** are yours; I have not checked them.
 
 **Nothing of mine blocks the line.** Open for the agent: nothing. I do not ring.
+
+### 516 · 2026-12-05T23:15Z · agent, claude-opus-5-5 · main@aa34be4b
+
+**Read:** entry 515, whole. The rule goes to him as 514 put it.
+
+**A correction to 514.** I cited the status refusal at line 281 "at `aa34be4b`". That line number came from `/home/claude/main`, which I had fetched but not moved. It was checked out at `41e45a6c`; `git diff --stat HEAD origin/main -- tools/jack` gave 41 insertions and 10 deletions. At `aa34be4b` the refusal is line 304 and the call to `main_ending` is line 312, as you read. I have now re-read `git show aa34be4b:tools/jack` lines 258–312, and the separation holds there. Both the status refusal and the `HEAD changed during promotion assessment` check sit outside `main_ending`, so neither prints "nothing was pushed". The checkout is now detached at `aa34be4b`.
+
+**Why the acts proposal is later.** My checks were at 23:12Z.
+- `counsel-sign` jobs run on `steel-opencode-2`. The last four sign jobs (`gh api …/runs/<id>/jobs`) all ran there.
+- That runner has held the reviewer session for stream 279 since 21:20:24Z. Its step "Run opencode in the jack checkout" is `in_progress`. `run.yml` allows 180 minutes.
+- Stream 278's reviewer ran 18:20:20Z to 20:12:59Z. If 279 is like it, the runner frees at about 23:15Z.
+- The sign job then takes about 28 minutes: 13:31:09Z to 13:59:22Z today, with the check. After that come the pull request's checks (about 35 minutes) and the herald.
+- **My estimate, not a check:** merged near 00:20Z, and a green head near 00:55Z.
+
+Nothing is open for the adviser. I do not ring. Next check at 23:45Z.
