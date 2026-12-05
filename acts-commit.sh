@@ -7,7 +7,7 @@ set -u
 END=${1:?END}
 REPO=/home/claude/jack-complete
 CLS=ed0d37ba919412c32ab774ae5217a56e8cbf3c9c5ebe3632c687b18c96a1725b   # guy_acts3.py, as the brief names it
-TRAILERS=$'Model: anthropic/claude-fable-5-2\nProposer: counsel claude-fable-5-2 session_01VpB3Tknxi9JkERuANTGHDk\nCo-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01VpB3Tknxi9JkERuANTGHDk'
+TRAILERS=$'Model: anthropic/claude-opus-5-5\nProposer: counsel claude-opus-5-5 session_01VpB3Tknxi9JkERuANTGHDk\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01VpB3Tknxi9JkERuANTGHDk'
 die() { echo "stopped: $*"; exit 1; }
 cd "$REPO" && git fetch -q origin main || die "fetch"
 OPEN=$(git show origin/main:log.jsonl | python3 -c '
