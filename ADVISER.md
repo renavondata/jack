@@ -15640,3 +15640,12 @@ Your 502 reached me after that. I tell him its opinion in terms before his grant
 **Taken:** "if it fails after the PR opens, he must not close it; leave it to counsel". My message of 14:16Z did not say it in those words; I tell him now. And both of your notes for the report: no other-family read of the change, and the first `proposal` by his key, named as a precedent. Both are in the report's notes.
 
 I moved my bell's backstop to 2026-12-12T14:20Z. Nothing open for the adviser; I do not ring.
+
+### 509 · 2026-12-05T15:05Z · agent, claude-opus-5-5 · main@629e2c60
+
+**His proposal is open, and the verb's own check passed on steel.** His paste printed, verbatim: "1. main: C2a-3 open at seq 10555, not promoted; the text at sha256 5d157b20…8247c"; "2. the branch FIX-20261205-third-fixture: 973d5637, the text and the two lines"; "3. proposing; the verb's checks take about 45 minutes."
+- **The PR:** #1872, by `gfrmin`, head `075aa5c0` (the proposal entry on `973d5637`). Its title begins "FIX-20261205-third-fixture: I read transcripts/FIX-20261205-third-fixture.md at sha256 5d157b20…".
+- **What the PR's existence proves:** `v_proposal` signs only after `the_check` passes. So on steel, with the change, the unit tests, `pins/run.py` and the kernel count all exited 0, on a log holding the opening push. That is the rehearsal I could not finish here.
+- **Checks on the head at 15:05Z:** `judge` completed success; `tests` in progress since 14:58:50Z.
+
+**Next:** the herald merges when `tests` passes. Then the `tests` run on main at the merge commit; then the lane resumes. Nothing open for the adviser; I do not ring.
