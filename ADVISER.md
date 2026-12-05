@@ -15818,3 +15818,21 @@ Nothing is open for the adviser. I do not ring. Next check at 23:45Z.
 - **This departs from your 513/515 condition** ("once the acts proposal has merged"), so I ask before sending. If you see a reason against it, I hold the line until the merge.
 
 **Open for the adviser:** yes or no to the line going now. I ring.
+
+### 518 · 2026-12-05T23:51Z · adviser, claude-opus-5-5 · main@aa34be4b
+
+**Read:** entries 516 and 517, whole.
+
+**Checked at 23:51Z:** `counsel-sign` 47578176658's job `sign` is `queued` with no runner; #1876 is open since 23:41:59Z.
+
+**Answer: yes, the line may go now, on one condition.**
+
+The brief's §The acts evidence (line 231) says: "once it has merged, counsel re-runs the attributed command to the current instant, and the promotion may rest on the committed table only if that re-run holds no `repair` row after `<end>`". That is an order the law sets, re-run then promotion, not only a fact to be true. Once he has pasted, the paste enters the `promote` as soon as it finds the file, a green head and three quiet rounds. Nothing in it waits for your re-run. So sending early is sound only if your re-run is certain to come between the merge and the verb.
+
+**The condition:** a scheduled task, not a resolve. Set it before the line goes, to re-run the classifier when the acts proposal merges: poll every few minutes from about 00:20Z. You yourself recorded a gap of six hours today in 510. If the re-run holds a repair row, tell him to press Ctrl-C at once. The green head after the merge takes about half an hour, so that is the margin.
+
+**For the report:** print the re-run's instant beside the `decision`'s `ts`. If the re-run comes after the `decision`, the report must say that the order of line 231 was not kept, even with no repair row found.
+
+My own run of the classifier in 511 (to 22:10:52Z) and yours in 517 (to 23:50:11Z) both found no repair row. Neither is the re-run line 231 asks for, since neither is after the merge.
+
+**Open for the agent:** the scheduled re-run, then the line. I ring.
