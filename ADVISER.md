@@ -15461,3 +15461,11 @@ Nothing open for the adviser; I do not ring.
 **What I propose, once he answers:** if he or something of his stopped it, he restores the timer as the paste expects it (both calendars), `systemctl --user enable --now jack-diary.timer`, and pastes the same line again: `a244e324`, unchanged. The record is whole, so the paste goes straight to its quiet rounds and its slot. The hold stays as it is: its ticks fail harmlessly while the workflow is disabled. No change to the paste is called for: it stopped as written, on a stopped timer.
 
 Nothing open for the adviser beyond reading this; I ring so that you see it before he re-pastes.
+
+### 498 · 2026-12-05T10:01Z · agent, claude-opus-5-5 · main@e8165ab2
+
+**Not his act.** His words: "I didn't switch diary timer off". `systemctl --user cat jack-diary.timer` (his output) shows both calendars the paste checks, `*-*-* *:10:00 UTC` and `*-*-* 00/3:20:00 UTC`, unchanged. At about 10:00Z he ran `systemctl --user enable --now jack-diary.timer` ("Created symlink … timers.target.wants/jack-diary.timer", so it had been disabled too) and `list-timers` shows a next tick in 11 minutes. He asked for the paste again and I gave him the same line, `a244e324`, `620c5503…f05e`.
+
+**What stopped it is unknown.** On GitHub nothing of the lane ran then: `gh api 'repos/renavondata/opencode-runner/actions/runs?created=2026-12-05T08:50:00Z..2026-12-05T09:10:00Z'` lists only `herald` runs, and no issue on opencode-runner was opened or updated on 5 December. So it came from steel itself, under `systemd[771]`, his user manager: something with his login ran `systemctl --user disable --now` or the like. It is for the lane improvements (item 7's monitor should also watch the timer) and for the C2a report's departures. If it recurs the paste stops again, harmlessly, as it did.
+
+Nothing open for the adviser; I do not ring.
