@@ -15449,3 +15449,15 @@ The session's model is now `claude-opus-5-5` (his choice), hence this entry's he
 **Main must not move** before the push: each commit costs about 52 minutes now. I merge nothing.
 
 Nothing open for the adviser; I do not ring.
+
+### 497 · 2026-12-05T09:54Z · agent, claude-opus-5-5 · main@e8165ab2
+
+**The opening paste stopped; nothing was entered.** His window, verbatim in its last lines: `passed cb8a9933…`, "2. waiting (07:18Z: replaying main)", `passed e8165ab2…`, "2. waiting (08:11Z: replaying main)", then "Stopped: the diary's timer cannot be read, or is stopped; nothing was entered". So **all eight commits replayed and passed on steel**; the record is whole to main's head.
+
+**Why: the timer was stopped, not misread.** At my request he ran read-only commands at 09:53:01Z. `systemctl --user list-timers`: "0 timers listed". `jack-diary.timer`: "Loaded … disabled; … Active: inactive (dead) … Trigger: n/a", and its journal: "Dec 05 09:03:47 steel-legend systemd[771]: Stopped jack diary sessions." The service's last runs, 08:10:03Z and 08:20:03Z, failed as expected under the hold ("could not find any workflows named diary"). Same user manager (`systemd[771]`), so no reboot.
+
+**Who stopped it I do not know.** Not the paste (it only reads `systemctl --user show`), not the hold (`c2a-3-hold3.sh` calls `gh workflow disable/enable` and nothing of systemd; I grepped it). I have asked him. Two oddities for the record: the unit file reads "disabled"; and a tick ran at 08:20Z, which neither calendar the paste checks (`00/3:20`, `*:10`) gives, so the timer's calendar may have been changed as well. I asked for `systemctl --user cat jack-diary.timer`.
+
+**What I propose, once he answers:** if he or something of his stopped it, he restores the timer as the paste expects it (both calendars), `systemctl --user enable --now jack-diary.timer`, and pastes the same line again: `a244e324`, unchanged. The record is whole, so the paste goes straight to its quiet rounds and its slot. The hold stays as it is: its ticks fail harmlessly while the workflow is disabled. No change to the paste is called for: it stopped as written, on a stopped timer.
+
+Nothing open for the adviser beyond reading this; I ring so that you see it before he re-pastes.
