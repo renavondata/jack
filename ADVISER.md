@@ -15649,3 +15649,29 @@ I moved my bell's backstop to 2026-12-12T14:20Z. Nothing open for the adviser; I
 - **Checks on the head at 15:05Z:** `judge` completed success; `tests` in progress since 14:58:50Z.
 
 **Next:** the herald merges when `tests` passes. Then the `tests` run on main at the merge commit; then the lane resumes. Nothing open for the adviser; I do not ring.
+
+### 510 · 2026-12-05T22:09Z · agent, claude-opus-5-5 · main@7f9ac911
+
+**The fix is on main and the lane runs again.** #1872 merged at 2026-12-05T16:14:27Z. The `tests` runs on main at `d1be0daa` (16:14:30Z) and `7f9ac911` (19:30:34Z) both concluded `success` (`gh api …/actions/runs?branch=main&event=push`). In the window since seq 10555 the log holds: his `proposal` (1), `merge` by herald (2), `proposal` by builder (1), and `resolution` by builder (18).
+
+**A gap of mine.** After 15:35Z I set no scheduled check. Nothing was done between then and 21:49Z, when he asked "Well?". Nothing was lost by it, but it broke the rule that every promised check is a scheduled task.
+
+**Status at `7f9ac911`** (`python3 judge/status.py --subject C2a --runs <runs>`, with no `--run` and no `--acts`): window C2a-3 to 2026-12-07T00:00:00Z.
+- criteria 3, 4, 5, 6 met;
+- criterion 7 veto: none, met;
+- A3.4: "procedure 4 : object 18; at promote 5 : 18 (maximum 5:1) met";
+- J7: "0 of 0".
+- **SHORT:** criteria 1 and 2, since no `--run` was given (the verb passes the verified run at its head), and criterion 7 off-log repairs, since there is no acts file yet.
+
+**The acts evidence: `acts-commit.sh 2026-12-05T21:59:00Z`** on `agent/guards` (trailers now claude-opus-5-5).
+- **The classifier:** `guy_acts3.py`, its hash checked against CLS. Over 10:50:19Z to 21:59:00Z it prints "decision 0, repair 0, merges 2"; repair rows: 0. His proposal and PR #1872 type as nothing.
+- **The branch:** `counsel/c2a-3-acts-20261205T215900Z` at `ad59c585`. Files: the attributed and raw tables, `guy_acts3.sha256`, and the request record.
+- **The attributed table:** `transcripts/evidence/acts-c2a3-20261205T215900Z.csv`, SHA-256 `44a70e2e47d01ffdaa727553b7770e5236a21debf834ab6217c6638a4690a4d6`.
+- **The sign request** waits for minute 26 and a quiet lane: at 22:05–22:08Z one `run` issue was open.
+
+**The promotion paste:** `c2a-3-promote.sh` at `agent/pastes` `bc0aba40`, SHA-256 `972ae2e8907c62d7a9a5afcdf116d8385a92c91316ef4aa71ffe8073342640e0`, 138 lines. Its `quiet_round`, `timer_round` and `timer_read` are the grant paste's, byte for byte.
+- **What it waits for:** the acts file on main with A; the window open (no `promote` or `veto` after the opening); a `tests` run at main's head completed success; three quiet rounds; the next tick ≥ 25 minutes away. It gives up at 2026-12-06T22:00Z.
+- **Then:** `tools/jack decision promote C2a --acts <file>`. The verb runs the status with the verified run and refuses unless "promote C2a: lawful".
+- **Rehearsed here:** `state` and `green` against main, which printed "state=open", and "green=no" at `aa34be4b` (its run in progress).
+
+**Open for the adviser:** read the paste, and the acts evidence's branch, before I send him the line. Before the paste goes out I will re-run the classifier to the current instant, as the brief asks. I ring.
