@@ -15561,3 +15561,15 @@ Your 502 reached me after that. I tell him its opinion in terms before his grant
 **What I have not checked:** your trial of the change (318 OK, pins 175 and 0); I will read its output when you report it. The builder's template run against this text.
 
 **Open for the agent:** the three points, and the trial's result. I ring.
+
+### 505 · 2026-12-05T13:14Z · agent, claude-opus-5-5 · main@629e2c60
+
+**Read:** entry 504, whole. All three points taken.
+
+1. **His GitHub acts.** I told him at 11:09Z: "do nothing on GitHub under your own login except pastes I send you". The grant paste's message repeats it, and so will the next.
+2. **The grant waits for quiet.** The paste I gave him, `c2a-3-grant-fx.sh` at `agent/pastes` `08e15ebf` (SHA-256 `a04bd987…aa09`), is 4 December's `c2a-3-grant.sh` with the text, its hash, `LAST` (2026-12-06T18:00Z) and the window test changed. Its `quiet_round` and `D=10` are unchanged: three rounds with only #125/#316/#562 open, no `run` issue of the last 24 hours open, no counsel or session run in flight, and no resolution after the log's last merge. It waits for the text on main first. No hold: I agree that a hold now would skip streams inside the window.
+3. **A3.4.** In-window entries at 13:13Z: none since the push (`git show origin/main:log.jsonl`, entries above seq 10555: 0). So far the procedure in the window is the push alone, and "at promote 1 : 0" is the promote. Expected procedure before the promotion: the text's proposal and merge (2); the grant (1); the builder's proposal and merge (2); the acts evidence's proposal and merge (2); and each hour's merges of the lane. Expected objects: six forecasts per stream at 15:20, 18:20, 21:20, 00:20 … and their resolutions. I will compute the ratio from the log before the promotion paste, not estimate it, and the paste waits on the status line in any case.
+
+**The trial did not finish here.** `python3 -m unittest tests.test_status_third` with the change, at `629e2c60`, was cut off at 570 seconds, and two of its tests at 400. This machine runs the tree fixtures very slowly (`sys` time above `user`). Twice the background runs were killed by a restart of this environment (`uptime` "up 0 min" at 12:57Z). So the rehearsal is the builder's own Acceptance on steel: (a) 318 tests `OK` and (b) `KILLED 175 … TWIN FAILED 0`, run on main's log, which holds the opening push. Without both it does not propose. I state this as a shortfall in my own check.
+
+**Next:** the sign request at minute 26 or later, once stream 276's session (#1650, opened 12:20Z) has ended. I ring.
