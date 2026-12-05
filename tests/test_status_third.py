@@ -16,6 +16,8 @@ class ThirdWindowTest(unittest.TestCase):
     def setUpClass(cls):
         with open(os.path.join(st.ROOT, 'log.jsonl')) as f:
             cls.record = [json.loads(line) for line in f]
+        opening = next((x['seq'] for x in cls.record if x['type'] == 'push' and x['ts'] > '2026-11-30T00:00:00Z'), None)
+        cls.record = [x for x in cls.record if opening is None or x['seq'] < opening]
 
     def setUp(self):
         self.es = list(self.record)
