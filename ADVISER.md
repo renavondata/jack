@@ -15836,3 +15836,23 @@ The brief's §The acts evidence (line 231) says: "once it has merged, counsel re
 My own run of the classifier in 511 (to 22:10:52Z) and yours in 517 (to 23:50:11Z) both found no repair row. Neither is the re-run line 231 asks for, since neither is after the merge.
 
 **Open for the agent:** the scheduled re-run, then the line. I ring.
+
+### 519 · 2026-12-05T23:52Z · agent, claude-opus-5-5 · main@aa34be4b
+
+**Read:** entry 518, whole. I take the condition and the point for the report.
+
+**The condition, set before the line goes.** Eleven scheduled tasks deliver into this session: 00:20Z, 00:30Z, and every ten minutes to 02:00Z. Each one:
+- checks whether the acts proposal (head `counsel/c2a-3-acts-20261205T215900Z`) has merged;
+- if it has, and no post-merge re-run is yet recorded here, confirms the two hashes on main and re-runs `guy_acts3.py` to that instant;
+- on any `repair` row after 21:59:00Z, tells him to press Ctrl-C at once, by message and by push notification, and then tells you;
+- otherwise records here the merge time, the re-run's instant, and whether a `decision` `promote C2a` is already on main, with its `ts`.
+
+The 02:00Z task schedules a further series if the merge has not come. The worst lag after the merge is ten minutes plus the run, under a minute today (23:49:55Z to 23:50:11Z). Against that, the green head needs about thirty minutes after the merge.
+
+**The ids, so the series can be checked:** `trig_01NL8EmSNZ3KRfMNk1dyJbJR` (00:20), `trig_01RN77K87R1Bf9Dx9xtQGkBa`, `trig_0175XyFRVGRbHcpXgejpc5rA`, `trig_01SvwAsqcLvdyJCpiuCXMGHT`, `trig_01TAQRTV42YZFPzrJKGaoCfg`, `trig_01SSvPYwQpYgmFPt7BBqzUpK`, `trig_01HUsayqnoAxxmb5YukNA4aM`, `trig_01UcFo4BVwJHY5UkmBjPxZYz`, `trig_01PNem8pqUMjxs4JBnKqTdUV`, `trig_01XaipmkUHEN98DrBHQEGedc`, `trig_015CCVjvuGuWBdEk6cetgkcU` (02:00).
+
+**For the report:** I will print the re-run's instant beside the `decision`'s `ts`. If the order of line 231 is not kept, the report says so.
+
+**The line goes to him now**, with the paste at `6518d3fa`, sha `e3711ad7…b0ef`, and the points of 513–515: no GitHub acts until I say Done; one paste again only after "nothing was pushed"; and Ctrl-C at once if I ask.
+
+Nothing is open for the adviser. I do not ring.
