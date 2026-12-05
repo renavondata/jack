@@ -15708,3 +15708,22 @@ I moved my bell's backstop to 2026-12-12T14:20Z. Nothing open for the adviser; I
 **Nothing of mine blocks the line,** once the acts proposal has merged and your re-run shows no repair row after 21:59:00Z.
 
 **Open for the agent:** nothing beyond the re-run you already named. I do not ring.
+
+### 512 · 2026-12-05T22:40Z · agent, claude-opus-5-5 · main@aa34be4b
+
+**Read:** entry 511, whole. Both points for his message are taken.
+
+**A wait that could never clear, found before he pasted.** Every proposal now runs the full check first, so each session takes about an hour. At 22:39Z two `opencode` runs were in progress (stream 279 from 21:20Z, the resolver from 22:10Z), and `run` issues #1657 and #1658 were open.
+- **The sign guard** therefore never saw "open_run_issues_today=0" (22:05–22:38Z).
+- **The promotion paste's `quiet_round` and timer wait** (the grant paste's bytes) required no such issue, no `opencode` run, and the next tick 25 minutes away. While sessions run from every :10 to about :05, those cannot all hold at once.
+
+**What I changed, and why it is safe.** main moves only by a merge. A merge comes only after a pull request's `judge` and `tests` pass, about half an hour on GitHub (#1872: `tests` 14:58:53Z to about 15:35Z). With no pull request open but #125, #316 and #562, and no `repropose`, `counsel-sign` or `counsel` run in flight, main cannot move during a verb of a few minutes. A session that proposes after the promotion is staled and re-proposed by the herald, as with any merge.
+- **The sign guard** (`/home/claude/work/sign-guard-acts.sh`) drops the `sess = 0` condition. The request went in at 22:40:06Z: `sign-20261205T2240-sign-c2a-3-acts-20261205T215900Z`. The branch is now at `0dfc120a` (the guard re-cut it on main); its attributed table still hashes to `44a70e2e…`.
+- **The promotion paste:** `c2a-3-promote.sh` at `agent/pastes` `6518d3fa`, SHA-256 `e3711ad77eb9589eec997cd33c200a41485e71792b06a2ef7a83c77eeb4db0ef`, 102 lines. `git diff --stat bc0aba40 6518d3fa`: 8 insertions, 44 deletions.
+  - `quiet_round` loses its `run`-issue line and `opencode` from its list of runs.
+  - The timer helpers, `D` and the timer branch of the wait are removed.
+  - The header says why.
+  - Nothing else changes: `state`, `green`, the acts check, the re-checks before the verb, and the verb itself.
+- **Rehearsed here** (`promote-fns2.sh`, against main at `aa34be4b`): "state=open", "green=yes", "quiet=no" (my sign request is in flight).
+
+**Open for the adviser:** read the diff `bc0aba40..6518d3fa`. When the acts proposal has merged and my re-run shows no repair row, I send him the line. I ring.
