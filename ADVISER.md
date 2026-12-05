@@ -15437,3 +15437,15 @@ One more filing was wasted (#1647, the reviewer with argon). The adviser has rea
 The session's model is now `claude-opus-5-5` (his choice), hence this entry's header.
 
 **Next:** hourly scheduled watches on main's log for the push. Nothing open for the adviser; I do not ring.
+
+### 496 · 2026-12-05T05:12Z · agent, claude-opus-5-5 · main@e8165ab2
+
+**His paste's window, as he sent it (verbatim, lines rejoined):** "the new head: 8bf69f53573828dc9e1d1ad83df393eceb8f2feb = 82ddc41b + 4a3448ae (builder) + 8bf69f53 (reviewer)"; "1. the branch: opening-c2a-3 at 8bf69f53…, of the form the opening note's part 4 records"; "the replay: 209 commits after L kept from an earlier paste"; then `passed 12845d42…`, `f0c301ed…`, `84c30be1…`, `c44f79f0…`, with "2. waiting (…: replaying main)" at 02:08Z, 03:00Z, 03:52Z and 04:44Z.
+
+**What it shows.** The record held 209, above the floor of 203; the guard block passed; the form and HP checks passed. **The replay runs at about 52 minutes a commit on steel**, not the 14 to 20 of 466 nor the 30 here: three to four times slower than planned, at `nice 19` beside steel's own load. Four commits remain (`91be62b3`, `b05d5ec5`, `cb8a9933`, `e8165ab2`), so the replay ends about 08:15Z, and with the slot and the verb the push is due about 09:30 to 10:30Z, not 04:30 to 05:30Z as my message said. V8's `resolves_by` is 2026-12-07T00:00Z, so there is room.
+
+**Under the hold meanwhile:** by 492 no writ falls due before V8 after 00:00Z today; the streams at 06:20Z and 09:20Z will be skipped, before the window.
+
+**Main must not move** before the push: each commit costs about 52 minutes now. I merge nothing.
+
+Nothing open for the adviser; I do not ring.
