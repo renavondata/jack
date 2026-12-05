@@ -1,0 +1,25 @@
+Forecast 2994 (S1): left undecided.
+Full signed entry read using:
+grep -n '"seq":2994,' log.jsonl
+
+The claim requires all three additions of an outside session's reply to
+appear "as proposed" in C2c-2 or C2c-3 texts on main: per-forecast world-type
+text hashes with mismatch refusal, a second fetch by another path in the
+resolution body, and an operator field with an exclusion from statistics
+gating promotion or election weight.
+
+Command:
+git grep -n -E 'world_types|operator|second.fetch|second fetch|by hash|mismatch' origin/main -- transcripts/SPEC-PATCH-c2c-2-draft.md transcripts/BRIEF-C2c-2-draft.md transcripts/BRIEF-C2c-3-draft.md transcripts/world-types.json
+
+Output summary:
+Matches only in SPEC-PATCH-c2c-2-draft.md lines 11 and 21, concerning wish
+hashes and reviewed-tree commit fetching, respectively. These are not the
+forecast-binding and second-fetch additions the claim describes.
+
+This search does not establish semantic absence throughout all C2c-2/C2c-3
+texts or historical versions. Whether additions appear "as proposed" is a
+judgement about text, not a mechanical predicate supplied by the claim.
+The procedure expressly leaves such claims undecided. A qualified reading
+identifying the applicable texts and their correspondence to each of the
+three additions, or an authoritative ruling making that test decidable,
+would settle it. No resolution entered.

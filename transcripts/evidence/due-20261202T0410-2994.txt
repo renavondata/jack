@@ -1,0 +1,8 @@
+Forecast 2994 (S1): left undecided; no resolution entered.
+Reference examined: origin/main 0e6c4e97550aeb07a89eb8293c17ed6672d8ddbc.
+Commands and relevant output:
+  git ls-tree -r --name-only origin/main transcripts/ (filtered in memory for c2c-[23], excluding evidence)
+  transcripts/SPEC-PATCH-c2c-2-draft.md
+  git grep -n -i -E 'operator|second fetch|binding|hash|S1' origin/main -- transcripts/SPEC-PATCH-c2c-2-draft.md transcripts/world-types.json
+  Matches concerned wishes and text reviews; no operator or second-fetch provision matched.
+This lexical search is not a decision on whether all three additions appear "as proposed" in the C2c-2 or C2c-3 texts. That requires a substantive comparison of the outside session's 9 November section 2 with the relevant texts on main, including their history by the deadline. The supplied procedure leaves judgments about text undecided; neither outcome is inferred from missing search terms.

@@ -1,0 +1,55 @@
+Forecast 2562 (N11): LEFT UNDECIDED.
+Observed in this session by 2026-12-02T10:12:20Z.
+origin/main: 86ad9dfa480291f66dcf46a16f65c37e4021135f.
+The full forecast was read with:
+grep -nE '"seq":(2994|2562|9991|9992|9993|9994|9995|9996),' log.jsonl
+
+Command:
+grep '"type":"decision"' log.jsonl | python3 -c 'import sys,json; es=[json.loads(l) for l in sys.stdin]; rows=[{"seq":e["seq"],"ts":e["ts"],"kind":e["body"].get("kind")} for e in es if "C2b" in e["body"].get("subject","")]; print(json.dumps(rows,indent=2)); print("C2b promotion count:",sum(e["kind"]=="promote" for e in rows))'
+Output:
+[
+  {
+    "seq": 4634,
+    "ts": "2026-11-14T16:47:44Z",
+    "kind": "grant"
+  },
+  {
+    "seq": 4643,
+    "ts": "2026-11-14T17:45:49Z",
+    "kind": "grant"
+  },
+  {
+    "seq": 4714,
+    "ts": "2026-11-14T21:55:30Z",
+    "kind": "grant"
+  },
+  {
+    "seq": 4803,
+    "ts": "2026-11-15T04:45:44Z",
+    "kind": "grant"
+  }
+]
+C2b promotion count: 0
+
+Command:
+git show origin/main:judge/scope.json
+Output:
+{"layer": "C1",
+ "paths": ["sim/", "harness/", "tests/", "pins/", "tools/", "spec/vectors/", "transcripts/",
+           "REPORT.md", "BRIEF-C1.md", "LAW.md", "README.md", "RUNBOOK.md", "log.jsonl"],
+ "parties": {"builder": ["sim/", "harness/", "tests/", "tools/", "transcripts/", "log.jsonl"],
+             "reviewer": ["pins/", "spec/vectors/", "transcripts/", "log.jsonl"],
+             "counsel": ["REPORT.md", "BRIEF-C1.md", "LAW.md", "README.md", "RUNBOOK.md",
+                         "transcripts/", "sim/runs/", "log.jsonl"]},
+ "counted": ["sim/", "harness/", "tests/", "pins/", "tools/"],
+ "cap": 8400}
+
+Reason: no C2b exit is established by this record. The claim's cutoff,
+"more than seven days after C2b's exit", is therefore not a computable instant.
+Passing the forecast's resolves_by does not supply that missing instant or
+make the condition vacuously true or false.
+What would decide it: a recorded C2b exit with its UTC instant (or an
+authoritative rule for the no-exit case), then an evaluation of stream
+forecasts and election.invite entries on main as of 2026-12-01T12:00:00Z
+against exit plus seven days.
+No resolution entered.

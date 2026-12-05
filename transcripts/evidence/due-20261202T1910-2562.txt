@@ -1,0 +1,10 @@
+Claim N11 left undecided.
+
+Command run this session:
+git show origin/main:log.jsonl | python3 -c 'import sys,json; n=0; end=None; matches=[]; exec("for line in sys.stdin:\n e=json.loads(line); n+=1; end=e[\"ts\"]\n if (e[\"type\"]==\"push\" and \"C2b\" in json.dumps(e[\"body\"])) or (e[\"type\"]==\"decision\" and e[\"body\"].get(\"kind\")==\"promote\" and \"C2b\" in e[\"body\"].get(\"subject\",\"\")):\n  matches.append(e)"); print("origin/main entries:",n,"last ts:",end); print("C2b opening pushes or promotion decisions:",len(matches)); [print(json.dumps(e,sort_keys=True)) for e in matches]'
+
+Output:
+origin/main entries: 10137 last ts: 2026-12-02T16:53:24Z
+C2b opening pushes or promotion decisions: 0
+
+No C2b exit instant is established. N11's cutoff is seven days after that exit; absence of an exit is not assigned a vacuous truth value. An established C2b exit, followed by an audit of main's stream forecasts and election.invite hourly windows against exit plus seven days as of the claim deadline, would decide the claim.

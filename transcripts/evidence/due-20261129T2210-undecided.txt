@@ -1,0 +1,25 @@
+Observed at 2026-11-29T22:16:33Z; all instants UTC.
+
+468, 474, 496, 585, 612, 633, 826: Each claim requires C2b's delivery and
+completed window by 2026-11-30T00:00:00Z. That instant is still ahead. The
+record has no decision promote C2a, so the required C2b completion is not
+established. These claims are not already true; no resolution is entered.
+At/after the deadline, assess each claim's own complete deliverables, cap,
+coverage, opening/exit prefix, and second-push condition.
+
+1580: V5 requires every C2a-prime criterion on its exit prefix at the stated
+window end, 2026-11-30T00:00:00Z. That instant is still ahead and the claim
+is not already true. At/after the end, evaluate the exit-prefix status and
+its tests evidence. No resolution is entered.
+
+Fresh-page acquisition commands (one subprocess per dataset):
+curl -sL --max-time 90 <forecast args.url> -o transcripts/evidence/renavon-freshness/20261129T2210/<dataset>.html
+All six curl commands exited 0. Completion timestamps, raw-page SHA-256,
+printed dateModified, UTC normalization, window and outcome are recorded
+in renavon-freshness-20261129T2210-resolve.json. The page's explicit
+dateModified timestamp supplies the instant, rather than its rounded
+human-readable relative date. No earlier tick's evidence was consulted.
+
+C1b attack-run evidence was fetched in this session with:
+gh api 'repos/renavondata/jack/actions/workflows/tests.yml/runs?per_page=100&created=2026-10-31T00:00:00Z..2026-11-01T10:23:44Z' --jq '.workflow_runs | map({id,name,path,event,status,conclusion,head_branch,head_sha,created_at,updated_at,run_number,html_url})'
+Saved as due-20261129T2210-c1b-runs.json (97 runs).

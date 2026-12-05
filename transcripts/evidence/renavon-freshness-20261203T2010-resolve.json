@@ -1,0 +1,98 @@
+[
+  {
+    "forecast": 10287,
+    "dataset": "hk_property_poi",
+    "url": "https://renavon.com/data/property/hk_property_poi",
+    "sha256": "875794f5217514b7bc95cdc18439f6dc9b7029bf0cb0f67cb6dcdf5365fd3224",
+    "fetched_at": "2026-12-03T20:12:21Z",
+    "last_updated": "3 December, 2026 (34 minutes ago)",
+    "last_updated_utc": "2026-12-03T19:36:21+00:00",
+    "window_utc": [
+      "2026-12-03T19:00:00Z",
+      "2026-12-03T20:00:00Z"
+    ],
+    "outcome": 1,
+    "evidence_file": "transcripts/evidence/27bcd9cf647fc7abc86ba09a620940ba5e0b7656dbaaaef0f7c0b0678523cc90",
+    "evidence_sha256": "27bcd9cf647fc7abc86ba09a620940ba5e0b7656dbaaaef0f7c0b0678523cc90"
+  },
+  {
+    "forecast": 10288,
+    "dataset": "hkex_disclosures",
+    "url": "https://renavon.com/data/hkex/hkex_disclosures",
+    "sha256": "75af1b6062895b080845d56f18addb52e084c573722c88284f2d89b37b0fb4d1",
+    "fetched_at": "2026-12-03T20:12:21Z",
+    "last_updated": "3 December, 2026 (40 minutes ago)",
+    "last_updated_utc": "2026-12-03T19:30:06+00:00",
+    "window_utc": [
+      "2026-12-03T19:00:00Z",
+      "2026-12-03T20:00:00Z"
+    ],
+    "outcome": 1,
+    "evidence_file": "transcripts/evidence/d078cee1e301072d3a44c11216dbd150160209aec5a5baa810d3e3257a0da1e6",
+    "evidence_sha256": "d078cee1e301072d3a44c11216dbd150160209aec5a5baa810d3e3257a0da1e6"
+  },
+  {
+    "forecast": 10289,
+    "dataset": "hkex_disclosure_interests",
+    "url": "https://renavon.com/data/hkex/hkex_disclosure_interests",
+    "sha256": "a4417f1876d40cdd3c8db4063474e98d8f7f7f58fd7210ce098e3774c658418a",
+    "fetched_at": "2026-12-03T20:12:21Z",
+    "last_updated": "3 December, 2026 (41 minutes ago)",
+    "last_updated_utc": "2026-12-03T19:30:06+00:00",
+    "window_utc": [
+      "2026-12-03T19:00:00Z",
+      "2026-12-03T20:00:00Z"
+    ],
+    "outcome": 1,
+    "evidence_file": "transcripts/evidence/f552f9705cb753b00ca4c07a4a2580bea927017af56b3cdb2826a205611ac094",
+    "evidence_sha256": "f552f9705cb753b00ca4c07a4a2580bea927017af56b3cdb2826a205611ac094"
+  },
+  {
+    "forecast": 10290,
+    "dataset": "crhk_companies",
+    "url": "https://renavon.com/data/crhk/crhk_companies",
+    "sha256": "37778a9598160e270ee4c59e923b141aa963e135d6ba3da9097acbc935685194",
+    "fetched_at": "2026-12-03T20:12:21Z",
+    "last_updated": "3 December, 2026 (1 hour ago)",
+    "last_updated_utc": "2026-12-03T18:30:29+00:00",
+    "window_utc": [
+      "2026-12-03T19:00:00Z",
+      "2026-12-03T20:00:00Z"
+    ],
+    "outcome": 0,
+    "evidence_file": "transcripts/evidence/85723c320c99ff5792628c77087d9c3718a6cf3c4dead25b1cef3e8ea2edbedd",
+    "evidence_sha256": "85723c320c99ff5792628c77087d9c3718a6cf3c4dead25b1cef3e8ea2edbedd"
+  },
+  {
+    "forecast": 10291,
+    "dataset": "sfc_licences",
+    "url": "https://renavon.com/data/sfc/sfc_licences",
+    "sha256": "c983e27364633f2aa57edb22413170d3557023855938377dc27968249c8767d1",
+    "fetched_at": "2026-12-03T20:12:21Z",
+    "last_updated": "3 December, 2026 (15 hours ago)",
+    "last_updated_utc": "2026-12-03T04:29:42+00:00",
+    "window_utc": [
+      "2026-12-03T19:00:00Z",
+      "2026-12-03T20:00:00Z"
+    ],
+    "outcome": 0,
+    "evidence_file": "transcripts/evidence/3ad1dc0149a4f99124231f2a5b029ec013c4b86dea594c5274e2d2e9dbec8687",
+    "evidence_sha256": "3ad1dc0149a4f99124231f2a5b029ec013c4b86dea594c5274e2d2e9dbec8687"
+  },
+  {
+    "forecast": 10292,
+    "dataset": "hk_property_transactions",
+    "url": "https://renavon.com/data/property/hk_property_transactions",
+    "sha256": "ad0bccf46275b4c7e6201fa1dc3112f7781066d27e260de116ecd53a8123a15e",
+    "fetched_at": "2026-12-03T20:12:21Z",
+    "last_updated": "3 December, 2026 (8 hours ago)",
+    "last_updated_utc": "2026-12-03T11:28:21+00:00",
+    "window_utc": [
+      "2026-12-03T19:00:00Z",
+      "2026-12-03T20:00:00Z"
+    ],
+    "outcome": 0,
+    "evidence_file": "transcripts/evidence/7901f745f6ecd991a74827616dfaf4de672b09519571b45407871d7448e37e3d",
+    "evidence_sha256": "7901f745f6ecd991a74827616dfaf4de672b09519571b45407871d7448e37e3d"
+  }
+]

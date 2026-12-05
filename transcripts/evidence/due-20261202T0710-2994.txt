@@ -1,0 +1,15 @@
+Forecast 2994 (S1), left undecided, inspected 2026-12-02 UTC.
+
+The full entry was read from log.jsonl by the exact seq match. Its claim requires all three additions of the outside session's 9 November reply section 2 to appear in C2c-2 or C2c-3 texts on main "as proposed": binding-text hash and mismatch refusal; a second fetch recorded in resolution.body; and operator attribution with its eligibility rule.
+
+Command:
+git ls-tree -r --name-only origin/main transcripts/BRIEF-C2c-2* transcripts/BRIEF-C2c-3*
+Output: no matches.
+
+Command:
+git grep -n -E 'C2c-2|C2c-3|operator|second fetch|binding text' origin/main -- transcripts/BRIEF-C2c-draft.md
+Output: no matches (exit 1).
+
+The local transcripts/BRIEF-C2c-draft.md and matching lines of transcripts/SPEC-PATCH-c2c-2-draft.md were inspected. The latter is a draft SPEC patch, not a complete statement of both named briefs. Absence of these named files or search phrases alone does not settle whether the three additions appear in the named texts "as proposed".
+
+Deciding S1 needs an authoritative identification of the C2c-2/C2c-3 texts at the relevant main prefix and a clause-by-clause placement judgment against the outside reply. The session's anything-else procedure explicitly leaves a judgment about text undecided. The passed deadline is not itself evidence of outcome 0. No resolution entered.

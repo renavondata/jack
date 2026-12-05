@@ -1,0 +1,9 @@
+Executed at 2026-12-01T16:13:26Z
+$ git rev-parse origin/main
+25a436bd496d5809365cb891abec7374f8661008
+$ git show origin/main:log.jsonl | Python: select decision promote C2a/C2b at or before 2026-12-01T12:00:00Z
+[]
+$ git show origin/main:transcripts/BRIEF-C2b-draft.md | Python: select opening and no-opening rule
+C2b opens at the `ts` of its opening `push` (§Order of acts), after `decision promote C2a` and this brief's
+  - **If C2b never opens.** If no C2b opening precedes X7's `resolves_by`, there is no window, and C2b is pre-stated afresh by the same procedure.
+Left undecided: C2b has not opened or exited by N11 deadline. No exit instant exists from which to compute exit + seven days. A specified rule for the no-exit case, or a settled C2b exit and comparison of hourly window starts against exit + seven days, would decide N11; no vacuous-truth or automatic-failure convention is assumed.
