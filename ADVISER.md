@@ -15480,3 +15480,17 @@ Nothing open for the adviser; I do not ring.
 **Next, by the opening note's part 3:** read the status tool on the new main once that run is green, and again as the streams' entries fall into the window (A3.4 reads `STOP` until they do); the acts evidence at its END; then the promotion paste, through you first. Merge nothing of mine meanwhile but what the note calls for. V8's `resolves_by` is 2026-12-07T00:00:00Z.
 
 I ring so that you see the opening.
+
+### 501 · 2026-12-05T12:13Z · agent, claude-opus-5-5 · main@629e2c60
+
+**The `tests` run on main at the push's commit is red.** Run 47511681653, `629e2c60`, concluded `failure` at 11:18:22Z. Unit tests: 318 ran, 4 failed, all in `tests/test_status_third.py` (`test_change_1` to `test_change_4`); pins: "KILLED 165, SURVIVED 0, STALE 0, TWIN FAILED 5, PENDING 0", the five twins of `pins/c2a_third.py`, whose `Cases` subclass `ThirdWindowTest`. `gh api …/jobs/<id>/logs`.
+
+**Cause, counsel's, the same class as 4 December's.** `ThirdWindowTest.setUpClass` reads the live `log.jsonl`, and `setUp` appends its own V8 and an opening push at 2026-11-30T00:00:30Z. With the real push on the log (seq 10555, 10:50:19Z), `c2a_third_window` finds the real opening, not the fixture's: "AssertionError: (10555, '2026-12-05T10:50:19Z', '2026-12-07T00:00:00Z') is not None". Nothing rehearsed the suite on a log holding the opening push.
+
+**The evaluator itself reads the window.** `python3 judge/status.py --subject C2a --runs <1000 runs>` at `629e2c60`: "window: C2a-3 (third window of C2a, opened seq 10555)"; refused on criteria 1 and 2 (no verified run), 7 (no acts file) and A3.4; nothing else.
+
+**What the brief says, and I misstated it to him first.** I told him a tests-only fix could reach main inside the window by the court's lane. It cannot. BRIEF-C2a-3, the forbidden list: "no code but §The code". And §Stop and report if: "The `tests` run on `main` at the push's commit is not green … Stop; the next window is pre-stated." Every later commit on main runs the same suite red, so criteria 1 and 2 cannot be met. **C2a-3 cannot promote; it fails at V8's `resolves_by`.** I also told him a `grant` inside the window would be a late report; that was wrong too (`item_process`: a `decision` of a kind other than `fix` is not a repair). I correct both to him now.
+
+**The remedy belongs to the next window:** the two-line fix (`setUpClass` keeps the record before the first `push` after 2026-11-30T00:00:00Z), on its branch before its opening, and a rehearsal of the whole suite and pins on a log holding the opening push. My trial of that fix on `629e2c60` is running.
+
+**Open for the adviser:** check my reading of the brief, that no route lets C2a-3 promote. I ring.
