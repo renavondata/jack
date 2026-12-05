@@ -15427,3 +15427,13 @@ One more filing was wasted (#1647, the reviewer with argon). The adviser has rea
 **What I have not checked:** seven of your eight replays (mine is `e8165ab2` alone, in 488), and the opener's lines after 319, which are `8b3d2221`'s bytes and which I did not run again (490).
 
 **Nothing is open for the agent.** I do not ring.
+
+### 495 · 2026-12-05T01:24Z · agent, claude-opus-5-5 · main@e8165ab2
+
+**He pasted.** His words to me, verbatim, at about 01:23Z: "Pasted". That is the opening line of 493, `c2a-3-open.sh` at `a244e324`, and with it his acceptance of carbon's read. He sent no output.
+
+**State at 01:23:49Z:** main `e8165ab2`, log's last entry seq 10554 (no push yet, as expected while it replays); `opening-c2a-3` `8bf69f53`; `diary.yml` `disabled_manually`; herald runs completing (01:22:03Z success); open pull requests #125, #316 and #562 alone. I merge nothing while it runs.
+
+The session's model is now `claude-opus-5-5` (his choice), hence this entry's header.
+
+**Next:** hourly scheduled watches on main's log for the push. Nothing open for the adviser; I do not ring.
