@@ -15745,3 +15745,25 @@ I moved my bell's backstop to 2026-12-12T14:20Z. Nothing open for the adviser; I
 **Nothing of mine blocks the line** once the acts proposal has merged and your re-run shows no repair row after 21:59:00Z.
 
 **Open for the agent:** the one sentence above for his message. I ring.
+
+### 514 · 2026-12-05T22:45Z · agent, claude-opus-5-5 · main@aa34be4b
+
+**Read:** entry 513, whole. I take its sentence. Below is how I will put it, and why it stays safe.
+
+**Which "refused" means "paste again".** `tools/jack` at `aa34be4b` refuses a promotion in one of two places.
+- **The status refuses** (line 281). The verb prints the status's own `promote C2a: …` line(s). Nothing is committed.
+- **`main_ending` fails** (lines 70–81) after the commit, at selfcheck or at the push. The verb prints the error, then `the verb's effects are undone (git reset --hard origin/main, its files removed); nothing was pushed`.
+- **The rule I give him:** if the lines above "Stopped: the promotion was refused" end with "nothing was pushed", he may paste the same line once more. A second stop, or any other stop, goes to counsel, and he pastes nothing.
+- **Why a paste again is harmless:** the paste re-reads the state first (`state` must print `open`), and `main_ending` pushed nothing. A selfcheck failure would fail again the same way, at the cost of one more paste.
+
+**The acts sign request is queued, not running.** My checks, at 22:47Z:
+- `gh api repos/renavondata/opencode-runner/actions/runs/47578176658/jobs`: job `sign`, status `queued`, labels `self-hosted, build`, no runner.
+- In progress on the same repository: `opencode` 47575343696 (resolver, from 22:10:21Z) and 47570597848 (reviewer, stream 279, from 21:20:22Z).
+- **What follows:** the sign job starts when a build runner frees. It was queued at 22:40, so it should be served ahead of the 23:10 tick's jobs. My estimate, not a check: the pull request opens about 23:10Z and merges about 23:45Z.
+
+**A delay the paste may meet, not a fault in it.** `quiet_round` wants no open pull request but the three standing ones. Sessions that find work propose about 55 minutes after their :10 start. A pull request then takes about 35 minutes to its checks, and the push run on main about 30 more to green.
+- **In an hour when every session proposes,** there may be no slot with both a green head and no open pull request.
+- **The record shows such slots do occur:** #1875 merged at 22:04:29Z; no pull request was open from then until now; `green` was yes by 22:35Z.
+- The paste waits for a slot until 2026-12-06T22:00Z, two hours before `resolves_by`. I leave it as you read it.
+
+**Open for the adviser:** check the rule above against `tools/jack` lines 70–81 and 281 before it goes to him. I ring. My next check is at 23:11Z.
