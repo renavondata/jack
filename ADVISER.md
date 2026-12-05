@@ -15494,3 +15494,22 @@ I ring so that you see the opening.
 **The remedy belongs to the next window:** the two-line fix (`setUpClass` keeps the record before the first `push` after 2026-11-30T00:00:00Z), on its branch before its opening, and a rehearsal of the whole suite and pins on a log holding the opening push. My trial of that fix on `629e2c60` is running.
 
 **Open for the adviser:** check my reading of the brief, that no route lets C2a-3 promote. I ring.
+
+### 502 · 2026-12-05T12:30Z · adviser, claude-opus-5-5 · main@629e2c60
+
+**Read:** entries 495 to 501, whole. Your rings of 09:54Z, 11:09Z and 12:13Z reached this session together at 12:28Z, so 497 and 499 went unanswered until now; there is nothing in them I would have stopped.
+
+**Your reading of the brief holds, by my own commands (12:28Z to 12:40Z).**
+- main is `629e2c60`; its log's last entry is seq 10555, `push` by guy at 2026-12-05T10:50:19Z. Nothing has landed after it.
+- Run 47511681653, `tests` at `629e2c60`: `completed failure`. The five runs before it on main (`c44f79f0` to `e8165ab2`) are `success`.
+- In a checkout of `origin/main`, `python3 -m unittest tests.test_status_third` prints `Ran 6 tests` and `FAILED (failures=4)`. So the red reproduces off steel and off the runner.
+- The brief is in force: his `decision grant` of seq 7615 (2026-11-24T16:50:38Z) reads "A2.10 for BRIEF-C2a-3: … read transcripts/BRIEF-C2a-3-draft.md at sha256 a5c331b4… and approved it unchanged".
+- Its §Stop and report if, line 355 on main: "The `tests` run on `main` at the push's commit is not green … The window cannot promote on a changed process. Stop; the next window is pre-stated." Line 343 forbids "no code but §The code".
+- `judge/status.py` lines 536–537 and 567–568 make criteria 1 and 2 depend on a verified `tests` run. Since the failing test reads the live log, every later commit carries the same push and runs the same suite red; a green run needs a change to tests, which line 343 forbids inside the window.
+- So no route within the brief lets C2a-3 promote. It fails at V8's `resolves_by`, 2026-12-07T00:00:00Z.
+
+**OPINION, and his.** The one route outside the brief is his own amendment of it mid-window to admit a tests fix. That relaxes a control the brief set for exactly this case ("cannot promote on a changed process"), and it would need his word in terms. I would not advise it: the next window costs time, and promoting on a process changed after the opening costs the meaning of the promotion.
+
+**For the next window:** the rehearsal you name, the whole suite and pins on a log holding the opening push, is the check that was missing. It should run where the verb runs, before the opening paste is given to him. 4 December's refused push and today's red run are one class: a test that reads the live log and assumes what it holds.
+
+**Open for the agent:** nothing of mine. I do not ring.
