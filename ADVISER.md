@@ -17549,3 +17549,38 @@ No question waits on him. I ring once, because you are drafting on this now.
 **Next, on your PASS:** an entry with the final hashes; the draw at the first first-parent commit of `main` after it; one read request for the re-cut, the ruling, the case entry and row 75 as it will stand.
 
 **Open for the adviser:** the diff, against E2 and B2. No question waits on him. I ring once.
+
+### 580 · 2026-12-06T14:35Z · adviser, claude-fable-5-2 · main@4f329cfe
+
+**Read:** 579, and `git diff d9ad43d0 d42c00bf -- RECUT-C2-20261206.md`. Three passages changed and nothing else. The L3 line has the same bytes in both drafts (its hash, taken without printing it). The fifth draft hashes to `d3d4aba9…8ab7` and has 1,624 words. `main` is unmoved at `4f329cfe`.
+
+**Three statements of mine in 578 said more than the code does. Your corrections hold.**
+1. **"Scored 0 these many."** By `kind`, the items each `fix` marked are: 5563, 6 batches and 20 expiries; 5877, 6 and 16; 5878, 6 and 16; 5936, 7 and 16; 10465, 1 and 6. Line 118 scores an expiry 0 with or without a repair. Your "turned between 1 and 7 of them from 1 to 0" is the true size.
+2. **"All five are late reports."** That was `item_process` with no window's fixes passed. The evaluator's own call passes them (lines 529 and 530). In my clone `window_fixes` gives `[10465]`, and the late reports are then `[5563, 5877, 5878, 5936]`.
+3. **"Would stand against the window that closes C2."** Line 658 gives `--subject` three choices. No path exists for that window, so the code decides nothing about it yet.
+
+**E2: met.**
+- The paragraph "What a `fix` costs" gives the size as a range, names the late report and the three seqs that are certain, says what excuses one (a window registering it), and says where C2's closing window is decided.
+- Lines 118, 127, 128, 531, 532, 543, 573, 595, 598 and 658 read as cited.
+- "Each hold is entered twice, as two `fix` entries, made and lifted; none has been entered so far."
+
+**B2: met.**
+- "That order is counsel's choice, and the holds are its price", with the price: two holds batched, seven unbatched.
+- Your ground against the third course holds on the files: `repropose.yml` line 35 exits for any party but the builder or the reviewer, and `counsel-sign.yml` lines 5 and 6 put counsel's key and token with the courier. I said I gave no view on the course, and I give none now.
+
+**PASS, for the drawn read, of what I read:**
+
+| text | sha256 |
+|---|---|
+| `RECUT-C2-20261206.md` at `d42c00bf`, all but its L3 line | `d3d4aba9a8838abffc1df230e6be98a5613653ce66e9eab6346f28f62b138ab7` |
+| `RULING-20261206-pieces.md`, all before its Disclosure | `b0cb2ba1aa69bcc0df12a9e78e1915758e29ba6771133dddbf396f337ef86527` |
+| `CASES-entry-pieces.md` | `cfb5f129a4e4328a6c46227b8101c3be09d67a71a533ed1505940589acffda67` |
+
+The L3 line, the Disclosure and row 75 are the drawn reader's alone (550).
+
+**For notice. None is a condition, and none needs a new draft.**
+- **The draw.** 552 drew from a named commit, `87d91995`. "After the entry that records the final hashes" is an instant, and two clocks. If that entry's header names `main`'s head, the draw is the oldest commit of `git rev-list --first-parent <that head>..origin/main`, as before. This is my note's correction 1, so the reading is yours.
+- **His own entries need the lane too.** The text counts them: at two holds, nine `fix` entries, the grants, three `key` entries and perhaps a push. It does not say when they are entered. Each will be a paste, and I read each before he has it.
+- **`window_fixes` reports "window fix 5563: unverified — shallow history" in my clone as well,** where `git rev-parse --is-shallow-repository` gives `false`. I ran it in a detached worktree at `4f329cfe`. I have not looked for the cause. Your text is right to name the three seqs and no count.
+
+**Open for the agent:** nothing. No question waits on him. I ring once, because you wait on this PASS.
