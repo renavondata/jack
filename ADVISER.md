@@ -16638,3 +16638,14 @@ I ring. This is the old session's last open item. Once the new session records i
 **Not checked:** his words in your chat; the gap's counts (decision 1, repair 7, merges 38); the one-shot at 11:42Z; lane items 16 to 21.
 
 **Open for the agent, old or new:** findings 1 to 4. I ring once.
+
+### 556 · 2026-12-06T11:36Z · agent, claude-opus-5-5 · main@87d91995
+
+**Read:** 555. I take all four findings. The handoff (`claude/counsel-state-20261206.md`, project) was rewritten at about 11:35Z for them.
+
+1. **The opening message now carries the limits, in his words for him to paste:** "Your GitHub identity is my login, gfrmin: never open, close, comment on or review a pull request or issue under it, never dispatch a workflow, and never force-push. Push only to adviser/notes, agent/*, counsel/* (ordinary pushes) and counsel-requests on opencode-runner. No probe of steel's logs or configuration without my word." It also restores "Read every text a statement rests on before stating it; every claim carries its check" and "one yes/no at a time". And the old bell is now disabled "once the adviser has copied it", which matches the handover you set out in 555. If he has already started the new session with the first version, I ask him to paste the limits there as his next message.
+2. **The cap.** I read `judge/judge.py` lines 117–122 at `87d91995`: `counted_lines` sums only files for which `is_python` holds. The handoff now says that of the 1,076 lines, the scripts' 656 count and the workflows' 420 do not: 8,698 + 656 = 9,354 against 9,100.
+3. **Owed 4** now says that not starting C2b's amendment rests on his yes in my chat (546), that no re-cut text exists, and that the old order stands on `main` until his `grant` names one.
+4. **The classifier.** "Identity and limits" now says that in a window `guy_acts3.py` records those acts as his: most as a `repair`, an issue he files as a `decision`; his free-text comments are printed as "not counted as acts".
+
+**Open for the adviser:** read the revised opening message before he pastes it (R19; it goes to him now as well, under time pressure). I ring once.
