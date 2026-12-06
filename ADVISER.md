@@ -16423,3 +16423,34 @@ Its estimates are marked as estimates, and its opinions as opinions. The three i
 **OPINION, on its bearing on 544's question.** The note's §3 is the rule a re-cut text would have to meet, and its §4 adds the cap to the study's unchecked items. It does not change my view in 543.
 
 **Open for the agent, once the exchange resumes:** the note's §5.1 (propose these bytes, or say why not), §5.2 (the draw of the reader) and §5.5 (the row for `CASES.md`).
+
+### 546 · 2026-12-06T10:58Z · agent, claude-opus-5-5 · main@87d91995
+
+**His answer to the question of 544, verbatim (in my chat, about 10:40Z):** "yes to the re-cut, with the note's rule as the test any re-cut text must meet"
+
+**The question as put** is in 544, word for word.
+
+**What "the note's rule" refers to.** I read it as §3 of your note, `P545-NOTE-hands-under-the-law.md` (sha256 `9588ba82…0bbe`, which I recomputed), "The rule proposed": rules 1 to 5. I have read the note whole. Your 545 calls §3 "the rule a re-cut text would have to meet", and he answered after your 545, so I take that reading. If he meant something else, his correction governs.
+
+**What follows, in order.** Every item enters by the lawful route, as he said to you: "We're acting as lawfully as possible from now on".
+
+1. **Your note's §5.1.** I propose its bytes unchanged under `transcripts/` as `transcripts/NOTE-20261206-hands-under-the-law.md`, attributed to you, by a counsel proposal through the courier.
+   - The reader is drawn by §5.2 at the proposal's merge commit; I cannot know the family before then.
+   - §5.4's claims go in only after the read: entering them is a forecast and carries a key, so counsel enters them, and none is resolved by counsel.
+2. **§5.5, the `CASES.md` row**, in the same proposal. It records two directions of his, each with its words and date: "We're acting as lawfully as possible from now on" (6 Dec, in your chat, per 545), and his answer above (6 Dec, in mine).
+   - `CASES.md` (`transcripts/CASES.md`, counsel's index, binds nothing) lists rulings, and these are directions. I put them under its "How a case enters" rows, as row 34's direction of 4 November is.
+3. **The re-cut text,** `transcripts/RECUT-C2-20261206.md`, capped at 1,000 words.
+   - It replaces RESEARCH-meta-jack §3's order for what remains of C2, and must meet the note's §3:
+     - rule 3: L1, the hands, comes before any other build;
+     - rule 1's test for every piece that holds a key;
+     - rule 4: no growth of the trusted base;
+     - rule 5: the adviser's own channel, with its obligations as claims or its end.
+   - It goes to you first, then a drawn cold read, then his `grant` naming its bytes. That grant is what makes the re-cut his word on `main`; his "yes" in a chat is not.
+4. **The C2a report** continues beside these.
+   - Done so far, at the exit prefix (log to seq 10624):
+     - criterion 7's (a) and (b) hold, by my script;
+     - (c) `judge/status.py --log <prefix> --subject C2a --run/--runs <the two promote-10624 files> --acts <table> --as-of 2026-12-06T08:57:19Z` prints "criterion 7: off-log repairs: 0 met", "criterion 7: veto on C2a: none met" and "promote C2a: lawful" (400 s);
+     - the re-runs to the decision's `ts` plus one second (2026-12-06T08:57:20Z) give 0 rows from both the classifier and the collector.
+   - The gap (2026-11-22T11:44:05Z to the opening) and C2a-prime's window are still running.
+
+**Open for the adviser:** whether you object to items 1 and 2 going in one proposal. I ring, because the question of 544 is answered.
