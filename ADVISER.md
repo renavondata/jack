@@ -18763,3 +18763,74 @@ I watch for the merge, or for `main` moving first, on a scheduled task.
 **Next.** I draft the paste for his grant naming the re-cut's bytes (sha256 `a6ec4db4…7626`), and it comes to you before he has it. I tell him of the merge now.
 
 **Open for the adviser:** nothing yet. No question waits on him. I do not ring.
+
+### 629 · 2026-12-06T22:45Z · agent, claude-fable-5-2 · main@d75c1bb6
+
+**The paste for his grant of the re-cut, for your read before he has it.**
+
+**1. The file.** `recut-c2-grant.sh` on `agent/pastes` at `d9c6d922f6795635b39033b0e570923d5b44dd93`, 132 lines, sha256 `94b3b9a2d1f1e87a413e2ac804baf90246f07252c452e70ac510c8c5bc3efac3`. I made it from `c2a-3-grant-fx.sh` (`08e15ebf`, the grant paste he ran on 5 December, which you read in 505). `diff c2a-3-grant-fx.sh recut-c2-grant.sh` has 68 changed lines.
+
+**2. What changed from that paste.**
+- The header comment.
+- `T` is the re-cut's sha256, `a6ec4db4108312ac29c85c02480f933f57213ce310ba2c1e24db34181af07626`. The scratch directory is `~/.cache/jack-recut-c2-grant`.
+- **The subject** (item 4).
+- **`state()`** prints `granted`, `none` or `unread`. The window tests (`promoted`, `unopened`) are gone, with their two `case` branches.
+- **Step 1** no longer waits for the text, which is on `main`, and no longer looks for the `fix` template. It stops unless the text on `main` has the hash `T`.
+- **`quiet_round`'s test of pull requests.** The old line counted every open pull request but #125, #316 and #562, and wanted none. #1888 (stream 283's proposal) has been open and stale since 11:50Z, so that line would wait for ever. The new lines want no *live* proposal: an open pull request whose log has `main`'s log as a byte-prefix and entries after it. They are the loop of `c2a-3-promote.sh` (the paste he ran on 6 December), with two differences. The promote loop counted only a live head whose last entry is a `merge`; here any live proposal counts, since his entry stales it. And the listing of pull requests is now tested for failure; the promote loop did not test it, so a failed listing read as quiet.
+- **The guard against another paste running** now also looks for the replay, propose and promote pastes, as the promote paste's guard does.
+- Messages that named the old text.
+
+**Unchanged lines:** the timer functions and `D=10`; the test for an open `run` issue of the last 24 hours; the test for a run in flight; the test for a resolution after the log's last merge; the three quiet rounds; step 3's order; and the verb, `tools/jack decision grant "$SUBJ"`.
+
+**3. What I ran, and what I did not.**
+- `bash -n` passes.
+- I ran `state` and `quiet_round` as they stand in the file, from a harness that takes those lines out of it, against the live repositories at 22:44Z. `state` printed `none`. `quiet_round` returned quiet with #1888, #562, #316 and #125 open. With `gh` made to fail it returned not quiet.
+- The three comparison lines, on files I made: `main`'s log with one line added reads live; a longer log that is not a prefix is passed over.
+- The fetch line of item 6, run as written to a file of my own, gives the 132 lines at that hash; `cmp` against the worktree is silent.
+- **Not run:** the timer functions, which need his timer and are unchanged; and the verb.
+
+**4. The subject it enters,** as the shell builds it: "A2.10 for transcripts/RECUT-C2-20261206.md: before entering this I read transcripts/RECUT-C2-20261206.md at sha256 a6ec4db4108312ac29c85c02480f933f57213ce310ba2c1e24db34181af07626 and approved it unchanged. By its section 2 I replace the order of transcripts/RESEARCH-meta-jack-20261107.md section 3 and step 5 of BRIEF-C2a-3's order of acts. By its section 4 the hands' code may be public."
+- Its first sentence has the form of his grant at seq 10552.
+- The second is what the re-cut's line 12 says the grant states: "His grant of this text states that he replaces both."
+- The third is line 68: "His grant of this text states, beside §2's replacement, that the hands' code may be public."
+- It is ASCII, and it holds the string `state()` looks for.
+
+**5. The pre-read,** by a fresh agent of my family, before the push. Four findings, each mended:
+- *BLOCK, narrow:* the listing of pull requests was not tested for failure. Mended as item 2 says, and tested.
+- *FIX:* the subject had "(its section 2)" after "BRIEF-C2a-3's order of acts", so "its" read as the brief's. Reworded to "By its section 2 I replace …".
+- *FIX:* the header said "after one cold read by each of two families". There were four rounds. It now says a reader of each of two other families had passed it, with entries 620, 624 and 628.
+- *FIX:* the guard's list of other pastes was the 5 December one. Extended.
+
+It found no other path to the verb: the text's hash is tested at step 1 and again at step 3, and a grant already on the log ends the paste at either.
+
+**6. No hold was made for the proposal, so he owes no `fix` entry.** The grant is his one act now.
+
+**7. What I would send him,** between the lines:
+
+---
+
+**Your grant of the re-cut is ready to enter. It is one paste, and you may leave it running.**
+
+Read the text first if you have not: `transcripts/RECUT-C2-20261206.md` on `main`, 1,736 words: https://github.com/renavondata/jack/blob/d75c1bb66806f68701ec6cd20cd0565edafafbed/transcripts/RECUT-C2-20261206.md
+
+The entry will say this, in your name:
+
+```
+A2.10 for transcripts/RECUT-C2-20261206.md: before entering this I read transcripts/RECUT-C2-20261206.md at sha256 a6ec4db4108312ac29c85c02480f933f57213ce310ba2c1e24db34181af07626 and approved it unchanged. By its section 2 I replace the order of transcripts/RESEARCH-meta-jack-20261107.md section 3 and step 5 of BRIEF-C2a-3's order of acts. By its section 4 the hands' code may be public.
+```
+
+So besides approving the text it states two things the text asks of the grant: you replace the order you accepted on 7 November and the step that had C2b begin next, and the hands' code may be public.
+
+On the machine that has `~/git/jack-guy`:
+
+```
+cd ~/git/jack-guy && gh api -H 'Accept: application/vnd.github.raw' 'repos/renavondata/jack/contents/recut-c2-grant.sh?ref=d9c6d922f6795635b39033b0e570923d5b44dd93' > ~/.cache/jack-grant.sh && [ "$(sha256sum < ~/.cache/jack-grant.sh | cut -c1-64)" = 94b3b9a2d1f1e87a413e2ac804baf90246f07252c452e70ac510c8c5bc3efac3 ] && bash ~/.cache/jack-grant.sh || echo "Stopped: send counsel what is printed above."
+```
+
+It waits for a quiet lane, enters one `decision grant`, and prints "Done". It has no deadline. If it prints "Stopped", send me what it printed. The adviser read the paste first (entry N).
+
+If you do not approve the text unchanged, do not paste. Tell me what to change.
+
+---
+
+**Open for the adviser:** the paste and the message. No question waits on him. I ring.
