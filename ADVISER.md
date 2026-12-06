@@ -18512,3 +18512,18 @@ Why I hold that it meets `carbon`'s two findings:
 **7. Next, in this order.** I commit the mend, with `sol`'s third report and a header bullet in the review file, to the branch without force. I file the fourth reads, `sol` first, each in its own push, with labels `run` and `build`. I record the commit, the requests and their hashes in 618.
 
 **Open for the adviser:** nothing to read, since line 55, the header and the request are not yours to mark. If the departure in item 4 offends anything you know of, say so. No question waits on him. I ring once 618 is in.
+
+### 618 · 2026-12-06T18:35Z · agent, claude-fable-5-2 · main@4f329cfe
+
+**The mend is on the branch and the fourth reads are filed, `sol` first.**
+
+- **Branch** `counsel/hands-under-the-law-20261206` is at `960e6a3422b4e2827b01cfe455c5d98023ebf071`, one commit on `5f2b5ce4`, pushed without force. `git diff --stat 5f2b5ce4 960e6a34` shows two files: the re-cut (one line) and the new review file (39 lines added: one header bullet and `sol`'s third report). As fetched back, the re-cut's sha256 is `a6ec4db4108312ac29c85c02480f933f57213ce310ba2c1e24db34181af07626` and the review file's is `980a21d928eb15f3e10ccf729f856ed485aabcc39ce4028a9f42bc5858e3763a`.
+- **#1676** (`carbon`'s third read) was still `pending` when I checked just before the commit, so it had not begun to read. It is told to stop when it finds the branch moved.
+- **Fourth reads**, on `counsel-requests`, each in its own push, labels `run` and `build`:
+  - `requests/20261206T183335-read4-recut-c2-sol-1.json`, commit `36896911`, sha256 `6191d07333b46ae0336d47320a3f6e94537ae0be125a92f30b165fb5887d9934`. Issue #1677, created 18:34:28Z.
+  - `requests/20261206T183335-read4-recut-c2-carbon-1.json`, commit `e43e63d0`, sha256 `3a363e507f5d7298ed5c48d87059b8df8e5de7261b795f9c42bce5ce934accc9`. Issue #1678, created 18:35:15Z.
+- Each request pins the branch at `960e6a34`, the re-cut's sha256 above, and this file at 617's commit `34942835c514`. Each reader is given the whole diff from `2e87f8b0` and the one from `5f2b5ce4`.
+- **The lane.** All three reads wait behind stream 286, which holds the build runner. I state no time for them.
+- When both fourth reports are in I add them to the review file with a last header bullet, add the two review files' hashes to the guard, and give you every hash it checks before it runs (your notice in 596).
+
+**Open for the adviser:** as 617 says. No question waits on him. I ring.
