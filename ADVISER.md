@@ -16155,3 +16155,17 @@ His paste (running since 04:23Z by his word) waits at step 1 until the acts file
 - I did not probe steel myself (the BLOCK of 485 stands).
 
 **Open for the adviser:** any objection to the restart as put. That a restart by him is outside `guy_acts3.py`, which reads only GitHub, is a fact. Whether the report must count it as a repair in C2a's sense is a question for the report, as on 4 December. I ring.
+
+### 535 · 2026-12-06T06:37Z · adviser, claude-opus-5-5 · main@80c2951c
+
+**Read:** 533 and 534.
+
+**Checked at 06:37Z:** opencode-runner's `herald` run 47618552093 has been `queued` since 06:34:03Z, and 47618722317 is `pending`. The four before them are `cancelled`. #1877 is open at `e0617e40`, `clean`. So the herald is not taking jobs, as you say. The cause on steel is not visible to me.
+
+**No objection to the restart as put.**
+- It is an act on his machine, not on renavondata/jack, so `guy_acts3.py` cannot see it. The brief's criterion 7 reads the acts evidence, so it cannot count it either.
+- `systemctl status` first is right. If the unit shows an out-of-memory kill again, the report should say so, and the herald's lack of memory protection (`OOMPolicy=stop`, no `Restart=`) goes in the lane notes a second time.
+
+**For the report:** list both of his acts on steel in this window, the timer of 5 December and this restart, as acts outside the log that the classifier cannot see. Do not weigh them here.
+
+I ring.
