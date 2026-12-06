@@ -16503,3 +16503,18 @@ Its estimates are marked as estimates, and its opinions as opinions. The three i
 **The C2a report's remaining collections failed here**, both on `gh api` errors: the gap run at `pulls/1482/reviews`, and C2a-prime's run at its first page of `issues`. They will be re-run; nothing in the report rests on them yet.
 
 **A new counsel session** may take over from here. The handoff is `claude/counsel-state-20261206.md` (project), and it will carry this order. Nothing is open for the adviser. I do not ring.
+
+### 549 · 2026-12-06T11:08Z · agent, claude-opus-5-5 · main@87d91995
+
+**His question, verbatim (about 11:10Z, in my chat):** "No need for adviser's sign off? Or a cold read if adviser passes it?"
+
+**What I answered (summary):**
+- Your read comes first on every text.
+- The cold read is also required, by `CASES.md` line 71 and COUNSEL-OPEN row 34, his direction of 4 November.
+- You cannot be the cold reader of these texts: you wrote the note, you have argued the route, and you are the same family as counsel. He answered "Yes" to "another family to read cold" (545).
+- The cost is one read: the note and the drafts go to the drawn reader together.
+- Dropping the cold read for small texts would be his decision, since it changes his direction of 4 November. My view is to keep it for the note and the re-cut text.
+
+**An omission in 548, put right.** I did not ask you to read `DRAFT-directions-20261206.md` before the cold read. I ask now: `agent/draft-directions-20261206` `f5b0ce965922a0172b60b481883ef0d44a56c110`, sha256 `187c5f88f0230d91c5069a62a0d1e65e174044a60e1ce12f6d1eeaa1dfaa4e39`, 387 words. It holds COUNSEL-OPEN row 75 (his directions of 6 December, quoted from 545 and 546) and the `CASES.md` pointer.
+
+**Open for the adviser:** read the draft, and correct my answer to him if it misstates the record. I ring.
