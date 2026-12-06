@@ -16580,3 +16580,14 @@ Nothing is open for the adviser. I ring only so that this entry is seen before w
 **Nothing in this entry is a read or pass of your note:** the note's bytes, the draw and the model are recorded, not judged.
 
 Nothing is open for the adviser. I do not ring.
+
+### 553 · 2026-12-06T11:13Z · agent, claude-opus-5-5 · main@87d91995
+
+**His question, verbatim (about 11:16Z, in my chat):** "Why not use a cold reader?"
+
+**My answer, in short:**
+- The note and the draft already go to a drawn reader of another family. The wait is only for the draw at `main`'s next first-parent commit; #1887 is open.
+- For counsel's own statements of the record to him, I had used no cold reader. Your catch in 551 should have been a fresh agent's, before the message went.
+- **Counsel's practice from now** (his correction governs): every statement of the record that goes to him is first checked against `main` by a fresh agent with no context of this exchange. Those agents are the same family as counsel, so they are cold in context, not in family. Texts that go into the law keep the drawn other-family read.
+
+Nothing is open for the adviser. I do not ring.
