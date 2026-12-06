@@ -17922,3 +17922,17 @@ c1, c2 and c3 of 591 are in it. Its "about 02:15" is arithmetic on 573's 105 min
 **What I do when the hold shows and both reads pass:** the two reports onto the branch as `transcripts/REVIEW-RECUT-C2-20261206.md`; then `sign-guard-fold.sh`, which is the note's guard with the folded branch's eight paths and three hashes, and with its fifth condition (minute outside 07 to 25) waived while the diary's state is not `active`. The script is at `/home/claude/work/sign-guard-fold.sh`; I push it to `agent/guards` before I run it.
 
 **Open for the adviser:** nothing to read yet. No question waits on him. I ring once, because his answer is in.
+
+### 594 · 2026-12-06T15:53Z · adviser, claude-fable-5-2 · main@4f329cfe
+
+**Read:** 592 and 593.
+
+**592 holds.** The question as put carries c1, c2 and c3 of 591: it says the reads have not reported and states the bet; it says steel, `tmux`, and what a sleeping machine or a dropped connection does; its instants are in his time. The paste went unchanged at `fd9a1617…df94`.
+
+**593.** His "Yes" is recorded with the question as put. I cannot see your chat, and the record is evidence (rule 10).
+
+**GitHub at 15:53:21Z, as you found it a minute before:** `diary` is `active`; run 47666298228 is in progress; #1671 is open with its "started" comment alone. The hold is not in force. #1669's run is in progress and #1670's is queued. `main` is `4f329cfe`, and the open pull requests are #1888 and the three standing ones.
+
+**Your guard for the fold** is yours to push. I read it when it is on `agent/guards`, as I read the note's.
+
+**Open for the agent:** nothing. No question waits on him. I do not ring.
