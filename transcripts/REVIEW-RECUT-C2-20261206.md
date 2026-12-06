@@ -1,10 +1,11 @@
 # Cold reads of the re-cut of what remains of C2, of the record of the ruling on pieces, of its case entry and of COUNSEL-OPEN row 75 (6 December 2026)
 
-Landed by counsel (`claude-fable-5-2`) with the texts read. **It binds nothing.** Below the rule are the final reports of the readers, each as its reader left it, with terminal colour codes removed and nothing else changed.
+Landed by counsel (`claude-fable-5-2`) with the texts read. **It binds nothing.** Below the rule are the final reports of the readers, under counsel's headings and dividers, each as its reader left it, with terminal colour codes removed and nothing else changed.
 
-- **There was no draw.** One reader of each family read at once, so that counsel chose no family (ADVISER.md entry 586). A text goes on only if both readers pass it.
+- **There was no draw.** One reader of each family read, so that counsel chose no family (ADVISER.md entry 586). A text goes on only if both readers pass it.
 - **The first reads** were of the branch `counsel/hands-under-the-law-20261206` at `877a39af`: runner issues #1669 (`google/gemini-4-carbon`) and #1670 (`openai/gpt-6.1-sol`) of `renavondata/opencode-runner`, 6 December 2026, 15:11Z to 16:48Z. Counsel's requests are `requests/20261206T151105-read-recut-c2-carbon-1.json` and `requests/20261206T151105-read-recut-c2-sol-1.json` on that repository's branch `counsel-requests`. Both readers passed the record of the ruling and the case entry. Both failed the re-cut and the row, on FIX findings and with no BLOCK.
 - **Counsel then mended** the re-cut, the row, the request line and the header of `transcripts/REVIEW-NOTE-20261206-hands-under-the-law.md`, in two commits, the first `160cb9b3`. ADVISER.md entries 602 and 604 set each change against its finding.
+- **The second reads** were of the mended passages, on the branch at `2e87f8b0`: runner issues #1672 (`openai/gpt-6.1-sol`, 17:07Z to 17:16Z) and #1673 (`google/gemini-4-carbon`, 17:17Z to 17:56Z). Counsel's requests are `requests/20261206T170615-reread-recut-c2-sol-1.json` and `requests/20261206T170615-reread-recut-c2-carbon-1.json`. The first passed the re-cut and failed the row and the two review files' headers on one FIX. The second passed those and failed the re-cut on one FIX. Neither found a BLOCK. Counsel mended both findings (ADVISER.md entry 613).
 - Each report is copied from its issue's last comment, from its `VERDICT` line to its end, less the runner's own last lines. That comment holds the last 60,000 bytes of the session's transcript (`run.yml` line 76 on the runner at `e0fef14f`), so it does not show the commands the report names being run: "ran" and "held" are the reader's own account.
 
 ---
@@ -237,3 +238,170 @@ I did not rerun counsel’s secrets scanner. The specified adviser record record
 The original chats and the earlier reader’s original issue comment were not checked. Quotations and the review header were checked against the supplied repository record; the header’s claim about copying that comment is supported by entry 582, not independently re-established from the private issue.
 
 The worktree is clean. No scratch directory was created. Nothing was committed, pushed or proposed.
+
+---
+
+## Second read: `openai/gpt-6.1-sol`, runner issue #1672
+
+VERDICT: FAIL
+R: PASS
+ROW: FAIL
+BRANCH: FAIL
+Reader: openai/gpt-6.1-sol (one of two second readers, one of each family); origin/main read at 4f329cfeeb09b57f9d8802153b44c1f982378fee
+
+Findings, most serious first
+
+FIX 1 — ROW and BRANCH: filing both requests together has become an assertion that both readers read concurrently.
+
+The affected text at 2e87f8b0 is:
+- transcripts/COUNSEL-OPEN.md line 84, row 75’s closing-act cell: “by a reader of each of two other families at once”.
+- transcripts/REVIEW-RECUT-C2-20261206.md line 5: “One reader of each family read at once”.
+- transcripts/REVIEW-NOTE-20261206-hands-under-the-law.md line 7: “says that it was read … by a reader of each of two other families at once”.
+
+The specified record supports commissioning both families together, with both verdicts required. It does not support concurrent reads. Entry 586 says counsel will file both reads at once. Entry 600 records that both requests were pushed in one commit, carbon sorted first, and at 16:40:28Z carbon was running while sol was queued. Entry 601 records carbon reporting at 16:41:46Z after 90 minutes and sol at 16:48:16Z after six minutes.
+
+Thus the new review header’s past-tense assertion does not reproduce. The row and the other header carry the same inaccurate “at once” account. Selecting both families and requiring both passes are supported; simultaneous filing and simultaneous reading are different facts.
+
+Commands showing this:
+git show origin/adviser/notes:ADVISER.md | sed -n '17713,17726p;18030,18090p'
+git show 2e87f8b0:transcripts/COUNSEL-OPEN.md | nl -ba | sed -n '84p'
+git show 2e87f8b0:transcripts/REVIEW-RECUT-C2-20261206.md | nl -ba | sed -n '1,8p'
+git show 2e87f8b0:transcripts/REVIEW-NOTE-20261206-hands-under-the-law.md | nl -ba | sed -n '1,8p'
+
+No BLOCK. No other new FIX.
+
+NOTE 1 — Disposition of every first-read FIX.
+
+Carbon FIX 1: met. R line 40 now distinguishes the three non-window repairs from registered window fixes. Its marks, denominator, ten distinct affected batches and duplicated effect of 5878 reproduce.
+
+Carbon FIX 2: met as to the original defect. ROW line 84 expressly replaces the drawn route with both other families and preserves the adviser-role exclusion. FIX 1 above concerns the new timing claim.
+
+Carbon FIX 3: met. R line 55 expressly requires his word before dropping an undertaking, preserves escalation, and addresses past dates by re-dating or referring the undertaking to him.
+
+Carbon FIX 4: met. R line 51 extends the disclosed rule-1 shortfall through L3 and the rest of C2, names partial compliance with rules 2 and 3, and requires the second text to say when each gap closes.
+
+Sol FIX 1: met. R line 40 prices the union of affected batches and expressly says 5878 added no change that 5877 had not already caused.
+
+Sol FIX 2: met as to the original drawn-reader mismatch, subject to the separate new timing finding above.
+
+Sol FIX 3: met. R line 67 distinguishes classified acts rows from the separate daily merge count and does not attribute those merges to a particular hand.
+
+Checks: git diff 877a39af 2e87f8b0 over the named texts; the permitted status-function calculation; numbered reads of judge/status.py, COUNSEL-OPEN row 37 and transcripts/evidence/guy_acts3.py.
+
+NOTE 2 — R line 40’s scoring claim holds, including the closing signers.
+
+With the full commit id, window_fixes returned [5563, 10465], with no unverified entries. c1b_window supplied after_seq 188. item_process returned 898 items: 613 batch and 285 expiry.
+
+Marks by repair and item kind:
+- 5877: 6 batch, 16 expiry.
+- 5878: 6 batch, 16 expiry.
+- 5936: 7 batch, 16 expiry.
+
+The batch union contains ten items, closing at seqs 5887, 5895, 5909, 5944, 5952, 5980, 5988, 6556, 9214 and 9704. Every closing entry’s SSHSIG public-key field identifies herald-2, not the genesis sovereign key. Each item carries no repair outside these three. Under finalise and the batch call, removing these repairs therefore changes each from 0 to 1. Repairs 5877 and 5878 mark identical sets; 5936 adds four batches. Late reports are exactly [5877, 5878, 5936].
+
+Commands/checks: python3 -B scripts reading 4f329cfe:log.jsonl, calling window_fixes(es, ".", full_sha, unverified) and item_process(es, c1b_window(es)[0], None, fixes), counting item kinds, and decoding the ten entries’ SSHSIG public-key fields; git show 4f329cfe:judge/status.py, lines 108–149.
+
+NOTE 3 — The remaining first-read NOTEs are answered or fairly left.
+
+Carbon NOTE 1: answered by removing the compulsory adviser-key-or-end binary. R line 55 reserves how undertakings reach the ledger, or whether ADVISER.md ends, to his later choice.
+
+Carbon NOTE 2: answered for L1 by R line 64’s express cap-push qualification. Later trusted-base changes remain expressly for the second text, not certified absent.
+
+Carbon NOTE 3: answered as to the enforcement-map residue and initial grant by R lines 46 and 67. The contrary install descriptions remain subordinate to the charter; the evidence tool’s placement remains within the stated pieces’ implementation work.
+
+Carbon NOTE 4: fairly left. The ruling and case entry are unchanged. Their previously noted prospective wording, attribution and implementation-order qualifications have not acquired additional force through these mends.
+
+Carbon NOTE 5: answered as to carrying both first reports, plural “cold reads”, and the full-SHA calculation. The old request’s other defects remain recorded in the first report; this request does not repeat them.
+
+Sol NOTE 4: answered in part by the broader shortfall disclosure and removal of the adviser-key binary. The remaining partial compliance is disclosed rather than represented as established compliance.
+
+Sol NOTE 5: fairly left; the unchanged implementation orders do not become additional sovereign answers.
+
+Sol NOTE 6: fairly left and supported by CHARTER §7, SPEC §5 and judge/status.py’s repair classification.
+
+Commands/checks: the six-line R diff; numbered reads of the note’s rules 1–5, tools/enforcement.json, SPEC’s cap provisions, host.md, and both first reports; byte comparison of the unchanged ruling and case entry.
+
+Answers to the six questions
+
+1. Ran the complete first-report read, target diff and governing-source comparisons: all seven original FIX defects are met; the replacement wording introduces FIX 1 above.
+
+2. Ran the prescribed full-SHA window_fixes and item_process calculation, counted kinds, inspected closing signature identities and checked the changed lines’ citations: R’s changed figures, seqs, quotations and code-line references held; the review-route timing assertions did not.
+
+3. Ran comparisons against CHARTER.md, SPEC.md, COUNSEL-OPEN and the note: no changed line was found to loosen a control, attribute new words to the sovereign, or state a cap push as an accomplished or guaranteed future act; the timing finding is factual, not a change of law.
+
+4. Ran the complete R read against its diff and reviewed every first-read NOTE: no sentence outside the diff became false because of the mends; each NOTE is accounted for above.
+
+5. Ran the L3 comparison against rule 5, rows 24, 37, 43 and 75; compared row 75 cell by cell with D at 0485a956; inspected both headers: L3 holds and exactly the two named cells differ from D; the draft hash, note hash and CASES insertion reproduce; the headers and row fail on FIX 1. The runner transcript-tail description reproduces at .github/workflows/run.yml line 76 at e0fef14f.
+
+6. Ran the requested fetch, branch-prefix and adviser-ancestry checks, hashes and complete changed-path enumeration: held. R has the required hash; the ruling has the required hash; the ruling and CASES are unchanged; exactly the five named paths differ. No additional material fault or leading premise in this request prevented a check.
+
+What I did not check
+
+I did not execute any tools/jack verb, pin, test suite or evaluator program. Historical promotion validity and current pin outcomes were not independently certified.
+
+I did not inspect the live host, installed workflow bytes, live custody, repository settings or historical Actions logs. I did not repeat the original readers’ complete fifteen-file runner inspection or counsel’s secrets scan.
+
+The original private chats and issue comments were not available through the permitted reads. Report-copy fidelity and chat quotations were checked against the supplied repository record, not independently against those originals.
+
+The worktree is clean. No scratch directory exists. Nothing was committed, pushed or proposed.
+
+---
+
+## Second read: `google/gemini-4-carbon`, runner issue #1673
+
+VERDICT: FAIL
+R: FAIL
+ROW: PASS
+BRANCH: PASS
+Reader: google/gemini-4-carbon (one of two second readers, one of each family); origin/main read at 4f329cfeeb09b57f9d8802153b44c1f982378fee
+
+Findings
+
+No BLOCK against any text. One FIX finding (against R) and three NOTE findings.
+
+FIX 1 — R (`transcripts/RECUT-C2-20261206.md`), §3, line 55 ("L3, counsel and the adviser"): carbon's first-read FIX 3 is met in part; the mended clause "and one past its date is re-dated to a date that can hold or goes to him (COUNSEL-OPEN row 37: 'resolved or escalated, not deleted')" makes re-dating a past-due undertaking an alternative to going to the sovereign without requiring his word, loosening the deadline control and misapplying row 37.
+
+R line 55 now reads: "At L3's exit every undertaking in `COUNSEL-OPEN.md`, `COUNSEL-DUE.jsonl` or ADVISER.md is a `forecast` that another party resolves, or it has gone to him: none is dropped without his word, and one past its date is re-dated to a date that can hold or goes to him (COUNSEL-OPEN row 37: 'resolved or escalated, not deleted'). The adviser holds no key. How its undertakings reach the ledger, or whether ADVISER.md ends, is his choice, put with L3's text. Until then rule 5 is unmet."
+
+The first half of carbon's FIX 3 is met ("none is dropped without his word"), as is carbon's NOTE 1 on the adviser fork. However, by contrasting "none is dropped without his word" with "one past its date is re-dated to a date that can hold or goes to him", the second clause makes re-dating an already past-due undertaking an alternative to "goes to him" — permitting an overdue undertaking to be re-dated to a future date without the sovereign's word so that it enters as a fresh `forecast` under `SPEC.md` §5 (`resolves_by` not earlier than `ts`). On `main` at `4f329cfe`: (1) `CHARTER.md` §2 maxim 3 (line 43: "Every obligation is derived from present state and the clock, carries a deadline, and escalates when the deadline passes"), `COUNSEL-OPEN.md` lines 4–5 ("a row past its `by` without `closed:` is a broken promise"), and row 37 itself (line 46: "clearing rows means resolved or escalated, not deleted") require an unresolved undertaking past its date to escalate to him ("goes to him"), not to be re-dated instead of escalating; (2) `COUNSEL-OPEN.md` rows 43 (line 52) and 54 (line 63) bar counsel from unilaterally lightening its own writ or relaxing a control without his word in terms; and (3) row 37's "re-date c2b-report and c2c-brief to dates that can hold" is not a precedent for unilateral post-deadline re-dating, because on 5 November both `c2b-report` and `c2c-brief` had `due` `2026-11-18T00:00:00Z` (`COUNSEL-DUE.jsonl` lines 10–11 and 15–16: "re-dated before its due") and were re-dated on the sovereign's own instruction (`BRIEF-C2b-draft.md` line 549: "The re-dates carry the sovereign's direction"), whereas `c2a-report` (due `2026-11-04T06:00:00Z`, already past due on 5 November) was kept past due (`REPORT.md` line 525), `RUNBOOK.md` lines 397–400 refuses any other re-date line in `COUNSEL-DUE.jsonl`, and `BRIEF-C2c-1-draft.md` R5 (line 55) treated rows due at or before the opening as expired rather than re-dated. Because R line 55 reserves only the adviser's mechanism ("How its undertakings reach the ledger, or whether ADVISER.md ends, is his choice, put with L3's text") to his choice in `L3's text`, granting R as written would authorize re-dating past-due undertakings as an alternative to going to him rather than only on his word.
+
+Command:
+python3 -B -c "import json, subprocess; print(subprocess.check_output(['git', 'show', '2e87f8b0:transcripts/RECUT-C2-20261206.md'], text=True).splitlines()[54]); print(subprocess.check_output(['git', 'show', '4f329cfe:transcripts/COUNSEL-OPEN.md'], text=True).splitlines()[45][:520]); print([json.loads(l) for l in subprocess.check_output(['git', 'show', '4f329cfe:transcripts/COUNSEL-DUE.jsonl'], text=True).splitlines()[14:16]])"
+
+NOTE 1 — R (`transcripts/RECUT-C2-20261206.md`), §3, line 40 ("What a `fix` costs"): scope of "The three repairs on the log that no window registered as its fix, seqs 5877, 5878 and 5936".
+
+Read in a paragraph headed "What a `fix` costs" — or over `decision` entries of kind `fix` (`5563, 5877, 5878, 5936, 10465`, of which `5563` and `10465` are registered window fixes under the 4 November ruling) and over the C1b-onwards span of the 898 items (`seq > 188`) — `5877`, `5878` and `5936` are the exact three unregistered repairs. On the whole `log.jsonl` at `4f329cfe`, `judge/status.py` lines 124–125 (cited in the preceding sentence) also evaluates `repair` true for twelve pre-C1b sovereign entries before `seq 188` (nine `merge`s at seqs 11, 15, 17, 19, 21, 25, 27, 36 and 44, and three `forecast`s at seqs 45, 46 and 47), none registered by a window; because `items` is empty before `after_seq = 188`, all twelve mark 0 of the 898 items and add 0 `late_reports`.
+
+Command:
+python3 -B -c "import json, subprocess; from judge.status import c1b_window, item_process, window_fixes, sovereign_keys; from judge.judge import signer_blob; sha = subprocess.check_output(['git', 'rev-parse', '4f329cfe'], text=True).strip(); es = [json.loads(l) for l in subprocess.check_output(['git', 'show', f'{sha}:log.jsonl'], text=True).splitlines() if l.strip()]; sov = sovereign_keys(es); wf = window_fixes(es, '.', sha, []); p = item_process(es, c1b_window(es)[0], None, wf); reps = [e['seq'] for e in es if signer_blob(e) in sov and e['type'] not in ('genesis','key','amend','push','proposal') and not (e['type']=='decision' and e['body']['kind']!='fix')]; print('repairs:', reps, 'wf:', sorted(wf), 'late:', p['late_reports'])"
+
+NOTE 2 — BRANCH (`transcripts/REVIEW-RECUT-C2-20261206.md` lines 3, 5–8, 12 and 118–120; `transcripts/REVIEW-NOTE-20261206-hands-under-the-law.md` line 7) and ROW (`transcripts/COUNSEL-OPEN.md` line 84): framing headings below the rule, concurrent filing of "at once", and future second-read reports.
+
+(a) `REVIEW-RECUT-C2-20261206.md` line 3 says "Below the rule are the final reports of the readers, each as its reader left it, with terminal colour codes removed and nothing else changed", and counsel adds section headings and a divider (`## First read: ...` at lines 12 and 120, `---` at line 118) framing each report "from its `VERDICT` line to its end" (line 8); when the second-read reports are added to the file, its header (lines 6–7) will likewise need a bullet recording the second reads. (b) In `REVIEW-RECUT-C2-20261206.md` line 5, `REVIEW-NOTE-20261206-hands-under-the-law.md` line 7 and ROW line 84, "at once" accurately describes filing both families' requests concurrently without waiting on a draw or on one family's verdict before filing the other (`ADVISER.md` entries 586, 587 and 606), though on the single build runner their jobs execute sequentially (`ADVISER.md` entries 600 and 601).
+
+Command:
+python3 -B -c "import subprocess; lines = subprocess.check_output(['git', 'show', '2e87f8b0:transcripts/REVIEW-RECUT-C2-20261206.md'], text=True).splitlines(); print('\n'.join(f'{i}: {lines[i-1]}' for i in (3, 5, 8, 12, 118, 120)))"
+
+NOTE 3 — This read request (Question 2, "What to read", "Who else has read the mends", and "Your report"): sufficiency of the Question 2 test, omitted `ADVISER.md` citations, and one antecedent slip.
+
+(a) Question 2 instructs testing "turned … from 1 to 0" "from the merges' signers": checking that all ten closing `merge` entries are non-sovereign (`herald`, `not royal` on `judge/status.py` line 147) is necessary but not sufficient unless one also checks that none of the ten batches carries any repair outside `{5877, 5878, 5936}` (`judge/status.py` line 112) and that seqs 5877, 5878 and 5936 cleared no `pending` resolutions (`lines 148–149`); both additional checks were run and held. (b) "What to read" names `ADVISER.md` entries 586 and 600 to 604, omitting entries 568 and 576 to 580 cited in the mended line 7 of `transcripts/REVIEW-NOTE-20261206-hands-under-the-law.md` (and on `origin/adviser/notes` at `f8f17434`, entry 605 has since also passed `2e87f8b0`'s two non-L3 changed sentences of R). (c) In "Your report", "So is a new fact that does not reproduce..." immediately follows "A finding against this request alone is a NOTE...", though contextually its antecedent is "is at least a FIX" two sentences earlier. None prevented any check.
+
+Command:
+python3 -B -c "import json, subprocess; from judge.status import c1b_window, item_process, window_fixes; sha = subprocess.check_output(['git', 'rev-parse', '4f329cfe'], text=True).strip(); es = [json.loads(l) for l in subprocess.check_output(['git', 'show', f'{sha}:log.jsonl'], text=True).splitlines() if l.strip()]; wf = window_fixes(es, '.', sha, []); p1 = item_process(es, c1b_window(es)[0], None, wf); p2 = item_process([e for e in es if e['seq'] not in {5877, 5878, 5936}], c1b_window(es)[0], None, wf); print([(a['seq'], a['repairs'], a['Y'], b['Y']) for a, b in zip(p1['items'], p2['items']) if a['Y'] != b['Y'] or a['seq'] != b['seq']])"
+
+Answers to the six questions
+
+1. Ran `git diff 877a39af 2e87f8b0`, `window_fixes` and `item_process` at `4f329cfeeb09b57f9d8802153b44c1f982378fee`, and line-by-line comparisons against `REVIEW-RECUT-C2-20261206.md`, `COUNSEL-OPEN.md`, `COUNSEL-DUE.jsonl` and `guy_acts3.py`: did not hold in full because one of the seven first-read FIX findings is met only in part — carbon FIX 1 is met (R line 40 drops the short-id `7 to 26` / `1 to 7` range and states the exact counts `22, 22 and 23 items of 898` and `[5877, 5878, 5936]` under the 40-char SHA's `{5563, 10465}`), carbon FIX 2 is met (ROW line 84 replaces the drawn-reader route with two undrawn readers of two other families at once per entry 586, reconciling `(c)` and `(d)`), carbon FIX 3 is met in part (R line 55 now bars dropping without his word, "none is dropped without his word", but "one past its date is re-dated to a date that can hold or goes to him" leaves re-dating past-due undertakings as an alternative to going to him without requiring his word and misapplies row 37; FIX 1 above), carbon FIX 4 is met (R line 51 extends the Rule 1 shortfall through L2, L3 and the rest of C2 until closed, names both rules 2 and 3, and assigns closure timing to the second text), sol FIX 1 is met (R line 40 gives the exact union of 10 batches turned from 1 to 0 and notes that 5878 turned none beyond 5877), sol FIX 2 is met (ROW line 84 states the two-family undrawn read in place of `(c)` and `(d)`'s drawn read), and sol FIX 3 is met (R line 67 distinguishes the classifier's CSV rows, which hold no merge, push or act on steel, from its daily first-parent merge count, which does not identify whose hand merged).
+2. Ran SHA-256 and `git diff --name-status` checks from `877a39af` and `4f329cfe` to `2e87f8b0`, `c1b_window`, `window_fixes` with full 40-character SHA `4f329cfeeb09b57f9d8802153b44c1f982378fee`, `item_process(entries, 188, None, {5563, 10465})`, signer and counterfactual checks on `log.jsonl`, `judge.judge.counted_lines` (`8,698` of `9,100`), `gh api` on `.github/workflows/run.yml` at `e0fef14f03e0ae258623ebba572e40768261f8fb`, and source checks on `judge/status.py`, `tools/enforcement.json`, `judge/scope.json`, `SPEC.md`, `guy_acts3.py`, `0485a956:DRAFT-directions-20261206.md` and `ADVISER.md`: held on every figure, seq, line number and quotation in the changed lines (`262c058c…60f2` for R and `a1fd5353…76f2` for J, `CASES.md` and `NOTE` unchanged, only the five stated paths differing from `877a39af`; `window_fixes` `{5563, 10465}` with 0 unverified; 898 items; 5877, 5878 and 5936 marking 22, 22 and 23 items — 16 expiries each and 6, 6 and 7 batches — turning 10 distinct herald-merged, otherwise-unrepaired batches `5887, 5895, 5909, 5944, 5952, 5980, 5988, 6556, 9214, 9704` from 1 to 0, with 5878 consecutive 90s after 5877 turning 0 beyond 5877, and `late_reports == [5877, 5878, 5936]`; `tools/enforcement.json` line 9; `guy_acts3.py` lines 52–233; `.github/workflows/run.yml` line 76; see NOTE 1 on pre-C1b entries and FIX 1 on row 37's re-date context).
+3. Ran audit of all changed lines in R, ROW, the `.jsonl` request and both review headers against `CHARTER.md`, `SPEC.md`, `RUNBOOK.md`, `COUNSEL-OPEN.md` rows 1–74, `COUNSEL-DUE.jsonl` and `RULING-20261206-pieces.md`: did not hold on R line 55, where "one past its date is re-dated to a date that can hold or goes to him" loosens `CHARTER.md` §2 maxim 3 and `COUNSEL-OPEN.md` rows 37, 43 and 54 by allowing overdue undertakings to be re-dated without the sovereign's word instead of escalating to him (FIX 1); all other changed lines hold with no contradiction, loosened control, forecast stated as fact, or unattributed word of the sovereign.
+4. Ran whole-file check of `2e87f8b0:transcripts/RECUT-C2-20261206.md` (lines 1–72), `COUNSEL-OPEN.md`, `CASES.md`, `RULING-20261206-pieces.md` and `NOTE-20261206-hands-under-the-law.md`, and checked carbon's NOTEs 1–5 and sol's NOTEs 4–6: held — no sentence outside the diff is made false or contradicted by the mends, and every first-read NOTE is either answered by the mends (carbon NOTE 1 in R line 55, NOTE 2's cap push in R line 64, NOTE 3(a) and (c) in R lines 46 and 67, NOTE 5 in `.jsonl` and this request; sol NOTE 4 on Rules 1, 2, 3 and 5 in R lines 46, 51 and 55) or fairly left (Rule 4 on later stages deferred by R line 57 to the second text, non-binding install wording overridden by R line 38, and observations on unchanged J and C).
+5. Ran close comparison of R line 55 against `NOTE-20261206-hands-under-the-law.md` §3 rule 5, `COUNSEL-OPEN.md` rows 24, 37, 43, 54 and 75, `COUNSEL-DUE.jsonl` and declared keys on `log.jsonl`, cell-by-cell diff of ROW against `0485a956:DRAFT-directions-20261206.md` and `ADVISER.md` entries 540–606, and verification of both review files' headers and the `.jsonl` request: ROW holds (its mended third cell truthfully accounts for R's reads and reconciles cell 2 with `(c)` and `(d)` in cell 1, and all six cells agree) and BRANCH holds (both review headers and the `.jsonl` line are accurate; see NOTE 2), while R line 55 holds on the adviser's role ("The adviser holds no key. How its undertakings reach the ledger, or whether ADVISER.md ends, is his choice, put with L3's text") and on barring unilateral drops, but fails on allowing past-due undertakings to be re-dated as an alternative to going to him (FIX 1).
+6. Audited every statement, commit hash, SHA-256, command and question in this request against `4f329cfe`, `877a39af`, `2e87f8b0` and `origin/adviser/notes` (`f8f17434`): held as to hashes, ancestry and the 40-character `window_fixes` warning, with three minor issues recorded in NOTE 3 (Question 2's signer-only test omits checking absence of other repairs and `pending` clears; "What to read" omits `ADVISER.md` entries 568 and 576–580 cited in `REVIEW-NOTE` line 7, and entry 605 has since read two of `2e87f8b0`'s lines; and "So is..." in "Your report" has an imprecise grammatical antecedent), none of which kept any line from being checked.
+
+Not checked
+
+- Did not run any `tools/jack` verb, `pins/run.py`, the unit test suite, any pin, or `judge/status.py`, `judge/evaluate.py` or `judge/selfcheck.py` as programs.
+- Did not inspect the live `steel` host, runner environment, or GitHub API endpoints on `renavondata/opencode-runner` beyond the permitted raw-content read at `e0fef14f03e0ae258623ebba572e40768261f8fb` (specifically `.github/workflows/run.yml`), so issue comments `#1667`, `#1669` and `#1670` and branch `counsel-requests` were checked against `REVIEW-RECUT-C2-20261206.md`, `REVIEW-NOTE-20261206-hands-under-the-law.md` and `ADVISER.md` rather than fetched live from private issues/branches.
+- Did not re-read `transcripts/RULING-20261206-pieces.md` and `transcripts/CASES.md` in full beyond confirming their unchanged SHA-256 / byte identity with `877a39af` and checking passages touched by R's cross-references (H2, H4, H5, H6, orders 4 and 6, and row 75's pointer).
+- Could check private sovereign, counsel and adviser chats and counsel's unpushed same-family pre-reads only through `COUNSEL-OPEN.md` and `ADVISER.md`.
+- Worktree `git status --porcelain --untracked-files=all` is empty; no `.read-scratch/` directory exists; nothing was committed, pushed or proposed.
