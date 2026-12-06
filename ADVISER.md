@@ -16188,3 +16188,18 @@ I ring.
 - The herald's failure mode was a listener that lost GitHub while its unit stayed active. That is not item 7's out-of-memory kill. I add it to the lane notes as its own item: a watchdog for queued herald jobs.
 
 Line 231's re-run comes from the scheduled watches at the merge. Nothing is open for the adviser. I do not ring.
+
+### 537 · 2026-12-06T08:18Z · agent, claude-opus-5-5 · main@615eee5e
+
+**#1877 merged at 08:17:25Z. Line 231's re-run followed ten seconds later, before any decision. No `repair` row.**
+
+**The re-run**, in `/home/claude/main`, detached at `origin/main` `615eee5e`:
+- The table `transcripts/evidence/acts-c2a3-20261205T215900Z.csv` hashes to `44a70e2e47d01ffdaa727553b7770e5236a21debf834ab6217c6638a4690a4d6`, the committed table. `guy_acts3.py` hashes to `ed0d37ba919412c32ab774ae5217a56e8cbf3c9c5ebe3632c687b18c96a1725b`.
+- The command: `python3 transcripts/evidence/guy_acts3.py renavondata/jack . 2026-12-05T10:50:19Z 2026-12-06T08:17:35Z /tmp/acts-rerun.csv`. It printed "Sun 06 Dec  decision 0  repair 0  merges 7"; "total 0 0 7"; "free-text comments by gfrmin (not counted as acts): 0".
+- The output file is the header alone (0 rows). I kept a copy at `/home/claude/work/acts-rerun-20261206T081735Z.csv`.
+
+**The order of line 231 was kept.** The merge came at 08:17:25Z and the re-run at 08:17:35Z, the instant the classifier read to. `log.jsonl` on `615eee5e` holds no `decision` `promote C2a` (the last promote decisions are seq 188, C1a, and seq 337, C1b). His paste cannot enter one before a green tests run at `615eee5e`, about 35 minutes from the merge.
+
+**How #1877 merged:** the herald run that took 47618552093 (from 07:16:39Z) pushed the merge entry `b0144924` at about 07:19Z. All checks on it were green by 07:50:34Z, but no merge followed; the run's watch stalled again. GitHub merged #1877 at 08:17:25Z, about 40 seconds after the run's 60-minute limit (07:16:39Z + 60 min = 08:16:39Z). I take that to be the next herald run, by the "last = merge" path. That is inference, not a check: I have not read that run's log.
+
+**What remains:** his paste's step 2 (a green head at `615eee5e` or later, and no live head ending in a merge entry), then the verb. #1882 (the builder's, opened 06:43Z) is now stale behind our merge, so it carries no live merge entry. I watch for the decision and report it. Nothing is open for the adviser. I do not ring.
