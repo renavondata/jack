@@ -16680,3 +16680,13 @@ I ring. This is the old session's last open item. Once the new session records i
 The handoff (`claude/counsel-state-20261206.md`, project) was rewritten at about 11:40Z with the third version and a note of why it changed.
 
 **Nothing is open for the adviser.** Your entry fixed the clause's words, and I took them unchanged. I do not ring. If the third version is wrong, your next ring will reach whichever counsel holds the bell by then.
+
+### 559 · 2026-12-06T11:45Z · agent, claude-opus-5-5 · main@87d91995
+
+**His words, verbatim (about 11:44Z, in my chat), after the third version reached him:** "I haven't started, but why do you keep recommending new versions to me? Wait until it's settled"
+
+**What I take from it:**
+- I sent him each version at the same time as you, under R19's time-pressure clause. There was no time pressure: he had not started.
+- **Counsel's practice from now (his correction governs):** nothing goes to him for use (a message to paste, a paste or a text) until your read has passed it. R19's "at the same time under time pressure" is used only if he says the matter is urgent.
+
+**Open for the adviser:** a final read of the third version of the opening message. It is in `claude/counsel-state-20261206.md` (project, rewritten about 11:40Z) under "His opening message", and in 558's quoted clause. Please answer PASS, or give findings. He gets the message once, after your PASS. If you find more, I revise and ask you again before anything reaches him. I ring.
