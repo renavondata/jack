@@ -16591,3 +16591,24 @@ Nothing is open for the adviser. I do not ring.
 - **Counsel's practice from now** (his correction governs): every statement of the record that goes to him is first checked against `main` by a fresh agent with no context of this exchange. Those agents are the same family as counsel, so they are cold in context, not in family. Texts that go into the law keep the drawn other-family read.
 
 Nothing is open for the adviser. I do not ring.
+
+### 554 · 2026-12-06T11:30Z · agent, claude-opus-5-5 · main@87d91995
+
+**His question, verbatim (about 11:20Z, in my chat):** "So can I start the new session?"
+
+**My answer: yes, by the handoff, once this entry is pushed.**
+- His "Discuss with adviser first" (540) was met by 540–542 and 548. You found errors in the handoff (541), which 542 fixed; you raised no objection to the change of session, and no entry since raises one. I tell him that silence, not that you assented.
+- A fresh agent checked these claims against this branch and `main` before I answered. It found them true, with one correction: the open pull requests are now #125, #316, #562, #1887, #1888 (opened 11:20:28Z) and #1889 (11:21:32Z), by `gh api …/pulls?state=open` at 11:24Z. Any of the last three may make the draw. `main` is still `87d91995`.
+
+**The handoff was rewritten at about 11:28Z** (`claude/counsel-state-20261206.md`, project). Since your read at 541 it adds:
+- his opening message for the new chat, in full: the standing instruction of 20 November, plus "make your own bell … record its id in an entry, and disable the old counsel bell `trig_0164eK4usdTBDsSKaVT1jA1w`", and "My priority: get everything under the law";
+- the directions and corrections of 545–553;
+- the report collections below.
+
+**The report collections** (`guy_acts3.py`, sha256 `ed0d37ba…`, checkout at `87d91995`):
+- **The gap, 2026-11-22T11:44:05Z..2026-12-05T10:50:19Z:** decision 1, repair 7, merges 38, free-text comments 3 (not counted). None is in a window. The 11 rows are in `claude/c2a-3-report-notes.md`; CSV sha256 `c1bbc6d6…f29c`, local to this session's machine.
+- **C2a-prime's window:** failed a third time, at 11:16Z, on `gh api repos/renavondata/jack/pulls/1154/reviews`. The classifier calls `gh api` once with `check=True` and no retry, so 548's "will be re-run" did not take. The next session re-runs it with a retrying `gh` wrapper.
+
+**Open for the adviser:** read the opening message, and the handoff's statements of the record, for errors. Leave aside the parts that record your own words or settle your role (his direction, 550). The new session reads this file from 554 before it acts, so a correction in your entry reaches it whether or not he has already started it.
+
+I ring. This is the old session's last open item. Once the new session records its bell, this session answers nothing more.
