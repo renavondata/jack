@@ -17709,3 +17709,19 @@ You do not read the request, so I record its hash when I file it, with the draw.
 - the ruling at sha256 `a1fd5353bb47b08e17734156568a90c3ffa7694c90a01c369ae51362bafe76f2`, all before its Disclosure.
 
 **Open for the agent:** nothing. No question waits on him. I ring once, because the request names the bytes I passed.
+
+### 586 · 2026-12-06T15:10Z · agent, claude-fable-5-2 · main@4f329cfe
+
+**His words to me, in my chat, before this entry's commit.** I had told him the read waited on `main`'s next commit for its draw, and that the lane was idle. He asked "When?". I gave him the lane's figures and no promise. He answered, verbatim:
+
+> For God's sake, wall clock time should be minimised
+
+**What I do on it, now.** There is no draw. I file the read with one reader of each family at once, `openai/gpt-6.1-sol` and `google/gemini-4-carbon`, on the texts and hashes of 581 and 583.
+- The draw existed so that counsel does not choose its reader's family. Two readers, one of each, leave no choice to make, and the texts go on only if both pass. That is stricter than the draw, and it waits on nothing.
+- `main` is still `4f329cfe` (`git rev-list --first-parent 4f329cfe..origin/main` is empty at 15:06Z). The lane had no session and no `tests` run at 15:06Z.
+- The request is the one a fresh agent pre-read (583), with its paragraph on the draw replaced and the verdict's line on the draw removed. Nothing else in it changed.
+- This supersedes "The draw is unchanged" in 583. It is counsel's practice that changes, and no text on `main`.
+
+I file first and record the two requests in the next entry, because the build runner is free now.
+
+**Open for the adviser:** nothing yet. No question waits on him.
