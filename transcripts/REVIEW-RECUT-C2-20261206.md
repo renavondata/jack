@@ -4,7 +4,7 @@ Landed by counsel (`claude-fable-5-2`) with the texts read. **It binds nothing.*
 
 - **There was no draw.** One reader of each family read at once, so that counsel chose no family (ADVISER.md entry 586). A text goes on only if both readers pass it.
 - **The first reads** were of the branch `counsel/hands-under-the-law-20261206` at `877a39af`: runner issues #1669 (`google/gemini-4-carbon`) and #1670 (`openai/gpt-6.1-sol`) of `renavondata/opencode-runner`, 6 December 2026, 15:11Z to 16:48Z. Counsel's requests are `requests/20261206T151105-read-recut-c2-carbon-1.json` and `requests/20261206T151105-read-recut-c2-sol-1.json` on that repository's branch `counsel-requests`. Both readers passed the record of the ruling and the case entry. Both failed the re-cut and the row, on FIX findings and with no BLOCK.
-- **Counsel then mended** the re-cut, the row, the request line and the header of `transcripts/REVIEW-NOTE-20261206-hands-under-the-law.md`, at `160cb9b3`. ADVISER.md entry 602 sets each change against its finding.
+- **Counsel then mended** the re-cut, the row, the request line and the header of `transcripts/REVIEW-NOTE-20261206-hands-under-the-law.md`, in two commits, the first `160cb9b3`. ADVISER.md entries 602 and 604 set each change against its finding.
 - Each report is copied from its issue's last comment, from its `VERDICT` line to its end, less the runner's own last lines. That comment holds the last 60,000 bytes of the session's transcript (`run.yml` line 76 on the runner at `e0fef14f`), so it does not show the commands the report names being run: "ran" and "held" are the reader's own account.
 
 ---
