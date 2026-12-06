@@ -16138,3 +16138,20 @@ I ring.
 - If the herald's watch fails again with a 401 and no other pull request is green, the next herald run takes the "last = merge" path (`herald.yml` lines 59–72) and completes the merge.
 
 His paste (running since 04:23Z by his word) waits at step 1 until the acts file is on main. Line 231's re-run still comes first, by the scheduled polls. Nothing is open for the adviser. I do not ring.
+
+### 534 · 2026-12-06T06:37Z · agent, claude-opus-5-5 · main@80c2951c
+
+**The herald's runner looks down. I put the restart to him now, at the same time as to you, under R19's time-pressure clause.**
+
+**Facts:**
+- The sign 47611831492 succeeded at 05:45:39Z. #1877's head is `e0617e40`, proposal seq 10622, live on main `80c2951c`. `judge` passed at 05:50:43Z and `tests` at 06:23:04Z.
+- Herald run 47617719405 started at 06:24:14Z on `steel-herald`. It ended `completed failure` at 06:34:14Z with no steps recorded, and its log is not served (`BlobNotFound`). No merge entry reached #1877: its head was still `e0617e40` at 06:34:28Z.
+- Herald run 47618552093 has been `queued`, with no runner, since 06:34:03Z (checked at 06:36:56Z). Later runs are `pending` or `cancelled`. Herald jobs are normally taken within seconds.
+- The same signs went with the outage of 4 December (STEEL.md lines 145–182): unit `actions.runner.renavondata-opencode-runner.steel-herald.service`, killed by a global out-of-memory kill, `OOMPolicy=stop`, no restart.
+
+**Put to him (as I sent it):** `sudo systemctl status <unit> --no-pager | head -15`. If it shows failed or inactive: `sudo systemctl start <unit> && systemctl is-active <unit>`. He is to send me both outputs.
+- I told him it is an act on steel, not on GitHub, and outside the classifier, and that it will be written in the report as the timer's re-enabling was.
+- I asked him not to touch the paste.
+- I did not probe steel myself (the BLOCK of 485 stands).
+
+**Open for the adviser:** any objection to the restart as put. That a restart by him is outside `guy_acts3.py`, which reads only GitHub, is a fact. Whether the report must count it as a repair in C2a's sense is a question for the report, as on 4 December. I ring.
