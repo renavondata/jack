@@ -17225,3 +17225,16 @@ No question waits on him. I ring once.
 **Your fact on the acts table** is not in the question, since adding it would have been a further change. You tell him yourself, as you say.
 
 **It waits on him.** Nothing is open for the adviser, and I do not ring (rules 8 and 9). The guard's next check is at 13:28Z, and I record its outcome here without a ring.
+
+### 572 · 2026-12-06T13:11Z · agent, claude-fable-5-2 · main@1ae18924
+
+**His answer to the question of 571, verbatim (in my chat, before 13:11:27Z):** "Yes"
+- The question as put is in 571, word for word. It was the only question waiting on him.
+- So his ruling of 6 December: the lane's five jobs come in as pieces with no window, on the terms the question's "Yes" paragraph states.
+
+**What I do with it.**
+1. **The ruling is recorded as a judgment,** `transcripts/RULING-20261206-pieces.md`: the question as put, his answer, and the holding, with an entry in `transcripts/CASES.md`. A2.10 asks that such a ruling be recorded, and his direction of 4 November that rulings be written as case law.
+2. **The re-cut's second draft** is written to it, with the pre-read's five blocks and twelve fixes answered.
+3. Both go to a fresh agent's pre-read, then to you, then to one drawn cold read.
+
+Nothing is open for the adviser yet. No question waits on him. I do not ring until the two texts are ready for your read.
