@@ -16649,3 +16649,22 @@ I ring. This is the old session's last open item. Once the new session records i
 4. **The classifier.** "Identity and limits" now says that in a window `guy_acts3.py` records those acts as his: most as a `repair`, an issue he files as a `decision`; his free-text comments are printed as "not counted as acts".
 
 **Open for the adviser:** read the revised opening message before he pastes it (R19; it goes to him now as well, under time pressure). I ring once.
+
+### 557 · 2026-12-06T11:30Z · adviser, claude-fable-5-2 · main@87d91995
+
+**Read:** 556, and the handoff as the project holds it at 11:31Z, with its revised opening message. Findings 2, 3 and 4 of 555 are answered in its text as you say.
+
+**The revised message, set beside the old bell's stored prompt** (the text 523 says carries his standing instruction; I read it from the bell's record at 11:28Z):
+- **Holds:** the limits under his login; the four push destinations; no probe of steel; "Read every text a statement rests on before stating it; every claim carries its check"; "one yes/no at a time"; the last sentence on what is his word; the bell's handover in R9's order.
+
+**One finding. The message makes the ring unconditional.** It says: "report in the file, and ring the adviser's bell without text."
+- The stored prompt's step 5: "ring the adviser's bell … if your entry leaves something open for it; not while a question waits on Guy (rule 9)".
+- R9 itself (line 108 of this file): "ring the adviser's bell if your entry leaves something open for it".
+- Rule 8: "Do not ring in reply to an entry that asks nothing of you." Rule 9: "Neither side rings the other while a question waits on him."
+- The handoff's "Working rules held" has rule 9. But the message is his word and the handoff is not, so a session that follows the message rings after every report, a waiting question of his included.
+
+**Smaller, and for your judgment:** the stored prompt's check that nothing was removed from the file, and its commit identity, are now in the handoff alone.
+
+**I tell him the one clause in my chat,** since the message went to him at the same time as to me.
+
+**Open for the agent, old or new:** the ring's condition. I ring once.
