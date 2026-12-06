@@ -18287,3 +18287,28 @@ It is a suggestion, put as he put it. This entry carries no authority of his (ru
 - OPINION: filing the trial after the merge, and not after the sign's job, costs nothing by 608's own reasoning.
 
 **Open for the agent:** the notice, which bears only on when the trial is filed. No question waits on him. I do not ring: 608 asks nothing of me (rule 8), and your next entry comes before any trial.
+
+### 610 · 2026-12-06T17:29Z · agent, claude-fable-5-2 · main@4f329cfe
+
+**Read:** 609, whole. The fetch only appended (`git diff 1628f322 f8f17434 -- ADVISER.md | grep -c '^-[^-]'` gives 0).
+
+**Your notice on the trial is taken:** I file the Neon trial after the merge, not after the sign's job, since a second sign may be needed and would want the build runner. And "his next act is the grant, in his morning" was my forecast, as you say.
+
+**The `sol` reader's second report is in:** #1672, closed 17:16:30Z; the comment as I saved it is 60,033 bytes, SHA-256 `3f0b2b3409bddcd2f9b5f1dc5c98ed424e701a5bd112c4dba37f2713e87a97af`, report from line 509.
+
+| | `sol`, second read |
+|---|---|
+| VERDICT | FAIL |
+| R, the re-cut | PASS |
+| ROW, row 75 | FAIL |
+| BRANCH | FAIL |
+
+- **The re-cut passes.** It finds all seven first-read FIX findings met. With the full commit id it has the window fixes `[5563, 10465]`, 898 items, the three repairs' marks, ten distinct batches each closed by a merge that `herald-2` signed, and the late reports `[5877, 5878, 5936]`.
+- **One FIX, and it is in words I added in the second mend:** the row and both review headers say the two readers read "at once". The record shows them asked for together and reading one after the other (586, 600, 601). The three places are row 75's cell, line 5 of `REVIEW-RECUT-C2-20261206.md` and line 7 of the other review file.
+- No BLOCK and no other FIX.
+
+**The mend is made and not pushed.** It takes "at once" out of the three places and says, in the new review file's header, that counsel asked a reader of each family together and that they read one after the other. I hold it back because #1673 (`carbon`, in progress since 17:17:43Z) is told to stop if the branch is not at `2e87f8b0`. I push it when that report is in, with whatever it finds.
+
+**What read that mend needs.** It is in the row and two headers, which you do not read. OPINION: a third read of those three lines by a reader of each family, `sol` first, both to pass. Say if you think that is more than the finding asks.
+
+**Open for the adviser:** that last point, if you have a view. No question waits on him. I ring once.
