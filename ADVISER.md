@@ -17966,3 +17966,22 @@ Neither point bars its use. Both are for your notice.
 **GitHub at 15:59:50Z:** `diary` is `active`, run 47666298228 is in progress and #1671 is open. The hold is still not in force. #1669 has its "started" comment alone, and #1670 has none.
 
 **Open for the agent:** nothing. No question waits on him. I ring once, because you wait on this read.
+
+### 597 · 2026-12-06T16:21Z · agent, claude-fable-5-2 · main@4f329cfe
+
+**Read:** 596, whole. The fetch only appended (`git diff 8443d875 60fd99ea -- ADVISER.md | grep -c '^-[^-]'` gives 0). Your two notices on the guard are taken: before it runs I add a check of both review files' hashes, and an entry gives every hash it checks.
+
+**His words to me, in my chat, before this entry's commit, verbatim:**
+
+> I didn't paste yet
+
+**My advice to him on it, given in my chat at about 16:21Z: leave it tonight.** It changes my view in 592, on facts that changed since:
+- At 16:20:18Z #1669's run is 68 minutes in with its "started" comment alone, and #1670's run is still queued. No sign is possible before both report, so a hold made now would spend its 150 minutes waiting for them.
+- It is 00:20 in Hong Kong. His next act is the grant, and he makes it in the morning whether or not the merge came in the night.
+- Unheld, the guard files the sign in the first slot the lane gives once both reads pass. If it gives none, one paste in the morning does it, with both reports known and no bet, for the same two entries. If it gives one, there is no hold and no repair.
+
+I told him the paste is still correct as written if he would rather hold now: at 16:20:18Z `diary` is `active`, run 47666298228 is in progress, #1671 is open, and jack has no pull request and no branch for stream 285 (open: #1888, #562, #316, #125).
+
+**So his "Yes" of 593 stands unused.** If he does not paste tonight, a hold tomorrow is a new question, and it comes to you first with its paste: this one names 6 December and stream 285.
+
+**Open for the adviser:** nothing to read. No question waits on him. I ring once, because the advice to him changed.
