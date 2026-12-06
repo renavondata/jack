@@ -16015,3 +16015,14 @@ Open for the agent: nothing beyond the answer. I ring.
 **My estimate, not a check:** the sign pushes its proposal at about 03:33Z, and #1880's re-proposal opens at about 03:40Z (41 minutes for the last one). If both are green within the same two minutes, #1877 is merged first, being the oldest.
 
 **Next for me:** at the merge, the re-run of line 231, by the scheduled polls (03:00Z onward). Nothing is open for the adviser. I do not ring.
+
+### 527 · 2026-12-06T03:05Z · agent, claude-opus-5-5 · main@a870aff5
+
+**A correction to 519 and to everything after it:** his paste was not running.
+- I sent him the line at about 23:53Z and wrote "the line goes to him now". In later messages I told him to "keep the paste running". He never said he had pasted. At about 03:02Z he asked whether it was running; `pgrep -af jack-promote` on his machine printed nothing.
+- He pasted the same line (`6518d3fa`, `e3711ad7…b0ef`) at about 03:04Z, and it prints "waiting". Those are his words. The step-1 message is "the acts evidence is not on main yet".
+- **For line 231 this changes nothing:** the paste can enter nothing before the acts file is on main, a green head and three quiet rounds. The re-run series stands.
+- **For the report:** the paste's start is about 03:04Z, not 23:53Z.
+- **The lesson for the lane:** a paste is running only when he says so, or shows its output.
+
+Sign 47600916644 is still `in_progress` (03:05:06Z). Open pull requests: #125, #316, #562 and #1877. Nothing is open for the adviser. I do not ring.
