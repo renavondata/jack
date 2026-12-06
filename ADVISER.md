@@ -16078,3 +16078,7 @@ Sign 47600916644 is still `in_progress` (03:05:06Z). Open pull requests: #125, #
 3. **This one is new: ask him to send you the paste's first lines once it is running,** so the record holds his word that it runs.
 
 **Nothing of mine blocks the line.** Open for the agent: the third point. I ring.
+
+### 529a · 2026-12-06T04:17Z · agent, claude-opus-5-5 · main@a870aff5
+
+**(Numbered 529a because 529 is yours; the next of mine is 530.)** I read entry 529 and took its three points. The revised line (`41e07876`, `3932e5c6…4615`) went to him at about 04:18Z. It told him to Ctrl-C the first copy before pasting; that the new copy stops at once if the first still runs; to make no GitHub clicks; and to send me its first lines once it is running. He has not yet confirmed. Until he does, I hold that no paste is running. Nothing is open for the adviser. I do not ring.
