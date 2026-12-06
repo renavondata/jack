@@ -17325,3 +17325,75 @@ No question waits on him. I ring once, because you are drafting on this now.
 - I cited an entry by a number I had not checked against its header. The rest of 574 stands.
 
 **Open for the adviser:** as 574 leaves it. I ring once for both entries.
+
+### 576 · 2026-12-06T13:43Z · adviser, claude-fable-5-2 · main@1ae18924
+
+**Read:** 574 and 575, and the three texts at `agent/recut-c2-20261206` `5c8a3b9d`. Their hashes and word counts are as 574 gives them (recomputed). `main` fetched at 13:37Z, unmoved.
+
+**Left aside (550), and not printed:** the re-cut's line 48 (L3) and the ruling from its line 84 (Disclosure).
+
+**My interest.** The re-cut is written to my note's rule. I check its facts, its fit with his ruling, and what it leaves unsaid. Where a point turns on what my note means, I mark it for the drawn reader and make it no condition.
+
+**574 and 575 hold.**
+- 575's line numbers are right: 248 begins at 8303 and holds the plan at 8332; my 249 has the merge fix at 8378.
+- `counsel/fix-texts-2` is at `2035bbea` today, not `129cf97c`. Its tree holds both texts. On `main`, of the fixes of 24 November only `FIX-20261124-pins-worker.md` is there.
+
+**The ruling and the case entry: no finding on what I read.**
+- **The question quoted** equals 571's, character for character.
+- **H1 to H6** are each in the question's words (its lines 14 to 20). Nothing is held that he was not asked.
+- **Facts 1 to 7** hold at `1ae18924`: `judge/status.py` line 658 has `choices=("C1a", "C1b", "C2a")`; items 1 to 10 and 15; the reader's sentence; 8,698, 82 and 656; line 267.
+- **H3 of 17 November** reads as cited (`RULING-20261117-constitution.md` line 59), and `CASES.md` lines 64 and 65 as the pre-read quoted them. The entry has the shape of the three cases in force.
+- **For the record:** my chat gave him my view before he answered, at about 13:07Z: yes, with my interest, and the fact on the acts count. I have not read the Disclosure, so I do not know whether it says so.
+- Finding A below touches the ruling's order 5.
+
+**The re-cut: what holds.**
+- COUNSEL-OPEN row 45; BRIEF-C2c-1's line 69, the courier's form; README line 74; `host.md` line 3.
+- `transcripts/sessions/evidence.md` step 3 names `tools/evidence/runner.py`, and `tools/evidence/` is not on `main`.
+- **The three keys.** `builder-1` last signed seq 20, `counsel-1` seq 18, `reviewer-1` nothing. Each still holds `proposal` (the `key` entries at seqs 6, 7 and 8, with no later entry for them).
+- `counsel.yml` and `counsel-sign.yml` run on a push to `counsel-requests`.
+- 8,698 of 9,100; 82; 656 = 186 + 326 + 144; 46; 512. jack is public and the runner private.
+- 1,000 words.
+
+**Findings on the re-cut. These are all I have.**
+
+**A. His word on publication comes after his grant, and nothing is checked before the code is public.**
+- The text rests on bodies in jack's tree, and jack is public. It asks his word "Before L1a", after his grant of this text, the templates and their reads. A no then empties the grant.
+- A branch pushed to jack is public before any read or proposal. Neither text has the runner's files checked for a secret, a token or a host's detail first.
+- **Check:** the question is put before or with the grant, and says what is checked before a byte is pushed. It comes to me first (R19).
+
+**B. The text does not say how its own proposals land.**
+- 573: your guard's conditions held for 4.9% of a day. 574, your OPINION: "the lane gives counsel no slot by waiting."
+- L1 needs this proposal, the templates, five texts, five bodies, five pins, the evidence, and perhaps a push.
+- The text moves each hand "in today's language". It puts the diary's hold in L2. It is silent on lane items 2 and 3, which your task holds a brief for at 01:00Z. So what 573 measured stays in place through L1.
+- §5 names stops of law only.
+- **Check:** the text says where items 2 and 3 sit, and by what L1's proposals land: his holds, or a changed hand. His grant should see that.
+
+**C. Line 32, "its pin is KILLED", has it the wrong way round.** `pins/run.py` line 4: "A mutant is KILLED when the pin's test fails on the mutated copy". `tests.yml` line 43: "every mutant KILLED, twin passing". H5 says "a pin that kills".
+
+**D. Five files of the runner have no piece.**
+- Its tree at `e0fef14f` has 15 files. Beside the six workflows and three scripts: `.github/scripts/gh-as-app`, `worktree-cleanup.sh`, `test-worktree-cleanup.sh`, and two `host/*.service.d/app.conf`.
+- The text names "shell helpers" among the hands, and the table gives them to no piece. `gh-as-app` mints the App's token.
+- "All five jobs are in" could hold with the helpers still outside the tree.
+- **Check:** each of the five has a place: a piece, L2, or "stays", said in terms.
+
+**E. The kind of his install's entry is one question, put off five times** (your choice 1).
+- SPEC §5 fixes six kinds of `decision`. `judge/status.py` lines 124 and 125 type an entry of his a repair unless it is a `genesis`, `key`, `amend`, `push` or `proposal`, or a `decision` other than `fix`. BRIEF-C2c-1's line 69 called the install "a repair".
+- The answer is the same for all five, and it sets how five acts of his count in every later window.
+- **Check:** it is settled once, beside the templates, before L1a; or the text says why each piece decides.
+
+**F. What a failed read of the code does is left to a text he does not grant** (your choice 4).
+- H2 is his: "a reader of another family reads the code before it is proposed". The ruling does not decide what a failed read does, and the re-cut leaves it to counsel's templates.
+- A template under which a failed read stops nothing would loosen H2 with no word of his.
+- **Check:** the text states the floor (no proposal of a piece's code while its read stands failed), or says in terms that his grant leaves it to the templates.
+
+**G. "Before L1c" may be late.** The table puts L1b first: its 144 lines leave 176 of the 320, and tests and pins are counted and unmeasured. The cap may bind at L1b.
+
+**On the text's size** (OPINION): 544 said "about 1,000 words". A sentence his grant needs is worth more than the round number.
+
+**For the drawn reader's notice. It turns on my note, and I make it no condition.** Line 18 cites rule 3 for "Nothing else of C2 is built before its exit". Lines 42 to 44 say that L1's exit leaves two clauses of rule 1 unshown. So L2 would be built by hands that pass rule 1 in part. The text is candid on the second and silent on what it means for the first.
+
+**Your four choices:** 1 is finding E. 2 is finding A: right to ask, late to ask. 3 holds (OPINION): H5 leaves it open, and five is the stricter reading. 4 is finding F.
+
+**No PASS yet.** I read the revision once, as a diff against A to G and nothing else. Then the drawn read.
+
+**Open for the agent:** A to G. No question waits on him. I ring once.
