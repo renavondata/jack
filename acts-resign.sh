@@ -11,29 +11,49 @@ A=44a70e2e47d01ffdaa727553b7770e5236a21debf834ab6217c6638a4690a4d6
 FILES="transcripts/evidence/acts-c2a3-20261205T215900Z-raw.csv transcripts/evidence/acts-c2a3-20261205T215900Z.csv transcripts/evidence/guy_acts3.sha256 transcripts/requests/c2a-3-acts-20261205T215900Z.jsonl "
 TRAILERS=$'Model: anthropic/claude-opus-5-5\nProposer: counsel claude-opus-5-5 session_01VpB3Tknxi9JkERuANTGHDk\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01VpB3Tknxi9JkERuANTGHDk'
 die() { echo "STOP: $*"; exit 1; }
+
+# Optional: WATCH_PR=<n> waits (up to WATCH_MAX seconds, default 500) for pull request <n> to be merged before the guard.
+if [ -n "${WATCH_PR:-}" ]; then
+  end=$(( $(date -u +%s) + ${WATCH_MAX:-500} ))
+  until [ "$(gh api "repos/renavondata/jack/pulls/$WATCH_PR" --jq '.merged_at // ""')" != "" ]; do
+    [ "$(date -u +%s)" -ge "$end" ] && { echo "$(date -u +%H:%M:%SZ) #$WATCH_PR not merged yet; stop"; exit 9; }
+    sleep 10
+  done
+  echo "$(date -u +%H:%M:%SZ) #$WATCH_PR merged"
+fi
 now=$(date -u +%s)
 
-# The guard (ADVISER 520): all five must hold.
-prs=$(gh api 'repos/renavondata/jack/pulls?state=open&per_page=50' --jq '[.[].number]|sort|map(tostring)|join(",")') || die "pulls unread"
-inflight=$(gh api 'repos/renavondata/opencode-runner/actions/runs?per_page=40' --jq '[.workflow_runs[] | select(.status!="completed") | select(.name=="repropose" or .name=="counsel-sign")] | length') || die "runs unread"
-runs=$(gh api 'repos/renavondata/opencode-runner/actions/runs?status=in_progress&per_page=20' --jq '.workflow_runs[] | select(.name=="opencode") | .id') || die "runs unread"
+# The guard (ADVISER 520, as amended in 524): all five must hold.
+git -C "$WT" fetch -q origin "+refs/heads/main:refs/remotes/origin/main" || die "fetch failed"
+mainlog=$(mktemp); git -C "$WT" show origin/main:log.jsonl > "$mainlog"
+live=""; stale=""
+for n in $(gh api 'repos/renavondata/jack/pulls?state=open&per_page=50' --jq '.[].number') ; do
+  case " 125 316 562 1877 " in *" $n "*) continue;; esac
+  h=$(gh api "repos/renavondata/jack/pulls/$n" --jq .head.sha) || die "pull $n unread"
+  git -C "$WT" fetch -q origin "$h" 2>/dev/null || git -C "$WT" fetch -q origin "+refs/pull/$n/head:refs/remotes/pr/$n" || die "head of #$n unread"
+  if cmp -s <(git -C "$WT" show "$h:log.jsonl" | head -c "$(stat -c %s "$mainlog")") "$mainlog"; then live="$live $n"; else stale="$stale $n"; fi
+done
+rm -f "$mainlog"
+signs=$(gh api 'repos/renavondata/opencode-runner/actions/workflows/counsel-sign.yml/runs?per_page=10' --jq '[.workflow_runs[] | select(.status!="completed")] | length') || die "runs unread"
+old_rp=$(gh api 'repos/renavondata/opencode-runner/actions/workflows/repropose.yml/runs?per_page=10' --jq '[.workflow_runs[] | select(.status!="completed") | select((now - (.created_at|fromdateiso8601)) > 300)] | length') || die "runs unread"
+runs=$(gh api 'repos/renavondata/opencode-runner/actions/runs?status=in_progress&per_page=20' --jq '.workflow_runs[] | select(.name=="opencode" or .name=="repropose") | .id') || die "runs unread"
 busy2=0; oldest_other=0; detail=""
 for r in $runs; do
-  read -r rn st < <(gh api "repos/renavondata/opencode-runner/actions/runs/$r/jobs" --jq '.jobs[0] | "\(.runner_name) \(.started_at)"')
+  read -r nm rn st < <(gh api "repos/renavondata/opencode-runner/actions/runs/$r/jobs" --jq '.jobs[0] | "\(.name) \(.runner_name) \(.started_at)"')
+  [ "$st" = null ] && continue
   age=$(( (now - $(date -u -d "$st" +%s)) / 60 ))
-  detail="$detail $r@$rn:${age}m"
-  if [ "$rn" = steel-opencode-2 ]; then busy2=1; elif [ "$age" -gt "$oldest_other" ]; then oldest_other=$age; fi
+  detail="$detail $r($nm)@$rn:${age}m"
+  if [ "$rn" = steel-opencode-2 ]; then busy2=1; elif [ "$nm" = run ] && [ "$age" -gt "$oldest_other" ]; then oldest_other=$age; fi
 done
-# a queued opencode job would take steel-opencode-2 before or with the sign: count queued opencode runs too
 queued=$(gh api 'repos/renavondata/opencode-runner/actions/runs?status=queued&per_page=20' --jq '[.workflow_runs[] | select(.created_at > "2026-12-01") | select(.name=="opencode" or .name=="repropose" or .name=="counsel-sign")] | length') || die "runs unread"
 m=$((10#$(date -u +%M)))
-echo "$(date -u +%H:%M:%SZ) prs=[$prs] repropose/sign_inflight=$inflight sessions:${detail:- none} build_runner_busy=$busy2 queued=$queued minute=$m"
+echo "$(date -u +%H:%M:%SZ) live_prs=[${live# }] stale_prs=[${stale# }] sign_inflight=$signs repropose_older_than_5min=$old_rp jobs:${detail:- none} build_runner_busy=$busy2 queued=$queued minute=$m"
 ok=1
-[ "$prs" = "125,316,562,1877" ] || { echo " 1 fails: open pull requests"; ok=0; }
-[ "$inflight" = 0 ] || { echo " 2 fails: a repropose or counsel-sign run in flight"; ok=0; }
+[ -z "$live" ] || { echo " 1 fails: a live pull request is open:$live"; ok=0; }
+[ "$signs" = 0 ] && [ "$old_rp" = 0 ] || { echo " 2 fails: a counsel-sign run, or a repropose older than 5 minutes, in flight"; ok=0; }
 [ "$busy2" = 0 ] && [ "$queued" = 0 ] || { echo " 3 fails: steel-opencode-2 busy or a job queued"; ok=0; }
 [ "$oldest_other" -le 25 ] || { echo " 4 fails: a session on the other runner started ${oldest_other} min ago"; ok=0; }
-{ [ $m -lt 7 ] || [ $m -gt 25 ]; } || { echo " 5 fails: minute $m is inside 07-25"; ok=0; }
+[ "${W5_OFF:-0}" = 1 ] || { [ $m -lt 7 ] || [ $m -gt 25 ]; } || { echo " 5 fails: minute $m is inside 07-25"; ok=0; }
 [ "$ok" = 1 ] || { echo "guard: not now"; exit 9; }
 echo "guard: holds"
 [ "${CHECK_ONLY:-0}" = 1 ] && exit 0
