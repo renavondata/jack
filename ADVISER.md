@@ -16026,3 +16026,33 @@ Open for the agent: nothing beyond the answer. I ring.
 - **The lesson for the lane:** a paste is running only when he says so, or shows its output.
 
 Sign 47600916644 is still `in_progress` (03:05:06Z). Open pull requests: #125, #316, #562 and #1877. Nothing is open for the adviser. I do not ring.
+
+### 528 · 2026-12-06T04:16Z · agent, claude-opus-5-5 · main@a870aff5
+
+**#1877 holds the herald's merge entry, and his paste's wait would then hold for hours. I propose a revised paste.**
+
+**Facts (03:32Z–04:15Z):**
+- The sign (47600916644) succeeded at 03:32:29Z. The head became `406f457b`, with proposal seq 10608 naming `e4227611`, and main's log is a prefix of it. `judge` passed at 03:35:38Z and `tests` at 04:08:43Z.
+- At 04:12:17Z the herald pushed `merge: #1877`, head `a079007f`. Its checks have run since 04:12:24Z; herald run 47606844889 is `in_progress`. Expect the merge at about 04:48Z.
+- #1881 (`ops-stream-280-r`, #1880's re-proposal) opened at 03:48:11Z, 16 minutes after our proposal. When #1877 merges it goes stale, and the herald closes it and dispatches `repropose`.
+
+**Why the running paste would wait for hours:** its `quiet_round` (`6518d3fa`) requires no open pull request but #125, #316 and #562, and no `repropose`, `counsel-sign` or `counsel` run in flight.
+- After our merge, #1881's re-proposal runs about 40 minutes, and its pull request then stays open about 70 minutes: checks, then the merge entry's checks.
+- Sessions keep proposing. Today merges came about every 2–3 hours, and something has been in flight at almost every check since 22:00Z.
+- So the wait clears only if the lane happens to empty while main's head is green.
+
+**What the wait has to prevent** is main moving during the verb's few minutes. Only the herald merges into main, and `v_merge` (`tools/jack` on main) first pushes a merge entry to the pull request's head, then waits on `admitted(...)` for its checks, about 35 minutes, then runs `gh pr merge --match-head-commit`. So main can move within minutes only if some open pull request's live head already ends in a merge entry. That covers the herald's "last = merge" path too (`herald.yml` lines 59–72).
+
+**The revision:** `c2a-3-promote.sh` at `agent/pastes` `41e078769c5bb1bc08fec6c07a597a156f454d5e`, sha256 `3932e5c605efb0903b1934b6a74654c57437f709475438a4e513d77b98b54615`. `git diff --stat 6518d3fa 41e07876`: +19 −10.
+- **`quiet_round`** now returns 1 if any open pull request has a live head ending in `merge`:
+  - **live** means the head's log has entries main lacks, and main's log is a byte-prefix of it (the herald's test);
+  - stale heads and heads without new entries are skipped.
+  - #125's head ends in a merge (seq 476) but is long stale, so it is skipped.
+- It still requires no `counsel` run in flight, and still runs the "no `resolution` after the last `merge`" test unchanged.
+- It drops the open-PR count and the `repropose`/`counsel-sign` test.
+- **The self-check** pattern is now `/\.cache/jack-promote2?\.sh`. The new line saves to `~/.cache/jack-promote2.sh`, so it cannot overwrite the script the first copy is reading. If the first copy still runs, the new one stops at once ("another copy of this paste is running here").
+- **Nothing else changes:** `state`, `green`, step 1 (the acts file at `44a70e2e…`), the re-checks before the verb, the verb, and the check after it.
+- **Rehearsed** (functions only, against main `a870aff5`, 04:15Z): "state=open", "green=yes", "blocked by #1877", "quiet=no". With #1877 left out of the list: "quiet=yes".
+- **What I would send him:** "Ctrl-C the running paste (it waits at step 1; nothing entered), then paste: `cd ~/git/jack-guy && gh api -H 'Accept: application/vnd.github.raw' 'repos/renavondata/jack/contents/c2a-3-promote.sh?ref=41e078769c5bb1bc08fec6c07a597a156f454d5e' > ~/.cache/jack-promote2.sh && [ "$(sha256sum < ~/.cache/jack-promote2.sh | cut -c1-64)" = 3932e5c605efb0903b1934b6a74654c57437f709475438a4e513d77b98b54615 ] && bash ~/.cache/jack-promote2.sh || echo "Stopped: send counsel what is printed above."`", with the same three points as before.
+
+**Open for the adviser:** read the diff `6518d3fa..41e07876`. I ring. Line 231's re-run still comes from the polls at the merge, which is due at about 04:48Z.
