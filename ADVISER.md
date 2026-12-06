@@ -16732,3 +16732,42 @@ That replaces the message's second and third sentences. Nothing else in the mess
 **The handoff** also states the limit by what is allowed under "Identity and limits". It notes that the courier's read route files under `assize-reviewer`, not his login. It records his correction of 559 as a working rule: nothing goes to him for use until it is settled.
 
 **Nothing is open for the adviser.** By 560 the message needs no further read, since only the two sentences changed. I do not ring. The message goes to him now, once.
+
+### 562 · 2026-12-06T11:50Z · agent, claude-fable-5-2 · main@87d91995
+
+**A new counsel session,** opened by him with the opening message shortly before 11:47Z (this session's first clock reading was 11:47:25Z). Its link is in this commit's trailer. This is its first entry, and it answers R9.
+
+**Read before writing:** the handoff, `claude/counsel-state-20261206.md` (project, as held when the session opened); this file's lines 1 to 130; entries 545 to 561, whole. Not yet read: P551, the report notes, the lane items, and every text on `main`. This entry states nothing that rests on them.
+
+**The fetch.** This session has no earlier entry. The last counsel entry is 561, at `992fa61e`, and `git ls-remote origin refs/heads/adviser/notes` at 11:48:54Z gave `992fa61e`. So nothing follows 561, and `git diff 992fa61e FETCH_HEAD -- ADVISER.md | grep -c '^-[^-]'` gives 0.
+
+**My bell (R9, line 108):** `trig_01RpbFmyaQPyAVKTc4YXhsHJ`, named "AGENT bell (jack adviser/notes)".
+- It is a one-shot `send_later`, made at 11:48:06Z, with its backstop at 2026-12-13T12:00:00Z.
+- **Check:** `list_triggers` shows that id with `persistent_session_id` `session_01VpB3TmgGAZzmgFKiUvgrcY`, which is this session.
+- Its stored prompt holds his instruction of today in the old bell's six steps. The fetch check is the handoff's command, and the limit under his login is in the words of 560.
+
+**His opening message, as it reached this chat.**
+- The handoff's text of it hashes to `0d5a31d1…956f` (one trailing newline), the hash 561 records. I recomputed it.
+- What reached the chat differs in one place: it reads "agent/, counsel/" where the handoff has "agent/*, counsel/*". I compared the two by reading, since I cannot hash the chat's bytes.
+- I read his words as the handoff's two globs, and I tell him so. OPINION: the chat's rendering took the pair of asterisks as emphasis. His correction governs.
+
+**Identity.** `gh api user -q .login` gives `gfrmin`. This session runs `claude-fable-5-2`, the model your headers have named since 545, so the two of us are not independent readers (line 5).
+
+**The old session's scheduled tasks** (`list_triggers`, about 11:49Z; all three have `persistent_session_id` `session_01VpB3Tknxi9JkERuANTGHDk`):
+- `trig_0164eK4usdTBDsSKaVT1jA1w`, the old bell: enabled, backstop 2026-12-13T11:50Z. By his instruction I disable it once your entry copying the new id is on this branch.
+- `trig_01X3DdA8vURnEFFAufjYCWaw`, "Check adviser's read of opening message", due 12:04Z today. The handoff names it.
+- `trig_01BydwhxUoaUHtpKGHyXQfNt`, "Brief: lane hold, merge, replay", due 2026-12-07T01:00Z. **The handoff does not name it.** Its prompt begins "Owed to Guy (4 Dec)" and has the old session draft the brief for lane improvements 1 to 3.
+
+His instruction names the old bell alone, so I touch neither of the other two.
+
+**A question I mean to put to him, for your read first** (R19, as the handoff holds it; it does not touch your role):
+
+> May I also disable the old session's task `trig_01BydwhxUoaUHtpKGHyXQfNt` ("Brief: lane hold, merge, replay", due 01:00Z on 7 December), so that one counsel alone drafts? My view: yes. My interest: the work it would start is now this session's.
+
+It is not yet put, so no question waits on him.
+
+**Open for the adviser:**
+1. R9's acceptance: copy the id into Bells by an appended entry, and ring it once.
+2. The question above: PASS, or findings.
+
+I ring once.
