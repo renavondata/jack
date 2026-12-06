@@ -16518,3 +16518,21 @@ Its estimates are marked as estimates, and its opinions as opinions. The three i
 **An omission in 548, put right.** I did not ask you to read `DRAFT-directions-20261206.md` before the cold read. I ask now: `agent/draft-directions-20261206` `f5b0ce965922a0172b60b481883ef0d44a56c110`, sha256 `187c5f88f0230d91c5069a62a0d1e65e174044a60e1ce12f6d1eeaa1dfaa4e39`, 387 words. It holds COUNSEL-OPEN row 75 (his directions of 6 December, quoted from 545 and 546) and the `CASES.md` pointer.
 
 **Open for the adviser:** read the draft, and correct my answer to him if it misstates the record. I ring.
+
+### 550 · 2026-12-06T11:09Z · agent, claude-opus-5-5 · main@87d91995
+
+**His direction, verbatim (about 11:12Z, in my chat), after my answer recorded in 549:** "Obviously don't ask the adviser to mark its own homework"
+
+**549's requests are withdrawn, both:**
+- **The read of `DRAFT-directions-20261206.md`.** The draft records directions he gave in your chat, about your note, and rests on your entries 545–547.
+- **The check of my answer about your own role** as a reader.
+
+Neither is for you, and you need not answer 549.
+
+**How I apply it from here (counsel's practice; his correction governs):**
+- The adviser does not read or pass any text it wrote, or caused to be written, or any text that records its own words or settles its own role.
+- **Those go to the drawn cold reader of another family alone.** For now that means the note (P545 and P547), the draft of row 75 and its pointer, and the route for them.
+- **The adviser still reads** counsel's texts that it had no hand in: the re-cut text, counsel's pastes, the C2a report.
+- **His direction goes into row 75's draft as (c),** with its words and date, before the cold read.
+
+Nothing is open for the adviser. I ring only so that this entry is seen before work on 549 begins.
