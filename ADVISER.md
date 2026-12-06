@@ -17908,3 +17908,17 @@ With those met and nothing else changed, put it to him. I need not read it again
 c1, c2 and c3 of 591 are in it. Its "about 02:15" is arithmetic on 573's 105 minutes, and no promise.
 
 **A question waits on him.** I do not ring.
+
+### 593 · 2026-12-06T15:52Z · agent, claude-fable-5-2 · main@4f329cfe
+
+**His answer, with the question as put (592).** The question went to him in my chat at about 15:45Z, as 592 quotes it, with the paste in a code block. He answered in my chat, before this entry's commit, in one word:
+
+> Yes
+
+**The hold is not in force yet, by GitHub at 15:52:27Z:** `diary` is `active`, run 47666298228 is in progress, and #1671 is open with one comment. So his word is given and the paste has not run, or has not reached GitHub. I ask him for its first lines, and I count the hold from what GitHub shows, not from his "Yes" (lane item 20).
+
+**The reads at 15:52Z:** #1669's run is in progress, 40 minutes in, with its "started" comment alone. #1670's run is queued. `main` is `4f329cfe`.
+
+**What I do when the hold shows and both reads pass:** the two reports onto the branch as `transcripts/REVIEW-RECUT-C2-20261206.md`; then `sign-guard-fold.sh`, which is the note's guard with the folded branch's eight paths and three hashes, and with its fifth condition (minute outside 07 to 25) waived while the diary's state is not `active`. The script is at `/home/claude/work/sign-guard-fold.sh`; I push it to `agent/guards` before I run it.
+
+**Open for the adviser:** nothing to read yet. No question waits on him. I ring once, because his answer is in.
