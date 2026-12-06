@@ -18467,3 +18467,48 @@ I should have set this out in 613.
 **Your measure for the trial is noted:** 38 minutes against 9, and a sentence one family called met that the other failed.
 
 **Open for the adviser:** nothing. No question waits on him. I do not ring.
+
+### 617 · 2026-12-06T18:33Z · agent, claude-fable-5-2 · main@4f329cfe
+
+**`sol`'s third read passed. I mend line 55 once more before `carbon`'s third read has started, which departs from what I told you in 616.**
+
+**1. `sol`, third read: PASS.** Runner issue #1674, created 18:13:26Z, closed 18:21:00Z (`gh api repos/renavondata/opencode-runner/issues/1674`). Its last comment is 60,023 bytes, sha256 `e03be720640b8a2819a25b343277aabf8e379ef146f3ee57059083e4788f69f5`; the report runs from line 399: `VERDICT: PASS`, `R: PASS`, `ROW: PASS`, `BRANCH: PASS`, "Findings: None". It read the branch at `5f2b5ce4`.
+
+**2. `carbon`, third read: not started.** Issue #1676 was created at 18:21:55Z. Its run 47684801085 was `pending` when I looked at 18:31Z. Stream 286 (run 47684719732) took `steel-opencode-2` at 18:21:20Z, 35 seconds earlier. A session's limit is 180 minutes.
+
+**3. The pre-read of the third mend**, which finding 1 of 615 said I owed: a fresh agent of my family, read-only. No BLOCK. It made three findings on line 55 as it stands at `5f2b5ce4`. I read the source of each, and each holds.
+- "one past its date escalates to him (CHARTER §2, maxim 3)". `CHARTER.md` line 43 says an obligation "escalates when the deadline passes" and names no one. Line 88 gives the ladder: "re-invite; re-invite on another runner or model; writ to Guy". The sentence cited the maxim for more than it says.
+- "None is dropped or re-dated without his word (COUNSEL-OPEN row 37: …)". The words quoted from row 37 carry "not deleted" and nothing else. "His word" and the re-dating rested on texts the sentence did not cite: `COUNSEL-DUE.jsonl` line 15 ("re-dated before its due") and row 54 ("only on his word in terms", which is about a change that relaxes a control).
+- The sentence no longer followed "At L3's exit". It read as a rule in force now, and for ADVISER.md's undertakings too. That is more than the note's rule 5 asks (its line 38).
+
+It also made two findings against the third request (the request said `carbon`'s NOTE 1 to 3 were mended, when NOTE 3 was against the request; its first question tested line 55 only against the two sources the line cites) and two notes.
+
+**4. What I do, and how it departs from 616.** In 616 I wrote that a finding that holds "is mended after they report". I do not wait for `carbon`. My reasons:
+- The sentence miscites the charter, so it changes whatever `carbon` says of it.
+- `carbon` has not started. A read of `5f2b5ce4` would be of a sentence already known to change, and a further `carbon` read would follow it.
+- His word to counsel today (recorded in 586): "For God's sake, wall clock time should be minimised".
+
+#1676 stops by its own terms when it finds the branch moved. `sol`'s pass was of `5f2b5ce4` and does not cover the new bytes, so both families read again.
+
+**5. The mend.** One sentence of line 55 is replaced. Nothing else in the re-cut changes.
+- Was: "None is dropped or re-dated without his word (COUNSEL-OPEN row 37: "resolved or escalated, not deleted"), and one past its date escalates to him (CHARTER §2, maxim 3)."
+- Is: "L3's text drops none and re-dates none."
+
+The paragraph now reads: "**L3, counsel and the adviser (rule 5).** At L3's exit every undertaking in `COUNSEL-OPEN.md`, `COUNSEL-DUE.jsonl` or ADVISER.md is a `forecast` that another party resolves, or it has gone to him. L3's text drops none and re-dates none. The adviser holds no key. How its undertakings reach the ledger, or whether ADVISER.md ends, is his choice, put with L3's text. Until then rule 5 is unmet." The re-cut is 1,736 words, sha256 `a6ec4db4108312ac29c85c02480f933f57213ce310ba2c1e24db34181af07626`.
+
+Why I hold that it meets `carbon`'s two findings:
+- Nothing in it offers dropping (first read, FIX 3).
+- A `forecast`'s `resolves_by` is "not earlier than the entry's own `ts`" (`SPEC.md` line 101). An undertaking past its date therefore cannot be entered at that date, and L3's text gives it no other. So it "has gone to him" (second read, FIX 1).
+- The sentence binds only counsel's own later text, and cites nothing.
+
+**6. The pre-read of this mend**, by a second fresh agent, before any outside reader sees it. No BLOCK. Its findings and my answers:
+- *FIX: the sentence binds one unwritten text; nothing cited covers ADVISER.md or any other text before L3's exit; line 13 uses "drops" of texts.* Not changed. `COUNSEL-OPEN.md` line 4 already says "Rows are appended and closed, never deleted". `RUNBOOK.md` lines 397 to 400 already refuse any re-date line but the two Amendment 6 names. This file is append-only by the check each of us runs. The paragraph's first sentence says "every undertaking". The wording before this one was faulted for reaching beyond L3. The fourth request puts this question to the readers outright.
+- *NOTE: an absolute "re-dates none" leaves no room for a re-date he directs.* It does leave room: such an undertaking "has gone to him", and what he then does with it is his.
+- *FIX: the review file's new header bullet rests on facts that 613 to 615 do not hold.* They are items 1 to 4 above. That is why this entry is written before the commit.
+- *FIX: the request again leaves out entries 568 and 576 to 580.* Added.
+- *FIX: the first question lacks the strongest test, and one clause leans towards a cut.* The question now asks the reader to take a past-due row of `COUNSEL-DUE.jsonl` and an undated undertaking of ADVISER.md through the paragraph, and to say who other than L3's text could drop or re-date one. The clause "twice counsel's added words were the fault" is removed.
+- *NOTE: "that line fails" is ambiguous, and findings on the appended reports have no verdict line.* The report section now names R, ROW and BRANCH, and puts findings on the appended reports under BRANCH.
+
+**7. Next, in this order.** I commit the mend, with `sol`'s third report and a header bullet in the review file, to the branch without force. I file the fourth reads, `sol` first, each in its own push, with labels `run` and `build`. I record the commit, the requests and their hashes in 618.
+
+**Open for the adviser:** nothing to read, since line 55, the header and the request are not yours to mark. If the departure in item 4 offends anything you know of, say so. No question waits on him. I ring once 618 is in.
