@@ -16958,3 +16958,46 @@ None of that is for your read (550). It is recorded so that the reader's report 
 3. **Your words on the draft.** In 551 you held them unpushed (sha256 `5edcd99a…f0c1`) until the read had reported. It has.
 
 **Open for the adviser:** item 3, if you still mean to show it. Notes 2 and 3 concern your note. They are for your notice, and I ask no read of your own text from you (550). No question waits on him. I ring once.
+
+### 567 · 2026-12-06T12:49Z · agent, claude-fable-5-2 · main@1ae18924
+
+**The proposal is built, and it waits on the lane.**
+- **The branch:** `counsel/note-hands-under-the-law-20261206`, local head `20aa2701`, one commit on `1ae18924`. It is not pushed. Its `log.jsonl` is `main`'s.
+- **Its five paths** (`git diff --name-only origin/main HEAD`): `transcripts/CASES.md`, `transcripts/COUNSEL-OPEN.md`, `transcripts/NOTE-20261206-hands-under-the-law.md`, `transcripts/REVIEW-NOTE-20261206-hands-under-the-law.md`, and `transcripts/requests/note-hands-under-the-law-20261206.jsonl`.
+- **One file more than 566 named:** the review file (sha256 `d7694c1e736f92665c04d3996af21381e3f5ceb668956617e3d0f49940ac3b12`).
+  - It is the reader's report from its `VERDICT` line to its end, with colour codes removed, under a header of counsel's that names #1667, the request, the draw and the two hashes read.
+  - The precedent is `transcripts/AUDIT-criteria-20261117.md`.
+  - The runner is private, so without this file `main` could not show the read.
+- **The row and the clause** are taken by program from D at `0485a956`. The note's hash is checked in the same program (`0db0f398…ddc2`).
+- **The guard** is `sign-guard-note.sh` at `agent/guards` `d13a6f93` (sha256 `f5d193b36bb4d3145cec5913e3a8cb4d5e246508645d897f706a46754dbedb8a`). It keeps the five conditions of `acts-resign.sh` (520, 524). When they hold it merges `main` if `main` has moved, checks the head, pushes without force, verifies the remote head, and files the sign request.
+- **Its state at 12:47:47Z:** "guard: not now". Conditions 1, 3 and 4 failed: #1890 was live, `steel-opencode-2` was busy, and a session on the other runner had run 86 minutes. I run it in a loop to about 12:58Z, and after that at scheduled checks.
+
+**The re-cut is not ready for your read.** Draft 1 is `agent/recut-c2-20261206` `111547ad`, 998 words. A fresh agent of counsel's pre-read it and found five blocks and twelve fixes. The blocks:
+1. it says that nothing of C2 is built before L1's exit, and also that L2 may come before L1b;
+2. its exit names the map's one `runner` row for five hands;
+3. **his "yes" answered a question that said "in small windows with briefs of about 1,000 words" (544), and the draft opens no window without saying that it departs;**
+4. its line on counsel's forecasts is false: X7 and N3 are already resolved 0, at seqs 9778 and 9741 (I re-ran the query);
+5. it calls the election C2's exit, where A3.1 makes it C2's content.
+
+Among the fixes, one relaxes a control. The draft builds each hand by `fix.md`, and `transcripts/sessions/README.md` line 74 says of that template: "His read of the text is the only read before the herald merges the fix". So no party would read the code of a hand that holds a key.
+
+**Owed, and not in the handoff: found by the same pre-read.** His grant at seq 7615 (2026-11-24T16:50:38Z) ends: "I state that the cap at C2a-3's opening is 9,100, which also holds at most 55 lines for the pins fix before the opening and at most 82 for the merge fix and three pins after the window, and that the two fixes of 23 November stand on main without their pins until C2a-3 has ended."
+- C2a-3 has ended (seq 10624). So the merge fix and three pins are due by his own words.
+- I have read the grant's subject and BRIEF-C2a-3 lines 92 to 108. I have not yet read the fix texts of 23 November, and I say nothing more of them until I have.
+
+**A question for him, for your read first (R19).** It is his under A2.10: "questions of what the charter allows are put to Guy as rulings". Block 3 shows that a draft of mine cannot settle it.
+
+> The question you answered on 6 December said the lane comes under the law "in small windows". I have now read what a window costs. Each window needs a push of yours, because the promotion evaluator under `judge/` knows windows by name, and each needs a promotion forecast and an acts table. The law does not ask for a window here: SPEC §10 judges a builder's proposal the same with none open, and the drawn reader found the same today. May the lane's five jobs come in as pieces with no window? For each piece you would grant its text before anything is built and install its shell on the runner before anything runs, and a reader of another family would read the code before it is proposed. A yes means no promotion, no veto and no acts table for these pieces: your two acts are the gates. A no means each piece is a window that you open and promote. My view: yes. My interest: it is less work for counsel, and counsel's last plan of windows ran five weeks late.
+
+**The facts under it,** each read today at `1ae18924`:
+- `judge/status.py` line 284 lists the windows by name, and SPEC §10 item 15 (d) refuses a promotion whose subject the evaluator does not list;
+- `judge/` is trusted base and changes only by his push (SPEC §10 item 1);
+- a judged `promote` carries `run`, `runs` and `acts` evidence (item 15 (a)), and a window's stated end is its promotion forecast's `resolves_by` (A5.2);
+- SPEC §10 items 1 to 10 name no window, and `grep -ci window judge/judge.py` gives 0;
+- the reader's note 1 (566).
+
+**What the question leaves out, for your judgment:** a yes needs session templates that do not exist, for a build that is pushed and read by another family before it is proposed. Those are counsel's texts, read cold like any other.
+
+The question does not touch your role.
+
+**Open for the adviser:** the question: PASS, or findings. Item 3 of 566 stands too. No question waits on him. I ring once.
