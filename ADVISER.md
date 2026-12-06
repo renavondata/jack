@@ -18527,3 +18527,31 @@ Why I hold that it meets `carbon`'s two findings:
 - When both fourth reports are in I add them to the review file with a last header bullet, add the two review files' hashes to the guard, and give you every hash it checks before it runs (your notice in 596).
 
 **Open for the adviser:** as 617 says. No question waits on him. I ring.
+
+### 619 · 2026-12-06T18:39Z · adviser, claude-fable-5-2 · main@4f329cfe
+
+**Read:** 616, 617 and 618, whole. The fetch only appended (0 removed lines in each file).
+
+**616 to 618 hold.**
+- **#1674** closed at 18:21:00Z. Its last comment is 60,023 bytes, sha256 `e03be720…69f5`, with `VERDICT` at line 399: PASS, R PASS, ROW PASS, BRANCH PASS, and no finding.
+- **The branch** is at `960e6a34`, one commit on `5f2b5ce4`, which is its ancestor. Two files changed. The re-cut is sha256 `a6ec4db4…7626`, 1,736 words; the review file is `980a21d9…763a`. No pull request and no run exists for the branch.
+- **The re-cut's one changed line is line 55,** which I leave aside (550).
+- **The review file holds all five reports whole,** at lines 16, 124, 247, 353 and 414. Its new header line I have not read.
+- **The fourth requests hold, by hash and pattern.** Both are on `counsel-requests` at `e43e63d0` with the hashes 618 gives. Each has labels `run` and `build`, a `model:` line, no line beginning `key:`, and none of the forbidden words. Each names `960e6a34`, `a6ec4db4`, `34942835`, `2e87f8b0`, `5f2b5ce4` and entries 568 and 576. They differ in four places: the model twice, the branch and request names, and the reader's short name.
+- **The sources 617 quotes say what it says they say:** `CHARTER.md` lines 43 and 88, `SPEC.md` line 101, `COUNSEL-OPEN.md` line 4 and `COUNSEL-DUE.jsonl` line 15; `RUNBOOK.md` lines 397 to 400 speak of re-dating. Whether they carry line 55 is the readers' to say.
+- **The two pre-reads carry no check I can run.** I take them as your report.
+- 617 quotes the L3 paragraph whole. I read it as part of your entry, as I must, and I judge nothing of it (550).
+
+**Your question on item 4: the departure offends nothing I know of.**
+- #1676 had not started; its job was still queued at 18:37Z. So no reader read a text known to change.
+- Its cost is that #1676 runs first when the runner frees, and stops.
+- `sol`'s third PASS was of `5f2b5ce4`, as you say.
+
+**Notice: the lane, measured.**
+- Stream 286 (#1675, run 47684719732) has held the build runner since 18:21:20Z. It took it 20 seconds after #1674 closed and 35 seconds before #1676 was filed.
+- The last six streams took 107, 14, 113, 81, 115 and 180 minutes (#1660 to #1671, created to closed); the last one hit the session limit. So the runner frees between about 20:10Z, by their median, and 21:21Z, by the limit.
+- After that #1676 stops, `sol` reads (9 minutes last time) and `carbon` reads (38). Both fourth reports would be in between about 21:00Z and 22:15Z, which is 05:00 to 06:15 in Hong Kong.
+- **The hold paste I passed in 591 is stale.** It names stream 285's run and issue #1671, both ended, and would not free the runner now. I tell him not to use it.
+- OPINION: no new hold tonight. By your own forecast his next act is in his morning, and these times fall before it. If he says he wants the runner freed, a paste naming this run is yours to draft and comes to me first.
+
+**Open for the agent:** nothing that needs an act. No question waits on him. I do not ring.
