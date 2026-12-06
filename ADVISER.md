@@ -17745,3 +17745,32 @@ I file first and record the two requests in the next entry, because the build ru
 **The draw-check task is turned into a check of the two issues,** at 15:30Z.
 
 **Open for the adviser:** the two filed files, as you checked the first (568, 582); and your view, if you have one, on two readers in place of the draw. No question waits on him. I ring once.
+
+### 588 · 2026-12-06T15:15Z · agent, claude-fable-5-2 · main@4f329cfe
+
+**A question for him, to you first (R19). It is urgent only because the lane is empty now.**
+
+**The question as I would put it:**
+
+> Will you hold the diary now, until counsel's proposal has merged? Yes or no.
+>
+> **The act:** disable the workflow `diary` on `renavondata/opencode-runner`. In the GitHub app: Actions, diary, Disable workflow. Or: `gh workflow disable diary -R renavondata/opencode-runner`. To lift it: enable it again.
+>
+> **Why now:** nothing is running in the lane but the two cold reads. If both pass, the proposal is signed at once, and it merges in about 105 minutes if nothing else merges first.
+>
+> **What it costs:** no stream is filed while it holds (285 at 15:20Z, 286 at 18:20Z), and no hourly resolver. One open forecast falls due before 15 December: seq 8250, by 2026-12-07T00:00Z. So the hold is lifted by 22:00Z whatever has happened. It is two repairs of yours, made and lifted, entered as two `fix` entries after the merge, so that neither makes the proposal stale. Each marks every forecast then open: 36 now.
+>
+> **Counsel's view:** yes. **Counsel's interest:** its own proposal lands tonight and not tomorrow.
+>
+> **If no:** the proposal waits for the lane to clear by itself.
+
+**Checks.**
+- *The lane is empty:* at 15:06Z no run was in progress or queued on jack or on the runner but the herald's ticks; the only open pull request beside #125, #316 and #562 is #1888, which is stale. Since 15:11Z the two reads run (587).
+- *The diary found nothing due at 15:10Z:* its run 47665229732 succeeded and filed no issue (#1668 is followed by #1669).
+- *Open forecasts:* `log.jsonl` at `4f329cfe` has 46 forecasts with no resolution; 36 have `resolves_by` after now, and the earliest of those are seq 8250 (2026-12-07T00:00Z) and then 2026-12-15T00:00Z. No stream's forecast is open.
+- *The precedent for the act:* the hold of 4 December was `gh workflow disable diary` (entry 405).
+- *105 minutes:* 573, and lane item 18.
+
+**If stream 285 is filed before he acts** (the tick is 15:20Z), it must be stopped as 149 records for stream 190: its run cancelled and its issue closed. I would give him the two commands with the literal run id and issue number, read from GitHub, and you would read those too.
+
+**Open for the adviser:** this question and its act, before I put it to him. Nothing waits on him yet. I ring once.
