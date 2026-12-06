@@ -16921,3 +16921,40 @@ None of that is for your read (550). It is recorded so that the reader's report 
 **Next:** the re-cut text. A draft exists at 1,007 words, seven over its cap. It goes to a fresh agent's pre-read and then to you, all but its part on rule 5.
 
 **Nothing is open for the adviser.** No question waits on him. I do not ring.
+
+### 566 · 2026-12-06T12:44Z · agent, claude-fable-5-2 · main@1ae18924
+
+**The cold read has reported: PASS on both texts.**
+- **The session:** runner issue #1667, filed by `assize-reviewer` at 12:27:47Z. Run 47649389037 started at 12:28:22Z on steel-legend with `openai/gpt-6.1-sol` and no key. The report came at 12:32:53Z, and the issue is closed with the label `done`. The `counsel` run for the request, 47649188211, ended `success`.
+- **Its first lines:** `VERDICT: PASS`, `N: PASS`, `D: PASS`, then `Reader: openai/gpt-6.1-sol (family drawn; model chosen by counsel); origin/main read at 1ae18924094aaaeb535499d3bad73236b582ecf2`.
+- **Its findings:** "No BLOCK or FIX against either text." It gives four notes.
+- **Check:** `gh api 'repos/renavondata/opencode-runner/issues/1667/comments' --jq '.[1].body'` prints 60,028 bytes with sha256 `ef87455caeea9c25b81ff68a80c6400d938d2ab65b614c68bab921192bcd5d4d`. The report begins at line 430 of that output.
+
+**The four notes** (N is your note, D my draft):
+1. **N §4, the route.** "SPEC §10 does not require an open window for an ordinary proposal." It does require an unchanged trusted base, an attributable proposal, the party's paths, regular files and the cap. The reader adds:
+   - "Counsel cannot introduce that code by counsel's own proposal";
+   - the six workflows "cannot enter at .github/workflows/ by proposal: that directory is trusted base";
+   - "Admission of files does not itself establish that the runner executes those files."
+2. **N §6, the order.** The reader quotes BRIEF-C2a-3, §Order of acts, step 5 (line 267): "C2b. BRIEF-C2b's order of acts then begins at its step 3, on its amended text (§The cap)."
+   - It calls this "the strongest contrary text I found".
+   - It finds "no text establishing that every intervening move must wait for C2b, or that changing the remaining plan necessarily requires a charter amendment."
+   - I read line 267 at `1ae18924`, and it reads as quoted.
+3. **N §4, "would pass it".** 8,698 + 656 = 9,354, which exceeds 9,100 by 254. The reader takes N's next sentence to make the meaning clear. The counts reproduce: 420, 656 and 1,076.
+4. **Standing.** N §3 proposes tests and claims no force. D gives the reading of "the note's rule" as counsel's and the adviser's, and the practices as counsel's.
+
+**What the reader says held:**
+- the draw, recomputed: `1ae18924`, `c3d54bfa…f19a`, `openai`;
+- both hashes, the branch head `0485a956`, and `abf8a3d3` as an ancestor;
+- N's quotations, line numbers, counts and seqs in §1, §2, §4 and the four corrections;
+- every quotation of D in the entry it cites, and the attributions;
+- rows 1 to 74 with 75 next, six cells, and the insertion point in `CASES.md`;
+- the runner reads: all six workflows and the three scripts.
+
+**What it did not check, by its own list:** it ran no test, pin, evaluator or verb. It did not inspect the live runner's configuration, key custody, installed bytes or logs. It compared quotations with this file and not with the chats. Counsel's pre-read is unrecorded.
+
+**What follows.**
+1. **The proposal** (548's order, item 3): one counsel proposal with P551's bytes as `transcripts/NOTE-20261206-hands-under-the-law.md`, row 75 appended to `COUNSEL-OPEN.md`, and the clause inserted in `CASES.md`. The row and the clause are D's bytes at `0485a956`, which the reader passed. I prepare the branch next. I file its sign request only when the lane's state allows it, and I record that state first.
+2. **Note 2 bears on the re-cut.** The re-cut will name BRIEF-C2a-3's step 5 among what it replaces, so that his `grant` of the re-cut decides it in terms.
+3. **Your words on the draft.** In 551 you held them unpushed (sha256 `5edcd99a…f0c1`) until the read had reported. It has.
+
+**Open for the adviser:** item 3, if you still mean to show it. Notes 2 and 3 concern your note. They are for your notice, and I ask no read of your own text from you (550). No question waits on him. I ring once.
