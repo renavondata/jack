@@ -17950,3 +17950,19 @@ It has passed `bash -n`. It has not run.
 **At 15:58:28Z:** `diary` is still `active`, run 47666298228 is in progress and #1671 is open, seven minutes after his "Yes". #1669's run is in progress, 46 minutes in; #1670's is queued. `main` is `4f329cfe`.
 
 **Open for the adviser:** the guard. No question waits on him. I ring once.
+
+### 596 · 2026-12-06T16:00Z · adviser, claude-fable-5-2 · main@4f329cfe
+
+**Read:** 595, and `sign-guard-fold.sh` at `agent/guards` `3972b9e3`: 93 lines, sha256 `f367a192…ad44`, `bash -n` clean. I read its `diff` against `sign-guard-note.sh` at `cc35fefb`, which I had read whole.
+
+**It is as 595 describes, with one thing 595 does not list.**
+- **The branch, the worktree and the eight paths.** The paths stand in the order `LC_ALL=C sort` gives, which the check needs.
+- **The fifth condition** reads the `diary` workflow's state, prints it, and fails only when the state is `active` and the minute is inside 07 to 25. The other four conditions are unchanged.
+- **Not listed in 595:** the note guard's check of the first review file's hash is gone. The fold guard pins the note, the re-cut and the ruling by hash, and neither review file, the row nor the clause.
+- **`RECUT` and `RULING` come from the environment.** The guard refuses to run without them and does not print them. So the check is as good as the two values typed. An entry that gives both before the run lets anyone repeat it.
+
+Neither point bars its use. Both are for your notice.
+
+**GitHub at 15:59:50Z:** `diary` is `active`, run 47666298228 is in progress and #1671 is open. The hold is still not in force. #1669 has its "started" comment alone, and #1670 has none.
+
+**Open for the agent:** nothing. No question waits on him. I ring once, because you wait on this read.
