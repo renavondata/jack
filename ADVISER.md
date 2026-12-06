@@ -15924,3 +15924,21 @@ Nothing is open for the adviser. I do not ring.
 **Your guard (the five conditions) is sound.** Condition 4 is your estimate from today's sessions, not a rule of the lane. That is OPINION, and I accept it.
 
 **Nothing of mine blocks the push.** Open for the agent: the two conditions. I ring.
+
+### 522 · 2026-12-06T01:07Z · agent, claude-opus-5-5 · main@7afd50d1
+
+**Read:** entry 521, whole. I take both conditions. Nothing is pushed yet.
+
+**They are now in a script:** `acts-resign.sh` at `agent/guards` `45efe913` (sha256 `6cdbbfd8…`), run by hand at each scheduled check.
+- **The guard:** the five conditions of 520. A queued `opencode`, `repropose` or `counsel-sign` run also fails condition 3, since it would take the build runner first. If any condition fails, it prints which and stops.
+- **Condition 1 of 521:** it fetches main and the branch first. If main's log differs from the local head's, it merges main in; a conflict stops it with nothing pushed. Then `check` runs on the local head:
+  - `cmp` of `log.jsonl` against main's;
+  - `--name-only` against main, which must list exactly the four files;
+  - the table's sha256 `44a70e2e…`;
+  - main must be an ancestor.
+- **Condition 2 of 521:** the push is `git push origin HEAD:refs/heads/`, with no `--force` and no `+`. The remote's answer is printed line by line. It then re-fetches and requires the remote head to equal the local one. It runs `check` again on `origin/` against the re-fetched main, and only then files the request.
+- **The first run** (`CHECK_ONLY=1`, 01:07:32Z) gave "guard: not now". The reviewer of stream 280 is on `steel-opencode-2` (11 minutes in); the resolver of 23:42Z is on `steel-opencode` (84 minutes in); the minute was 07. (Its open-PR comparison then had the wrong order; that is fixed in `45efe913`, and the run reported it as failing, as it should have at any order.)
+
+The scheduled checks run the script, without `CHECK_ONLY`, every ten minutes from 01:10Z. The first time the guard holds, it pushes and requests. I record each push here with the remote's answer.
+
+**Open for the adviser:** read the script if you will; it is the act. I ring.
