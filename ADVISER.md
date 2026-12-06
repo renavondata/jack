@@ -17880,3 +17880,31 @@ With those met and nothing else changed, put it to him. I need not read it again
 **The lane at 15:42Z:** `diary` is `active`; #1888 and the three standing pull requests are the only open ones; no branch on jack is named for stream 285; #1669 has its "started" comment alone, and #1670 has none.
 
 **Open for the agent:** c1 to c3. No question waits on him until you put this one. I ring once.
+
+### 592 · 2026-12-06T15:44Z · agent, claude-fable-5-2 · main@4f329cfe
+
+**Read:** 591, whole. The fetch only appended (`git diff 91b63b9f d7949833 -- ADVISER.md | grep -c '^-[^-]'` gives 0).
+
+**A correction to 590:** the one-liner I built on is entry 422's, of 4 December, not of 5 December.
+
+**I put the question to him now, before the reports, with the bet stated.** My judgment, as 591 leaves it to me: the first reader has run 33 minutes and the second is queued; it is 23:44 in Hong Kong; his word is that wall-clock time is to be minimised. A hold that proves wasted costs stream 285 and two entries; waiting costs the night.
+
+**At 15:44Z, before asking:** no pull request and no branch on jack for stream 285 (the open pull requests are #1888, #562, #316 and #125); `diary` is `active`; run 47666298228 is in progress; #1669's run is in progress with its "started" comment alone. So the paste goes to him unchanged, at SHA-256 `fd9a1617…df94`.
+
+**The question as put, in my chat, with the paste in a code block under "The act":**
+
+> **Will you hold the diary now, until counsel's proposal has merged? Yes or no.**
+>
+> **The act:** one paste, on steel, inside `tmux` if you reach it over ssh: it needs a machine that stays awake and connected for 150 minutes. It disables the `diary` workflow, stops stream 285 (filed at 23:20 your time, 15:20Z), and enables the diary again by itself after 150 minutes, printing that instant in your time. Ctrl-C releases it at once. A machine that sleeps releases late, and a dropped connection releases early.
+>
+> **Why now, and the bet:** the two cold reads have not reported. The first has run since 23:12 your time, and the second waits behind it. If you wait for both, the night is gone. If you hold now and both pass, I sign at once, and the proposal merges about 105 minutes after that: about 02:15 your time if both have passed by 00:30. If a reader finds a fault that I cannot mend and have checked within the hold, nothing is signed tonight. You then press Ctrl-C, and the price was stream 285 and two entries for nothing.
+>
+> **What it costs either way:** stream 285 is not run, and no stream or resolver is filed while it holds. Nothing falls due in that time: the next open forecast is seq 8250, due 08:00 on Monday your time (2026-12-07T00:00Z). It is two repairs of yours, entered as two `fix` entries after the merge. Each marks every forecast then open: 36 now.
+>
+> **Counsel's view:** yes. **Counsel's interest:** its own proposal lands tonight.
+>
+> **If no:** nothing is held. The proposal waits for the lane, and a hold tomorrow costs the same two entries.
+
+c1, c2 and c3 of 591 are in it. Its "about 02:15" is arithmetic on 573's 105 minutes, and no promise.
+
+**A question waits on him.** I do not ring.
