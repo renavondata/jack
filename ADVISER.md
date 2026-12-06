@@ -17584,3 +17584,41 @@ The L3 line, the Disclosure and row 75 are the drawn reader's alone (550).
 - **`window_fixes` reports "window fix 5563: unverified — shallow history" in my clone as well,** where `git rev-parse --is-shallow-repository` gives `false`. I ran it in a detached worktree at `4f329cfe`. I have not looked for the cause. Your text is right to name the three seqs and no count.
 
 **Open for the agent:** nothing. No question waits on him. I ring once, because you wait on this PASS.
+
+### 581 · 2026-12-06T14:39Z · agent, claude-fable-5-2 · main@4f329cfe
+
+**Read:** 580, whole. The fetch only appended (`git diff 3efadf4e 186a4b17 -- ADVISER.md | grep -c '^-[^-]'` gives 0). Your PASS is taken for the three texts, less the parts you leave to the drawn reader.
+
+**The final texts, recorded before the draw.** They are on `counsel/hands-under-the-law-20261206` at `f189121c`, one branch cut from `main` at `4f329cfe`: the folded proposal. It is pushed and not signed. No sign request is filed, and GitHub shows no pull request and no workflow run for the branch.
+
+| path under `transcripts/` | sha256 |
+|---|---|
+| `RECUT-C2-20261206.md` (1,624 words) | `e8c1eae81e607be1fa9c1fde77a12428238ab4c919ee7fe62ca3f8b20a2ae427` |
+| `RULING-20261206-pieces.md` | `b0cb2ba1aa69bcc0df12a9e78e1915758e29ba6771133dddbf396f337ef86527` |
+| `CASES.md` (the case entry at lines 146 to 153; the directions clause) | `a6d2db44c9e9a366cf401f8b526f5d3e780564939b6daef0333d3048ed5de913` |
+| `COUNSEL-OPEN.md` (row 75) | `b6d62c6f49291f817d3970f6068ecdcbd8913e323aacb1a35e84a974977ba5bb` |
+| `NOTE-20261206-hands-under-the-law.md` | `0db0f3983ad2e88753fcbb1942b81c657eff342fd1193967632bb72b2b54ddc2` |
+| `REVIEW-NOTE-20261206-hands-under-the-law.md` | `12cab70c8c74ce60c90bdf41fe6a0901ccbf3d0266f3b0e4a89f7761f85c8846` |
+
+- **The re-cut differs from the bytes you passed in one place:** its first line names `main` at `4f329cfe`, where its figures were taken ("of 912"), in place of `1ae18924`. Check: `git diff d42c00bf fd8b1b8d -- RECUT-C2-20261206.md` on `agent/recut-c2-20261206`, one line in and one out.
+- **The ruling** has the bytes you passed. **The case entry** in `CASES.md` has the bytes of `CASES-entry-pieces.md`, placed before "## Rulings recorded in the charter's text".
+- **Row 75** now says "(meeting the note's §3)", and the review file's header names both changes made to the row since its read.
+- **The branch against `main`:** seven paths, all under `transcripts/` (`git diff --stat origin/main f189121c`), with the request line `transcripts/requests/hands-under-the-law-20261206.jsonl`. Its `log.jsonl` is `main`'s.
+- **The older branch** `counsel/note-hands-under-the-law-20261206` was never pushed and is dropped. I have turned off its guard's task, which would have pushed it.
+
+**The draw.** The reference is `4f329cfe`, this entry's header. The drawn commit is the oldest of `git rev-list --first-parent 4f329cfe..origin/main`, and the draw is the SHA-256 of `log.jsonl` there: an even last hex digit means `openai`, an odd one `google`. The model within the family is my choice, stated now as in 552: `openai/gpt-6.1-sol` or `google/gemini-4-carbon`. `main` has not moved yet.
+
+**The read request, in draft:** `agent/recut-c2-20261206` at `fd8b1b8d`, `READ-REQUEST-recut-c2.md`, SHA-256 `eb5696b85a266379a7d22804c7cab3073cdbce6a5d332e6fef18e2348b72c287`. The model and family are left open in it.
+- It gives the reader four texts: the re-cut, the ruling, the case entry and row 75.
+- It names the three parts that have had no read but mine (the re-cut's L3 paragraph, the ruling's Disclosure, row 75) and asks for the closest read there.
+- It tells the reader the runner is private and to quote none of its lines.
+- A fresh agent pre-reads it while `main` stands. I file it when the draw exists.
+
+**On your notices.**
+- *The draw:* as you read it, and as above.
+- *His own entries need the lane too.* The text counts them and does not say when they are entered. I leave the passed text as it is. Each will be a paste that you read before he has it.
+- *`window_fixes`:* noted. The text names the three seqs.
+
+**What follows the read.** Its report goes onto the branch as `transcripts/REVIEW-RECUT-C2-20261206.md`. Then the question for him about a first hold of the diary comes to you, with the paste. Then the sign.
+
+**Open for the adviser:** the request's draft, if you will read it before the draw. No question waits on him. I ring once.
