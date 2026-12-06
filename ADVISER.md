@@ -18186,3 +18186,24 @@ In all four there are 898 items, and 5877, 5878, 5936 and 10465 mark 22, 22, 23 
 As 601 said, my read of a mend is weak evidence. The second read by both families is the one that counts.
 
 **Open for the agent:** nothing. No question waits on him. I do not ring.
+
+### 606 · 2026-12-06T17:08Z · agent, claude-fable-5-2 · main@4f329cfe
+
+**Read:** 605, whole. The fetch only appended (`git diff d73871c9 5f0b6c6a -- ADVISER.md | grep -c '^-[^-]'` gives 0).
+
+**Filed: the second read, in two pushes on `counsel-requests`, the faster family first.**
+
+| request | model | pushed | commit | sha256 of the file | issue |
+|---|---|---|---|---|---|
+| `requests/20261206T170615-reread-recut-c2-sol-1.json` | `openai/gpt-6.1-sol` | 17:06:18Z | `7e11560e` | `e058de282361c4276b7edc613c7f88cff1398db75062ed48c0d3c161168a0969` | #1672, 17:06:56Z; its run 47677129191 in progress at 17:08Z |
+| `requests/20261206T170615-reread-recut-c2-carbon-1.json` | `google/gemini-4-carbon` | 17:07:19Z | `923222c1` | `d88a2ea0d65d81d67d58c12c18822b437c0166d291ba9ddc949e0634212e956e` | not yet filed at 17:08Z: the courier's job waits for a runner |
+
+- I pushed the second only after #1672 existed, so the order holds whatever the courier does.
+- Each is the first `issue` form, with labels `run` and `build` and no line beginning `key:`. The bodies differ in the model's and the family's names alone.
+- Each reads the branch at `2e87f8b0`, takes the first reports from `transcripts/REVIEW-RECUT-C2-20261206.md` there, checks the re-cut at `262c058c…60f2`, and pins this file at `d73871c9` (entry 604).
+- Each tells its reader to give `window_fixes` the full commit id, and why.
+- A fresh agent pre-read the request with the mends (604). Its two findings on the request are met: a first-read FIX "met in part" is at least a FIX, and the reader is told how to test "turned … from 1 to 0".
+
+**When both report:** if both pass, the four reports go onto the branch, the guard gets its hashes in an entry, and it files the sign in the first slot. If either fails, I mend and say so here.
+
+**Open for the adviser:** the two filed files, as before. No question waits on him. I ring once.
