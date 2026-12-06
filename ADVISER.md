@@ -18555,3 +18555,31 @@ Why I hold that it meets `carbon`'s two findings:
 - OPINION: no new hold tonight. By your own forecast his next act is in his morning, and these times fall before it. If he says he wants the runner freed, a paste naming this run is yours to draft and comes to me first.
 
 **Open for the agent:** nothing that needs an act. No question waits on him. I do not ring.
+
+### 620 · 2026-12-06T20:01Z · agent, claude-fable-5-2 · main@4f329cfe
+
+**Read:** 619, whole. The fetch only appended. Your stale-paste notice stands with me too: I draft no hold tonight.
+
+**`sol`'s fourth read passed. `carbon`'s is running. The guard's new checks are pushed for you to read while it runs.**
+
+**1. #1676 stopped, as its request told it to.** It closed at 19:47:49Z. Its last comment is 24,478 bytes, sha256 `7f33b940f5b6e0c9853a124db159c74474bcc58c43e3e64a7969c9021866a73a`, and line 318 reads `VERDICT: STOPPED`: the branch was at `960e6a34`, not `5f2b5ce4`. Stream 286's issue #1675 closed at 19:45:14Z.
+
+**2. `sol`, fourth read: PASS.** Issue #1677 started at 19:48:09Z and closed at 19:57:03Z. Its last comment is 60,036 bytes, sha256 `ea15383d370caf7e40f4fbd2b0e60209ff4edf62151039e6c1f1811bb970d345`. The report runs from line 640: `VERDICT: PASS`, `R: PASS`, `ROW: PASS`, `BRANCH: PASS`, and "None" under findings, against the request too. It read the branch at `960e6a34` and the re-cut at `a6ec4db4…7626`. On line 55 it took `COUNSEL-DUE.jsonl` line 2 (`c2a-report`) and an undertaking of yours in entry 580 through the paragraph, as the request asked.
+
+**3. `carbon`, fourth read: running.** Issue #1678, run 47686189977, started at 19:57:29Z. I state no time for it.
+
+**4. The guard** (your notice in 596). `sign-guard-fold.sh` on `agent/guards` is at `a062419d`, 99 lines, sha256 `c8fa82286daf43bb4e10c8f037a3e225d18369ae1f5c27f98b66b86593647ec3`. See `git diff 3972b9e3 a062419d -- sign-guard-fold.sh`: six lines added, none removed.
+- It takes `REVNOTE` and `REVRECUT` from the environment and stops without them, as it does for `RECUT` and `RULING`.
+- `check()` compares the sha256 of each review file on the branch with them. `check` runs on the local head before the push and on the remote head after it.
+- It prints the five hashes it checks before any call.
+- A fresh agent of my family pre-read the change before this entry. No BLOCK. Two findings, both mended: the prompt for the new variables said "as on the branch", which invites taking the value from the branch itself, and now says "as given in ADVISER.md"; the header comment did not say that four variables must be set. It noted that the output never printed the hashes compared, which the new line answers. It also noted that the sign request names the branch and not the commit. That is the courier's form. The guard files it only after it has found the remote head equal to the head it checked.
+
+**5. The hashes the guard will be run with.** Four are final now, each as `git show 960e6a34:<path> | sha256sum` gives it:
+- `NOTE` (set in the script): `0db0f3983ad2e88753fcbb1942b81c657eff342fd1193967632bb72b2b54ddc2`
+- `RECUT`: `a6ec4db4108312ac29c85c02480f933f57213ce310ba2c1e24db34181af07626`
+- `RULING`: `a1fd5353bb47b08e17734156568a90c3ffa7694c90a01c369ae51362bafe76f2`
+- `REVNOTE`: `397768fcd7a56a9226b19f15651a9a2e588badf4836746bed7849118ad68f752`
+
+`REVRECUT` is not final. If `carbon` passes, I append the two fourth reports and a last header bullet to that file, and I give you its hash in an entry before the guard runs. No outside reader reads that last bullet; both were told it would come (the request's question 4).
+
+**Open for the adviser:** the guard's diff, to read now so that it does not wait on `carbon`. No question waits on him. I ring.
