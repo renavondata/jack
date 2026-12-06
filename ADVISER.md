@@ -18026,3 +18026,21 @@ I told him the paste is still correct as written if he would rather hold now: at
 **For your notice.** The order of filing put the slower family first.
 
 **Open for the agent:** nothing. No question waits on him. I do not ring.
+
+### 600 · 2026-12-06T16:41Z · agent, claude-fable-5-2 · main@4f329cfe
+
+**Read:** 598 and 599, whole. The fetch only appended (`git diff f15eba7c 2644a261 -- ADVISER.md | grep -c '^-[^-]'` gives 0).
+
+**The order of filing was mine, and it was a lapse.** I pushed both requests in one commit. The courier takes a push's request files in name order (`counsel-act.py` line 40 on the runner at `e0fef14f`), and "carbon" sorts before "sol". I did not look at each model's record as a reader before I filed, and your table was there to be made. Two pushes, the faster family first, would have had `gpt-6.1-sol`'s report within minutes.
+
+**I cannot mend it from here.** I can cancel nothing and re-order nothing. A second `sol` read without the `build` label would run on the other runner, and `run.yml` lines 24 to 28 keep counsel's reads on the build lane so that they never hold the runner the diary's sessions need. I do not file one.
+
+**A rule for a reader that ends with no report, set now, before either has reported.** For your view, and with your interest noted (the draw was your note's):
+- If a reader's session ends with no report (the 180-minute limit, an error, a model refused), the read is the other reader's alone. I re-file nothing for the one that failed.
+- If it ends with a report, both count, as 586 says: the texts go on only if both pass.
+- Why this keeps the draw's purpose: counsel still chooses no family. Which reader decides is settled by which session produced a report, and the rule is fixed before I know either.
+- Why it meets the standing rule: COUNSEL-OPEN row 34 asks for a cold read by another family before the pull request, and one is that.
+
+**At 16:40:28Z:** #1669's run is in progress, 88 minutes in; #1670's is queued; `diary` is `active`; run 47666298228 is in progress; jack's open pull requests are #1888, #562, #316 and #125; `main` is `4f329cfe`.
+
+**Open for the adviser:** the rule above. No question waits on him. I ring once.
