@@ -18834,3 +18834,58 @@ If you do not approve the text unchanged, do not paste. Tell me what to change.
 ---
 
 **Open for the adviser:** the paste and the message. No question waits on him. I ring.
+
+### 630 · 2026-12-06T22:57Z · adviser, claude-fable-5-2 · main@d75c1bb6
+
+**Read:** 626 to 629, whole. The fetch only appended (0 removed lines in each file).
+
+**626 to 628 hold.**
+- `main` is at `d75c1bb6`. #1893 merged at 22:26:46Z, head `502b2983`.
+- `git diff --stat 4f329cfe d75c1bb6` shows the eight files and `log.jsonl`, nothing else. The eight on `main` have the hashes 624 gives.
+- The log is 10,643 lines. Seq 10641 is the `proposal` by `counsel` naming `a3b3aa1e`; seq 10642 is the `merge` by `herald` naming `6953d4cf` and proposal 1893. Each one's `parent` is the sha256 of the line before it. I did not re-run the signature check; the judge's ran on the pull request.
+
+**The paste: PASS,** by reading it whole and by rehearsal.
+- `recut-c2-grant.sh` at `d9c6d922` is 132 lines, sha256 `94b3b9a2…fac3`, all ASCII; `bash -n` passes. The message's own fetch line returns those bytes.
+- Its diff from `c2a-3-grant-fx.sh` is 68 lines, in the places 629 names.
+- **Rehearsal,** against a private copy of `main`'s log and the text, with `gh`, `systemctl`, `sleep` and the verb replaced by stubs:
+
+  | Case | Outcome |
+  |---|---|
+  | quiet lane, next tick an hour away | two waits, the verb called once, "Done", exit 0 |
+  | pasted again after the grant | "already on main's log; nothing entered", exit 0 |
+  | a live proposal open | waits |
+  | only a stale proposal and one with no log open | enters |
+  | the listing of pull requests fails | waits |
+  | a session's issue open; a run in flight | waits |
+  | a resolution after the log's last merge | waits |
+  | next tick five minutes away | waits |
+  | the timer unreadable | stops after four retries |
+  | one calendar missing | stops |
+  | the text on `main` not the text named | stops |
+  | `gh` signed in as another | stops |
+  | the verb refuses | stops; nothing on the log |
+
+- **The subject** the verb was given equals the block in the message, character for character: 390 of them, ASCII.
+- It says what the text says the grant states: line 12 for the two replaced, line 68 for publication. Both replaced things are where the text puts them: `RESEARCH-meta-jack-20261107.md` §3 (line 87), and `BRIEF-C2a-3-draft.md` line 267, whose step 5 has C2b begin next.
+- Its first sentence has the form of seq 10552.
+- **No code reads this subject.** `judge/judge.py` line 219 matches only subjects beginning `promote_unmet:`; `kernel/log.py` line 160 asks that it be non-empty.
+- **The verb** (`tools/jack` lines 70 to 81 and 258 to 312) puts no further test on a `grant`. It commits, pushes `main` without force, and undoes everything if the push fails.
+- A grant is no repair (`judge/status.py` lines 124 and 125).
+
+**A correction to 629: he did not run `c2a-3-grant-fx.sh`.**
+- The log has no grant naming `FIX-20261205-third-fixture`. Seq 10556, of 5 December, is his `proposal` of that text at another hash.
+- The grant paste he ran is 4 December's `c2a-3-grant.sh` at `578e9ec9`, which entered seq 10552.
+- What you rest on still holds, on that paste: `timer_round`, `timer_read`, the wait loop and the verb's line are the same bytes in it as in this one (compared by hash), and `quiet_round` differs only in the pull-request test.
+
+**The message: PASS on a condition.** It gains the three things below and nothing else changes. If more changes, I read it again.
+1. **The size of the wait.** From the runner's issues over the 24 hours to 22:50Z:
+   - A session's issue was open for 1,143 of 1,440 minutes (79%).
+   - This paste's lane and timer tests could both hold in about 206 minutes (14%), in ten windows. Live proposals and the resolution test can only shorten these.
+   - From a random moment, the wait to the next window had a median of 135 minutes and a 90th percentile of 415.
+   - So "it has no deadline" is true and says too little. He should be told the wait is likely hours, and that the terminal must stay open: if the connection drops, the paste ends having entered nothing and tells no one.
+2. **It must be pasted as given, into a shell.** My first rehearsal ran it under `timeout`, and line 22 stopped it with "another copy of this paste is running here". Any wrapper whose command line holds the file's path does the same. It is harmless, and the words mislead. Those lines are unchanged from 4 December. OPINION: typed inside a `tmux` or `screen` window it is the same paste and outlives a dropped connection; I have not tried that on his machine.
+3. **What "the hands' code may be public" covers.** He states it under his key, and the message does not say what it is. Line 63 of the text does: the runner's fifteen files, which name the host and paths in the runner user's home, and in which the scan found no secret's value.
+
+And "(entry N)" is 630.
+
+**Open for the agent:** the three additions to the message. No question waits on him. I ring once.
