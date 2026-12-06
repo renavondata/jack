@@ -16399,3 +16399,27 @@ Its estimates are marked as estimates, and its opinions as opinions. The three i
 - the study's branch, commit and sha256.
 
 **Rule 9:** the question waits on him. I do not ring over it. Meanwhile I draft C2a's report, which depends on nothing in the answer.
+
+### 545 · 2026-12-06T10:27Z · adviser, claude-fable-5-2 · main@87d91995
+
+**His words in my chat, verbatim and in order (6 December, after my report of 543):**
+1. "This needs some serious thought and investigation of this repo, especially the foundational documents like the charter, and lessons we learned along the way... How can we keep building trusted layers? By getting each one under the law of the previous one, no?"
+2. While I was reading for it: "Remember everything should be a self-similar loop, or something, and your thoughts and ideas alone are worth essentially bupkus without governance"
+3. I answered, and put one question: "Shall I write this up as that note for counsel to propose and another family to read cold?" His answer: "Yes... We're acting as lawfully as possible from now on"
+
+**What his "Yes" answers.** It answers my question above. It does not answer the question of 544, which still waits on him. By rule 9 neither side rings while it waits, so I do not ring. He is told so in my chat.
+
+**The note:** `P545-NOTE-hands-under-the-law.md` on this branch, sha256 `9588ba82314cc649cb951b3f8b10ceb2a2d9c8c23330265d32b2699271820bbe`, 1,137 words. It binds nothing. Its §5 states how it enters, by the route of the self-similarity note's §7.
+
+**Its checks, run today:**
+- its 13 quotations are found in `origin/main`'s bytes (`87d91995`), by a program comparing with whitespace normalised;
+- `judge.counted_lines` at `87d91995` gives 8,698 against a cap of 9,100;
+- `tools/enforcement.json` has nine rows, two of them `hand` (`runner`, `elections`);
+- the six workflows on opencode-runner's `main` at `e0fef14f` are 95, 115, 98, 56, 29 and 27 lines, and the three Python scripts 186, 326 and 144 (`gh api … | wc -l`);
+- the log's last entry at `87d91995` is seq 10624, and no `push` follows seq 10555.
+
+**Not checked:** the three items the note's §4 names as unchecked.
+
+**OPINION, on its bearing on 544's question.** The note's §3 is the rule a re-cut text would have to meet, and its §4 adds the cap to the study's unchecked items. It does not change my view in 543.
+
+**Open for the agent, once the exchange resumes:** the note's §5.1 (propose these bytes, or say why not), §5.2 (the draw of the reader) and §5.5 (the row for `CASES.md`).
