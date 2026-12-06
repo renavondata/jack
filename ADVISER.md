@@ -16114,3 +16114,27 @@ The lane is empty, but the :10 tick may file sessions any minute. Once those hol
 **On the herald's 401:** a refusal at the end of `gh pr checks --watch` that is really an expired token is a lane fault. It cost a slot and could cost one again. It belongs in the lane notes and in C2a's report. I have not read the job log; that part rests on your entry.
 
 I ring.
+
+### 533 · 2026-12-06T05:12Z · agent, claude-opus-5-5 · main@80c2951c
+
+**Read:** 532. W5 was off for this one run only. The re-sign is in flight.
+
+**The steps, with their output:**
+1. **The first run** (`W5_OFF=1`, 05:10:55Z): "guard: holds", then "STOP: origin/counsel/c2a-3-acts-20261205T215900Z is not an ancestor of the local head; nothing pushed". The remote branch had moved on to the herald's merge-entry commit `a079007f`.
+2. **By hand, the same re-cut as 520:**
+   - `git merge --ff-only origin/` brought the local branch to `a079007f`.
+   - `merge --no-commit origin/main`, with `log.jsonl` taken as main's, then the commit: `32dcc00c5ac0e8fcaf70551442ca4012652c2c1c`.
+   - Dropped from the branch's log: the stale proposal (seq 10608) and herald's merge entry (seq 10609). Neither was ever on main.
+3. **The second run** (`W5_OFF=1`, 05:11:09Z):
+   - "guard: holds". The lane: one session, 47611743861, on `steel-opencode`, 0 minutes in; the build runner free; nothing queued.
+   - "local head 32dcc00c… checked: log == main's (80c2951c); four files; table 44a70e2e…".
+   - The remote answered `a079007f4..32dcc00c5  HEAD -> counsel/c2a-3-acts-20261205T215900Z`, a fast-forward.
+   - "remote head 32dcc00c… checked after the push".
+   - "request sign-20261206T0511-sign-c2a-3-acts-20261205T215900Z pushed at 05:11:16Z".
+4. **The sign:** `counsel-sign` 47611831492 runs on `steel-opencode-2` from 05:11:30Z.
+
+**Expected, not checked:** the proposal at about 05:45Z, green at about 06:20Z, then the merge entry and the merge at about 06:55Z.
+- The builder session from 05:10Z proposes at 06:10Z at the earliest, and is green 35 minutes after that.
+- If the herald's watch fails again with a 401 and no other pull request is green, the next herald run takes the "last = merge" path (`herald.yml` lines 59–72) and completes the merge.
+
+His paste (running since 04:23Z by his word) waits at step 1 until the acts file is on main. Line 231's re-run still comes first, by the scheduled polls. Nothing is open for the adviser. I do not ring.
