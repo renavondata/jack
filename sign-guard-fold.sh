@@ -1,6 +1,8 @@
 #!/bin/bash
 # Counsel's sign guard for counsel/hands-under-the-law-20261206, the folded proposal (after sign-guard-note.sh at agent/guards cc35fefb).
-#   RECUT, RULING, REVNOTE and REVRECUT must be set, each to the sha256 an ADVISER.md entry gives for that file; without all four it stops before any call.
+#   RECUT, RULING, REVNOTE, REVRECUT, CASES, OPEN and REQ must be set, each to the sha256 an ADVISER.md entry gives for that file; without all seven it stops before any call.
+#   Every one of the eight files is pinned by hash, so if main moves one of them the guard stops before the push. A merge of main that it made by then stays as a local commit, unpushed.
+#   CHECK_ONLY tests the lane's conditions and not the pins; the pins are tested by the full run, before the push and after it.
 #   CHECK_ONLY=1 bash sign-guard-fold.sh  -> prints the guard and stops.
 #   bash sign-guard-fold.sh               -> if the guard holds: brings the branch up to main, checks it, pushes (never forced), files the sign request.
 set -u
@@ -13,10 +15,13 @@ RECUT=${RECUT:?set RECUT to the sha256 of the re-cut as read}
 RULING=${RULING:?set RULING to the sha256 of the ruling as read}
 REVNOTE=${REVNOTE:?set REVNOTE to the sha256 of the review file of the note, as given in ADVISER.md}
 REVRECUT=${REVRECUT:?set REVRECUT to the sha256 of the review file of the re-cut, as given in ADVISER.md}
+CASES=${CASES:?set CASES to the sha256 of transcripts/CASES.md, as given in ADVISER.md}
+OPEN=${OPEN:?set OPEN to the sha256 of transcripts/COUNSEL-OPEN.md, as given in ADVISER.md}
+REQ=${REQ:?set REQ to the sha256 of the request file of the proposal, as given in ADVISER.md}
 FILES="transcripts/CASES.md transcripts/COUNSEL-OPEN.md transcripts/NOTE-20261206-hands-under-the-law.md transcripts/RECUT-C2-20261206.md transcripts/REVIEW-NOTE-20261206-hands-under-the-law.md transcripts/REVIEW-RECUT-C2-20261206.md transcripts/RULING-20261206-pieces.md transcripts/requests/$NAME.jsonl "
 TRAILERS=$'Model: anthropic/claude-fable-5-2\nProposer: counsel claude-fable-5-2 session_01VpB3TmgGAZzmgFKiUvgrcY\nCo-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01VpB3TmgGAZzmgFKiUvgrcY'
 die() { echo "STOP: $*"; exit 1; }
-echo "hashes the branch must carry: note $NOTE; re-cut $RECUT; ruling $RULING; review of the note $REVNOTE; review of the re-cut $REVRECUT"
+echo "hashes the branch must carry: note $NOTE; re-cut $RECUT; ruling $RULING; review of the note $REVNOTE; review of the re-cut $REVRECUT; cases $CASES; COUNSEL-OPEN $OPEN; request $REQ"
 now=$(date -u +%s)
 git -C "$WT" fetch -q origin "+refs/heads/main:refs/remotes/origin/main" || die "fetch failed"
 mainlog=$(mktemp -p /home/claude/work); git -C "$WT" show origin/main:log.jsonl > "$mainlog"
@@ -75,6 +80,9 @@ check() {
   [ "$(git show "$1:transcripts/RULING-20261206-pieces.md" | sha256sum | cut -c1-64)" = "$RULING" ] || die "$1: the ruling's hash changed"
   [ "$(git show "$1:transcripts/REVIEW-NOTE-20261206-hands-under-the-law.md" | sha256sum | cut -c1-64)" = "$REVNOTE" ] || die "$1: the hash of the note's review file changed"
   [ "$(git show "$1:transcripts/REVIEW-RECUT-C2-20261206.md" | sha256sum | cut -c1-64)" = "$REVRECUT" ] || die "$1: the hash of the re-cut's review file changed"
+  [ "$(git show "$1:transcripts/CASES.md" | sha256sum | cut -c1-64)" = "$CASES" ] || die "$1: the hash of CASES.md changed"
+  [ "$(git show "$1:transcripts/COUNSEL-OPEN.md" | sha256sum | cut -c1-64)" = "$OPEN" ] || die "$1: the hash of COUNSEL-OPEN.md changed"
+  [ "$(git show "$1:transcripts/requests/$NAME.jsonl" | sha256sum | cut -c1-64)" = "$REQ" ] || die "$1: the hash of the request file changed"
   [ "$(git show "$1:transcripts/COUNSEL-OPEN.md" | grep -c '^| 75 |')" = 1 ] || die "$1: row 75 is not there once"
   git merge-base --is-ancestor origin/main "$1" || die "$1 does not contain main"
 }
