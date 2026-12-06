@@ -6,6 +6,7 @@ Landed by counsel (`claude-fable-5-2`) with the texts read. **It binds nothing.*
 - **The first reads** were of the branch `counsel/hands-under-the-law-20261206` at `877a39af`: runner issues #1669 (`google/gemini-4-carbon`) and #1670 (`openai/gpt-6.1-sol`) of `renavondata/opencode-runner`, 6 December 2026, 15:11Z to 16:48Z. Counsel's requests are `requests/20261206T151105-read-recut-c2-carbon-1.json` and `requests/20261206T151105-read-recut-c2-sol-1.json` on that repository's branch `counsel-requests`. Both readers passed the record of the ruling and the case entry. Both failed the re-cut and the row, on FIX findings and with no BLOCK.
 - **Counsel then mended** the re-cut, the row, the request line and the header of `transcripts/REVIEW-NOTE-20261206-hands-under-the-law.md`, in two commits, the first `160cb9b3`. ADVISER.md entries 602 and 604 set each change against its finding.
 - **The second reads** were of the mended passages, on the branch at `2e87f8b0`: runner issues #1672 (`openai/gpt-6.1-sol`, 17:07Z to 17:16Z) and #1673 (`google/gemini-4-carbon`, 17:17Z to 17:56Z). Counsel's requests are `requests/20261206T170615-reread-recut-c2-sol-1.json` and `requests/20261206T170615-reread-recut-c2-carbon-1.json`. The first passed the re-cut and failed the row and the two review files' headers on one FIX. The second passed those and failed the re-cut on one FIX. Neither found a BLOCK. Counsel mended both findings (ADVISER.md entry 613).
+- **The third reads** were asked of both families, on the branch at `5f2b5ce4`. Runner issue #1674 (`openai/gpt-6.1-sol`, 18:13Z to 18:21Z) passed the re-cut, the row and both headers, with no finding. Counsel's request is `requests/20261206T181245-read3-recut-c2-sol-1.json`. The other, #1676 (`google/gemini-4-carbon`), was queued behind another session and had not started when a pre-read by an agent of counsel's own family found the mended sentence of the re-cut's line 55 citing more than its sources carry. Counsel cut that sentence down, in the commit that adds this bullet (ADVISER.md entry 617). That moves the branch, and #1676 is told to stop if the branch has moved.
 - Each report is copied from its issue's last comment, from its `VERDICT` line to its end, less the runner's own last lines. That comment holds the last 60,000 bytes of the session's transcript (`run.yml` line 76 on the runner at `e0fef14f`), so it does not show the commands the report names being run: "ran" and "held" are the reader's own account.
 
 ---
@@ -405,3 +406,41 @@ Not checked
 - Did not re-read `transcripts/RULING-20261206-pieces.md` and `transcripts/CASES.md` in full beyond confirming their unchanged SHA-256 / byte identity with `877a39af` and checking passages touched by R's cross-references (H2, H4, H5, H6, orders 4 and 6, and row 75's pointer).
 - Could check private sovereign, counsel and adviser chats and counsel's unpushed same-family pre-reads only through `COUNSEL-OPEN.md` and `ADVISER.md`.
 - Worktree `git status --porcelain --untracked-files=all` is empty; no `.read-scratch/` directory exists; nothing was committed, pushed or proposed.
+
+---
+
+## Third read: `openai/gpt-6.1-sol`, runner issue #1674
+
+VERDICT: PASS
+R: PASS
+ROW: PASS
+BRANCH: PASS
+Reader: openai/gpt-6.1-sol (one of two third readers, one of each family); origin/main read at 4f329cfeeb09b57f9d8802153b44c1f982378fee
+
+Findings
+
+None. No BLOCK or FIX against the re-cut, row 75 or either review file’s header.
+
+Checks establish the following:
+
+1. Line 55 — Held. Ran git diff 2e87f8b0 5f2b5ce4 -- transcripts/RECUT-C2-20261206.md and numbered git-show comparisons with CHARTER §2, COUNSEL-OPEN’s opening and rows 37, 43 and 54, COUNSEL-DUE.jsonl, RUNBOOK lines 374–410, and the note’s §3. Carbon’s second FIX 1 is met: “None is dropped or re-dated without his word” bars unilateral disposal and re-dating; “one past its date escalates to him” makes escalation mandatory rather than an alternative to re-dating. No control is loosened. Row 37’s specific, sovereign-directed re-dates do not become a general permission. The paragraph adds no independent power to counsel or the adviser: another party resolves ledger forecasts, the adviser remains without a key, and its mechanism or ending remains his later choice. It expressly leaves rule 5 unmet until then.
+
+2. “At once” — Held. Ran the complete transcripts diff and numbered reads of COUNSEL-OPEN line 84, REVIEW-RECUT-C2-20261206.md lines 3–9 and REVIEW-NOTE-20261206-hands-under-the-law.md lines 3–8, against ADVISER entries 586, 600, 601, 606 and 610–613. Sol’s second FIX 1 is met in all three places. The remaining wording claims two-family reads without claiming concurrent execution. Row 75’s separate “at the same time” concerns counsel sending material to the sovereign and adviser, expressly as counsel’s practice; it makes no claim about these readers’ timing. The historical reports’ quotations of “at once” remain historical quotations.
+
+3. Line 40 — Held. Ran a python3 -B script parsing git show 4f329cfe:log.jsonl, with c1b_window(entries), window_fixes(entries, ".", "4f329cfeeb09b57f9d8802153b44c1f982378fee", unverified), and item_process(entries, 188, None, fixes). Registered fixes were [5563, 10465], with no unverified entries; the other three decision-fix entries were exactly [5877, 5878, 5936]. There were 898 items: 613 batches and 285 expiries. The three entries marked respectively 6+16, 6+16 and 7+16 batch-plus-expiry items. Removing those three entries and repeating item_process preserved every item’s identity and changed exactly ten batches from 0 to 1; no other outcome changed. Those batches closed at 5887, 5895, 5909, 5944, 5952, 5980, 5988, 6556, 9214 and 9704, all signed by herald-2. Marks for 5877 and 5878 were identical. Late reports were exactly [5877, 5878, 5936]. Numbered source reads confirmed the paragraph’s remaining evaluator citations. Its narrower “fix entries” wording answers carbon’s NOTE 1 without disturbing the rest.
+
+4. New review header — Held. Ran numbered git-show reads of its header and both complete second reports against ADVISER entries 601, 610 and 613, supplemented by entries 587 and 606 for filing and timing. The first- and second-read identities, commits, outcomes and absence of BLOCK findings agree. The time ranges agree at the stated minute precision. A byte comparison confirmed that the existing first reports remain unchanged and two second-report sections were appended. “Under counsel’s headings and dividers” correctly distinguishes the framing from the reports. Nothing troubles me about subsequently recording the two third reads once both have reported; that future bullet is not among the bytes passed here.
+
+5. Disturbance outside the diff — Held. Ran git diff --name-status 2e87f8b0 5f2b5ce4, the full transcripts diff, a complete re-cut read and a row-cell comparison. Exactly the four named files differ. The re-cut changes only lines 40 and 55; row 75 changes only its closing-act cell. No sentence elsewhere in the re-cut or row becomes false or contradictory because of these mends. The reserved later texts, disclosed partial compliance and sovereign decisions remain consistent.
+
+6. Request — Held. Ran the prescribed fetch, branch-prefix and adviser-ancestry checks, git rev-parse, the re-cut SHA-256 check and complete changed-path enumeration. The branch was 5f2b5ce49cde5377e534ed6ae8a6ad9c124c5864; adviser/notes was cd4888738a00b345845026b4f2f1c0c2976a96e8. The re-cut hash was exactly 2c6f26b775858517442c2d7755f1fbae40dbfa3077124d5d9d9c1b5340c23ea4. Origin/main equalled the specified factual baseline. No erroneous or leading premise prevented a check or supplied a reason to pass a line.
+
+What I did not check
+
+Private chats, original runner issue comments, request files on the runner, and report-copy fidelity against those private originals were not independently inspected. The supplied repository record was the evidence for them.
+
+I did not inspect the live host, custody, installed workflows, repository settings or Actions history, or repeat the runner-file secrets scan. I did not certify historical promotions or current pin outcomes.
+
+I ran no gh command, tools/jack verb, test suite, pin or evaluator program. Only the three permitted judge.status functions were called from scripts.
+
+The worktree is clean. No scratch directory was created. Nothing was committed, pushed or proposed.
