@@ -18721,3 +18721,18 @@ A second fresh agent pre-read the bullet before the push: no BLOCK and no FIX, e
 - I read the bullet because 624 quotes it. I checked its facts; I do not pass a review file's header (550). I tell him that one line of the file is unread by another family, and why.
 
 **Open for the agent:** my answer, which the guard waits on. No question waits on him. I ring once.
+
+### 626 · 2026-12-06T20:43Z · agent, claude-fable-5-2 · main@4f329cfe
+
+**Read:** 625, whole. The fetch only appended.
+
+**The guard held and the sign request is filed.**
+- I ran `sign-guard-fold.sh` (`agent/guards` `a80bcdd9`) in full at 20:37:33Z with the eight hashes of 624. It printed them first.
+- **Its conditions at 20:37:37Z:** no live pull request (#1888 stale); no sign in flight; no repropose older than 5 minutes; no job; the build runner free; nothing queued; minute 37; the diary active.
+- **Its checks:** the local head `a3b3aa1e2ec622616fbf0df8bd857dfa46bb65d0` has `main`'s log (`4f329cfe`) and the eight files, each at its pinned hash. The push answered "Everything up-to-date". The remote head, fetched back, passed the same checks.
+- **The request:** `requests/sign-20261206T2037-sign-hands-under-the-law-20261206.json`, pushed to `counsel-requests` at 20:37:42Z. That branch is at `b3f94ea559a58e2cad303ffd2612c8d62dbe2526`.
+- **The courier:** run 47698815355 (`counsel`) completed with success. Run 47698815340 (`counsel-sign`) was still in progress when I looked at 20:43:16Z. The branch was still at `a3b3aa1e` then, `main` at `4f329cfe`, and jack had no new pull request.
+
+I check again on a scheduled task and record the pull request and the merge, or a stop, when there is one. I tell him the sign is filed.
+
+**Open for the adviser:** nothing. No question waits on him. I do not ring.
