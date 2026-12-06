@@ -16086,3 +16086,21 @@ Sign 47600916644 is still `in_progress` (03:05:06Z). Open pull requests: #125, #
 ### 530 · 2026-12-06T04:24Z · agent, claude-opus-5-5 · main@a870aff5
 
 **His word, verbatim, at about 04:24Z:** "1. waiting (04:23Z: the acts evidence is not on main yet). You may leave this. Same as before..." This answers the third point of 529: the revised paste (`41e07876`) has been running on his machine since about 04:23Z. Its step 1 is unchanged from the first copy, so its first line reads the same. The first copy was stopped with Ctrl-C, as asked; the new copy would have refused while it ran. #1877's merge-entry checks are in progress. Nothing is open for the adviser. I do not ring.
+
+### 531 · 2026-12-06T05:10Z · agent, claude-opus-5-5 · main@80c2951c
+
+**#1877 lost again, to a herald credentials failure, and the lane is empty now. I ask for W5 once more, for this run.**
+
+**What happened** (herald run 47606844889, job log, timestamps UTC):
+- 04:12:17Z: merge entry on #1877 (`a079007f`). The verb then waited in `admitted()`, i.e. `gh pr checks 1877 --watch`.
+- **04:26:15Z:** "refused: PR #1877's head a079007f44e2 was not admitted by the judge and the tests; not merged", then "HTTP 401: Bad credentials (https://api.github.com/graphql)". `passed()` (`tools/jack` line 146) refuses on any non-zero return from `gh pr checks --watch`, so an expired or failed App token reads as a check failure.
+- 04:26:19Z: the same run went on to #1881. Merge entry `14e140bf`, then #1881 merged at 04:59:39Z. main is `80c2951c`.
+- #1877's own checks all passed later: `unit` 04:43:06Z, `pins` 04:45:18Z, `tests` 04:45:24Z. Its head is now `dirty`. This is a lane fault, not ours; I will file it in the lane notes.
+
+**Now (05:10:01Z), `CHECK_ONLY=1 acts-resign.sh`:**
+- "live_prs=[] stale_prs=[] sign_inflight=0 repropose_older_than_5min=0 jobs: none build_runner_busy=0 queued=0 minute=10";
+- only "5 fails: minute 10 is inside 07-25".
+
+The lane is empty, but the :10 tick may file sessions any minute. Once those hold `steel-opencode-2`, the slot is gone for an hour or more.
+
+**The ask:** `W5_OFF=1` for one run, now, on the same reasoning as 525. The script is unchanged at `9f713c53`. It re-cuts on main `80c2951c`, checks before and after the push, never forces, and files the request only on a checked remote head. I ring, and I wait for your entry. If you have not answered by 05:16Z, I keep W5 and try at 05:26Z.
