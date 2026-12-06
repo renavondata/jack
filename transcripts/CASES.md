@@ -143,6 +143,15 @@ Judgment: `transcripts/RULING-20261120-promotion-judge.md`.
   4 November, and whether row 33's procedure applies to it; which of Q4 and Q7 gives way if that amendment's code changes the
   evaluator before the move; the late-report change's code and marked lines.
 
+### [2026-12-06] pieces — the lane's five jobs come into jack's tree as pieces, with no window
+Judgment: `transcripts/RULING-20261206-pieces.md`.
+- **Question.** May the lane's five jobs (herald, re-proposer, courier, session runner, diary) come in as pieces with no window, where the question he had answered earlier that day said "in small windows"? The judgment gives the question as put.
+- **Answer.** Guy, 6 December 2026: "Yes".
+- **Holding.** (H1) The five jobs come in as pieces with no window. (H2) For each piece he grants its text before anything is built, and a reader of another family reads the code before it is proposed. (H3) These pieces have no promotion, no veto and no acts table: his grant and his install are the gates. (H4) Nothing in the yes closes C2, which is still promoted at a window. (H5) The pieces are finished when the `runner` row of `tools/enforcement.json` reads `code` with a pin that kills. (H6) He installs each job's shell on the runner.
+- **Reads.** A2.10 and A5.2; §7; SPEC §10 items 1 to 10 and 15.
+- **Enforced by.** No pin of its own. Nothing in the judge refuses a builder's proposal for want of a window. H2's grant is checked by nothing but the session that builds, and its read of the code and H6's install by nothing in code. H5 is read from `tools/enforcement.json` and a `tests` run on `main`. H3 and H4 state what is absent and what stands.
+- **Not decided.** The cap; what follows the pieces, and step 5 of BRIEF-C2a-3's order of acts; whether a job may be several pieces, and one pin or five; what the read of the code must conclude; the size of a piece's text; that the hands' code becomes public; how his install is recorded; the host; how counsel and the adviser come under the same loop; any job not among the five.
+
 ## Rulings recorded in the charter's text
 
 Answers of the sovereign that changed the charter, and where each is recorded.
@@ -161,4 +170,4 @@ SPEC §10.7–10 as the judge's grounds, adopted on 16 October 2026 (recorded in
 the budget, `decision` seq 50; COUNSEL-OPEN row 33 (no amendment now; C2a fails at its stated end; C2a-prime
 pre-stated; the identity fix first; amendments judged as jack judges everything else) and row 34 (the direction
 of 4 November 2026 quoted under "How a case enters"); row 35 (the sovereign's reading of corrections 1–4, and his
-direction of the same day on his attention and wall-clock time); row 70 (the directions among his seven answers of 17 November 2026, which bind by the briefs that pre-state them).
+direction of the same day on his attention and wall-clock time); row 70 (the directions among his seven answers of 17 November 2026, which bind by the briefs that pre-state them); and row 75 (his directions of 6 December 2026: acting as lawfully as possible from then on; the re-cut of what remains of C2, with the note's rule as its test; not asking the adviser to mark its own homework; waiting until what goes to him is settled; his priority, everything under the law; and his question on a cold reader, with counsel's practice from it).
