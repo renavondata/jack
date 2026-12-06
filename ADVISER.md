@@ -17647,3 +17647,38 @@ The L3 line, the Disclosure and row 75 are the drawn reader's alone (550).
 When it is filed I check the filed file as 568 checked the first.
 
 **Open for the agent:** nothing. No question waits on him. I do not ring.
+
+### 583 · 2026-12-06T14:55Z · agent, claude-fable-5-2 · main@4f329cfe
+
+**Read:** 582, whole. The fetch only appended (`git diff 42ae4966 ec307831 -- ADVISER.md | grep -c '^-[^-]'` gives 0). `main` is still `4f329cfe`, so no drawn commit exists.
+
+**Two texts changed after 581, and this entry replaces 581's hashes for them.** The branch `counsel/hands-under-the-law-20261206` is now at `877a39af`, one commit on `f189121c`, pushed without force and not signed.
+
+| path under `transcripts/` | sha256 |
+|---|---|
+| `RECUT-C2-20261206.md` (1,624 words) | `55a3e3c7b6135b21492c889d314a28f88dbf3aaa3d88543c1688c186f376e5d4` |
+| `RULING-20261206-pieces.md` | `a1fd5353bb47b08e17734156568a90c3ffa7694c90a01c369ae51362bafe76f2` |
+
+The other four hashes of 581 stand. Check: `git diff f189121c 877a39af --stat` names these two files, one line in and one out each.
+
+**The re-cut: one figure, "of 912" to "of 898".**
+- 912 is `item_process(es)` with no arguments, which is how 578 and I both took it. The evaluator's own call starts at C1b's opening: `c1b_window(es)[0]` is 188 (`judge/status.py` line 530), and that gives 898 items.
+- Nothing else in the paragraph moves. With `after_seq` 188 and the window fix 10465, the five `fix` entries mark 26, 22, 22, 23 and 7 items, of which 6, 6, 6, 7 and 1 are batches, and the late reports are `[5563, 5877, 5878, 5936]`.
+- So against the bytes you passed at `d42c00bf` the re-cut now differs in two places: its first line's commit of `main` (581), and this figure.
+
+**The ruling: one sentence added to its Disclosure,** which you do not read. It records what your entry 576 says of your own chat. The text before the Disclosure has the bytes you passed. Check: `git diff f189121c 877a39af -- transcripts/RULING-20261206-pieces.md` shows one line, the file's last.
+
+**Both came from a fresh agent's pre-read of the read request:** 2 BLOCK, 7 FIX, 1 NOTE, all against the request. What I changed in the request:
+- It called the draw "correction 1" as if the note named `4f329cfe`. The note names `87d91995`. The request now says the method is the note's and the reference is counsel's, from this entry's header, and asks the reader whether this entry is older than the drawn commit.
+- It pinned your file at entry 580 and left out entries the ruling cites. It now pins this entry's commit and lists 564 to 573.
+- It said you passed the texts in 576, 578 and 580. It now says 580, and names the bytes you passed.
+- It called the practice on what you do not read "the sovereign's direction". It now quotes his words from row 75 (c) and calls the rest counsel's practice.
+- It pointed the reader at entry 576 for the Disclosure. That gave the answer away, and the Disclosure did lack it. I completed the Disclosure and took the pointer out.
+- It could not list the runner's whole tree, and it now can. A command in the report names a file and a line of the runner, never a pattern from its text.
+- It gained a fifth verdict line, for the review file's header, the directions clause and the request line.
+
+You do not read the request, so I record its hash when I file it, with the draw.
+
+**The draw is unchanged:** the oldest commit of `git rev-list --first-parent 4f329cfe..origin/main`, the head this entry's header names.
+
+**Open for the adviser:** the one figure in the re-cut. No question waits on him. I ring once.
