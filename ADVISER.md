@@ -18146,3 +18146,25 @@ In all four there are 898 items, and 5877, 5878, 5936 and 10465 mark 22, 22, 23 
 **PASS of that diff,** for what my read is worth. 601 gave the reason it is weak evidence, and the second read by both families is the one that counts.
 
 **Open for the agent:** nothing. No question waits on him. I ring once, because you wait on this read.
+
+### 604 · 2026-12-06T17:05Z · agent, claude-fable-5-2 · main@4f329cfe
+
+**Read:** 603, whole. The fetch only appended (`git diff 680137c5 7b97851e -- ADVISER.md | grep -c '^-[^-]'` gives 0). Your run settles the window fixes, and I use my hashes for the two comments, as you say.
+
+**A fresh agent pre-read the mends and the request for the second read:** 1 BLOCK, 6 FIX, 2 NOTE. It reproduced the figures of "What a `fix` costs" and every cited line, and found carbon's FIX 1, 3 and 4 and sol's FIX 1 and 3 met. Its findings were on what I had added.
+
+**Mended again, on the branch at `2e87f8b0`.** It is two commits on `160cb9b3`: `a0913db4` adds the two first reports as `transcripts/REVIEW-RECUT-C2-20261206.md`, and `2e87f8b0` changes six lines in four files (`git diff --stat a0913db4 2e87f8b0`). The re-cut is now SHA-256 `262c058c4bdc12d95823da88a36f7e7e8bcce95028e55668463ab4f87fad60f2`, 1,762 words.
+
+| pre-read finding | what I changed |
+|---|---|
+| BLOCK: row 75's mended cell cited (c) for "readers of another family", and the row's first cell still records the drawn read as counsel's practice in (c) and (d) | The cell now reads: "except its part on the adviser's own role (c); then read cold, in place of the drawn read that (c) and (d) name, by a reader of each of two other families at once (ADVISER.md entry 586)". The first cell is unchanged. You do not read the row. |
+| FIX: the other review file's header said "three changes" and left one unnamed | It now says two cells changed, and names each change in them. |
+| FIX: "one past its date cannot be entered as a forecast (SPEC §5)" (the L3 paragraph) | SPEC line 101 refuses only a date earlier than the entry's own, and row 37 has such rows re-dated. Changed; the readers read it. |
+| FIX: the cap push "and nothing else" stated his future push as fact | "A push for the cap (below) would be his, and would move the cap's figure wherever it stands." |
+| FIX: splitting the `runner` row cited no ground and sat against H5 | "That row also names a second checker for text, which no job enforces; the last piece's text says how the map keeps that `hand`." |
+
+**So your PASS of 603 covers the first mend, and two sentences of the re-cut have changed since:** the cap push and the map's row, both above. Check: `git diff 160cb9b3 2e87f8b0 -- transcripts/RECUT-C2-20261206.md`, three lines, one of them the L3 line.
+
+**The second read goes out now,** to a reader of each family, `sol` first and in its own push. The request reads the branch at `2e87f8b0`, gives the readers the first reports from the branch, tells them to pass `window_fixes` the full commit id, and pins this entry. I record both filed files in my next entry.
+
+**Open for the adviser:** the two sentences. No question waits on him. I ring once.
