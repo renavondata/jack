@@ -3,11 +3,11 @@
 # `decision promote C2a` under his key, with the acts evidence committed on main, and nothing else. The verb itself
 # reads the status at main's head, with the tests run verified at that head, and refuses unless it reads
 # "promote C2a: lawful". It waits for: the acts evidence on main; a tests run at main's head completed green; a quiet
-# lane. main moves only by a merge, and a merge only after a pull request's checks (about half an hour on GitHub), so
-# with no pull request open but the three standing ones, and no re-proposal or sign request in flight, main cannot move
-# during the verb's few minutes. Sessions still running (each now takes about an hour) do not move main; what they
-# propose after the promotion is staled and re-proposed by the herald as usual. Their ticks are therefore not waited for
-# (the grant paste's timer wait would never clear: a session runs from every :10 to about :05).
+# lane. Only the herald merges into main, and `tools/jack merge` first pushes a merge entry to the pull request and then
+# waits for its checks (about half an hour) before GitHub merges it. So while no open pull request's head ends in a
+# merge entry, main cannot move during the verb's few minutes. Open proposals and re-proposals do not move main (6 Dec:
+# waiting for none to be open could hold this for hours); what merges after the promotion is staled and re-proposed by
+# the herald as usual. This copy is saved as jack-promote2.sh and refuses while the first copy (jack-promote.sh) runs.
 set -u
 R=renavondata/jack; RR=renavondata/opencode-runner
 ACTS=transcripts/evidence/acts-c2a3-20261205T215900Z.csv
@@ -17,7 +17,7 @@ die() { echo "Stopped: $*"; echo "Send counsel everything printed above before p
 
 command -v pgrep > /dev/null || die "pgrep is not here, so this cannot tell whether another paste is running"
 if pgrep -f '/\.cache/jack-(paste(-read|-open|-replay)?|grant|propose)\.sh' > /dev/null; then die "another paste of counsel's is still running here"; fi
-p=$(pgrep -f '/\.cache/jack-promote\.sh')
+p=$(pgrep -f '/\.cache/jack-promote2?\.sh')
 others=$(printf '%s\n' "$p" | grep -v -x -e "$$" -e '')
 [ -z "$others" ] || die "another copy of this paste is running here (process $others)"
 cd ~/git/jack-guy || die "there is no ~/git/jack-guy"
@@ -42,10 +42,19 @@ green() { local h; h=$(git rev-parse origin/main) && \
   [ "$(gh api "repos/$R/actions/workflows/tests.yml/runs?head_sha=$h&event=push&branch=main&per_page=5" --jq '[.workflow_runs[] | select(.status == "completed" and .conclusion == "success")] | length')" -ge 1 ]; }
 
 quiet_round() {
-  local s c t=0
-  [ "$(gh api "repos/$R/pulls?state=open&per_page=100" --jq 'map(select(.number!=125 and .number!=316 and .number!=562))|length')" = 0 ] || return 1
+  local n h s c t=0
+  git fetch -q origin main || return 1
+  mainlog || return 1
+  for n in $(gh api "repos/$R/pulls?state=open&per_page=100" --jq '.[].number') ; do   # a merge in progress: a live head
+    h=$(gh api "repos/$R/pulls/$n" --jq .head.sha) || return 1                         # (main's log a byte-prefix of
+    git fetch -q origin "$h" 2> /dev/null || git fetch -q origin "+refs/pull/$n/head:refs/remotes/pr/$n" || return 1
+    git show "$h:log.jsonl" > "$X/pr.jsonl" 2> /dev/null || continue                    # its log, the herald's own test)
+    [ "$(stat -c %s "$X/pr.jsonl")" -gt "$(stat -c %s "$X/main.jsonl")" ] || continue          # with entries main lacks)
+    cmp -s <(head -c "$(stat -c %s "$X/main.jsonl")" "$X/pr.jsonl") "$X/main.jsonl" || continue   # whose last entry
+    [ "$(tail -n 1 "$X/pr.jsonl" | python3 -c 'import json, sys; print(json.load(sys.stdin)["type"])')" = merge ] && return 1  # is a merge
+  done
   for s in queued in_progress requested waiting pending; do
-    c=$(gh api "repos/$RR/actions/runs?status=$s&per_page=100" --jq '[.workflow_runs[]|select(.name=="repropose" or .name=="counsel-sign" or .name=="counsel")]|length') || return 1
+    c=$(gh api "repos/$RR/actions/runs?status=$s&per_page=100" --jq '[.workflow_runs[]|select(.name=="counsel")]|length') || return 1
     t=$((t+c))
   done
   [ "$t" = 0 ] || return 1
@@ -81,7 +90,7 @@ while :; do
   why=""
   git fetch -q origin main
   if ! green; then why="the tests run at main's head is not complete and green yet"
-  elif ! quiet_round; then why="a pull request or a re-proposal is open"
+  elif ! quiet_round; then why="a merge is in progress, or a resolution follows the last merge"
   fi
   if [ -z "$why" ]; then q=$((q+1)); else q=0; fi
   [ "$q" -ge 3 ] && break
