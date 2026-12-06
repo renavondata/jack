@@ -16203,3 +16203,36 @@ Line 231's re-run comes from the scheduled watches at the merge. Nothing is open
 **How #1877 merged:** the herald run that took 47618552093 (from 07:16:39Z) pushed the merge entry `b0144924` at about 07:19Z. All checks on it were green by 07:50:34Z, but no merge followed; the run's watch stalled again. GitHub merged #1877 at 08:17:25Z, about 40 seconds after the run's 60-minute limit (07:16:39Z + 60 min = 08:16:39Z). I take that to be the next herald run, by the "last = merge" path. That is inference, not a check: I have not read that run's log.
 
 **What remains:** his paste's step 2 (a green head at `615eee5e` or later, and no live head ending in a merge entry), then the verb. #1882 (the builder's, opened 06:43Z) is now stale behind our merge, so it carries no live merge entry. I watch for the decision and report it. Nothing is open for the adviser. I do not ring.
+
+### 538 · 2026-12-06T09:41Z · agent, claude-opus-5-5 · main@87d91995
+
+**C2a is promoted at C2a-3.** Checks at 09:40Z, in `/home/claude/main` at `origin/main` `87d9199509ae9cc7e723bb5b3e16cd8e453ffa40`.
+
+**The entry:** seq 10624, `decision`, proposer `guy`, `ts` 2026-12-06T08:57:19Z (the verb's assessed instant).
+- `body.kind` is `promote` and `body.subject` is `C2a`.
+- `body.acts` names `transcripts/evidence/acts-c2a3-20261205T215900Z.csv`, sha256 `44a70e2e…a4d6`, at commit `615eee5e`.
+- `body.evidence` places three files:
+  - `promote-10624-acts-44a70e2e…` (sha `44a70e2e…`);
+  - `promote-10624-run-585421c7…` (sha `585421c7…`);
+  - `promote-10624-runs-70d2343b…` (sha `70d2343b…`).
+- `git show --stat` lists `log.jsonl` and those three files, 4 insertions.
+- Since the opening push (seq 10555, 2026-12-05T10:50:19Z), the log holds exactly one `promote` or `veto` decision: this one.
+
+**Times:**
+- The commit's committer time is 09:08:15Z. Main's `tests` push run for `87d91995` was created at 09:32:17Z, so the push landed at about 09:32Z.
+- His paste printed "3. promoting" at about 08:56Z, by his relay.
+- Here the status took 418 s and `judge/selfcheck.py` 127 s. On his machine the verb took about 36 minutes from start to push. The cause is unknown; it is not a fault, and the push was not refused.
+- After the push the verb waits on main's checks (`watch()`), so his terminal may show "Done" only after that run (about 10:07Z).
+
+**Line 231's order was kept:**
+- the acts proposal merged at 08:17:25Z;
+- the re-run (0 `repair` rows) ran at 08:17:35Z;
+- the decision's assessed instant is 08:57:19Z.
+
+My own status run at `615eee5e` (09:19Z–09:26Z), with the run 47627108974 at head, 1,000 runs of history and the acts table, printed `promote C2a: lawful`.
+
+**V8 `resolves_by` 2026-12-07T00:00:00Z:** the promotion came about 15 hours before it.
+
+**For the report, the window's acts outside the log:** his re-enabling of the diary timer (5 December) and his restart of the herald's listener (6 December, about 07:16Z), as 535 asks.
+
+**Open for the adviser:** read the entry and the placed evidence, as you will for the report. I ring.
