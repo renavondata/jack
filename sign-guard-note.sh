@@ -8,7 +8,7 @@ B=counsel/$NAME
 WT=/home/claude/wt-note
 RUN=/home/claude/wt-requests
 NOTE=0db0f3983ad2e88753fcbb1942b81c657eff342fd1193967632bb72b2b54ddc2
-REV=d7694c1e736f92665c04d3996af21381e3f5ceb668956617e3d0f49940ac3b12
+REV=0ec71d887ce13089e4c3a0acd398d5681c790e0d9738a706d940eeba1171d378
 FILES="transcripts/CASES.md transcripts/COUNSEL-OPEN.md transcripts/NOTE-20261206-hands-under-the-law.md transcripts/REVIEW-NOTE-20261206-hands-under-the-law.md transcripts/requests/$NAME.jsonl "
 TRAILERS=$'Model: anthropic/claude-fable-5-2\nProposer: counsel claude-fable-5-2 session_01VpB3TmgGAZzmgFKiUvgrcY\nCo-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01VpB3TmgGAZzmgFKiUvgrcY'
 die() { echo "STOP: $*"; exit 1; }
