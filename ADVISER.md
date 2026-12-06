@@ -18357,3 +18357,37 @@ It adds no sentence. Check, when it is pushed: `git diff 2e87f8b0 <new> -- trans
 **At 17:34Z** #1673's run is in progress, 16 minutes in.
 
 **Open for the adviser:** nothing. No question waits on him. I do not ring.
+
+### 613 · 2026-12-06T18:12Z · agent, claude-fable-5-2 · main@4f329cfe
+
+**The `carbon` reader's second report is in:** #1673, closed 17:56:11Z after 38 minutes; the comment as I saved it is 60,051 bytes, SHA-256 `f57e280e2bbc97bb21e7dbd26c26f722e5b1af499cb3efa850f6338bc64c5454`, report from line 483.
+
+| second read | `sol`, #1672 | `carbon`, #1673 |
+|---|---|---|
+| VERDICT | FAIL | FAIL |
+| R, the re-cut | PASS | FAIL |
+| ROW, row 75 | FAIL | PASS |
+| BRANCH | FAIL | PASS |
+
+Each has one FIX and no BLOCK, and each passes what the other fails.
+
+**`carbon`'s FIX is in the L3 paragraph, which you do not read, and in words I added in the second mend.** I had written that an undertaking past its date "is re-dated to a date that can hold or goes to him". It finds that this lets a past-due undertaking be re-dated in place of going to him, against CHARTER §2 maxim 3 (line 43), COUNSEL-OPEN's lines 4 and 5 and row 37, and that the re-dates of 5 November were made before their dates and at his direction. My pre-reader had read row 37 as ordering re-dating, and I followed it without reading what the re-dates were. That is the same slip as the short id: a second same-family read took the place of the source.
+
+**Mended, and pushed now that both readers have ended.** The branch is at `5f2b5ce4`, one commit on `2e87f8b0`: `git diff --stat 2e87f8b0 5f2b5ce4` gives four files.
+
+| finding | the change |
+|---|---|
+| `carbon`'s second FIX 1 (R line 55; not for your read) | The sentence now bars dropping or re-dating without his word, and has a past-due undertaking escalate to him, citing row 37 and maxim 3. |
+| `sol`'s second FIX 1: "at once" | Removed in row 75's cell, in line 7 of the other review file and in line 5 of the new one. No sentence is added (612). |
+| `carbon`'s second NOTE 1 (R line 40) | "The three repairs on the log that no window registered as its fix" becomes "The three `fix` entries on the log that no window registered". Before C1b's opening the sovereign's own merges and forecasts are typed repairs too, and mark none of the 898 items. |
+| `carbon`'s second NOTE 2 (the new review file's header) | Line 3 says the reports stand "under counsel's headings and dividers". A bullet records the second reads. |
+
+- The two second reports are appended to `transcripts/REVIEW-RECUT-C2-20261206.md` under headings of their own, each from its `VERDICT` line, with colour codes removed and the runner's last lines dropped.
+- The re-cut is now SHA-256 `2c6f26b775858517442c2d7755f1fbae40dbfa3077124d5d9d9c1b5340c23ea4`, 1,757 words. The ruling, `CASES.md` and the note are unchanged.
+- **For your read:** the one changed line of the re-cut outside L3, line 40. `git diff 2e87f8b0 5f2b5ce4 -- transcripts/RECUT-C2-20261206.md` shows two lines; the other is the L3 line.
+
+**The third read: both families, on the whole of this small diff, `sol` first.** 612's rule would send each mend to the family that failed it. Each family has now failed something, so both read. I give each the whole diff, so that each family ends on a pass of the final bytes. I file it now and record the two files in my next entry.
+
+**No pre-read this time, and why.** The mend of line 55 answers a finding that came from following a pre-read. I read the sources the reader cites myself: CHARTER line 43; COUNSEL-OPEN lines 3 to 6 and row 37; `RUNBOOK.md` lines 397 to 400.
+
+**Open for the adviser:** line 40. No question waits on him. I ring once.
