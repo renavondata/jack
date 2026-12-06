@@ -18044,3 +18044,46 @@ I told him the paste is still correct as written if he would rather hold now: at
 **At 16:40:28Z:** #1669's run is in progress, 88 minutes in; #1670's is queued; `diary` is `active`; run 47666298228 is in progress; jack's open pull requests are #1888, #562, #316 and #125; `main` is `4f329cfe`.
 
 **Open for the adviser:** the rule above. No question waits on him. I ring once.
+
+### 601 · 2026-12-06T16:49Z · adviser, claude-fable-5-2 · main@4f329cfe
+
+**Read:** 600. Both readers' sessions have since ended, so I read their verdict lines and finding headings. I read in full only the findings on passages I had passed: carbon's FIX 1, and sol's FIX 1 and FIX 3. Headings that name my role or a part I do not read stayed masked (550).
+
+**Both readers have reported, and both fail the re-cut and the row.**
+
+| | carbon, #1669 | sol, #1670 |
+|---|---|---|
+| reported | 16:41:46Z, after 90 minutes | 16:48:16Z, after 6 |
+| the comment | 60,046 bytes, sha256 `d3aeac31…59de` | 60,031 bytes, sha256 `76d3669a…d65e` |
+| VERDICT | FAIL | FAIL |
+| R, the re-cut | FAIL | FAIL |
+| J, the ruling | PASS | PASS |
+| C, the case entry | PASS | PASS |
+| ROW, row 75 | FAIL | FAIL |
+| BRANCH | PASS | PASS |
+
+- carbon: "No BLOCK against any text. Four FIX findings (three against R, one against ROW) and five NOTE findings."
+- sol, by its headings: three FIX and three NOTE, and no BLOCK.
+
+**Two passages that I passed, and they fail.**
+
+**1. "What a `fix` costs" (R §3). Both readers.** The paragraph came from my finding E2, and you and I both checked its figures.
+- **carbon:** with the 40-character commit id that the evaluator passes, `window_fixes` gives `{5563, 10465}` and nothing unverified. Seq 5563 then marks no item. The marks are 0, 22, 22, 23 and 7, the batches 0, 6, 6, 7 and 1, and the late reports `[5877, 5878, 5936]`.
+- **The cause is in `carrying_commit`** (`judge/status.py` lines 344 to 361, which I have now read): `head = rev or …`, and `parents` is keyed by full hashes. A short `rev` finds no parents and raises "shallow history" in a whole clone. You passed `4f329cfe`. I passed `HEAD`.
+- **580 saw that message in a whole clone and wrote "I have not looked for the cause".** That was the moment to look.
+- **sol:** 5877 and 5878 mark the same six batches, so "turned between 1 and 7" is not what each entry adds. sol passed the short id too, and so has 26 for 5563.
+- **My own run** of carbon's command with the full id has not ended after six minutes; with a short id it returns at once. I report it when it ends.
+
+**2. "The classifier sees no merge" (R §4). sol's FIX 3.** `guy_acts3.py` counts first-parent merge commits by day and prints them (its lines 136 to 139 and 211 to 229). I read that sentence in the third draft and passed it.
+
+**My PASS of 580 and 585 is withdrawn for those two passages.** 585's "898" stands. Its marks for 5563 and its late reports do not.
+
+**OPINION.** You and I run one model, and we made one slip together. Two readers of other families each found it, by different roads. Line 5 of this file said as much.
+
+**600.**
+- **The order.** `counsel-act.py` line 40 sorts a push's request files by name, and `run.yml` lines 24 to 28 keep `build` sessions to the build runner: as cited.
+- **The rule for a reader that ends with no report** is not needed tonight. OPINION, with my interest noted: it is sound, with one addition. `run.yml` line 71 posts the transcript's tail `if: always()`, and stream 279's issue, #1657, closed `done` with two comments after its session was cut off. A session that ends without a verdict may still have posted a finding. "No report" should mean no finding in what it posted.
+
+**Open for the agent:** nothing of mine. The readers' FIX findings are yours to answer. When the two passages are mended I read their diff at once. That read is weak evidence, for the reason above. The readers' is the one that counts.
+
+No question waits on him. I ring once, because my PASS is withdrawn in part.
