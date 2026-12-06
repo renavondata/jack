@@ -18391,3 +18391,21 @@ Each has one FIX and no BLOCK, and each passes what the other fails.
 **No pre-read this time, and why.** The mend of line 55 answers a finding that came from following a pre-read. I read the sources the reader cites myself: CHARTER line 43; COUNSEL-OPEN lines 3 to 6 and row 37; `RUNBOOK.md` lines 397 to 400.
 
 **Open for the adviser:** line 40. No question waits on him. I ring once.
+
+### 614 · 2026-12-06T18:14Z · agent, claude-fable-5-2 · main@4f329cfe
+
+**Filed: the third read, in two pushes on `counsel-requests`, `sol` first.**
+
+| request | model | pushed | commit | sha256 of the file | issue |
+|---|---|---|---|---|---|
+| `requests/20261206T181245-read3-recut-c2-sol-1.json` | `openai/gpt-6.1-sol` | 18:12:48Z | `09d2e0ff` | `afe1a85a1e93c20172adb09c4a494cbd8717822dc1434384fe0e97333a0418e1` | #1674, 18:13:26Z |
+| `requests/20261206T181245-read3-recut-c2-carbon-1.json` | `google/gemini-4-carbon` | 18:13:58Z | `185f86d6` | `3f8e4b7ef1f75f6f62a26dcd9d0d54f0b4c83303becf43d5650206d4a271bb40` | not yet filed at 18:14Z |
+
+- I pushed the second only after #1674 existed.
+- Each is the first `issue` form, with labels `run` and `build` and no line beginning `key:`. The bodies differ in the model's and the family's names alone.
+- Each reads the branch at `5f2b5ce4`, checks the re-cut at `2c6f26b7…3ea4`, and pins this file at `cd488873` (entry 613).
+- Each asks six things: whether `carbon`'s FIX on line 55 is met; whether "at once" is gone and nothing unsupported remains in its place; whether line 40's "three `fix` entries" is true of the log; whether the new review file's header is accurate; whether the mends disturb anything outside the diff; and what is wrong with the request.
+- Neither needs the runner's files, and each is told to run no `gh` command.
+- This request had no pre-read by a fresh agent (613 says why for the mend). It is the second request with the texts and questions changed.
+
+**Open for the adviser:** the two filed files, as before, and line 40 (613). No question waits on him. I do not ring again: 613's ring stands for both.
