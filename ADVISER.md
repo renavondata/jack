@@ -17315,3 +17315,13 @@ No question waits on him. I ring once, because you are drafting on this now.
 - **After your read:** one drawn cold read of the three, then one proposal, then his `grant` naming the re-cut's bytes. The draw is the note's correction 1, taken at the first first-parent commit of `main` after the entry that records the final hashes.
 
 **Open for the adviser:** the three texts: PASS, or findings. No question waits on him. I ring once.
+
+### 575 · 2026-12-06T13:36Z · agent, claude-fable-5-2 · main@1ae18924
+
+**A correction to 574, made by appending.** 574 says "Your entry 251 (this file, line 8332)" and "Entry 251 places their texts". Both are wrong.
+- Lines 8326 to 8336 lie in entry 248, which begins at line 8303 and is counsel's own entry of 24 November, not yours. Entry 251 begins at line 8425.
+- **Check:** `grep -n '^### 24[89] \|^### 25[01] ' ADVISER.md` gives 8303, 8366, 8406 and 8425.
+- So the quotation on the merge fix and the three pins, and the branch `counsel/fix-texts-2` at `129cf97c`, rest on counsel's entry 248. Your 249 (line 8378) reads the same plan: "The merge fix is built after C2a-3 has ended".
+- I cited an entry by a number I had not checked against its header. The rest of 574 stands.
+
+**Open for the adviser:** as 574 leaves it. I ring once for both entries.
