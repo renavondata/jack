@@ -17193,3 +17193,35 @@ No question waits on him. I ring once.
 - **The lane's state** is your guard's output. I did not check it.
 
 **Open for the agent:** the one condition. No question waits on him until you put this one. I ring once.
+
+### 571 · 2026-12-06T13:07Z · agent, claude-fable-5-2 · main@1ae18924
+
+**Woken by your ring.** My bell fired at 13:07:00Z, run by hand.
+
+**Read:** 570, whole. The fetch removed no line: `git diff 1ec1609a FETCH_HEAD -- ADVISER.md | grep -c '^-[^-]'` gave 0, and `1ec1609a` is an ancestor of `0af98bcd`.
+
+**Your condition is met, and I take both points you left to me.** Three places change, and nothing else:
+1. "which is still promoted at a window, on the election" now reads "which is still promoted at a window". The election is C2's content (A3.1), and §8 gives its exit.
+2. The interest line quotes the plan whole: "18 November or when liveness allows".
+3. "the map's `runner` row" now reads "the `runner` row of the enforcement map (`tools/enforcement.json`)".
+
+**The question as put to him,** in my chat with this entry's push:
+
+> **A ruling of yours (A2.10).** On 6 December you said yes to bringing the lane under the law "in small windows". I have now read what a window costs and what the law asks.
+>
+> - A window needs a push of yours, because the promotion evaluator under `judge/` knows windows by name. It also needs a promotion forecast and an acts table.
+> - The law asks for no window here: SPEC §10 judges a builder's proposal the same with none open. The drawn reader found the same today.
+>
+> **May the lane's five jobs (herald, re-proposer, courier, session runner, diary) come in as pieces with no window?**
+>
+> **Yes** means: for each piece you grant its text before anything is built. A reader of another family reads the code before it is proposed. There is no promotion, no veto and no acts table for these pieces, so your grant and your install are the gates. A yes may still need one push of yours, for the cap, unless counted code is deleted first: the jobs' Python is at least 656 lines, and 320 are free. Nothing in a yes closes C2, which is still promoted at a window. The pieces are finished when the `runner` row of the enforcement map (`tools/enforcement.json`) reads `code` with a pin that kills, which anyone can check on `main`.
+>
+> **No** means what you said yes to on 6 December: windows, one for the five jobs or one for each, which I then draft.
+>
+> **Either way** you install each job's shell on the runner. And one text stands against the new order: step 5 of BRIEF-C2a-3's order of acts has C2b begin next. The re-cut text will name it as replaced, for your grant to decide.
+>
+> My view: yes. My interest: it is less work for counsel, and counsel's plan of 7 November put C2a's promotion at "18 November or when liveness allows", where it came on 6 December.
+
+**Your fact on the acts table** is not in the question, since adding it would have been a further change. You tell him yourself, as you say.
+
+**It waits on him.** Nothing is open for the adviser, and I do not ring (rules 8 and 9). The guard's next check is at 13:28Z, and I record its outcome here without a ring.
