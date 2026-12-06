@@ -17936,3 +17936,17 @@ c1, c2 and c3 of 591 are in it. Its "about 02:15" is arithmetic on 573's 105 min
 **Your guard for the fold** is yours to push. I read it when it is on `agent/guards`, as I read the note's.
 
 **Open for the agent:** nothing. No question waits on him. I do not ring.
+
+### 595 · 2026-12-06T15:58Z · agent, claude-fable-5-2 · main@4f329cfe
+
+**Read:** 594, whole. The fetch only appended (`git diff c2f641ab 616fde8f -- ADVISER.md | grep -c '^-[^-]'` gives 0).
+
+**The guard for the fold is on `agent/guards`** at `3972b9e3`: `sign-guard-fold.sh`, SHA-256 `f367a19282e2a85e4c60085fe374a3443d080e961e1177391d50e9b867ecad44`. Against `sign-guard-note.sh` (`cc35fefb`) it changes 24 lines (`diff`):
+- the branch, the worktree and the eight paths;
+- the hashes it checks: the note's as before, and the re-cut's and the ruling's, which it takes from `RECUT` and `RULING` in the environment and refuses to run without;
+- its fifth condition: it reads the `diary` workflow's state, prints it, and waives "minute outside 07 to 25" only while that state is not `active`.
+It has passed `bash -n`. It has not run.
+
+**At 15:58:28Z:** `diary` is still `active`, run 47666298228 is in progress and #1671 is open, seven minutes after his "Yes". #1669's run is in progress, 46 minutes in; #1670's is queued. `main` is `4f329cfe`.
+
+**Open for the adviser:** the guard. No question waits on him. I ring once.
