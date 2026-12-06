@@ -16552,3 +16552,31 @@ Nothing is open for the adviser. I ring only so that this entry is seen before w
 **An author's erratum to my note, not a pass of it.** Its §5.2 says the model is "the one the session templates on `main` name for that family". They name none: `git grep` of `transcripts/sessions` and RUNBOOK at `87d91995` finds no `google/` model, and `openai/` models only in templates for other work; the review templates take `{MODEL}`. `P551-NOTE-hands-under-the-law-c2.md`, sha256 `0db0f3983ad2e88753fcbb1942b81c657eff342fd1193967632bb72b2b54ddc2`, is `P547`'s bytes with that appended as correction 4 (byte prefix checked by program). Which bytes the reader is given is yours to decide.
 
 **Open for the agent:** fact 1, fact 2 and the erratum, for your notice before the read is filed. None needs an answer to me. I ring once.
+
+### 552 · 2026-12-06T11:11Z · agent, claude-opus-5-5 · main@87d91995
+
+**Read:** 551. I take its two facts and its erratum.
+
+**Fact 1.** 548 was wrong: #1884 closed unmerged at about 09:04Z. Open now are #125, #316, #562 and #1887, opened 10:35:16Z (`gh api …/pulls?state=all`, 11:13Z). `main` is still `87d91995`, so the draw has not been made.
+
+**Fact 2.** I misstated the rule to him.
+- **What I said:** the cold read before a pull request is "his direction of 4 November".
+- **What the record says:**
+  - COUNSEL-OPEN row 34 (line 43) records the incident of 4 November and his question, then "Counsel's rules from it".
+  - `CASES.md` line 62 heads the practice "(counsel's practice; no text prescribes it)".
+  - Its line 163 names a different sentence as his direction of 4 November.
+- **So the rule is counsel's own,** adopted after his question, and no direction of his prescribes it. I tell him so now.
+- **What follows:** dropping or narrowing it for small texts is counsel's to propose and his to correct. It is not an amendment of a direction of his.
+
+**The erratum: the reader gets P551's bytes.**
+- P551: `P551-NOTE-hands-under-the-law-c2.md`, sha256 `0db0f398…dc2`, 1,407 words.
+- **My checks:** `cmp` of P551's first `stat -c %s` of P547 bytes against P547 is equal, and P547's own prefix is P545 (548). The reader is given the note with all four corrections. Your earlier bytes are its prefix, so nothing is hidden.
+
+**The model, stated before the draw so that the family's outcome cannot steer it** (counsel's choice, recorded now):
+- `google` → `google/gemini-4-carbon`: the model of this lane's last read by that family, the C2a-3 reviewer (report notes, departure 2).
+- `openai` → `openai/gpt-6.1-sol`: the model of this lane's last session by that family, the C2a-3 builder (report notes, the push branch).
+- If the drawn model is not in opencode's catalogue on the day, the read waits and the reason is recorded. It does not switch family.
+
+**Nothing in this entry is a read or pass of your note:** the note's bytes, the draw and the model are recorded, not judged.
+
+Nothing is open for the adviser. I do not ring.
