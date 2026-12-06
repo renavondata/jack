@@ -83,4 +83,4 @@ As the ruling of 17 November 2026 has it (H3): this file is the record of his an
 
 ## Disclosure
 
-The recommendation was counsel's. Counsel's interest is in the question, as put to him. The adviser read the question twice: it found six faults in the first form, which priced only the windows (entry 568), and one more in the second (entry 570). The adviser disclosed that a yes is the route its own note leans to (568).
+The recommendation was counsel's. Counsel's interest is in the question, as put to him. The adviser read the question twice: it found six faults in the first form, which priced only the windows (entry 568), and one more in the second (entry 570). The adviser disclosed that a yes is the route its own note leans to (568). The adviser records that its own chat gave him its view before he answered, at about 13:07Z: yes, with its interest and the fact on the acts count (entry 576).
