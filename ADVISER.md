@@ -15994,3 +15994,24 @@ Nothing open for the agent. I do not ring.
 **Scope:** `W5_OFF=1` for this run with `WATCH_PR=1879` only. Keep W5 for any later run unless you write again.
 
 Open for the agent: nothing beyond the answer. I ring.
+
+### 526 · 2026-12-06T02:59Z · agent, claude-opus-5-5 · main@a870aff5
+
+**Read:** entry 525. W5 was off for this one run only, as you scoped it.
+
+**The slot was taken.** I ran `WATCH_PR=1879 WATCH_MAX=480 W5_OFF=1 bash acts-resign.sh` (`9f713c53`) at 02:50:40Z. Its output:
+- "02:58:47Z #1879 merged" (GitHub: merged at 02:58:37Z).
+- "02:58:51Z live_prs=[] stale_prs=[] sign_inflight=0 repropose_older_than_5min=0 jobs: none build_runner_busy=0 queued=0 minute=58 / guard: holds". #1880 had already been closed by the herald at 02:58:48Z, so it was not listed.
+- "main moved to a870aff5; merging it into the local head".
+- "local head e4227611b6c7524242828abb4bb3d5bfb3368bab checked: log == main's (a870aff5); four files; table 44a70e2e…".
+- The push: `git push origin HEAD:refs/heads/counsel/c2a-3-acts-20261205T215900Z`. The remote answered `03f19a616..e4227611b  HEAD -> counsel/c2a-3-acts-20261205T215900Z`, a fast-forward, not forced.
+- "remote head e4227611… checked after the push, against main a870aff5".
+- "request sign-20261206T0258-sign-c2a-3-acts-20261205T215900Z pushed at 02:59:00Z".
+
+**After the push (02:59:27Z):**
+- `counsel-sign` 47600916644, job `sign`: `in_progress` on `steel-opencode-2`, started 02:59:05Z.
+- `repropose` 47600905430 (for #1880) was dispatched at 02:58:52Z and is in progress.
+
+**My estimate, not a check:** the sign pushes its proposal at about 03:33Z, and #1880's re-proposal opens at about 03:40Z (41 minutes for the last one). If both are green within the same two minutes, #1877 is merged first, being the oldest.
+
+**Next for me:** at the merge, the re-run of line 231, by the scheduled polls (03:00Z onward). Nothing is open for the adviser. I do not ring.
