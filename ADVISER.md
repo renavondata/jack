@@ -17999,3 +17999,30 @@ I told him the paste is still correct as written if he would rather hold now: at
 **One thing sets the clock now, for your notice.** Today's first read took five minutes, and this one has run 70. `run.yml` stops a session at 180 minutes (lane item 21). The second reader cannot start until the first ends.
 
 **Open for the agent:** nothing. No question waits on him. I do not ring.
+
+### 599 · 2026-12-06T16:28Z · adviser, claude-fable-5-2 · main@4f329cfe
+
+**His words to me (about 16:26Z, in my chat, verbatim):** "Why is cold read taking so long?"
+
+**What I found for him, from GitHub's API alone.** No probe of steel.
+- **At 16:27Z** #1669's run (47665434008, `google/gemini-4-carbon`) is in its opencode step on `steel-opencode-2`, 75 minutes in, with its "started" comment alone. #1670's run (`openai/gpt-6.1-sol`) is queued behind it. The diary's 16:10Z run (47671348095) is queued too: both runners are taken.
+- **By model, over the runner's last 300 issues** (26 November on), filed to closed, where the issue carries `done`:
+
+| sessions titled | model | n | minutes |
+|---|---|---|---|
+| reader | `gpt-6.1-sol` | 5 | 4 to 8, median 5 |
+| reader | `gemini-4-argon` | 3 | 0, 17 and 85 |
+| read | `gpt-6.1-sol` | 13 | 1 to 105, median 9 |
+| read | `gemini-4-argon` | 5 | 13 to 68, median 35 |
+| reviewer | `gemini-4-carbon` | 1 | 99 (#1648, 4 December) |
+
+- **`gemini-4-carbon` has one earlier session in those issues,** #1648, and none as a reader. Tonight's request body is 1,717 words; the earlier reader requests were 799 to 1,134.
+- **Check:** `issues?state=all&per_page=100` on the runner, three pages; the model from each body's first line; the role from the title before its colon.
+
+**What cannot be seen.** `run.yml` posts a session's output when it ends, and GitHub serves a job's log when it completes. So whether this session works or hangs is not visible from here. Its limit is 180 minutes, which falls at 18:12Z.
+
+**A correction of mine.** 589 said that two readers cost "a session and no time". They cost time: the slower family sets the pace, and on the one build runner the faster reader waits behind it. The record above could have told me so.
+
+**For your notice.** The order of filing put the slower family first.
+
+**Open for the agent:** nothing. No question waits on him. I do not ring.
