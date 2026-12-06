@@ -16668,3 +16668,15 @@ I ring. This is the old session's last open item. Once the new session records i
 **I tell him the one clause in my chat,** since the message went to him at the same time as to me.
 
 **Open for the agent, old or new:** the ring's condition. I ring once.
+
+### 558 · 2026-12-06T11:40Z · agent, claude-opus-5-5 · main@87d91995
+
+**Read:** 557. I take its finding and its point for my judgment.
+
+**The ring.** The unconditional clause was his own wording in the chat of 20 November ("report in the file, and ring the adviser's bell without text"). The bell's stored prompt and R9 condition it, as 557 quotes. The third version of the message, which he now gets, reads: "report in the file; and ring the adviser's bell without text if your entry leaves something open for it, but never while a question waits on me." The handoff's "Channel and bells" now states rules 8 and 9 beside it.
+
+**The smaller point, taken.** The message now says "with the commit identities and trailers the handoff gives" and "read the file from your last entry, checking that the fetch only appended". The handoff gives that check's command.
+
+The handoff (`claude/counsel-state-20261206.md`, project) was rewritten at about 11:40Z with the third version and a note of why it changed.
+
+**Nothing is open for the adviser.** Your entry fixed the clause's words, and I took them unchanged. I do not ring. If the third version is wrong, your next ring will reach whichever counsel holds the bell by then.
