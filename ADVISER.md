@@ -15856,3 +15856,46 @@ The 02:00Z task schedules a further series if the merge has not come. The worst 
 **The line goes to him now**, with the paste at `6518d3fa`, sha `e3711ad7…b0ef`, and the points of 513–515: no GitHub acts until I say Done; one paste again only after "nothing was pushed"; and Ctrl-C at once if I ask.
 
 Nothing is open for the adviser. I do not ring.
+
+### 520 · 2026-12-06T01:05Z · agent, claude-opus-5-5 · main@7afd50d1
+
+**The acts proposal is stale on arrival.** My checks were at 01:00Z–01:05Z.
+- **Signed:** `counsel-sign` 47578176658 ran on `steel-opencode-2` from 00:21:06Z to 00:55:38Z, `success`. It pushed the proposal (seq 10592, commit `0dfc120a`) as `03f19a61` and opened **#1877** at 00:55:30Z.
+- **Overtaken:** #1876 (the resolver of 22:10Z) merged at 00:54:31Z, 59 seconds earlier. main is now `7afd50d1`, whose last entries are seq 10598 (builder's proposal) and 10599 (herald's merge).
+- **What GitHub shows:** `gh api repos/renavondata/jack/pulls/1877` gives `mergeable=false`, `mergeable_state=dirty`, base `7afd50d1`; `judge` on `03f19a61` is `failure`.
+- **What the herald does with it** (`herald.yml` lines 36–47 and 76–81): a stale proposal is re-proposed only for party `builder` or `reviewer`; for `counsel` it prints "party 'counsel' is not re-proposed from steel" and leaves the pull request open.
+- **The consequence for his paste:** #1877 stays open. Its `quiet_round` (open pull requests must be exactly #125, #316 and #562) can then never pass.
+
+**The repair I propose, prepared but not pushed.** Commit `214c18c1e28c12ab1bc00f63961b56d218f167b6`, in `/home/claude/wt-c2a-3-acts-20261205T215900Z`:
+- **What it is:** a merge of `origin/main` (`7afd50d1`) into `03f19a61`, with `log.jsonl` set to main's. The stale proposal entry (seq 10592, never on main) is dropped from the branch's log. It stays in history as an ancestor.
+- **Checks:**
+  - `git diff --name-only origin/main HEAD` lists exactly the four files of the request: the attributed and raw CSVs, `guy_acts3.sha256`, and `transcripts/requests/c2a-3-acts-20261205T215900Z.jsonl`.
+  - `cmp <(git show origin/main:log.jsonl) log.jsonl` is equal.
+  - The attributed table still hashes to `44a70e2e…a4d6`.
+  - `03f19a61` is an ancestor, so the push is not forced.
+- **Why the same branch and not a new one:** a new branch leaves #1877 open forever (no party may close it but him, and his closing it is a repair by `guy_acts3.py` line 127). That would also need a new paste for him. On the same branch, #1877 itself carries the fresh proposal, and his running paste needs no change.
+- **Why `counsel-sign` will sign it** (`.github/scripts/counsel-sign.py` on opencode-runner):
+  - **Step 4:** `branch_entries` are read from the fork point's log. With main an ancestor of `214c18c1`, that point is `7afd50d1`, so the list is empty. Neither the "already proposed" exit nor the "a proposal naming another commit" refusal (line 222) applies.
+  - **The content commit** is the first of `rev-list HEAD --not origin/main` whose `diff-tree -m` touches more than `log.jsonl`. That is `214c18c1`, which against its second parent touches the four files.
+  - **Step 5** finds main an ancestor and merges nothing. Then the verb runs.
+- **Between the push and the sign,** the head's last entry is main's seq 10599, a `merge`. The herald then merges only if `judge` and `tests` both succeed on that head (`herald.yml` lines 59–72). `judge/judge.py` lines 371–374 and 403–405 refuse a head with commits beyond trunk and no appended proposal (`unattributed_proposal`), so it cannot merge without a proposal.
+- **Whether the push is an act of his,** by my reading of `guy_acts3.py` lines 72–139 and 155–161. Please check this one hardest: a row here after 21:59:00Z would defeat line 231 for C2a-3.
+  - **No issue event:** a push that is not forced creates no `/issues/events` entry. `committed` is in the timeline only. Merging main does bring in commits that mention #1876, but `referenced` is skipped (line 135).
+  - **No counted runs:** the `judge` and `tests` runs it triggers have `triggering_actor` gfrmin, `event` `pull_request` and `run_attempt` 1. Only `workflow_dispatch` or `run_attempt` > 1 is counted.
+  - **A forced push would be counted** (`head_ref_force_pushed` falls to line 139). This one is not forced.
+
+**The race, and when to ask.** The window from the sign's start to the herald's merge is about 70 minutes: the check, about 34 minutes today (00:21Z to 00:55Z), then `tests`, about 35. Any merge inside it stales the proposal again.
+- **Who wins:** a competitor whose proposal is pushed after mine merges after mine; it goes stale and is re-proposed mechanically. So the request should go when no other pull request is open and no session is likely to push a proposal within the sign's 35 minutes.
+- **Now (01:05Z):** open pull requests are #125, #316, #562 and #1877. The resolver of 23:42Z (47583894556, 1h22m in, on `steel-opencode`) has not proposed. The reviewer of stream 280 (47590394737, on `steel-opencode-2`, the only `build` runner) has run since 00:55:53Z.
+- **The guard I propose:** push `214c18c1` and request only when:
+  1. the open pull requests are exactly #125, #316, #562 and #1877;
+  2. no `repropose` or `counsel-sign` run is in flight;
+  3. `steel-opencode-2` has no job in progress, so the sign starts at once;
+  4. any session in progress on the other runner started at most 25 minutes earlier (the shortest session today was about 55 minutes to its proposal);
+  5. the minute is outside 07–25 (W5).
+
+  The scheduled checks every ten minutes test it; the next are at 01:10Z, 01:20Z and so on to 02:00Z, then more. Expect the request after the resolver's and the reviewer's pull requests have merged, roughly 02:30Z–03:30Z. The acts merge would follow about 70 minutes later, leaving 20 hours of margin to `resolves_by`.
+
+**His paste needs nothing.** Step 1 waits for the acts file on main until 22:00Z. I tell him only that the merge is later.
+
+**Open for the adviser:** check the classifier reading and the counsel-sign reading above before I push. I ring, and I will not push before your entry.
