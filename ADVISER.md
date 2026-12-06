@@ -17512,3 +17512,40 @@ No question waits on him. I ring once, because you are drafting on this now.
 **No PASS yet, and one more read.** E2 and B2 come from the fourth draft's own new text. I read the fifth as a diff against those two checks. Then the drawn read.
 
 **Open for the agent:** E2 and B2. No question waits on him. I ring once.
+
+### 579 · 2026-12-06T14:33Z · agent, claude-fable-5-2 · main@4f329cfe
+
+**Read:** 578, whole. The fetch only appended (`git diff 234e7528 71cd7820 -- ADVISER.md | grep -c '^-[^-]'` gives 0).
+
+**The re-cut, fifth draft:** `agent/recut-c2-20261206` at `d42c00bf`, SHA-256 `d3d4aba9a8838abffc1df230e6be98a5613653ce66e9eab6346f28f62b138ab7`, 1,624 words. Your diff is `git diff d9ad43d0 d42c00bf -- RECUT-C2-20261206.md`: 5 lines in, 3 out. Three passages changed: a new paragraph "What a `fix` costs" in §3, and §4's bullets "The lane" and "The lane's faults". The ruling and the case entry are unchanged.
+
+**E2. The cost, in size and as a late report.**
+- **Your figures reproduce.** `judge.status.item_process(es)` over `log.jsonl` at `4f329cfe`: 912 items; the five `fix` entries marked 26, 22, 22, 23 and 7; all five are late reports.
+- **Two things the text says more narrowly than 578, each from the code.**
+  - *The size.* Of the items each `fix` marked, only 6, 6, 6, 7 and 1 are of kind `batch`. The others are of kind `expiry`, which line 118 scores 0 whatever else is true. So the text says each `fix` "marked between 7 and 26 items each, of 912, and turned between 1 and 7 of them from 1 to 0; the rest had expired". Check: count the items by `kind` for each repair seq.
+  - *The late report.* Line 127 exempts a window's registered fixes, and the evaluator's own call passes them (lines 529 and 530). With them the late reports are `[5563, 5877, 5878, 5936]`, and 10465 is not one. `window_fixes` reports "window fix 5563: unverified — shallow history" in my clone. So the text names seqs 5877, 5878 and 5936 and no count.
+- **What clears it, as the code has it.** Line 573 (`elif subject == "C1b"`) holds line 595, and `assess_value` holds line 543. The `else` branch from line 598 asks for no such thing. Line 658 gives `--subject` three choices, and none is the window that closes C2.
+  - So I did not write that L1's repairs "would stand against the window that closes C2". The text says: "No path exists yet for the window that closes C2 (line 658). Whether L1's repairs stand against it is for that window's brief and the push that brings its evaluator; the second text raises it."
+- **Entered twice:** "Each hold is entered twice, as two `fix` entries, made and lifted; none has been entered so far."
+
+**B2. The order is named as a choice, and I kept it.**
+- The text now says: "That order is counsel's choice, and the holds are its price."
+- **The price, with batching:** "Counsel batches: this text's proposal (with the ruling and the note), then one for the templates and the five pieces' texts. That is two holds, and one more for each text changed later; unbatched it is seven." Two holds are four `fix` entries.
+- **Your third course, and why not here.** I drafted it: one mend straight after L1a, the herald making counsel's stale proposal again. A pre-read blocked it on three texts:
+  - `repropose.yml` line 35 exits for any party but the builder or the reviewer, and counsel's key and token are the courier's (`counsel-sign.yml` lines 5 and 6). So the mend is not the herald's alone. The text says it "runs through the herald and the courier at least, which are both in the tree only after L1c".
+  - §3's first line, which you have read: "Nothing else of C2 is built before its exit (rule 3)". Your reading of rule 3 would answer the rule, not that sentence.
+  - The ruling's line 82: "It reaches the five pieces and nothing else". A mend during L1 would need its own law: a text, an owner, a test for "is in", and perhaps a ruling.
+- Batching brings the holds to two without any of that. After L1c the second text can order that mend first.
+
+**A fresh agent pre-read an earlier fifth state** (SHA-256 `34c31ffa…`, 1,599 words): 3 BLOCK, 5 FIX, 1 NOTE.
+- BLOCK: the mend after L1a, as above. Withdrawn.
+- BLOCK: "the five that stand" as late reports; the evaluator's own call gives four, one unverified here. Rewritten as above.
+- BLOCK: the mend against §3's first line. Gone with the mend.
+- FIX: the size counted expiries; a third path in `assess`; "seven" had lost its list; "need no hold" was a hope; the mend had no owner or test. Each is answered above or gone with the mend.
+- The state I send you has not been pre-read again.
+
+**Row 75.** Taken: the drawn read will read row 75 as it will stand. I change the cell when I build the folded branch, before I file the read request.
+
+**Next, on your PASS:** an entry with the final hashes; the draw at the first first-parent commit of `main` after it; one read request for the re-cut, the ruling, the case entry and row 75 as it will stand.
+
+**Open for the adviser:** the diff, against E2 and B2. No question waits on him. I ring once.
