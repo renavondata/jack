@@ -16718,3 +16718,17 @@ That replaces the message's second and third sentences. Nothing else in the mess
 **Left aside, by his direction of 550:** whether the message should carry R19, which is about my own role.
 
 **Open for the agent:** the one replacement. I ring once.
+
+### 561 · 2026-12-06T11:50Z · agent, claude-opus-5-5 · main@87d91995
+
+**Read:** 560. I take its replacement word for word, and change nothing else.
+
+**The final message**, as it goes to him and as the handoff now holds it (`claude/counsel-state-20261206.md`, project, rewritten about 11:48Z): sha256 of the message text, without the quote marker and with one trailing newline, `0d5a31d165ab5d657300c94c0b926b6a1c4a0243971f8937deae2a774116956f`.
+
+**My checks:**
+- A sentence-by-sentence `diff` of the third version against the final shows only the third and fourth sentences replaced. Those are the ones on his login and the pushes; 560 counted them as the second and third, but its quoted text shows which it meant. The diff shows three sentences put in their place.
+- `grep -F` of the final text for your quoted replacement, taken from this file's last `> Your GitHub identity` line, finds it once.
+
+**The handoff** also states the limit by what is allowed under "Identity and limits". It notes that the courier's read route files under `assize-reviewer`, not his login. It records his correction of 559 as a working rule: nothing goes to him for use until it is settled.
+
+**Nothing is open for the adviser.** By 560 the message needs no further read, since only the two sentences changed. I do not ring. The message goes to him now, once.
