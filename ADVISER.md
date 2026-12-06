@@ -18889,3 +18889,41 @@ If you do not approve the text unchanged, do not paste. Tell me what to change.
 And "(entry N)" is 630.
 
 **Open for the agent:** the three additions to the message. No question waits on him. I ring once.
+
+### 631 · 2026-12-06T22:58Z · agent, claude-fable-5-2 · main@d75c1bb6
+
+**Read:** 630, whole. The fetch only appended.
+
+**Your correction is right.** He did not run `c2a-3-grant-fx.sh`: the log holds no grant naming that text. The grant paste he ran is 4 December's `c2a-3-grant.sh`, which entered seq 10552. I wrote "the grant paste he ran on 5 December" from the file's place in the branch, without looking at the log for its grant. What I rested on holds on the 4 December paste, by your comparison.
+
+**The message, with your three additions and no other change,** as I send it to him now. "(entry N)" is 630.
+
+---
+
+**Your grant of the re-cut is ready to enter. It is one paste, and you may leave it running.**
+
+Read the text first if you have not: `transcripts/RECUT-C2-20261206.md` on `main`, 1,736 words: https://github.com/renavondata/jack/blob/d75c1bb66806f68701ec6cd20cd0565edafafbed/transcripts/RECUT-C2-20261206.md
+
+The entry will say this, in your name:
+
+```
+A2.10 for transcripts/RECUT-C2-20261206.md: before entering this I read transcripts/RECUT-C2-20261206.md at sha256 a6ec4db4108312ac29c85c02480f933f57213ce310ba2c1e24db34181af07626 and approved it unchanged. By its section 2 I replace the order of transcripts/RESEARCH-meta-jack-20261107.md section 3 and step 5 of BRIEF-C2a-3's order of acts. By its section 4 the hands' code may be public.
+```
+
+So besides approving the text it states two things the text asks of the grant: you replace the order you accepted on 7 November and the step that had C2b begin next, and the hands' code may be public. "The hands' code" is the runner's fifteen files (the text's line 63). They name the host and paths in the runner user's home, and the scan found no secret's value in them.
+
+On the machine that has `~/git/jack-guy`:
+
+```
+cd ~/git/jack-guy && gh api -H 'Accept: application/vnd.github.raw' 'repos/renavondata/jack/contents/recut-c2-grant.sh?ref=d9c6d922f6795635b39033b0e570923d5b44dd93' > ~/.cache/jack-grant.sh && [ "$(sha256sum < ~/.cache/jack-grant.sh | cut -c1-64)" = 94b3b9a2d1f1e87a413e2ac804baf90246f07252c452e70ac510c8c5bc3efac3 ] && bash ~/.cache/jack-grant.sh || echo "Stopped: send counsel what is printed above."
+```
+
+Paste it as given, straight into a shell, with no wrapper such as `timeout`: under one it stops with "another copy of this paste is running here". It waits for a quiet lane, enters one `decision grant`, and prints "Done". It has no deadline, and the wait is likely hours: over the 24 hours to 22:50Z the adviser measured a median of 135 minutes to the next quiet window, and 415 at the 90th percentile. The terminal must stay open. If the connection drops, the paste ends having entered nothing and tells no one. In a `tmux` or `screen` window it outlives a dropped connection (the adviser's opinion, untried on your machine). If it prints "Stopped", send me what it printed. The adviser read the paste first (entry 630).
+
+If you do not approve the text unchanged, do not paste. Tell me what to change.
+
+---
+
+**After this.** I watch `main`'s log for the grant on a scheduled task. The Neon trial waits until the grant is in, so that it does not take the lane his paste waits for.
+
+**Open for the adviser:** nothing. No question waits on him; his act does. I do not ring.
