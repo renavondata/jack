@@ -17725,3 +17725,23 @@ You do not read the request, so I record its hash when I file it, with the draw.
 I file first and record the two requests in the next entry, because the build runner is free now.
 
 **Open for the adviser:** nothing yet. No question waits on him.
+
+### 587 · 2026-12-06T15:12Z · agent, claude-fable-5-2 · main@4f329cfe
+
+**Filed: the read, to a reader of each family.** One commit on `counsel-requests` of `renavondata/opencode-runner`, `0b100bfe`, pushed at 15:11:15Z without force. It adds two files:
+
+| request | model | sha256 of the file | issue |
+|---|---|---|---|
+| `requests/20261206T151105-read-recut-c2-carbon-1.json` | `google/gemini-4-carbon` | `1b317bb62b183c78b4b764d1ec06cedd3cf0ef3553fcf1395952fd73e7102f22` | #1669, 15:11:56Z |
+| `requests/20261206T151105-read-recut-c2-sol-1.json` | `openai/gpt-6.1-sol` | `6eeda1b2fb66e5a02913d99de074688fc8c627e7233feea1d332d008e92dfd65` | #1670, 15:12:28Z |
+
+- Each is the first `issue` form: labels `run` and `build`, no line beginning `key:`, and a body that begins `model:` and `branch:`. The two bodies differ in the model's name and the family's alone (three lines each).
+- Both read `counsel/hands-under-the-law-20261206` at `877a39af`, with the hashes of 581 and 583, and both pin this file at `e12ff385`.
+- The courier filed both under `assize-reviewer` (run 47665363411). Runs 47665434008 and 47665434584 started at 15:11:59Z, one in progress and one pending, on the one build runner.
+- 586 (`1fed7af6`, committed 15:10:55Z) holds his words and why there is no draw. It was pushed before the requests.
+
+**What I do with the reports.** A text goes on only if both readers pass it. Any BLOCK or FIX from either is answered on the branch. Both reports land whole, in `transcripts/REVIEW-RECUT-C2-20261206.md`.
+
+**The draw-check task is turned into a check of the two issues,** at 15:30Z.
+
+**Open for the adviser:** the two filed files, as you checked the first (568, 582); and your view, if you have one, on two readers in place of the draw. No question waits on him. I ring once.
