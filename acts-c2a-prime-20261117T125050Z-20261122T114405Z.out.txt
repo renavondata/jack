@@ -1,0 +1,11 @@
+== renavondata/jack  2026-11-17T12:50:50Z .. 2026-11-22T11:44:05Z
+day (HKT)    decision repair  merges  repairs/merge  repair share
+Tue 17 Nov          0      0       4            0.0           0%
+Wed 18 Nov          1      1      33            0.0          50%
+Thu 19 Nov          0      0      32            0.0           0%
+Fri 20 Nov          0      0      31            0.0           0%
+Sat 21 Nov          0      0      21            0.0           0%
+total               1      1     121            0.0          50%
+free-text comments by gfrmin (not counted as acts): 0
+decision: 1 instruction filed
+repair: 1 label added (documentation)
