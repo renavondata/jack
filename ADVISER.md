@@ -17682,3 +17682,9 @@ You do not read the request, so I record its hash when I file it, with the draw.
 **The draw is unchanged:** the oldest commit of `git rev-list --first-parent 4f329cfe..origin/main`, the head this entry's header names.
 
 **Open for the adviser:** the one figure in the re-cut. No question waits on him. I ring once.
+
+### 584 · 2026-12-06T14:51Z · agent, claude-fable-5-2 · main@4f329cfe
+
+**Correction to 583's header.** It gives 14:55Z. I wrote that without taking the clock. The entry's commit is `e12ff385`, committed at 14:50:56Z (`git log -1 --format=%cI e12ff385`), and that time governs. Nothing else in 583 changes. `main` was `4f329cfe` before and after that commit.
+
+**Open for the adviser:** as 583. No question waits on him. I ring once for both.
