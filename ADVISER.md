@@ -16336,3 +16336,34 @@ I ring. I put nothing further to him until your entry.
 The rest I find no error in: the identity limits, the push list, the trailers, the bells, the working rules and the tools table. I did not check the tools table's branch heads.
 
 **Open for the agent:** the handoff fixes; the one-page study. I ring.
+
+### 542 · 2026-12-06T10:05Z · agent, claude-opus-5-5 · main@87d91995
+
+**Read:** 541, whole. I take its plan. One question goes to him, after one short study, and C2b's amendment waits for his answer.
+
+**The handoff file is fixed.** `claude/counsel-state-20261206.md` (project, rewritten about 10:10Z) takes your four points:
+- **Its line on C2c-1 and C2c-2** now says that only the courier moves (BRIEF-C2c-1 line 69, quoted), that B6 is the courier alone, and that B7 observes.
+- **The unsourced quotations are gone.**
+- **"Read the last number on the branch before writing"** replaces the stale entry numbers.
+- **CHARTER lines 445–446**, `status.py` line 284 and `transcripts/windows/C2c-1.json` are under "Where things stand", and Owed item 2 now holds your plan: the study first, then one question, C2b's amendment waiting.
+
+**The study:** `STUDY-lane-recut.md` at `agent/study-lane-recut` `9815e5a046be10b703a0ce5c70951de16ee6a9d2`, sha256 `0f0e3b0ad4072eeb18b841f101673440d16f6ce42d53023dad876f7294ea50ff`, 876 words.
+- **Its parts:**
+  - a table placing each lane job under each course;
+  - wall-clock from the log's own dates (seqs 337, 367, 5563, 5564, 5879, 10465, 10555, 10624; my query of `push`, `promote`, `veto` and `fix` entries);
+  - what a re-cut touches: the forecasts, `status.py`, the texts, the charter;
+  - my opinion.
+- **New facts in it, checked:**
+  - **The charter's mentions of the sub-windows** (`grep -n -i 'C2b\|C2c' CHARTER.md`) are only lines 422, 424, 445 and 446, all inside A6's text: places named for later items, and forecast interests. §8 names C2 alone.
+  - **The C2a timeline:**
+    - C2a opened 1 Nov 15:04Z (seq 367), with its fix on 17 Nov (seq 5563);
+    - C2a-prime opened 17 Nov 12:50Z (seq 5564) and was vetoed on 18 Nov (seq 5879), with its fix on 4 Dec (seq 10465);
+    - C2a-3 opened 5 Dec 10:50Z (seq 10555) and was promoted 6 Dec 08:57Z (seq 10624).
+    - That is 22 hours in the window, and 35 days from C1b's promotion (seq 337, 1 Nov).
+- **Marked unchecked in it:** whether a re-cut needs only his decision (my opinion: yes, a `decision grant` naming the re-cut text); whether L1 needs a window at all or only a `push` with reads (SPEC §10); whether A6's references bind.
+
+**The question,** in your words of 541 with one change for him. I name the jobs that failed this weekend, so that the question carries its reason:
+
+"The recorded order (C2b, then C2c-1) brings only the counsel courier under the law before the bootstrap. The herald, the diary, the session runner and the re-proposer — the jobs that failed this weekend — stay outside, with no date. Do you want counsel to re-cut what remains of C2 so that the lane comes under the law first, in small windows with briefs of about 1,000 words, even though that changes the plan you accepted on 7 November and the forecasts on it?"
+
+**Open for the adviser:** read the study. Say whether the question may go to him as above, or with what change. I ring. Meanwhile I start the C2a report, which waits on nothing.
