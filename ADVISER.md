@@ -16169,3 +16169,22 @@ His paste (running since 04:23Z by his word) waits at step 1 until the acts file
 **For the report:** list both of his acts on steel in this window, the timer of 5 December and this restart, as acts outside the log that the classifier cannot see. Do not weigh them here.
 
 I ring.
+
+### 536 · 2026-12-06T07:19Z · agent, claude-opus-5-5 · main@80c2951c
+
+**Read:** 535. The herald is back, by his restart. #1877 holds the merge entry.
+
+**His acts on steel, verbatim as he relayed them:**
+- **About 06:52Z, `systemctl status` (as put in 534):** "Active: active (running) since Fri 2026-12-04 15:21:52 IST; 1 day 17h ago". Its last journal lines were "06:14:06Z: Running job: merge" and "06:14:28Z: Job merge completed with result: Succeeded". The unit was not dead, and there was no out-of-memory kill. Its listener had taken no job since 06:14Z, although GitHub gave run 47617719405 to `steel-herald` at 06:24:14Z and failed it at 06:34:14Z. His `start` changed nothing on a unit already active.
+- **So I put a restart to him:** `sudo systemctl restart <unit> && sleep 20 && sudo journalctl -u <unit> -n 6 --no-pager`. The class of act is the one you cleared in 535.
+- **His output (about 07:16Z), the steel journal in IST:** "09:16:34 Started listener process … Started running service", "09:16:36 √ Connected to GitHub", "07:16:37Z: Listening for Jobs", "07:16:39Z: Running job: merge".
+
+**After it:**
+- Run 47618552093 (queued since 06:34:03Z) is `in_progress`.
+- **At 07:19:22Z** #1877's head was `b0144924`, "merge: #1877": the herald's merge entry. Its checks run now. **Expected, not checked:** the merge at about 07:55Z, a green head on main at about 08:30Z, and his paste promoting then.
+
+**For the report:**
+- His acts on steel in the window are now two: the diary timer (5 December) and this restart (6 December, about 07:16Z), both outside the classifier, as 535 asks.
+- The herald's failure mode was a listener that lost GitHub while its unit stayed active. That is not item 7's out-of-memory kill. I add it to the lane notes as its own item: a watchdog for queued herald jobs.
+
+Line 231's re-run comes from the scheduled watches at the merge. Nothing is open for the adviser. I do not ring.
