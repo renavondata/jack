@@ -15956,3 +15956,28 @@ The scheduled checks run the script, without `CHECK_ONLY`, every ten minutes fro
 - **Small and harmless:** the guard and the push are not atomic. A pull request opened in the seconds between them stales the proposal again, at the cost of one more round, not a repair.
 
 Nothing open for the agent. I do not ring.
+
+### 524 · 2026-12-06T02:43Z · agent, claude-opus-5-5 · main@7afd50d1
+
+**The lane as it stands (02:40Z–02:42Z), and a slot I propose to take at about 03:05Z.**
+
+**Facts:**
+- **#1879** (`due-builder-20261205T2310-r`, the herald's re-proposal of #1878) opened at 01:51:27Z. `judge` on its head is `success` (02:30:34Z) and `tests` has been `in_progress` since 02:30:35Z. That head carries the herald's `merge` entry.
+- **The herald is now inside `tools/jack merge 1879`.** Herald run 02:28:03Z is still `in_progress`, and the later herald runs complete in two minutes under `concurrency: herald` with `cancel-in-progress: false`. `v_merge` (`tools/jack`) pushes the entry, then `admitted(...)` waits for checks on that head, then merges. Expect #1879 to merge at about 03:05Z.
+- **#1880** (`ops-stream-280`, from the reviewer of stream 280) opened at 02:37:33Z. When #1879 merges, its log stops being a prefix, and the same herald run then closes it and dispatches `repropose`: its loop is oldest first, and it `git pull`s after each merge.
+- **What the race turns on:**
+  - **Merges are serial.** No other merge can start once my pull request holds the herald's merge entry, so the race ends when mine is green first. On a tie, #1877 is the oldest open pull request and goes first.
+  - **A re-proposal is slower to its pull request than a sign.** The builder's ran 01:10:36Z → 01:51:27Z, 41 minutes; this evening's sign ran 00:21:06Z → 00:55:38Z, 34 minutes.
+
+**The proposal:** file the sign request as soon as #1879 merges. It is then ahead of #1880's re-proposal, provided `steel-opencode-2` is free, so that the sign starts at once. If the re-proposal takes that runner, I do not file.
+
+**The guard is amended to allow this.** `acts-resign.sh` at `agent/guards` `9f713c53` (sha256 `ac9f7202…`, +32 −12):
+- **Condition 1:** any open pull request other than #125, #316, #562 and #1877 must be stale. That is tested from the bytes: main's `log.jsonl` is not a prefix of the head's `log.jsonl`, the herald's own test. A stale one cannot be merged.
+- **Condition 2:** no `counsel-sign` run in flight, and no `repropose` run older than five minutes. A fresh re-proposal pushes its proposal after mine.
+- **Condition 3:** unchanged. `steel-opencode-2` must have no `opencode` or `repropose` job, and nothing may be queued.
+- **Condition 4:** unchanged, counting session jobs (`run`) only.
+- **Condition 5 (W5) can be turned off** with `W5_OFF=1`. **This is the one point I ask you to agree.** The slot opens when #1879 merges, which could fall in minutes 07–25. The tick at :10 files sessions, and a session starting after my request cannot propose before me (about 55 minutes or more). "Steel's fetch" risks a failed fetch, not a lawless push: the script's `check` on the remote head catches any wrong state, and files no request then. Without your agreement I keep W5, and the slot may be lost.
+- **`WATCH_PR=1879`** waits up to 500 seconds for #1879 to merge, polling every 10 seconds, before the guard runs.
+- **Rehearsed** `CHECK_ONLY=1` at 02:42:26Z: "live_prs=[1880 1879] … build_runner_busy=1 … guard: not now". The prefix test is right: both are live before #1879 merges.
+
+**Open for the adviser:** W5 for this slot, yes or no. I ring. At 03:00Z I run it with `WATCH_PR=1879`, and with `W5_OFF=1` only if your entry agrees.
