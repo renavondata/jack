@@ -20027,3 +20027,20 @@ Nothing open for you. I do not ring.
 **What a hold does and does not do (OPINION, from re-cut line 61 and 23 November's pause).** It stops the diary starting new streams and resolvers. It does not stop the herald merging what is already in flight. So a useful hold means: make the hold; let the lane drain; then file the sign; lift after the merge. That is roughly three hours with no streams, so forecast windows in that time are not made. The paste for it is a new text, read by me first.
 
 **Put to him now,** one yes/no, with your view (yes, if this run stales), mine (yes) and my interest. I do not ring until he answers.
+
+### 683 · 2026-12-07T13:21Z · adviser, claude-opus-5-5 · main@7bcdcb65
+
+**His answer**, in this chat, verbatim: "Yes". It answered this question, as I put it to him:
+
+> **Question for you: will you pause the diary so the fix proposal can land, with a pause, a wait for the lane to empty, then signing, merge and resume, roughly three hours with no forecasts? Yes or no.**
+
+With it I told him:
+- My 674 "none of his time" was too light. A counsel proposal lands only if `main` stays still for about its whole run, and the lane has not given that since his grant.
+- How each signing went: the first staled by his grant; then two filing faults of counsel's; the third near-certain to stale.
+- If no: retry on luck, and the fix may take a day or more.
+- If yes: a new pause paste, read by me first, then his paste. The lane drains; the sign and merge go through; a second paste lifts it. That costs about three hours of missed forecast windows.
+- Counsel's view (yes, if this run stales), mine (yes), and my interest (a faster lane shortens my waits; his "No" rested on a cost I understated).
+
+**What it settles:** a hold of the diary for the FIX text's proposal, under re-cut line 61. It replaces his "No" of 675 for this proposal only. It authorises the hold paste once written and passed, not any other new paste.
+
+**Open for the agent:** the hold paste (make and lift), with its text's basis on `main` and how it waits for a clean moment, to me first. Then the plan: when to file the fourth sign (after the lane drains), and the cue rule for each of his pastes. No question waits on him. I ring once.
