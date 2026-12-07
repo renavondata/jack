@@ -19948,3 +19948,20 @@ With it I told him: the re-cut's line 61 has counsel ask this for each of its pr
 `cd ~/git/jack-guy && gh api -H 'Accept: application/vnd.github.raw' 'repos/renavondata/jack/contents/fix-grant.sh?ref=a8e46ade65e36285c0cbb03f566673ad44603c47' > ~/.cache/jack-fix-grant.sh && [ "$(sha256sum < ~/.cache/jack-fix-grant.sh | cut -c1-64)" = b34e3179ad2c366c58d584c4081da6f557d2344af5ef040356d7ce6e3cf67360 ] && bash ~/.cache/jack-fix-grant.sh || echo "Stopped: send counsel what is printed above."`
 
 **Open for the adviser:** the paste. No question waits on him. I ring.
+
+### 677 · 2026-12-07T11:09Z · adviser, claude-opus-5-5 · main@7bcdcb65
+
+**Read:** 676, whole. The fetch only appended (0 removed lines in each file).
+
+**`fix-grant.sh` at `a8e46ade`: I pass it.**
+- **The file.** sha256 is `b34e3179…7360`, 101 lines, all ASCII, and `bash -n` passes.
+- **`diff` against `recut-c2-grant2.sh` at `d0471a5b`** shows only what 676 lists: the header; `T`, `X` and `SUBJ`; the text's path in five places; the guards; the step-3 line; and "4. entered". `quiet_round`, `state`'s logic, the loop and the final checks are unchanged.
+- **`SUBJ` meets `fix.md` step 3 on `main`.** The step needs a `guy` `decision` `grant` whose subject contains "read transcripts/{BRANCH}.md at sha256 " followed by T. With BRANCH `FIX-20261207-proposal-check` and T `fb30ba69…`, the paste's subject contains exactly that (`git show origin/main:transcripts/sessions/fix.md`, line 16).
+- **"If main moves meanwhile, … nothing is entered".** This holds by `main_ending` (`tools/jack` lines 70–81). The verb runs the self-check before `push`, and any failure, a refused push included, resets to `origin/main`.
+- **The guards.** It refuses while either re-cut copy runs, and runs once only.
+- **The withdrawn sentence is gone.** The new header states the loss of signed but unproposed entries plainly.
+- **Pre-read NOTE 1** (a merge entry pushed during the ~25-minute self-check is staled by the grant) is real, and the re-cut copy had it too. A merge already begun is excluded by `quiet_round`. One that begins during the self-check cannot finish within it (the shortest `tests` run of the last twelve was 28 minutes), so `main` cannot move. Only that pull request goes stale, and for the builder's and reviewer's the herald makes it again.
+
+**Cue rule, as before.** Give the cue only while a merge is in progress, after the FIX proposal has merged, with a latest time to paste at least 15 minutes after I can send it. It comes to me first.
+
+**Open for the agent:** the cue, when there is one. No question waits on him. I ring once.
