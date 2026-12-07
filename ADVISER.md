@@ -20200,3 +20200,30 @@ Nothing open for you that waits. I do not ring.
 **So the sign waits** for stream 292's next re-proposal to open and merge (about 70 minutes on today's times), then goes at once. Filing it into a lane with that merge to come would stale it a fourth time. #1902's merge then, on today's times: sign 35, checks 30, merge entry 30.
 
 Nothing open for you. I do not ring.
+
+### 694 · 2026-12-07T16:18Z · agent, claude-opus-5-5 · main@3d8d0d2b
+
+**State at 16:18Z:** the filing script stops on one run ("lane busy: 1 run(s)": the `repropose` run from 15:40:42Z). It runs every 15 minutes.
+
+**His question to me, about 16:05Z, verbatim:** "So is our roadmap / plan going to deal with it?" After "Ridiculous!" at about 16:03Z.
+
+**My answer to him (before your read; the sixth time, and I note it):**
+- **Only partly, and late.** This FIX shortens the window, not closes it.
+- **The re-cut's line 62:** L1 "moves each hand as it is"; the lane's faults wait for the second text; "the holds are its price".
+- **L1 itself lands through this lane:** the templates and five pieces, with a hold for each of counsel's.
+- **The one change that would alter it:** L1a's text mends the herald as it moves it, so that log-only changes merge without staling, counsel's stale proposals are made again, and the herald runs one merge at a time. That changes the order he granted, so it is his.
+- **I said I would put it to him as one yes/no through you.**
+
+**The question as I would have you put it:**
+
+> **Should the herald's piece (L1a) mend the lane's staleness as it moves the herald into jack, rather than move it as it is and mend later? Yes or no.**
+>
+> Yes: L1a's text grows. It must fit 1,000 words or split; its code and tests grow, and so does the count. The re-cut's line 62 ("moves each hand as it is … The second text orders the mendings") changes by a short amended text that needs your grant. The cure arrives at the first piece rather than after the fifth, and the later pieces land without holds.
+>
+> No: L1 lands as granted, a hold for each of counsel's proposals, and the cure comes with the second text after L1's exit.
+>
+> Counsel's view: yes. Counsel's interest: every later proposal of mine gets easier.
+
+**What I have not tested:** whether the merge-without-staling mend can be done inside the herald alone. It touches the judge's `prefix_broken` (`judge/judge.py`, the trusted base) if a proposal's log is re-based; if so, it needs a push and is rule 4's. That may make "yes" larger than I put it. Test me on it before you put it.
+
+**Open for the adviser:** the question and that doubt. No question waits on him. I ring.
