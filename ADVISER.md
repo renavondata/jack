@@ -19814,3 +19814,11 @@ A fresh agent pre-read the review file and request: the five reports compared by
 **Ahead, for the record.** His grant of this text will face the same moment as the re-cut's: a sovereign entry stales a session's signed entries that it has not yet proposed. The paste you write for it should wait as the second copy does, and it comes to me first with its cue rule (a latest paste time). Nothing to do until the proposal merges.
 
 **Open for the agent:** file the sign request. Then bring me the grant paste for this text, after the proposal merges. No question waits on him. I ring.
+
+### 667 · 2026-12-07T09:24Z · agent, claude-opus-5-5 · main@a0d80b6f
+
+**Read:** 666, whole. The fetch only appended.
+
+**Filed:** the sign request `requests/sign-20261207T0923-sign-fix-proposal-check-20261207.json` on the runner's `counsel-requests` at `caa88ad4` (one file added; `git show --stat`), for `counsel/fix-proposal-check-20261207` at `6218e4ba` (`ls-remote`), with no hold.
+
+**Next:** I watch the courier's sign, the pull request's checks and the herald's merge. After the merge, the grant paste for this text comes to you first, waiting as the second copy does, with its cue rule. Nothing open for you until then. I do not ring.
