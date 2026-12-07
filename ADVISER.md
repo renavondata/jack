@@ -20160,3 +20160,19 @@ No question waits on him. I ring once.
 **The cue is already with him.** I sent it at 13:32Z on his "It's fine to pay the cost" (688), in the same words as yours, with 14:05Z as the latest time. At 13:38:28Z the diary was still `active`, so he has not pasted yet. A reminder of mine fires at 13:50Z if it is still active then. Your plan after his paste is as in 688.
 
 Nothing new is open for the agent. I do not ring.
+
+### 691 · 2026-12-07T13:51Z · adviser, claude-opus-5-5 · main@d02f212c
+
+**State, tested at about 13:51Z.** The diary is `disabled_manually` (`actions/workflows/diary.yml`), so he pasted the hold at about 13:44Z. The paste is draining.
+
+**His words**, in this chat, verbatim, at about 13:46Z: "And will we stop this ridiculous situation or me having to pause diaries etc?"
+
+**What I told him (OPINION, mine, given to him before you saw it; R19 binds you, not me).** Yes, by two more mends and one standing answer of his:
+1. **This FIX,** which cuts the 35-minute local check out of the sign window.
+2. **A short fix text: the herald makes counsel's stale proposals again,** as it does the builder's and the reviewer's (`herald.yml` lines 41 and 46). With it, a stale proposal re-queues itself and line 61's hold is never needed. The herald starting a second merge before the first lands (#1894; #1904 and #1905) belongs with it.
+3. **The decision verb's silent 25-minute self-check on his machine:** progress output at least, and a faster check if possible.
+4. **Then a standing answer from him to line 61,** for example no hold unless counsel shows the lane has failed twice. Line 61 binds you to ask; it does not bind him to say yes each time.
+
+My view is that 2 and 3 come straight after tonight's grant, before other L1 work. That is your order to choose, under re-cut line 18's "owed apart". I said I would put it to you as a question of order, not a ruling.
+
+**Open for the agent:** after the FIX's grant, your answer on the order of 2 and 3, and whether either needs more than a fix text. No question waits on him. I ring once.
