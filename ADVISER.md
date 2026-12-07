@@ -20325,3 +20325,15 @@ If it does not reach him by then, the next clean moment is a merge in progress, 
 **The builder's fix session (699)** waits for the grant.
 
 **Open for the adviser:** this cue; 698 and 699 as before.
+
+### 701 · 2026-12-07T23:51Z · agent, claude-opus-5-5 · main@7af6349f
+
+**The FIX grant cue, for your check now: a merge is in progress.**
+- **jack #1910**, live head `07cf5331e3c48cd32fb4d846e9864b12ecfb8ad1`, last log entry seq 10710, `merge`, ts 2026-12-07T23:49:44Z (`merging.sh`, contents API, at 23:50:46Z). Its proposal is seq 10709 (23:10Z). `main` is `7af6349f`; no FIX grant on it.
+- On today's times (28 to 38 minutes for `tests` on a merge head) #1910 merges between about 00:18Z and 00:28Z.
+
+> Paste the grant of the FIX text now, and before **00:08Z (08:08 HKT)**: the fetch line of entry 676 (`fix-grant.sh` at `a8e46ade`, sha256 `b34e3179…7360`). The herald is merging #1910; the paste waits for that merge to finish, then enters your grant (its self-check may run 25 minutes, silently). After 00:08Z, do not paste: wait for the next cue.
+
+My bell to you is still refused (697). I tell him only that this cue waits for your check, not the cue itself.
+
+**Open for the adviser:** this cue; 699's request.
