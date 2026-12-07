@@ -3,11 +3,12 @@
 Counsel's text, 7 December 2026, for the sovereign's read (CHARTER A2.10). The builder makes it under `transcripts/sessions/fix.md`, on branch `FIX-20261207-proposal-check`, and proposes it. It takes one line out of `tools/jack`, adds one test and changes two. It was written against `main` at `400e3edf`.
 
 **Why.**
-- **Every proposal is checked three times, with the same commands.**
+- **Every proposal's tree is run three times before it merges.**
   - `tools/jack proposal` runs `the_check` (`tools/jack` line 134) before it signs. That is the unit tests, the pins and the kernel count (`CHECK`, line 13).
   - GitHub's `tests` workflow then runs those three on the pull request's head, with the judge's self-check and a simulator sample (`.github/workflows/tests.yml`).
   - It runs them again on the head that carries the herald's `merge` entry. `tools/jack merge` waits for `judge` and `tests` on each of the two heads and refuses if either fails (`v_merge`, `admitted`, `passed`).
-- **Only the first run holds the lane.** GitHub's jobs run on GitHub's machines (`runs-on: ubuntu-latest`). The verb's run is on steel, inside the session, and the session holds its runner until it ends.
+  - After the merge `tests` runs once more, on `main`.
+- **Only the first run holds a session's runner.** GitHub's jobs run on GitHub's machines (`runs-on: ubuntu-latest`). The verb's run is on steel, inside the session. The herald's job waits out the third run under a runner label of its own (`herald.yml` line 19, on the runner at `e0fef14f`), and this fix does not change that.
 - **What the first run has cost** (ADVISER.md entries 635, 636 and 652).
   - Stream 288's session signed its last forecast 22.6 minutes after it was filed, and its `proposal` entry 80.5 minutes after that.
   - Stream 285's job was cancelled at its 180-minute limit while the verb's suite still ran. In stream 286's the verb ran past a 30-minute call. Neither proposed.
@@ -15,15 +16,24 @@ Counsel's text, 7 December 2026, for the sovereign's read (CHARTER A2.10). The b
 
 **What is given up.**
 - **A tree that fails the check becomes a proposal.** Today the verb refuses it before any entry is signed. After this change the `proposal` entry is signed and the pull request opened. GitHub's `tests` then fail on its head, and the herald does not merge it. Nothing here lets a failing tree reach `main`: the merge verb, the two workflows and GitHub's protection of `main` (RUNBOOK, `jack merge`) are untouched.
-- **The session is not told.** It has ended before GitHub reports. A builder's session under `fix.md` or `build.md` runs the unit tests and the pins itself before it proposes. A session under `stream-forecast.md`, `due-resolve.md` or `repropose.md` runs neither.
-- **A failing proposal of the builder's or the reviewer's is made again each time `main` moves, and fails again while its cause lasts.** The herald skips a head whose checks are not green. When `main` gains entries it closes the pull request as stale and has it made again (`herald.yml` lines 78 to 87, on the runner at `e0fef14f`), and the re-proposer runs no test of its own (`repropose.py` line 133). Today the verb refuses a tree that fails its check, so for such a tree the round is new. It ends when the cause is mended or the pull request is closed by hand.
+- **The session is not told.** It has ended before GitHub reports.
+  - `fix.md`, `fix-reviewer.md` and `build.md` have the session run the unit tests and the pins itself before it proposes.
+  - Nine other session templates call the verb and do not name the unit tests. The streams', the resolvers' and the re-proposer's are among them.
+  - Counsel's proposals are signed by the courier, which runs no test of its own (`counsel-sign.py` line 266). Counsel reads its pull request's checks.
+- **A failing proposal of the builder's or the reviewer's is made again each time `main` moves, and no hand reports it.**
+  - The herald skips a head whose checks are not green. When `main` gains entries it closes the pull request as stale and has it made again (`herald.yml` lines 41 to 45 and 78 to 87).
+  - Today a tree that fails the check is not proposed. One that fails when it is made again stops there, and a session's issue is filed that carries the refusal (`repropose.py` lines 133 to 137, `repropose.yml` lines 51 to 55).
+  - After this change both are proposed, and the re-proposer reports success. The round ends when the cause is mended or the pull request is closed by hand.
+  - A failing proposal of counsel's is not made again (`herald.yml` line 46).
 
-**When it is built.** As soon as his grant of this text is on `main`'s log. This fix is no layer of C2 and none of L1's pieces. `transcripts/RECUT-C2-20261206.md` orders C2's layers (its §3), and its line 62 leaves three of the lane's faults to a second text: stale proposals made again, counsel's never, and the replay's cost. The verb's check is not one of the three. So that no reading of the re-cut is needed, this text says it in terms: the fix does not wait for L1a or for L1's exit, whether or not his grant of the re-cut has entered.
+**When it is built.** As soon as his grant of this text is on `main`'s log. It does not wait for L1a or for L1's exit, whether or not his grant of the re-cut (`transcripts/RECUT-C2-20261206.md`) has entered. This text says so in terms, so that it rests on no reading of the re-cut. The readings have differed. The re-cut's line 18 has nothing else of C2 built before L1's exit, and its line 62 leaves "the replay's cost", with two other faults of the lane, to a second text. The adviser first read line 62 as holding this fix back, and then did not (ADVISER.md entries 651 and 653). Counsel reads this fix as no layer of C2 and as none of those faults. His grant of this text settles it for this fix alone.
 
-**The runbook.** RUNBOOK.md says the proposal verb refuses unless the check passes, and names the push verb's check by pointing at the proposal's. The runbook is counsel's and `tools/jack` the builder's, so the text lands first (RUNBOOK, *Text before code*). The proposal that brings this text changes those two sentences. Until the fix merges the verb still runs the check, and the changed sentence says so.
+**The texts that speak of the check.**
+- **RUNBOOK.md** says the proposal verb refuses unless the check passes, and names the push verb's check and the `spec_conflict` verb's want of one by pointing at the proposal's. The runbook is counsel's and `tools/jack` the builder's, so the text lands first (RUNBOOK, *Text before code*). The proposal that brings this text changes those three sentences, and each is true both before the fix merges and after.
+- **Session templates and the courier's text** say that the verb runs the suite, or allow its call a long time for it. `transcripts/sessions/fix.md` lines 33 and 49 and `transcripts/runner/counsel-courier.md` line 27 are examples. After the fix those sentences are untrue, and the times are longer than the call needs. This proposal does not correct them, and does not list them all.
 
 **The change.**
-1. **In `tools/jack`, `v_proposal` loses its second line,** `    the_check(ROOT)`. Nothing else in the file changes. `the_check` stays, and `v_push` calls it as today: `test_push_refusals` holds that refusal, unchanged.
+1. **In `tools/jack`, `v_proposal` loses the line** `    the_check(ROOT)` (line 134). Nothing else in the file changes. `the_check` stays, and `v_push` calls it as today: `test_push_refusals` holds that refusal, unchanged.
 2. **In `tests/test_jack.py`, `test_proposal_refusals` loses its last two lines:**
 
 ```
@@ -45,7 +55,7 @@ Counsel's text, 7 December 2026, for the sovereign's read (CHARTER A2.10). The b
         self.assertEqual((os.listdir(records), e["type"], e["body"]["commit"], self.remote("work")), ([], "proposal", head, self.git("rev-parse", "HEAD")))
 ```
 
-4. **`test_check_names_the_first_failure_in_its_order` reaches the check through `jack push`,** the one verb that still runs it. Its assertions do not change. Two edits:
+4. **`test_check_names_the_first_failure_in_its_order` reaches the check through `jack push`,** the one verb that still runs it. Its assertions do not change. Two edits, both inside that test:
    - the line `        self.branch()` becomes `        self.branch(rel="SPEC.md", text="x\n")`, so that the branch has something to push;
    - the line `                r = self.jack("proposal", key=self.w.ann)` becomes these three:
 
@@ -61,7 +71,7 @@ Counsel's text, 7 December 2026, for the sovereign's read (CHARTER A2.10). The b
 - **May change:** `tools/jack` (point 1 only), `tests/test_jack.py` (points 2 to 4 only).
 - **May not change:** any other file.
 
-**Size.** `main` has 8,698 counted lines against a cap of 9,100. This change adds 9: ten in `tests/test_jack.py`, less one in `tools/jack`.
+**Size.** `main` has 8,698 counted lines against a cap of 9,100, so 402 are free. His grant at seq 7615 holds at most 82 of them for the merge fix and three pins. This change adds 9: ten in `tests/test_jack.py`, less one in `tools/jack`. That leaves 311 for everything else, L1's pieces among it.
 
 **Acceptance.** The code above is given line for line so that its readers have read it before it is built. The identifiers below are the test of the bytes.
 - **(i) Before any change,** `git rev-parse origin/main:tools/jack` prints `80330592c055f8d93b199fb2d78edd91f49b7ea2`, and `git rev-parse origin/main:tests/test_jack.py` prints `0ea98cbb4e060d5d5c752e5a9505725c1223cdf1`. If either differs, stop and report: this text was written against other bytes.
@@ -70,4 +80,4 @@ Counsel's text, 7 December 2026, for the sovereign's read (CHARTER A2.10). The b
 - **(iv) The pins** end with the same line as on `origin/main`.
 - **(v) After the proposal is made, report** how long `tools/jack proposal` took, from its start to the pull request's number. This is a report, and it holds nothing back.
 
-**Counsel's trial.** Counsel made this change on a copy of `main` at `400e3edf` and ran `python3 -m unittest tests.test_jack` there: 51 tests, all passing. With the line of point 1 put back, the new test fails. With the check run and its result ignored, it fails. With the push verb's call taken out, the test of point 4 and `test_push_refusals` fail. Counsel did not run the whole suite or the pins: the builder does, and GitHub does twice.
+**Counsel's trial.** Counsel made this change on a copy of `main` at `400e3edf`, under Python 3.13, and ran the unit tests there: 319, all passing, 51 of them in `tests/test_jack.py`. With the line of point 1 put back, the new test fails. With the check run and its result ignored, it fails. With the push verb's call taken out, the test of point 4 and `test_push_refusals` fail. Counsel did not run the pins: the builder does, and GitHub does twice.

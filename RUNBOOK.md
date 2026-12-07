@@ -89,9 +89,9 @@ and `builder-3`, counsel's, are revoked once `herald-2` has merged once (COUNSEL
 
 On a branch other than `main`, every change committed, the branch containing `origin/main` (otherwise refused,
 naming the merge to run: `git merge origin/main -m "Merge main into <branch>" -m "Proposer: <party> <key_id>"`).
-The verb runs no check of its own: GitHub runs `judge` and `tests` on the pull request's head, and `jack merge`
-waits for both (`transcripts/FIX-20261207-proposal-check.md`; until that fix is on `main` the verb still refuses
-unless the check of `jack push` passes). Entry: `proposal` {title: T, default the subject of the work commit; commit: the
+Once the fix that `transcripts/FIX-20261207-proposal-check.md` specifies is on `main`, the verb runs no check of
+its own (until then it refuses unless the check of `jack push` passes): GitHub runs `judge` and `tests` on the pull
+request's head, and `jack merge` waits for both. Entry: `proposal` {title: T, default the subject of the work commit; commit: the
 last commit on the branch that changes a path other than `log.jsonl`, the work}. Effect: `log.jsonl` committed on top of the work, the branch pushed, a pull request
 against `main` opened — or, if the branch has one, nothing more. Nothing but `log.jsonl` may follow the
 entry's `commit` on the branch (SPEC §10.7): work added later is proposed again, on top, and the earlier
@@ -99,7 +99,7 @@ entry stands as history.
 
 ## `jack spec_conflict --section S --text T`
 
-On a branch, with `proposal`'s preconditions and no check: a conflict is filed exactly when the tests cannot
+On a branch, with `proposal`'s preconditions. The verb runs no check: a conflict is filed exactly when the tests cannot
 be made to pass (A2 clause 9). Entry: `spec_conflict` {section, text}. Effect: `log.jsonl` committed, the
 branch pushed, a pull request titled `spec_conflict: <section>` opened or the branch's retitled so, and
 "stopped: the specification cannot be implemented as written; see PR #n" printed. The builder stops here.
