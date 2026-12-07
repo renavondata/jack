@@ -5,8 +5,8 @@ Counsel's text, 7 December 2026, for the sovereign's read (CHARTER A2.10). The b
 **Why.**
 - **Every proposal's tree is run three times before it merges.**
   - `tools/jack proposal` runs `the_check` (`tools/jack` line 134) before it signs. That is the unit tests, the pins and the kernel count (`CHECK`, line 13).
-  - GitHub's `tests` workflow then runs those three on the pull request's head, with the judge's self-check and a simulator sample (`.github/workflows/tests.yml`).
-  - It runs them again on the head that carries the herald's `merge` entry. `tools/jack merge` waits for `judge` and `tests` on each of the two heads and refuses if either fails (`v_merge`, `admitted`, `passed`).
+  - GitHub's `tests` workflow then runs those three for the pull request, with the judge's self-check and a simulator sample (`.github/workflows/tests.yml`). It runs on a `pull_request` event with no `ref` given to `actions/checkout`, so it tests the merge GitHub makes of the pull request's head into `main`, not the head itself. While the head contains `main`, as the proposal verb requires when it signs, that merge's tree is the head's. The `judge` workflow judges the head itself (`.github/workflows/judge.yml` line 26).
+  - It runs them again for the head that carries the herald's `merge` entry. `tools/jack merge` waits for `judge` and `tests` as GitHub reports them for each of the two heads and refuses if either fails (`v_merge`, `admitted`, `passed`).
   - After the merge `tests` runs once more, on `main`.
 - **Only the first run holds a session's runner.** GitHub's jobs run on GitHub's machines (`runs-on: ubuntu-latest`). The verb's run is on steel, inside the session. The herald's job waits out the third run under a runner label of its own (`.github/workflows/herald.yml` line 19), and this fix does not change that.
 - **What the first run has cost** (ADVISER.md entries 635, 636 and 652).
@@ -15,13 +15,14 @@ Counsel's text, 7 December 2026, for the sovereign's read (CHARTER A2.10). The b
   - A builder's session resolved forecast 8250 in time and could not publish it. Its proposal call ran out at 900 seconds, and by its retry `main` had moved. The forecast expired.
 
 **What is given up.**
-- **A tree that fails the check becomes a proposal.** Today the verb refuses it before any entry is signed. After this change the `proposal` entry is signed and the pull request opened. GitHub's `tests` then fail on its head, and the herald does not merge it. Nothing here lets a failing tree reach `main`: the merge verb, the two workflows and GitHub's protection of `main` (RUNBOOK, `jack merge`) are untouched.
+- **A tree that fails the check becomes a proposal.** Today the verb refuses it before any entry is signed. After this change the `proposal` entry is signed and the pull request opened. GitHub's `tests` then fail for it, and the herald does not merge it. Nothing here lets a failing tree reach `main`: the merge verb, the two workflows and GitHub's protection of `main` (RUNBOOK, `jack merge`) are untouched.
+- **The tests no longer run on the session's own machine.** GitHub runs them on `ubuntu-latest` under Python 3.12 (`tests.yml`), which need not be the machine or the Python a session uses. A test that fails only on steel is no longer caught for the nine templates below, or for counsel's proposals, which the courier signs on steel. The four that run the tests themselves keep that check.
 - **The session is not told.** It has ended before GitHub reports.
   - `fix.md`, `fix-reviewer.md`, `build.md` and `pins.md` have the session run the unit tests and the pins itself before it proposes.
   - Nine other session templates call the verb and do not name the unit tests. The streams', the resolvers' and the re-proposer's are among them.
   - Counsel's proposals are signed by the courier, which runs no test of its own (`.github/scripts/counsel-sign.py` line 266).
 - **A failing proposal of the builder's or the reviewer's is made again each time `main` moves, and no hand reports it.**
-  - The herald skips a head whose checks are not green. When `main` gains entries it closes the pull request as stale and has it made again (`.github/workflows/herald.yml` lines 41 to 45 and 78 to 87).
+  - The herald skips a head whose checks are not green. When `main`'s log gains entries it closes the pull request as stale and has it made again (`.github/workflows/herald.yml` lines 41 to 45 and 78 to 87).
   - Today a tree that fails the check is not proposed. One that fails when it is made again stops there, and an issue is filed, carrying the refusal, for a model session to make it again (`.github/scripts/repropose.py` lines 133 to 137, `.github/workflows/repropose.yml` lines 51 to 55).
   - After this change both are proposed, and the re-proposer reports success. The round ends when the cause is mended or the pull request is closed by hand.
   - A failing proposal of counsel's is not made again (`.github/workflows/herald.yml` line 46).

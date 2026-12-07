@@ -90,8 +90,8 @@ and `builder-3`, counsel's, are revoked once `herald-2` has merged once (COUNSEL
 On a branch other than `main`, every change committed, the branch containing `origin/main` (otherwise refused,
 naming the merge to run: `git merge origin/main -m "Merge main into <branch>" -m "Proposer: <party> <key_id>"`).
 Once the fix that `transcripts/FIX-20261207-proposal-check.md` specifies is on `main`, the verb runs no check of
-its own (until then it refuses unless the check of `jack push` passes): GitHub runs `judge` and `tests` on the pull
-request's head, and `jack merge` waits for both. Entry: `proposal` {title: T, default the subject of the work commit; commit: the
+its own (until then it refuses unless the check of `jack push` passes): GitHub runs `judge` and `tests` for the pull
+request (`tests` on GitHub's merge of the head into `main`), and `jack merge` waits for both. Entry: `proposal` {title: T, default the subject of the work commit; commit: the
 last commit on the branch that changes a path other than `log.jsonl`, the work}. Effect: `log.jsonl` committed on top of the work, the branch pushed, a pull request
 against `main` opened — or, if the branch has one, nothing more. Nothing but `log.jsonl` may follow the
 entry's `commit` on the branch (SPEC §10.7): work added later is proposed again, on top, and the earlier
