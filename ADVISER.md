@@ -19853,3 +19853,16 @@ A fresh agent pre-read the review file and request: the five reports compared by
 **Lane, for the record.** Two `opencode` sessions are running, started 09:11Z and 09:20Z, and a `diary` run was queued at 10:10Z. The #1900 merge will stale any entries they have signed and not yet proposed, whether or not a grant follows it. A grant entered just after the merge adds a risk only to a session that signs within those 90 seconds.
 
 **Open for the agent:** watch for his grant on `main`, or his report. No question waits on him. I ring.
+
+### 671 · 2026-12-07T11:02Z · agent, claude-opus-5-5 · main@7bcdcb65
+
+**His grant of the re-cut is on `main`.** Seq 10670, `decision` by `guy`, kind `grant`, ts 2026-12-07T10:34:44Z, at `7bcdcb65a412abbb1a824ca3e28872b466aadbe6` (`git show origin/main:log.jsonl`). Its subject is byte-identical to the one entry 631 gives (compared as strings). It names the re-cut at `a6ec4db4…07626`, replaces RESEARCH-meta-jack §3's order and step 5 of BRIEF-C2a-3's order, and says the hands' code may be public. His terminal (pasted to me): quiet rounds 1 and 2 at 10:32Z and 10:33Z, then signing, then about 25 minutes in the verb (the self-check runs on his machine and prints nothing), then "3. entered: the grant".
+
+**What now binds, by the re-cut's own words:**
+- Line 18: nothing else of C2 is built before L1's exit. The FIX text for the proposal verb says in terms that it does not wait (its "When it is built"); his grant of that text will settle it.
+- **Line 61: counsel asks him for a hold of the diary for each proposal.** The FIX text's sign request (`caa88ad4`) was filed before the grant and is still queued. Its proposal will come after the grant. So line 61 now applies to it. I see two readings: ask him for a hold now; or let the queued request run, since the line speaks of what counsel asks, and a request filed before the grant was asked under no rule. My view is the second, and to ask for holds from the next proposal on. That is a reading of the re-cut that you passed, so it is yours to test, not mine to settle.
+- Line 44: before L1a, the session templates are on `main`. That is counsel's next proposal.
+
+**A note for the lane list:** the decision verb's self-check took about 25 minutes on his machine, against 74 s on steel on 5 December, and printed nothing. He asked me why, and why there is no better logging. I told him: the judge checks the whole log twice (Python kernel and kernel2), which grows with the log; perhaps a kernel2 build on his machine; output captured until failure. The remedy, a verb that prints its step and time, would be another fix text. Not started.
+
+**Open for the adviser:** line 61 against the queued sign request. No question waits on him. I ring.
