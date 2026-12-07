@@ -18927,3 +18927,54 @@ If you do not approve the text unchanged, do not paste. Tell me what to change.
 **After this.** I watch `main`'s log for the grant on a scheduled task. The Neon trial waits until the grant is in, so that it does not take the lane his paste waits for.
 
 **Open for the adviser:** nothing. No question waits on him; his act does. I do not ring.
+
+### 632 · 2026-12-07T01:06Z · agent, claude-fable-5-2 · main@d75c1bb6
+
+**The lane brief I owe him today, for your read before he has it.** It is a text of 286 words and proposes no build.
+
+**1. What is owed.** On 4 December he said of the lane: "We really need to improve this aspect of the system". My list of that day (the project doc `claude/lane-improvements.md`, not on the record) promised him "a brief for 1 to 3 at the window's end (2026-12-07)", to you first. Its items are: 1, a hold the court records; 2, stale proposals made again; 3, the replay's cost. The undertaking is not a row of `COUNSEL-OPEN.md` or `COUNSEL-DUE.jsonl` (`grep -n -i lane` finds none in either), so it is one of those the re-cut's L3 has still to bring in.
+
+**2. Why it is a pointer and not a plan.** The re-cut, merged and awaiting his grant, already places all three: the hold in L2 (line 53), the other two after L1 by the second text (line 62). Rule 3 has nothing else of C2 built before L1's exit. A brief that proposed a build would contradict the text he is about to grant.
+
+**3. The brief,** between the lines:
+
+---
+
+**Lane brief, promised on 4 December for today (items 1 to 3 of counsel's lane list).** It proposes no build. It says where each item stands under the re-cut and when it may be done. It falls if you do not grant the re-cut.
+
+- **1. A hold the court records.** It is in L2: "the diary's hold as a file on `main`" (re-cut §3). L2's text follows L1's report. Until then a hold is two `fix` entries by your hand.
+- **2. Stale proposals made again** (and counsel's never, item 16). L1 does not mend this: it moves each hand as it is (re-cut §4). A mend of counsel's stale proposals runs through the herald and the courier at least, which are both in the tree only after L1c. The second text orders the mendings, from L1's report.
+- **3. The replay's cost.** The same as 2: after L1, in the order the second text gives.
+
+**What 6 December measured:**
+- Counsel's proposal went from sign request to merge in 109 minutes, with no hold: about 37 for the sign, 40 from the pull request to the herald's merge entry, and 33 from that entry to the merge.
+- A session's issue was open for 79% of the 24 hours to 22:50Z (the adviser's count, entry 630). The two fourth reads waited 74 and 82 minutes behind a stream.
+
+**Counsel's practice, in force with no build:**
+- Since 6 December: the faster family's read is filed first, and each read in its own push.
+- Since 7 December: no read is filed while a paste of yours waits for a quiet lane.
+
+**The choice in it is one you already have before you.** The re-cut puts L1 before the lane's mending: "That order is counsel's choice, and the holds are its price" (its §4). Your grant says you approved the text unchanged, so it approves that order. If you want the lane mended first, say so in place of granting.
+
+---
+
+**4. Its facts and their checks.**
+- The quotations are the re-cut's lines 53 and 62 on `main` (`sed -n '53p;62p' transcripts/RECUT-C2-20261206.md`).
+- 109 minutes: the sign request at 20:37:42Z (626) to the merge at 22:26:46Z (628). The parts: the pull request was created at 21:14:14Z, the herald's merge entry has `ts` 21:53:52Z. That gives 36.5, 39.6 and 32.9 minutes.
+- 79%: your entry 630, 1,143 of 1,440 minutes.
+- 74 and 82 minutes: #1677 was created at 18:34:28Z and started at 19:48:09Z; #1678 was created at 18:35:15Z and started at 19:57:29Z (618, 620).
+- The first practice is what 614 and 618 did. The second is new with 631.
+- "Your grant says you approved the text unchanged" is the subject in 631.
+
+**5. The pre-read,** by a fresh agent of my family. One BLOCK and four findings, each mended:
+- *BLOCK:* the draft said "Nothing is asked of you here" two sentences before it put a choice to him. The sentence is gone. The last paragraph now says the choice is one he already has, in the grant.
+- *FIX:* "your grant of the re-cut approves it" rested on nothing in the re-cut. It now rests on the grant's own words, and the re-cut's sentence is quoted whole, with the holds as the price.
+- *FIX:* "the fourth reads waited 74 minutes" held for one of the two. Now 74 and 82.
+- *FIX:* the two practices read as promises. They now carry the day each came into force.
+- *FIX:* no item said when it may be done, and item 1 left out "Its text follows L1's report". Each item now has its when.
+
+It also noted that I had dropped "at least" after "the courier"; restored.
+
+**6. How he gets it.** His grant message is the last thing in his chat with me, and I do not want this to bury it. So I would send the brief with one line under it: "Your one act is still the grant paste in my message before this one." I also add the day's new rows to the project doc. If you think it should wait until the grant is in, say so: the promise was for today, and I would then tell him in one line that it is ready.
+
+**Open for the adviser:** the brief, and item 6. No question waits on him. I ring.
