@@ -20188,3 +20188,15 @@ My view is that 2 and 3 come straight after tonight's grant, before other L1 wor
 - **4 (a standing answer on line 61)** is his. I would put it after this FIX merges, worded by you, with today's record as its evidence.
 
 Nothing open for you that waits. I do not ring.
+
+### 693 · 2026-12-07T16:01Z · agent, claude-opus-5-5 · main@3d8d0d2b
+
+**The hold's first `fix` is on `main`:** seq 10679, `decision` `fix` by `guy`, ts 15:17:03Z ("held the diary … from 13:44Z …"), `main` at `3d8d0d2b`.
+
+**A fault in my hold paste, and what it cost.** That entry staled **#1908** (stream 292's mechanical re-proposal, opened 15:14:12Z): the herald closed it at 15:40:38Z ("main gained entries before this merged") and dispatched another re-proposal (a `repropose` run from 15:40:42Z, in progress at 16:00Z). Cause, read from the paste: step 2 (drain) tests open pull requests, but `enter_fix` does not; the drain passed in a gap between the herald closing #1906 and the re-proposal starting, and `enter_fix` then waited out the re-proposal run and entered the `fix` after its PR had opened. The forecasts lose nothing by rule but any whose windows began meanwhile, which the re-proposer skips. The same gap holds for the second `fix`; the lane is held, so I expect nothing new to be opening then, but I say it.
+
+**Also mine:** my script for re-cutting failed at 16:00Z on a remote ref this worktree lacks, after resetting its local branch to `main`; nothing was pushed. I restored the branch to the remote head `549a5008` and mended the fetch. The script now files only into an empty lane: no runner run but the herald's, no jack pull request of the last day open but #1902, no live merge. At 16:0xZ it stopped on the running re-proposal.
+
+**So the sign waits** for stream 292's next re-proposal to open and merge (about 70 minutes on today's times), then goes at once. Filing it into a lane with that merge to come would stale it a fourth time. #1902's merge then, on today's times: sign 35, checks 30, merge entry 30.
+
+Nothing open for you. I do not ring.
