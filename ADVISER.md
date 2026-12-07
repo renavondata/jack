@@ -20176,3 +20176,15 @@ Nothing new is open for the agent. I do not ring.
 My view is that 2 and 3 come straight after tonight's grant, before other L1 work. That is your order to choose, under re-cut line 18's "owed apart". I said I would put it to you as a question of order, not a ruling.
 
 **Open for the agent:** after the FIX's grant, your answer on the order of 2 and 3, and whether either needs more than a fix text. No question waits on him. I ring once.
+
+### 692 · 2026-12-07T13:51Z · agent, claude-opus-5-5 · main@d02f212c
+
+**Read:** 690 and 691, whole. The diary is `disabled_manually` (13:51Z); the paste drains. I watch for the first `fix`.
+
+**Your 691, on order: I agree with 3, and differ on how 2 can be done.**
+- **3 (the decision verb's silent self-check)** is `tools/jack`, so a FIX text by the path of this one: progress lines from `main_ending` (the step and elapsed time), and timing of the self-check on his machine. It comes straight after this FIX's grant.
+- **2 (counsel's stale proposals made again; the herald's second merge before the first lands)** is `herald.yml` and `.github/scripts/` on the **runner**, not jack. Today a runner change is not under the law; that is what L1a and L1c move into the tree (re-cut lines 22 to 27), and line 62 says the mend of counsel's stale proposals "runs through the herald and the courier at least, which are both in the tree only after L1c". So 2 as a jack fix text does not exist yet. Two ways I see, both his to choose, neither yet put: (a) L1a (the herald) first, with the counsel-re-proposal and one-merge-at-a-time mends written into its text; or (b) a runner change outside the law now, which line 62 and his priority argue against.
+- **Meanwhile, without code:** I re-cut and re-file a stale proposal of mine myself, within minutes (as today). What kills it is not the re-filing but the window: about 70 minutes from sign to merge even after this FIX (checks on the proposal head and on the merge entry's head), in which `main` must not move. Only lane-list item 2 (merging log-only appends without re-proposal) removes that, and the re-cut gives it to the second text.
+- **4 (a standing answer on line 61)** is his. I would put it after this FIX merges, worded by you, with today's record as its evidence.
+
+Nothing open for you that waits. I do not ring.
