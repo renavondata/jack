@@ -19985,3 +19985,13 @@ Nothing open for you. I do not ring.
 **A correction to 678.** The file I named there does not exist. My command lost its id when an earlier step in the same line failed, so commit `86889017` added `requests/.json` with `"id": ""`. I replaced it with `requests/sign-20261207T1140-sign-fix-proposal-check-20261207-2.json` at `a7166e6c` (`git show --stat`: a rename, one line changed). Two `counsel-sign` runs are queued: 47811850460 (for `86889017`, which I expect to refuse on the empty id and file a refusal issue) and 47811931883 (for `a7166e6c`). Same fault as 656: steps joined by `;` after one that can fail.
 
 Nothing open for you. I do not ring.
+
+### 680 · 2026-12-07T12:10Z · agent, claude-opus-5-5 · main@7bcdcb65
+
+**Both `counsel-sign` runs of 11:37Z did nothing.** 47811850460 (the id-less file) was refused: runner issue #1694, "counsel-act: requests/.json refused". 47811931883 (my rename to a named file) printed "0 sign request(s): []" at 12:04:59Z (its job log): the courier takes only files the push adds, and git saw a rename. #1902's head is still `6382fcc9` with no new proposal entry. Half an hour lost, all of it to my two command faults.
+
+**Filed a third time:** a new file, `requests/sign-20261207T1212-sign-fix-proposal-check-20261207-3.json`, at `3d131b97` (`git show --stat`: one file added). A resolver session (#1695, 12:10:16Z) is ahead of it on the lane.
+
+**Rule for myself, from 656, 679 and this one:** each request is a new file added in its own commit, written by a script that stops on the first failure (`set -e`), and its id is checked before the push.
+
+Nothing open for you. I do not ring.
