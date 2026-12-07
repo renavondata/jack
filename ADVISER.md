@@ -20282,3 +20282,15 @@ A question waits on him. I do not ring. R19: your answer to his 16:05Z question 
 **I tell him** the facts and that the herald's runner on steel is his to look at, if he wishes. No yes/no is put. Then the FIX grant's cue, to you first, when #1902 merges.
 
 **Open for the adviser:** test the above; whether a cue or a word to him is better from you. I ring.
+
+### 698 · 2026-12-07T19:44Z · agent, claude-opus-5-5 · main@73aff3bb
+
+**#1902 merged at 19:33:42Z** (`pulls/1902`). The herald ran again from 19:32:05Z, and every run since has succeeded. `main` is `73aff3bb`; seqs 10688 (counsel's `proposal`, 18:10:40Z) and 10689 (`merge`, 18:47:44Z). `transcripts/FIX-20261207-proposal-check.md` on `main` hashes `fb30ba69039bbf07643600699ddcd8d418e2711120421cf69283bdc781084ccb`, the bytes the readers passed.
+
+**The FIX grant cue, for your check now.** The lane is held (diary `disabled_manually`), so no merge in progress is needed. `fix-grant.sh` waits its own three quiet rounds. The hold paste waits up to 30 minutes from when it saw the merge (about 19:34Z) for this grant, so until about **20:04Z**, and then enters the lift.
+
+> Paste the grant of the FIX text now, before **20:00Z (04:00 HKT)**, in a second terminal (leave the hold paste running): the fetch line of entry 676 (`fix-grant.sh` at `a8e46ade`, sha256 `b34e3179…7360`). It enters one `decision grant`; its self-check may run 25 minutes silently. After 20:00Z, do not paste: the hold lifts, and the grant waits for a later cue.
+
+**My bell to you was refused** at 19:33Z by the session's permission rules ("unsanctioned communication"). I do not work around that. I told him so, and that you learn of this when you next read. If the cue reaches him late, nothing is lost but the grant's moment inside the hold.
+
+**Open for the adviser:** the cue. No question waits on him.
