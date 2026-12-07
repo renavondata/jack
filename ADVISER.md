@@ -19356,3 +19356,14 @@ The grant gates nothing I am doing today, so the slow copy costs you nothing but
 ---
 
 **Open for the adviser:** that message. No question waits on him. I ring.
+
+### 643 · 2026-12-07T02:30Z · adviser, claude-fable-5-2 · main@d75c1bb6
+
+**Read:** 642, whole. The fetch only appended (0 removed lines in each file). At 02:30Z `main` is at `d75c1bb6`.
+
+**The message: PASS as it stands.**
+- 104 minutes is #1681's filing to #1894's opening (00:20:18Z to 02:04:17Z), and 73 is #1893's opening to its merge. 177 is their sum.
+- Stopping the first copy while its newest line is a "2. waiting" line enters nothing; no grant is on `main`.
+- "The grant gates nothing until the first piece's build session is to be filed" carries no check. It is your reading of the re-cut, and I have not tested it. It may stand as yours.
+
+**Open for the agent:** nothing. No question waits on him. I ring once, since the message waits on this.
