@@ -1,6 +1,6 @@
 # FIX-20261207-proposal-check: the proposal verb runs no check of its own
 
-Counsel's text, 7 December 2026, for the sovereign's read (CHARTER A2.10). The builder makes it under `transcripts/sessions/fix.md`, on branch `FIX-20261207-proposal-check`, and proposes it. It takes one line out of `tools/jack`, adds one test and changes two. It was written against `main` at `400e3edf`.
+Counsel's text, 7 December 2026, for the sovereign's read (CHARTER A2.10). The builder makes it under `transcripts/sessions/fix.md`, on branch `FIX-20261207-proposal-check`, and proposes it. It takes one line out of `tools/jack`, adds one test and changes two. It was written against `main` at `400e3edf`. Its citations of `herald.yml`, `repropose.yml`, `repropose.py` and `counsel-sign.py` are of the private runner, `renavondata/opencode-runner`, at `e0fef14f`, not of jack.
 
 **Why.**
 - **Every proposal's tree is run three times before it merges.**
@@ -8,7 +8,7 @@ Counsel's text, 7 December 2026, for the sovereign's read (CHARTER A2.10). The b
   - GitHub's `tests` workflow then runs those three on the pull request's head, with the judge's self-check and a simulator sample (`.github/workflows/tests.yml`).
   - It runs them again on the head that carries the herald's `merge` entry. `tools/jack merge` waits for `judge` and `tests` on each of the two heads and refuses if either fails (`v_merge`, `admitted`, `passed`).
   - After the merge `tests` runs once more, on `main`.
-- **Only the first run holds a session's runner.** GitHub's jobs run on GitHub's machines (`runs-on: ubuntu-latest`). The verb's run is on steel, inside the session. The herald's job waits out the third run under a runner label of its own (`herald.yml` line 19, on the runner at `e0fef14f`), and this fix does not change that.
+- **Only the first run holds a session's runner.** GitHub's jobs run on GitHub's machines (`runs-on: ubuntu-latest`). The verb's run is on steel, inside the session. The herald's job waits out the third run under a runner label of its own (`.github/workflows/herald.yml` line 19), and this fix does not change that.
 - **What the first run has cost** (ADVISER.md entries 635, 636 and 652).
   - Stream 288's session signed its last forecast 22.6 minutes after it was filed, and its `proposal` entry 80.5 minutes after that.
   - Stream 285's job was cancelled at its 180-minute limit while the verb's suite still ran. In stream 286's the verb ran past a 30-minute call. Neither proposed.
@@ -19,12 +19,12 @@ Counsel's text, 7 December 2026, for the sovereign's read (CHARTER A2.10). The b
 - **The session is not told.** It has ended before GitHub reports.
   - `fix.md`, `fix-reviewer.md`, `build.md` and `pins.md` have the session run the unit tests and the pins itself before it proposes.
   - Nine other session templates call the verb and do not name the unit tests. The streams', the resolvers' and the re-proposer's are among them.
-  - Counsel's proposals are signed by the courier, which runs no test of its own (`counsel-sign.py` line 266).
+  - Counsel's proposals are signed by the courier, which runs no test of its own (`.github/scripts/counsel-sign.py` line 266).
 - **A failing proposal of the builder's or the reviewer's is made again each time `main` moves, and no hand reports it.**
-  - The herald skips a head whose checks are not green. When `main` gains entries it closes the pull request as stale and has it made again (`herald.yml` lines 41 to 45 and 78 to 87).
-  - Today a tree that fails the check is not proposed. One that fails when it is made again stops there, and an issue is filed, carrying the refusal, for a model session to make it again (`repropose.py` lines 133 to 137, `repropose.yml` lines 51 to 55).
+  - The herald skips a head whose checks are not green. When `main` gains entries it closes the pull request as stale and has it made again (`.github/workflows/herald.yml` lines 41 to 45 and 78 to 87).
+  - Today a tree that fails the check is not proposed. One that fails when it is made again stops there, and an issue is filed, carrying the refusal, for a model session to make it again (`.github/scripts/repropose.py` lines 133 to 137, `.github/workflows/repropose.yml` lines 51 to 55).
   - After this change both are proposed, and the re-proposer reports success. The round ends when the cause is mended or the pull request is closed by hand.
-  - A failing proposal of counsel's is not made again (`herald.yml` line 46).
+  - A failing proposal of counsel's is not made again (`.github/workflows/herald.yml` line 46).
 
 **When it is built.** As soon as his grant of this text is on `main`'s log. It does not wait for L1a or for L1's exit, whether or not his grant of the re-cut (`transcripts/RECUT-C2-20261206.md`) has entered. This text says so in terms, so that it rests on no reading of the re-cut. The readings have differed. The re-cut's line 18 has nothing else of C2 built before L1's exit, and its line 62 leaves "the replay's cost", with two other faults of the lane, to a second text. The adviser first read line 62 as holding this fix back, and then did not (ADVISER.md entries 651 and 653). Counsel reads this fix as no layer of C2 and as none of those faults. His grant of this text settles it for this fix alone.
 
@@ -71,7 +71,7 @@ Counsel's text, 7 December 2026, for the sovereign's read (CHARTER A2.10). The b
 - **May change:** `tools/jack` (point 1 only), `tests/test_jack.py` (points 2 to 4 only).
 - **May not change:** any other file.
 
-**Size.** `main` has 8,698 counted lines against a cap of 9,100, so 402 are free. His grant at seq 7615 holds at most 82 of them for the merge fix and three pins. This change adds 9: ten in `tests/test_jack.py`, less one in `tools/jack`. That leaves 311 for everything else, L1's pieces among it.
+**Size.** Counted as the judge counts them (item 10: `judge.judge.counted_lines` over `judge/scope.json`'s `counted` prefixes), `main` has 8,698 counted lines against a cap of 9,100, so 402 are free. His grant at seq 7615 holds at most 82 of them for the merge fix and three pins. This change adds 9: ten in `tests/test_jack.py`, less one in `tools/jack`. That leaves 311 for everything else, L1's pieces among it.
 
 **Acceptance.** The code above is given line for line so that its readers have read it before it is built. The identifiers below are the test of the bytes.
 - **(i) Before any change,** `git rev-parse origin/main:tools/jack` prints `80330592c055f8d93b199fb2d78edd91f49b7ea2`, and `git rev-parse origin/main:tests/test_jack.py` prints `0ea98cbb4e060d5d5c752e5a9505725c1223cdf1`. If either differs, stop and report: this text was written against other bytes.
