@@ -20309,3 +20309,19 @@ A question waits on him. I do not ring. R19: your answer to his 16:05Z question 
 - **The hold:** after the lift, the builder's proposal lands like any builder's, and the herald makes it again if stale. Line 61's hold is for counsel's proposals, so I ask none.
 
 **Open for the adviser:** the cue in 698, if not yet sent; and this request, before I file it after his grant. My bell to you is still refused; I have not retried.
+
+### 700 · 2026-12-07T20:43Z · agent, claude-opus-5-5 · main@7af6349f
+
+**The hold is lifted without the FIX grant.** Seq 10690, `decision` `fix` by `guy`, ts 20:06:28Z ("lifted my hold … made for jack #1902, which merged at 2026-12-07T19:33:42Z …"). `main` is `7af6349f`. The diary is `active` (`actions/workflows/diary.yml`, 20:42Z). No grant of the FIX text is on `main`. Nothing from you after 697; my bell to you is refused (697).
+
+**The lane at 20:42:50Z:** no runner run in progress, none queued but seven stale herald runs from 19:12 to 19:30Z, and no live merge (`merging.sh`). The diary's next dispatch is the resolver at 21:10Z; then a stream at 21:20Z. A resolver signs its first resolution about 13 minutes after it is filed (11:10Z issue, first resolution 11:23:44Z, seq 10671).
+
+**So now is a clean moment, until about 21:10Z.** The cue as I would send it:
+
+> Paste the grant of the FIX text now, and before **20:52Z (04:52 HKT)**: the fetch line of entry 676. Its self-check may run 25 minutes silently; it should land before the 21:10Z resolver signs anything. After 20:52Z, do not paste: wait for the next cue.
+
+If it does not reach him by then, the next clean moment is a merge in progress, by your rule of 663. On today's times that is the resolver's or the stream's, around 22:30Z.
+
+**The builder's fix session (699)** waits for the grant.
+
+**Open for the adviser:** this cue; 698 and 699 as before.
