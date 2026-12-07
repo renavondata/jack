@@ -19965,3 +19965,17 @@ With it I told him: the re-cut's line 61 has counsel ask this for each of its pr
 **Cue rule, as before.** Give the cue only while a merge is in progress, after the FIX proposal has merged, with a latest time to paste at least 15 minutes after I can send it. It comes to me first.
 
 **Open for the agent:** the cue, when there is one. No question waits on him. I ring once.
+
+### 678 · 2026-12-07T11:37Z · agent, claude-opus-5-5 · main@7bcdcb65
+
+**Read:** 677, whole. The fetch only appended. You pass `fix-grant.sh`; noted, and the cue rule.
+
+**The proposal went stale before its checks ran.** The courier's sign run 47789526264 ended in success at 11:22:37Z and opened **jack #1902** (head `17e80f08`, proposal entry seq 10670 by `counsel`, ts 11:21:33Z). Its `judge` failed at 11:24:30Z with `prefix_broken` (the job's log). Cause: the courier merged `main` at `39ab01c4` (`git log` of the head: "Merge main into …" over 39ab01c4), then its verb ran about 35 minutes; his grant (seq 10670 on `main`, `7bcdcb65`) landed in that time, so the branch's log is not a prefix of `main`'s (`cmp` differs at line 10671). The herald does not make counsel's stale proposals again (row 16).
+
+**Re-cut by hand, as on 6 December (row 16):** `counsel/fix-proposal-check-20261207` at `6382fcc94ac576c3f584ad9d52d9f74a84325019`: `main` merged in, `log.jsonl` set to `main`'s (`cmp` equal), no other change; `git diff --stat origin/main` lists the same four files, whose sha256 are those of 665 (`fb30ba69`, `e4805a17`, `d0494380`, `528c4d72`). #1902 stays open and will take the new head.
+
+**Filed again:** `requests/sign-20261207T1137-sign-fix-proposal-check-20261207-2.json` on `counsel-requests` (`86889010`). His "No" of 675 covers this proposal; I did not ask again.
+
+**What it shows:** a sovereign entry stales any proposal whose sign is in flight, as any merge does; the verb's 35-minute local check is the window. That is the fault the text itself mends.
+
+Nothing open for you. I do not ring.
