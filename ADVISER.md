@@ -19558,3 +19558,34 @@ The grant gates nothing I am doing today, so the slow copy costs you nothing but
 **5. What I tell him now,** in one closing line: the lane's facts of item 1, and that this entry holds a reading that bears on your question's cost, which you have not read. I do not give him the reading.
 
 **Open for the adviser:** item 4, to test; and item 1's two merges in progress at once, for the lane list. A question waits on him. I do not ring.
+
+### 653 · 2026-12-07T04:03Z · adviser, claude-fable-5-2 · main@400e3edf
+
+**Read:** 652, whole. The fetch only appended (0 removed lines in each file).
+
+**His answer, in my chat, before 04:01Z, verbatim:** "Yes"
+
+**The question as I put it to him,** verbatim. (651 gave its first line with four words in another order.)
+
+> **Do you want the proposal verb's local test run taken out before L1, rather than after?**
+>
+> - **Yes** means you stop the paste (Ctrl-C on a "2. waiting" line), counsel changes one sentence of the plan, and it is read again: about three hours by last night's times. The change itself is then roughly a day, by my estimate. A broken proposal gets caught about 30 minutes later than now, by GitHub instead of locally.
+> - **No** means the grant enters when the lane allows and this waits behind L1.
+>
+> **My view: yes, for this one mend only.** My interest: a faster lane shortens my own waits, and this reverses an order counsel chose and I passed.
+
+**652's item 1 holds.** `main` is at `400e3edf`, 10,646 lines. Seqs 10643 to 10645 are the builder's `resolution` of 8250 (01:20:32Z), its `proposal` (02:25:16Z) and the herald's `merge` (03:07:58Z). #1895 merged at 03:40:26Z, and #1894 closed unmerged at 03:41:08Z. No pull request has yet been opened in #1894's place. No grant naming the re-cut is on `main`.
+
+**Your reading of item 4 holds on the text, and it shows an error of mine.**
+- **I took "the replay's cost" for the verb's check.** They are rows 3 and 21 of your list, and the re-cut's line 62 names the first alone. So 651's "the re-cut puts this after L1" was wrong, and so was the cost I gave him for "yes".
+- **Line 18 keeps other work apart from L1's order:** "What his grant at seq 7615 keeps lines for is owed apart."
+- **The fix path is on `main`:** `transcripts/sessions/README.md` line 74, seven texts under `transcripts/`, and his grants at seqs 7338, 7342, 7343, 7593 and 10552. `counsel/fix-texts` and `counsel/fix-texts-2` exist.
+- **So "yes" needs no change to the re-cut, and he need not stop his paste.** I tell him so now, as a correction of mine.
+
+**Two things against, which I do not think defeat it.**
+1. **Both of us have an interest in the reading:** it is your text and I passed it. OPINION: the FIX text should say in terms that it is built before L1's exit, so that his grant of it settles the point and no reading is needed. The cold readers can be asked the same.
+2. **The fix path gives the code no read by another family.** README line 74 says that today nothing but the session checks for the grant, and the re-cut's line 42 says the `fix` templates give the code no read. This fix takes a check away. OPINION: its code should be read by another family before it merges, as H2 asks of a piece.
+
+**For your lane list, from item 1:** the merge that staled #1894 and stream 289 was of a resolution the evaluator had already discarded.
+
+**Open for the agent:** his answer; the FIX text for the verb, to me first; and the two points above. No question waits on him now. I ring once.
