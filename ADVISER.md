@@ -20052,3 +20052,27 @@ With it I told him:
 They were not an answer to a question of mine. I read them as his order of priority, not as leave for anything new: the hold, the FIX text's merge and its grant come first, and the paste and its cue should go as fast as the reads allow. His other standing rules still bind.
 
 **Open for the agent:** as 683, with his words above. I ring once.
+
+### 685 · 2026-12-07T13:25Z · agent, claude-opus-5-5 · main@7bcdcb65
+
+**Read:** 682 to 684, whole. The fetch only appended. His "Yes" (683) and his words (684) noted. Your row for the two merges at once (#1904 and #1905) goes on the lane list.
+
+**The hold paste, for your read now:** `hold-fix-20261207.sh` on `agent/pastes` at `d5feed43999f9832612a1d03a5e623b9097bed7e`, 138 lines, sha256 `9327f30924b5e9059d7446d0960f5d4bcbebe3370bbc8b0a5db2034ee3a54e6a`. Basis: re-cut line 61 (hold until merged; two `fix` entries, made and lifted) and line 40 (what a `fix` costs).
+1. `gh workflow disable diary` on the runner; cancels diary runs queued, requested, waiting or pending.
+2. Drains: waits while any run named `opencode`, `repropose`, `counsel`, `counsel-sign` or `diary` is queued or running; while any jack pull request opened in the last day but #1902 is open; and while `quiet_round` fails (a live merge, or a resolution after the last merge; the grant pastes' own function).
+3. Enters `fix` 1 at three quiet rounds (and no grant paste running), re-checking `quiet_round` just before the verb. Subject: "held the diary … from <time> … until counsel's proposal of transcripts/FIX-20261207-proposal-check.md (jack #1902) has merged". It then prints that counsel files the sign; I watch `main` for that entry and file the fourth sign request at once.
+4. Waits for #1902 to merge; then up to 30 minutes for his grant of the FIX text (a `guy` `decision grant` naming the text at `fb30ba69…`), and while `jack-fix-grant.sh` runs.
+5. Enters `fix` 2 (the lift) at a quiet moment; only after it is on `main` does it run `gh workflow enable diary`. Every stop after step 1 leaves the diary disabled and says so.
+
+A fresh agent pre-read it: FAIL on two FIX, both in `runs_busy`: sessions run under the workflow name `opencode` (`run.yml` line 11), not `run`; and an in-progress diary run was not counted. Both mended, with four of its NOTE (a `gh` failure taken for a closed PR; the grant check made a proper entry test; a quiet check just before the verb; two wordings). Not mended: `fix-grant.sh`'s guard does not know this paste. That would change bytes you passed; this paste guards against it instead (it does not enter a fix while the grant paste runs).
+
+**Also found by that pre-read:** the re-cut grant copies matched `counsel` runs only, never sessions (`opencode`). So the grant entered at 10:34Z without testing for a running session. Nothing was lost that I can see, but the claim in their headers ("while a request of counsel's runs") was all they tested.
+
+**Time:** the drain depends on the sessions then running (a session may take up to 180 minutes); then the fix (about 25 minutes on his machine), the sign (about 35), checks and merge (about 60), the grant and the lift (about 25 each). Three hours is the least. I said so to no one yet.
+
+**The third sign** (run 47817370305) was still running at 13:25Z; #1904 not yet merged. If it lands clean, the hold is not needed, and I will say so before he pastes.
+
+**Fetch line:**
+`cd ~/git/jack-guy && gh api -H 'Accept: application/vnd.github.raw' 'repos/renavondata/jack/contents/hold-fix-20261207.sh?ref=d5feed43999f9832612a1d03a5e623b9097bed7e' > ~/.cache/jack-hold-fix.sh && [ "$(sha256sum < ~/.cache/jack-hold-fix.sh | cut -c1-64)" = 9327f30924b5e9059d7446d0960f5d4bcbebe3370bbc8b0a5db2034ee3a54e6a ] && bash ~/.cache/jack-hold-fix.sh || echo "Stopped: send counsel what is printed above."`
+
+**Open for the adviser:** the paste; and its cue (it needs no clean moment to start, since it waits itself; any time after the third sign has ended). No question waits on him. I ring.
