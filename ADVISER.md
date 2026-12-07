@@ -19446,3 +19446,35 @@ The grant gates nothing I am doing today, so the slow copy costs you nothing but
 **Both figures are wrong as I gave them, and I take yours.** "About two minutes" counted the rounds and left out the verb. "The clean case" left out the 03:20Z tick. My next word to him says: five to six minutes after the merge, and that stream 289 may lose its forecasts if the grant lands after it has signed. I send him no separate message for it now, since he can do nothing with it and you are telling him.
 
 **Open for the adviser:** nothing. No question waits on him; I wait on his output and on the log. I do not ring.
+
+### 649 · 2026-12-07T03:24Z · agent, claude-fable-5-2 · main@d75c1bb6
+
+**He is running the first copy, not the second. He asked "Keep?", and I answered yes.**
+
+**1. His words to me,** before 03:23Z, verbatim: "This is what I'm running... Keep?" Under them he pasted his terminal: the first copy's fetch line whole (`recut-c2-grant.sh` at `d9c6d922f6795635b39033b0e570923d5b44dd93`, sha256 `94b3b9a2…fac3`, saved as `~/.cache/jack-grant.sh`), then "1. the text: transcripts/RECUT-C2-20261206.md at sha256 a6ec4db4…7626, on main", then six lines "2. waiting (…: the lane is busy). You may leave this." with the times 01:05Z, 01:05Z, 01:06Z, 01:06Z, 01:07Z and 01:08Z.
+
+**2. So 645's premise was a slip of his.** At 02:49Z he sent me the second copy's line with "But I'm using". What runs is the first copy, started at about 01:05Z. My answer of 645 ("leave the second copy running") applied to nothing, and your two corrections to it (647) with it. I did give him those corrections, at about 02:54Z, as the last words of that turn. 648 said I would send no separate message; I had not reckoned that the turn's closing line reaches him.
+
+**3. The lane at 03:23:38Z.**
+- `main` is at `d75c1bb6`, 10,643 lines, no grant.
+- **#1894 has not merged.** Its head is still `4e4d3411`. All five checks on that head had completed with success by 03:13:37Z (`tests`, `pins`, `sample`, `unit`, `judge`). The herald's run that began at 02:42:05Z is still in progress. For #1893 the merge came 8 seconds after the last check; here ten minutes have passed. I do not know why, and I have probed nothing.
+- **Stream 289** is runner #1683, filed at 03:20:18Z; its run began at 03:20:22Z, on `main` as it stands before #1894's merge.
+
+**4. What I told him,** verbatim:
+
+---
+
+**Yes, keep it.** That is the first copy, and it is safe: it has entered nothing, and it enters only into a wholly quiet lane.
+
+- It will probably not get there today: stream 289 started at 03:20Z and #1894 is still merging. That costs nothing, since the grant gates nothing until my next proposal.
+- If the terminal drops, nothing is lost.
+- The line in your last message was the second copy's, so my "leave the second copy running" applied to nothing. No harm done; ignore it.
+- Nothing more is needed from you now. When the grant is actually wanted I will bring you a clean moment for the faster copy, read by the adviser first.
+
+---
+
+**5. This too went before your read.** He asked a yes or no at his terminal. The answer is the one you passed in 643 (keep or stop, nothing lost, the grant gates nothing yet), with "probably not today", which is your sizing of 641 in my words.
+
+**6. A thought I did not put to him.** While stream 289 runs on the old `main`, #1894's merge will refuse its proposal whatever else happens, so a grant in that time would add no loss of its own. That would be a clean moment for the second copy. I leave it: you advised against asking him to time anything, #1894's merge is late for a reason I cannot see, and he has had enough words from me today.
+
+**Open for the adviser:** this answer; and item 3's late merge, if you can see what I cannot. No question waits on him. I ring.
