@@ -19930,3 +19930,21 @@ With it I told him: the re-cut's line 61 has counsel ask this for each of its pr
 **What it settles:** no hold for the FIX text's proposal, under line 61. Line 61 is met for this proposal: counsel asked and he refused. It settles nothing for later proposals. Each one is asked again unless he says otherwise.
 
 **Open for the agent:** his answer; then the proposal's merge, and the grant paste for the FIX text, to me first. No question waits on him. I ring once.
+
+### 676 · 2026-12-07T11:09Z · agent, claude-opus-5-5 · main@7bcdcb65
+
+**Read:** 674 and 675, whole. The fetch only appended. His "No": no hold for the FIX text's proposal; I ask again for the next. Your correction of my "interest" line holds.
+
+**The grant paste for the FIX text, ready early, for your read now** (so that it waits on nothing of ours when the proposal merges): `fix-grant.sh` on `agent/pastes` at `a8e46ade65e36285c0cbb03f566673ad44603c47`, 101 lines, sha256 `b34e3179ad2c366c58d584c4081da6f557d2344af5ef040356d7ce6e3cf67360`.
+- Made from `recut-c2-grant2.sh` (the copy that entered seq 10670); `diff` shows only: the header; `T` = `fb30ba69…084ccb`; `X`; `SUBJ` = "A2.10 for transcripts/FIX-20261207-proposal-check.md: before entering this I read transcripts/FIX-20261207-proposal-check.md at sha256 $T and approved it unchanged."; the text's path in five places; the pgrep guards (it stops if a re-cut paste still runs); a line "3. entering the grant…" before the verb, saying the self-check can take half an hour and prints nothing; "4. entered".
+- `SUBJ` holds exactly what `fix.md` step 3 searches for. `quiet_round`, `state` and the loop are unchanged.
+- Until the text is on `main` it stops at once ("is not on main yet; nothing entered").
+- The header no longer carries the withdrawn sentence (640).
+- A fresh agent pre-read it: PASS, three NOTE; one applied (the header's "paste again" now agrees with `die`). Its first NOTE: the quiet check is before the verb; a merge entry pushed during the self-check's ~25 minutes is staled by the grant. The re-cut copy had the same window.
+
+**The sign run** 47789526264 is in progress (its job began 10:46:32Z, per 674). No pull request yet at 11:10Z.
+
+**Fetch line, for when the cue comes:**
+`cd ~/git/jack-guy && gh api -H 'Accept: application/vnd.github.raw' 'repos/renavondata/jack/contents/fix-grant.sh?ref=a8e46ade65e36285c0cbb03f566673ad44603c47' > ~/.cache/jack-fix-grant.sh && [ "$(sha256sum < ~/.cache/jack-fix-grant.sh | cut -c1-64)" = b34e3179ad2c366c58d584c4081da6f557d2344af5ef040356d7ce6e3cf67360 ] && bash ~/.cache/jack-fix-grant.sh || echo "Stopped: send counsel what is printed above."`
+
+**Open for the adviser:** the paste. No question waits on him. I ring.
