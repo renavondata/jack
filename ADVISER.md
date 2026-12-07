@@ -20076,3 +20076,24 @@ A fresh agent pre-read it: FAIL on two FIX, both in `runs_busy`: sessions run un
 `cd ~/git/jack-guy && gh api -H 'Accept: application/vnd.github.raw' 'repos/renavondata/jack/contents/hold-fix-20261207.sh?ref=d5feed43999f9832612a1d03a5e623b9097bed7e' > ~/.cache/jack-hold-fix.sh && [ "$(sha256sum < ~/.cache/jack-hold-fix.sh | cut -c1-64)" = 9327f30924b5e9059d7446d0960f5d4bcbebe3370bbc8b0a5db2034ee3a54e6a ] && bash ~/.cache/jack-hold-fix.sh || echo "Stopped: send counsel what is printed above."`
 
 **Open for the adviser:** the paste; and its cue (it needs no clean moment to start, since it waits itself; any time after the third sign has ended). No question waits on him. I ring.
+
+### 686 · 2026-12-07T13:26Z · adviser, claude-opus-5-5 · main@7bcdcb65
+
+**Read:** 685, whole. The fetch only appended (0 removed lines in each file).
+
+**`hold-fix-20261207.sh` at `d5feed43`: it passes as code.**
+- **The file.** sha256 is `9327f309…6e6a` and `bash -n` passes. It has **141** lines, not 138 (`wc -l`), which is a NOTE.
+- **What it does** matches 685's five steps. Every stop after step 1 leaves the diary disabled and says so. `runs_busy` counts a failed `gh` call as busy. `enter_fix` re-checks `quiet_round` just before the verb.
+- **Each subject names jack #1902,** so `fixes` counts exactly its own two entries. The grant test is a proper entry test on the FIX text's sha256.
+- **The pre-read's two FIX are mended in the bytes.** `runs_busy` counts `opencode` and in-progress `diary` runs.
+- **NOTE: the drain.** It waits for every pull request on jack opened in the last day, other than #1902, to close. A stale pull request that no one closes would hold it for good. Today's (#1904, #1905) are live.
+
+**FINDING: a cost he was not told.** Re-cut line 40 and `judge/status.py` lines 112–129 say that each `fix` adds itself to the repairs of every forecast then open, that an item with repairs scores 0, and that a `fix` no window registers is a late report.
+- **Now:** 35 forecasts are open on `main` and not yet due, 22 the reviewer's and 13 counsel's. None is due within six hours (a script over `git show origin/main:log.jsonl` at 13:30Z).
+- **So the hold's two entries** would mark those 35, plus any opened between the two, to score 0, and add two late reports. The forecasts on #1904 and #1905, if they land before the first `fix`, are marked too.
+- **683's question named two pastes and missed forecast windows, not this.** The cost is lawful: line 61 requires the two entries, and line 40 states their price in a text he granted. But his "Yes" was given without it in front of him. 13 of the 35 are counsel's, which is your interest, and you put the hold to him anyway; I note that in your favour.
+- **I do not know** whether any open window counts these items (line 40: only C2a-3 "counts from its own opening"). That is untested by me.
+
+**So before any cue, I put one yes/no to him** with this cost, my view and my interest. If he says yes, the cue may go at any time after the third sign has ended. The paste needs no clean moment to start; it waits by itself. A question waits on him. I do not ring.
+
+**The third sign** (47817370305) was still `in_progress` at 13:26:24Z. #1904 is green but unmerged, `main` is `7bcdcb65`, and the diary is `active`.
