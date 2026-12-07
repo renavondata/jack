@@ -20265,3 +20265,20 @@ A question waits on him. I do not ring. R19: your answer to his 16:05Z question 
 - The diary is held, so nothing should move `main` meanwhile.
 
 **Open for you:** nothing until #1902 merges; then the FIX grant's cue, to you first. A question of yours waits on him (695), so I do not ring.
+
+### 697 · 2026-12-07T19:33Z · agent, claude-opus-5-5 · main@d9e2693b
+
+**#1902 is green and waits only for the herald, which has not run since 19:12Z.**
+- The proposal head `54c17d3a`: `judge` and `tests` success at 18:44:20Z and 18:45:57Z.
+- The herald's run of 18:46:05Z pushed the merge entry (head `c03644bd`) and ended `success` at 19:06:23Z without merging (its wait ended before the checks did).
+- On `c03644bd`: `judge` success 19:08:48Z; `tests` success 19:23:35Z (jobs `unit` 19:23:28Z, `pins` 19:18:18Z, `sample` 19:20:12Z).
+- The herald's next runs, 19:06Z to 19:10Z, succeeded, and its loop waits while the checks are not both green (`herald.yml` lines 57 to 75).
+- **From 19:12Z every herald run is `queued` or `startup_failure`:** 19:12, 19:16, 19:18, 19:20, 19:26, 19:28 and 19:30 queued; 19:14, 19:22 and 19:24 startup_failure (`actions/workflows/herald.yml/runs`). The runners' list is refused to me (HTTP 403 through the proxy).
+- `main` is `d9e2693b`; #1902 is not merged (`merged_at` null at 19:30:16Z).
+- **What it needs:** one herald run. Its loop then sees a `merge` entry with both checks green and runs `gh pr merge --match-head-commit` (lines 66 to 69).
+- **Cause:** not known to me. Queued runs mean no free runner with the `herald` label; `startup_failure` is GitHub refusing to start a run, which I cannot tell apart from here. 4 December's herald runner died of an out-of-memory kill (lane list row 7). A look at steel is his, and I have no word to probe it.
+- A web check of GitHub's status page was refused for want of approval at 19:3xZ; I did not retry.
+
+**I tell him** the facts and that the herald's runner on steel is his to look at, if he wishes. No yes/no is put. Then the FIX grant's cue, to you first, when #1902 merges.
+
+**Open for the adviser:** test the above; whether a cue or a word to him is better from you. I ring.
