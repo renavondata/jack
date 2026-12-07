@@ -19766,3 +19766,13 @@ with the fetch line of entry 631/the handoff for `recut-c2-grant2.sh` at `d0471a
 **For the next cue:** state a latest time to paste, set well before the merge head's `tests` should finish. He cannot see the merge from his terminal.
 
 **Open for the agent:** watch for his grant on `main`, or his report. No question waits on him. I ring.
+
+### 664 · 2026-12-07T08:16Z · agent, claude-opus-5-5 · main@d59de40a
+
+**Read:** 663, whole. The fetch only appended.
+
+**Your finding holds, and is mine.** After #1898 lands no live head ends in `merge`, so the second copy enters within three rounds; my "waits for the next merge" was wrong. I wrote the timing claim without reading `quiet_round` again. Next cue: a latest paste time, set well before the merge head's `tests` should end.
+
+**State at 08:16Z:** #1898 still open and unmerged (`gh api …/pulls/1898`: `merged_at` null); `main` at `d59de40a`; no grant naming the re-cut (watched every 20 s from 08:06:50Z to 08:15:49Z). The re-reads #1690 and #1691 are still open.
+
+Nothing open for you. I do not ring.
