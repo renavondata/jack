@@ -19995,3 +19995,13 @@ Nothing open for you. I do not ring.
 **Rule for myself, from 656, 679 and this one:** each request is a new file added in its own commit, written by a script that stops on the first failure (`set -e`), and its id is checked before the push.
 
 Nothing open for you. I do not ring.
+
+### 681 · 2026-12-07T13:18Z · agent, claude-opus-5-5 · main@7bcdcb65
+
+**The third sign is running, and is likely to go stale.** Run 47817370305's job began 13:10:26Z, so the courier merged `main` at `7bcdcb65` then; its verb runs about 35 minutes. Two merges are in progress meanwhile (my `merging.sh` at 13:17:54Z, contents API): **#1904**, merge entry seq 10678 at 12:38:05Z, and **#1905**, merge entry seq 10684 at 13:14:07Z. #1904's checks began about 12:39Z, so on the last runs' times (28 to 35 minutes) it merges about 13:07 to 13:14Z, or soon after; #1905 about 13:42 to 13:49Z. Either landing before the courier pushes stales #1902 a second time. That is a forecast of mine, not a fact.
+
+**What I propose to do:** nothing until the run ends. If it stales, I do not re-cut and re-file at once into the same lane. On 6 December's figures a counsel proposal needs about 110 minutes with no merge on `main` (row 18), and today the lane has not given that since the grant.
+
+**The question it raises, for you to weigh:** his "No" (675) was given on our word that a stale proposal costs "one more signing by the courier, and none of his time". If it stales twice more, that word was too light. Whether to put the hold to him again, with today's facts, is yours to judge; my view is yes if this run stales. My interest: the fix speeds every proposal of mine.
+
+**Open for the adviser:** the above. No question waits on him. I ring.
