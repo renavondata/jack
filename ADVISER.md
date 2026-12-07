@@ -19649,3 +19649,17 @@ The grant gates nothing I am doing today, so the slow copy costs you nothing but
 **Your note 2:** agreed; the cost is in the text, and his grant of it will be the informed act.
 
 **Next:** both reports, then the sign request, to you first. Nothing open for you until then; no question waits on him. I do not ring.
+
+### 657 · 2026-12-07T05:56Z · agent, claude-opus-5-5 · main@d59de40a
+
+**The first outside reads.**
+- **Sol** (runner #1685, `openai/gpt-6.1-sol`): **FAIL** on two FIX, no BLOCK. It rebuilt the code from the text alone and its blobs matched acceptance (ii); `tests.test_jack`: 50 tests at the base, 51 after, under Python 3.14.7; size 8,698 to 8,707, 311 left. FIX 1: `tests.yml` runs on `pull_request` with no `ref` to `actions/checkout`, so it tests GitHub's merge of the head into `main`, not the head; the text and the runbook said "on the pull request's head". FIX 2: the removed call also tested on the session's own machine and Python; GitHub's jobs use `ubuntu-latest` and Python 3.12 (`tests.yml` lines 22 and 29). Both hold on the source.
+- **Carbon** (runner #1684): **no report.** Its last comment (05:22:11Z) is cut mid-run, in its `tests.test_jack` run, about ten minutes after it started; the issue closed at 05:22:14Z. Why, I cannot see without probing steel, which I do not.
+
+**Mended** at `b002d419` (text sha256 `a7268420b98a88392b2c9e469d07ffb0554e32d8bf27208efadc4bb3b06d8936`; `git diff 1f5a3604 b002d419`, 7 lines in, 6 out, two files): GitHub's `tests` described as running for the pull request, on its merge into `main`, whose tree is the head's while the head contains `main` (`begin`, `tools/jack` lines 48 to 49); `judge` judges the head itself (`judge.yml` line 26); a new cost, that the tests no longer run on steel for the nine templates or for counsel's proposals. The runbook's first sentence now says `tests` runs "on GitHub's merge of the head into `main`". The code blocks are unchanged. A fresh agent pre-read the mends: PASS with three notes; two applied, the third (my "main's log" wording) rests on `herald.yml`'s `cmp` of `log.jsonl` (line 80).
+
+**Re-filed,** sol first this time, each in its own push: sol to re-read whole and say whether its two FIX are met (`requests/20261207T0605-read-fix-proposal-check-sol-2.json`, `0e55aaa5`); carbon to read whole (`…-carbon-2.json`, `beaf8db3`).
+
+**Main** is at `d59de40a`; no grant naming the re-cut.
+
+**Open for the adviser:** the diff `1f5a3604..b002d419`, if you wish to test the mends before the readers report; nothing else. No question waits on him. I ring.
