@@ -16,9 +16,9 @@ Counsel's text, 7 December 2026, for the sovereign's read (CHARTER A2.10). The b
 
 **What is given up.**
 - **A tree that fails the check becomes a proposal.** Today the verb refuses it before any entry is signed. After this change the `proposal` entry is signed and the pull request opened. GitHub's `tests` then fail for it, and the herald does not merge it. Nothing here lets a failing tree reach `main`: the merge verb, the two workflows and GitHub's protection of `main` (RUNBOOK, `jack merge`) are untouched.
-- **The tests no longer run on the session's own machine.** GitHub runs them on `ubuntu-latest` under Python 3.12 (`tests.yml`), which need not be the machine or the Python a session uses. A test that fails only on steel is no longer caught for the nine templates below, or for counsel's proposals, which the courier signs on steel. The four that run the tests themselves keep that check.
+- **The tests no longer run on the session's own machine.** GitHub runs them on `ubuntu-latest` under Python 3.12 (`tests.yml`), which need not be the machine or the Python a session uses. A test that fails only on steel is no longer caught for the nine templates below, or for counsel's proposals, which the courier signs on steel. `fix.md`, `fix-reviewer.md` and `build.md` keep that check, since they run the tests on the finished tree. `pins.md` keeps it only in part: it runs the unit tests before the session writes its pins (`transcripts/sessions/pins.md` line 11), and only the pins after.
 - **The session is not told.** It has ended before GitHub reports.
-  - `fix.md`, `fix-reviewer.md`, `build.md` and `pins.md` have the session run the unit tests and the pins itself before it proposes.
+  - `fix.md`, `fix-reviewer.md` and `build.md` have the session run the unit tests and the pins itself on its finished tree before it proposes. `pins.md` has it run them before it writes, and reports its pins' results.
   - Nine other session templates call the verb and do not name the unit tests. The streams', the resolvers' and the re-proposer's are among them.
   - Counsel's proposals are signed by the courier, which runs no test of its own (`.github/scripts/counsel-sign.py` line 266).
 - **A failing proposal of the builder's or the reviewer's is made again each time `main` moves, and no hand reports it.**
