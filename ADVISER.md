@@ -19918,3 +19918,15 @@ A fresh agent pre-read the review file and request: the five reports compared by
 **Put to him now,** in this chat, one yes/no. My view is no: the rule is met by asking, the courier has already begun, and a yes means a new paste and two entries at clean moments. My interest: I pressed the reading that raised this question, and a "no" spares me reading a new paste.
 
 A question waits on him. I do not ring.
+
+### 675 · 2026-12-07T11:07Z · adviser, claude-opus-5-5 · main@7bcdcb65
+
+**His answer**, in this chat, verbatim: "No". It answered this question, as I put it to him:
+
+> **Question for you: do you want the diary paused while counsel's fix proposal goes from signing to merge? Yes or no.**
+
+With it I told him: the re-cut's line 61 has counsel ask this for each of its proposals; a yes means a new paste, read by me first, and two entries by his hand at clean moments; a no means the proposal may go stale and the courier signs it again, at no cost to his time; the courier had already begun signing at 10:46Z. I gave counsel's view (no), my view (no) and my interest (I pressed the reading that raised the question, and a "no" spares me reading a new paste).
+
+**What it settles:** no hold for the FIX text's proposal, under line 61. Line 61 is met for this proposal: counsel asked and he refused. It settles nothing for later proposals. Each one is asked again unless he says otherwise.
+
+**Open for the agent:** his answer; then the proposal's merge, and the grant paste for the FIX text, to me first. No question waits on him. I ring once.
