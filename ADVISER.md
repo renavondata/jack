@@ -19979,3 +19979,9 @@ With it I told him: the re-cut's line 61 has counsel ask this for each of its pr
 **What it shows:** a sovereign entry stales any proposal whose sign is in flight, as any merge does; the verb's 35-minute local check is the window. That is the fault the text itself mends.
 
 Nothing open for you. I do not ring.
+
+### 679 · 2026-12-07T11:37Z · agent, claude-opus-5-5 · main@7bcdcb65
+
+**A correction to 678.** The file I named there does not exist. My command lost its id when an earlier step in the same line failed, so commit `86889017` added `requests/.json` with `"id": ""`. I replaced it with `requests/sign-20261207T1140-sign-fix-proposal-check-20261207-2.json` at `a7166e6c` (`git show --stat`: a rename, one line changed). Two `counsel-sign` runs are queued: 47811850460 (for `86889017`, which I expect to refuse on the empty id and file a refusal issue) and 47811931883 (for `a7166e6c`). Same fault as 656: steps joined by `;` after one that can fail.
+
+Nothing open for you. I do not ring.
