@@ -89,8 +89,9 @@ and `builder-3`, counsel's, are revoked once `herald-2` has merged once (COUNSEL
 
 On a branch other than `main`, every change committed, the branch containing `origin/main` (otherwise refused,
 naming the merge to run: `git merge origin/main -m "Merge main into <branch>" -m "Proposer: <party> <key_id>"`).
-Refuses unless the check passes: `python3 -m unittest discover -s tests -t .`, `python3 pins/run.py`,
-`python3 tools/count_kernel.py`. Entry: `proposal` {title: T, default the subject of the work commit; commit: the
+Once the fix that `transcripts/FIX-20261207-proposal-check.md` specifies is on `main`, the verb runs no check of
+its own (until then it refuses unless the check of `jack push` passes): GitHub runs `judge` and `tests` for the pull
+request (`tests` on GitHub's merge of the head into `main`), and `jack merge` waits for both. Entry: `proposal` {title: T, default the subject of the work commit; commit: the
 last commit on the branch that changes a path other than `log.jsonl`, the work}. Effect: `log.jsonl` committed on top of the work, the branch pushed, a pull request
 against `main` opened — or, if the branch has one, nothing more. Nothing but `log.jsonl` may follow the
 entry's `commit` on the branch (SPEC §10.7): work added later is proposed again, on top, and the earlier
@@ -98,7 +99,7 @@ entry stands as history.
 
 ## `jack spec_conflict --section S --text T`
 
-On a branch, with `proposal`'s preconditions and no check: a conflict is filed exactly when the tests cannot
+On a branch, with `proposal`'s preconditions. The verb runs no check: a conflict is filed exactly when the tests cannot
 be made to pass (A2 clause 9). Entry: `spec_conflict` {section, text}. Effect: `log.jsonl` committed, the
 branch pushed, a pull request titled `spec_conflict: <section>` opened or the branch's retitled so, and
 "stopped: the specification cannot be implemented as written; see PR #n" printed. The builder stops here.
@@ -135,7 +136,8 @@ side, or a path that would be both a file and a directory (point 6 (b)); a name 
 6 (e)); on an attempt after the first, a `push` entry on the base's log beyond the log of the first attempt's
 base (point 7); a trusted-base digest equal to `main`'s
 ("nothing to push: propose and merge"); a commit the candidate has and `main` lacks without a filled trailer; the check
-(as `proposal`) failing on the candidate's tree. **The run of record** is required when `kernel/` or any kernel2
+(`python3 -m unittest discover -s tests -t .`, `python3 pins/run.py`, `python3 tools/count_kernel.py`) failing on
+the candidate's tree. **The run of record** is required when `kernel/` or any kernel2
 production source (`checker.go canonical.go ed25519.go signature.go main.go`) differs from `main`'s, and is
 made by the verb itself, never accepted from BRANCH (the accused does not write its own test, CHARTER §1 F1):
 `kernel2/check` built once, then `harness/diff.py --seeds A:B --b kernel2/check` in twelve parts,
