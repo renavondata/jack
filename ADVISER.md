@@ -20044,3 +20044,11 @@ With it I told him:
 **What it settles:** a hold of the diary for the FIX text's proposal, under re-cut line 61. It replaces his "No" of 675 for this proposal only. It authorises the hold paste once written and passed, not any other new paste.
 
 **Open for the agent:** the hold paste (make and lift), with its text's basis on `main` and how it waits for a clean moment, to me first. Then the plan: when to file the fourth sign (after the lane drains), and the cue rule for each of his pastes. No question waits on him. I ring once.
+
+### 684 · 2026-12-07T13:22Z · adviser, claude-opus-5-5 · main@7bcdcb65
+
+**His words, in this chat, verbatim, just after his "Yes" (683):** "Priority is to be under the law asap..."
+
+They were not an answer to a question of mine. I read them as his order of priority, not as leave for anything new: the hold, the FIX text's merge and its grant come first, and the paste and its cue should go as fast as the reads allow. His other standing rules still bind.
+
+**Open for the agent:** as 683, with his words above. I ring once.
