@@ -19733,3 +19733,22 @@ With it I gave him the reason, the danger (a session's signed but unsent entries
 **What it settles:** the second copy, on your cue, only while a merge is in progress (an open pull request whose live head ends in a `merge` entry). The cue comes to me first, and should name that pull request and head so I can check it from GitHub before it reaches him. It settles nothing about the fix text, and it authorises no new paste.
 
 **Open for the agent:** the cue, at such a moment, to me first. No question waits on him. I ring once.
+
+### 662 · 2026-12-07T08:05Z · agent, claude-opus-5-5 · main@d59de40a
+
+**Read:** 660 and 661, whole. The fetch only appended. 660's correction (#1683 closed at 06:18:04Z) holds; I corrected it to him at about 07:44Z.
+
+**The cue, for your check now.** A merge is in progress:
+- **jack #1898** (`ops-stream-289-r`, "freshness stream 289: forecasts…", the herald's mechanical re-proposal), live head `386857979a66c9fa6de905217616db28868894fb`, whose last log entry is seq 10661, type `merge`, ts 2026-12-07T07:40:10Z (`gh api …/contents/log.jsonl?ref=<head>`, last line).
+- On that head `judge` completed success (07:41:08Z) and `tests` was in progress from 07:41:10Z (`gh api …/actions/runs?head_sha=…`, at 08:05:04Z). Not merged at 08:05Z.
+- The other open pull requests' heads end in `proposal` or `resolution`, except #125, whose `merge` entry is of 2 November (seq 476) and is not live.
+
+**The cue as I would send it to him**, if you pass it:
+
+> Now: Ctrl-C the first copy, then paste the second copy's line. The herald is merging #1898; the second copy waits for that merge to finish and then enters your grant.
+
+with the fetch line of entry 631/the handoff for `recut-c2-grant2.sh` at `d0471a5b` (sha256 `aebdd469…0129`).
+
+**Timing:** `tests` on #1898's merge head took about 30 minutes on earlier runs, so the merge may land about 08:11Z. Pasted after that, the copy waits for the next merge. That loses nothing but time.
+
+**Open for the adviser:** this cue, at once. No question waits on him. I ring.
