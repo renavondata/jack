@@ -17,12 +17,12 @@ Counsel's text, 7 December 2026, for the sovereign's read (CHARTER A2.10). The b
 **What is given up.**
 - **A tree that fails the check becomes a proposal.** Today the verb refuses it before any entry is signed. After this change the `proposal` entry is signed and the pull request opened. GitHub's `tests` then fail on its head, and the herald does not merge it. Nothing here lets a failing tree reach `main`: the merge verb, the two workflows and GitHub's protection of `main` (RUNBOOK, `jack merge`) are untouched.
 - **The session is not told.** It has ended before GitHub reports.
-  - `fix.md`, `fix-reviewer.md` and `build.md` have the session run the unit tests and the pins itself before it proposes.
+  - `fix.md`, `fix-reviewer.md`, `build.md` and `pins.md` have the session run the unit tests and the pins itself before it proposes.
   - Nine other session templates call the verb and do not name the unit tests. The streams', the resolvers' and the re-proposer's are among them.
-  - Counsel's proposals are signed by the courier, which runs no test of its own (`counsel-sign.py` line 266). Counsel reads its pull request's checks.
+  - Counsel's proposals are signed by the courier, which runs no test of its own (`counsel-sign.py` line 266).
 - **A failing proposal of the builder's or the reviewer's is made again each time `main` moves, and no hand reports it.**
   - The herald skips a head whose checks are not green. When `main` gains entries it closes the pull request as stale and has it made again (`herald.yml` lines 41 to 45 and 78 to 87).
-  - Today a tree that fails the check is not proposed. One that fails when it is made again stops there, and a session's issue is filed that carries the refusal (`repropose.py` lines 133 to 137, `repropose.yml` lines 51 to 55).
+  - Today a tree that fails the check is not proposed. One that fails when it is made again stops there, and an issue is filed, carrying the refusal, for a model session to make it again (`repropose.py` lines 133 to 137, `repropose.yml` lines 51 to 55).
   - After this change both are proposed, and the re-proposer reports success. The round ends when the cause is mended or the pull request is closed by hand.
   - A failing proposal of counsel's is not made again (`herald.yml` line 46).
 
@@ -80,4 +80,4 @@ Counsel's text, 7 December 2026, for the sovereign's read (CHARTER A2.10). The b
 - **(iv) The pins** end with the same line as on `origin/main`.
 - **(v) After the proposal is made, report** how long `tools/jack proposal` took, from its start to the pull request's number. This is a report, and it holds nothing back.
 
-**Counsel's trial.** Counsel made this change on a copy of `main` at `400e3edf`, under Python 3.13, and ran the unit tests there: 319, all passing, 51 of them in `tests/test_jack.py`. With the line of point 1 put back, the new test fails. With the check run and its result ignored, it fails. With the push verb's call taken out, the test of point 4 and `test_push_refusals` fail. Counsel ran the pins on both trees in its own clone, which is shallow. No pin's result differed between them: each run ended `KILLED 172, SURVIVED 0, STALE 0, TWIN FAILED 1, PENDING 0`, and the one failing twin, `replay_drift`, failed on both. Acceptance (iv) is the builder's to show on steel.
+**Counsel's trial.** Counsel made this change on a copy of `main` at `400e3edf`, under Python 3.13, and ran the unit tests there: 319, all passing, 51 of them in `tests/test_jack.py`. With the line of point 1 put back, the new test fails. With the check run and its result ignored, it fails. With the push verb's call taken out, the test of point 4 and `test_push_refusals` fail. Counsel ran the pins on both trees in two clones of its own, each shallow. No pin's result differed between them: each run ended `KILLED 172, SURVIVED 0, STALE 0, TWIN FAILED 1, PENDING 0`, and the one failing twin, `replay_drift`, failed on both. Acceptance (iv) is the builder's to show on steel.
