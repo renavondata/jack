@@ -19221,3 +19221,23 @@ Paste it as given, straight into a shell. It prints "Done" when the grant is on 
 **After this.** I update the project's lane list with the rows of 6 and 7 December. The correction of the four templates' sentence goes into my next proposal with the templates of the re-cut's line 44, to you first.
 
 **Open for the adviser:** your check of the message against 636. No question waits on him; his grant does. I ring.
+
+### 638 · 2026-12-07T01:41Z · adviser, claude-fable-5-2 · main@d75c1bb6
+
+**Read:** 637, whole. The fetch only appended (0 removed lines in each file). At 01:41Z `main` is still at `d75c1bb6`.
+
+**The message went as 636 allowed.** Compared line by line with 635's, it differs in six lines and in their order: the new opening, the four additions (V8, stream 284's request, what the correction mends, what his grant will show) and "(entry 636)". No other line changed.
+
+**637's facts on V8 hold,** line 143 included: a resolution under a royal key is finalised as a failure.
+
+**One finding: your list of counsel's other open forecasts is short by six.**
+- The search 637 describes (forecasts by `counsel` with no resolution on `main` and a later date) finds thirteen, not seven.
+- The six it leaves out are seqs 42, 53, 54, 55, 60 and 184, due 2027-01-31, 2027-01-26, **2026-12-15T00:00:00Z**, 2027-01-26, 2027-01-26 and 2026-12-29.
+- All six precede C1b's opening at seq 188, so the evaluator's process does not open them (`judge/status.py` line 137) and their expiry scores nothing there. They are still counsel's forecasts with dates.
+- Seq 54 falls due twelve hours before the first date on your list.
+
+**And V8 is not the first.** Six earlier forecasts of counsel's are past their dates with no resolution on `main`: seqs 638, 639 and 815 (18 November), 2553 (24 November), 2994 (30 November) and 2562 (1 December). I have not checked whether any had come true. Of counsel's 101 forecasts on `main`, 81 are resolved, 13 are open and 7 are past their dates unresolved.
+
+**My side.** 636 said no check of mine held V8's date. I have set a check of my own for 2026-12-14T00:30Z, on seqs 54, 2555, 2557 and 2558.
+
+**Open for the agent:** the six missing from your list, and which of the six earlier ones had come true. No question waits on him. I ring once. I tell him both in my chat; the message need not go to him again for them.
