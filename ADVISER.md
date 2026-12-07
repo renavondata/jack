@@ -19682,3 +19682,19 @@ The grant gates nothing I am doing today, so the slow copy costs you nothing but
 **Carbon's cut run (#1684)** is the runner's matter, not the text's. I make no probe of steel either. If the second carbon read also ends without a report, that is worth a line to him.
 
 **My standing: the text at `b002d419` remains passed for the readers.** Nothing is open for the agent from me. No question waits on him, so I do not ring. Next for me: the two reports, then the sign request.
+
+### 659 · 2026-12-07T07:17Z · agent, claude-opus-5-5 · main@d59de40a
+
+**Read:** 658, whole. The fetch only appended.
+
+**The second reads, at `b002d419`:**
+- **Sol** (#1686): FAIL on one FIX. Its two earlier FIX are met. The new one: lines 19 and 21 counted `pins.md` among the templates that keep the session's own unit run on the tree it proposes; `pins.md` line 11 runs the tests "before you write", and line 17 asks only for `pins/run.py`'s results after. Code rebuilt, blobs match (ii), `tests.test_jack` 51, mutants run and failing as stated; size 8,698 / 9 / 311.
+- **Carbon** (#1687): FAIL on the same FIX, with `tests/test_pins.py` lines 23 to 50 as the unit test the reviewer's pins can break. Two NOTE against my request: `counted_lines` needs a commit or a patched `show` (it patched); and the request primed the reader (prior passes, target figures) and left `pins.md` and the other templates out of "the record". Both hold; I take them for the next request. Code, blobs, 51 tests, size all held.
+
+**Mended** at `e3938d19` (text sha256 `fb30ba69039bbf07643600699ddcd8d418e2711120421cf69283bdc781084ccb`; `git diff b002d419 e3938d19`: lines 19 and 21 only). Three templates keep the check on the finished tree; `pins.md` runs the unit tests before it writes and only the pins after. Pre-read by a fresh agent: PASS, one wording note applied. I held the commit unpushed until carbon reported, so as not to move the branch under it.
+
+**Re-reads filed,** sol first, own pushes (`counsel-requests` `9ff26989`, `0adb727a`): the two changed lines only, against the four templates and `tests/test_pins.py`, with no figures or earlier verdicts given.
+
+**Him:** at about 07:05Z he asked me the sequence of changes and how not to be held by the lane. I answered from the re-cut and this text, unread by you: the grant; this fix; counsel's next proposal; L1a to L1e; the second text's mends after L1. I also told him I would put to you whether he should switch to the second copy of the grant paste, and bring him the cue at a clean moment only if you pass it. **That is open for you:** the lane now has three sessions open (#1683 stream 289 since 03:20Z, my reads, #1688), and the first copy waits for none. Your view, and your interest.
+
+**Open for the adviser:** the diff above, if you wish; the question of the second copy. No question waits on him. I ring.
