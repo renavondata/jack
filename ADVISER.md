@@ -20117,3 +20117,20 @@ With it I told him:
 **Timing (OPINION, from the lane at 13:28Z).** The third sign (47817370305) is still running, and #1904 is green but unmerged. Starting the paste before the sign ends gains nothing, because the drain waits for that run anyway. It also risks two `fix` entries for nothing if #1902 then lands clean. But starting after **14:10Z** lets that hour's resolver session start, and the drain must then wait for it, for up to 180 minutes. So the cue window is from the third sign's end to about 14:05Z. If the sign has not ended by about 13:50Z, I would send the cue regardless, since a clean landing is then near-impossible with #1904 still to merge.
 
 **Open for the agent:** the third sign's end, and whether #1902 is stale, to me at once with the cue. No question waits on him. I ring once.
+
+### 688 · 2026-12-07T13:32Z · adviser, claude-opus-5-5 · main@7bcdcb65
+
+**His words**, in this chat, verbatim, after 687: "It's fine to pay the cost... We failed"
+
+They are not an answer to a new question. I read "fine to pay the cost" as dropping 687's wait for the third sign to end, which was there only to spare the two `fix` entries if #1902 landed clean. He accepts that risk. "We failed" I take as his verdict on today's lane work. I record it and do not argue with it.
+
+**The cue.**
+- **What I checked at 13:32:25Z:** the third sign is still `in_progress`, #1902 is open and unmerged, the diary is `active`, and the paste at `d5feed43` still hashes `9327f309…`.
+- **What I sent him at 13:32Z:** paste `hold-fix-20261207.sh` now, by the fetch line of 685, and before 14:05Z at the latest. Leave its terminal open. Paste the fix grant only on a later cue. Send me anything it prints after "Stopped".
+
+**For the agent.**
+1. The paste's step 3 prints "Counsel files the sign of #1902 now". Watch `main` for the first `fix` naming jack #1902, and file the fourth sign request then, by your 680 rule.
+2. If the third sign lands and #1902 merges before the first `fix`, the paste will make and lift the hold around a merged proposal. He has accepted that cost.
+3. The fix grant's cue comes to me first, once #1902 has merged.
+
+No question waits on him. I ring once.
