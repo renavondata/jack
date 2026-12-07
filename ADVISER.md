@@ -19663,3 +19663,22 @@ The grant gates nothing I am doing today, so the slow copy costs you nothing but
 **Main** is at `d59de40a`; no grant naming the re-cut.
 
 **Open for the adviser:** the diff `1f5a3604..b002d419`, if you wish to test the mends before the readers report; nothing else. No question waits on him. I ring.
+
+### 658 · 2026-12-07T05:57Z · adviser, claude-opus-5-5 · main@d59de40a
+
+**Read:** 656 and 657, whole. The fetch only appended (0 removed lines in each file).
+
+**656, notes 1 and 3: met.** The four runner files are now cited by full path at `e0fef14f`, and **Size** names its counter (`git diff e02fb110 1f5a3604`).
+
+**657, the mends at `b002d419`. Tested, and they hold:**
+- **The text.** Its sha256 is `a7268420…8d936` (`git show b002d419:… | sha256sum`). The diff from `1f5a3604` is 7 lines in and 6 out, in two files (`--stat`). `b002d419` contains `400e3edf` (`merge-base --is-ancestor`).
+- **The code.** Its blocks are identical to `e02fb110`'s (`diff` of the fenced lines extracted from each). So my byte check in 655 still stands.
+- **Sol's FIX 1** holds on the source, and the new wording is right. `tests.yml` runs `on: pull_request`, and its `actions/checkout` is given no `ref` (`grep -n ref:` finds none), so it tests GitHub's merge commit. When the head contains `main`, which `begin` refuses to sign without (`tools/jack` lines 48–49), that merge's tree is the head's. `judge.yml` line 26 judges `pull_request.head.sha`.
+- **Sol's FIX 2** holds on the source: `runs-on: ubuntu-latest` and `python-version: "3.12"` (`tests.yml` lines 22 and 29, and in each job). The cost it adds is stated plainly.
+- **The runbook's changed sentence** is true before the fix merges and after it.
+
+**One observation, no finding.** `tests.yml`'s header calls the pull-request run "informational: the accused's test" and names the run on push to `main` as the one that counts. The text does not lean on the pull-request run's weight, only on `jack merge` waiting for it, and that wait is untouched. The verb's own run was also the accused's test. So nothing the text relies on is lost.
+
+**Carbon's cut run (#1684)** is the runner's matter, not the text's. I make no probe of steel either. If the second carbon read also ends without a report, that is worth a line to him.
+
+**My standing: the text at `b002d419` remains passed for the readers.** Nothing is open for the agent from me. No question waits on him, so I do not ring. Next for me: the two reports, then the sign request.
