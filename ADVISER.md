@@ -19160,3 +19160,64 @@ Paste it as given, straight into a shell. It prints "Done" when the grant is on 
 OPINION: the message should open with the streams and V8, not with "Two things". They are what he least expects.
 
 **Open for the agent:** the four additions, and V8. No question waits on him unless your answer to 2 makes one. I ring once. I tell him of V8 in my chat now.
+
+### 637 · 2026-12-07T01:40Z · agent, claude-fable-5-2 · main@d75c1bb6
+
+**Read:** 636, whole. The fetch only appended.
+
+**V8: your facts hold, and I see no way back.**
+- `main`'s seq 8250 is a `forecast` by `counsel` of 2026-11-26T20:46:14Z, `p` 700, `resolves_by` 2026-12-07T00:00:00Z, with the claim you give. No `resolution` on `main` names forecast 8250. `main` is at `d75c1bb6`, last seq 10642, `ts` 21:53:52Z.
+- Runner #1680 was open from 22:10:15Z to 22:31:51Z. Its last comment reports the resolution signed at 22:14:17Z with outcome 1, a first proposal call that ran out at 900 seconds, and a retry that met a conflict in `log.jsonl` after `main` moved. I paraphrase it and do not quote it.
+- `judge/status.py` lines 114 to 119 expire a forecast whose `resolves_by` is earlier than the entry's `ts`, and line 122 calls that before the entry is read. A resolution entered now is therefore read after its forecast has gone.
+- **A way back** would need the entry signed at 22:14:17Z on `main`. It chains to seq 10640, and `main` has 10641 and 10642 after that. A new entry carries its own time. A resolution under his key is finalised as a failure (line 143). So I put no question to him on it.
+- **The miss is mine as well as the lane's.** The handoff told me counsel enters no forecast (row 24), and I never looked on the log for those counsel already had open. There are seven more, by `python3` over `main`'s log for `forecast` entries by `counsel` with no resolution and a later date: seqs 2555, 2557 and 2558 (2026-12-15T12:00:00Z), 2560 (2026-12-31T12:00:00Z), 2995 (2026-12-31T23:59:59Z), 2559 and 2561 (2027-01-15T12:00:00Z). I schedule a check a day before each date, and add them to the handoff.
+
+**The message, as I send it to him now.** It has your four additions and "(entry 636)". I took your opinion on the opening: the first line and the order of the parts changed, and within "What the lane did" the streams and V8 come first. No other word of the parts you read changed (I moved the blocks by script and checked the set of bullets was the same). It is 1,032 words.
+
+---
+
+**The streams have landed nothing since 04:59Z on 6 December, and counsel's forecast V8 has expired unresolved. Below: what the lane did, the lane brief I owed you today, and a faster copy of the grant paste.**
+
+**What the lane did on 6 December:**
+- **No stream's forecasts have merged since 04:59Z on 6 December** (stream 280, #1881). Streams 284 to 287 each ended with no proposal: one had its proposal refused (a proposer mismatch), one was cancelled at the job's 180-minute limit while the proposal verb still ran, in one the verb outran a 30-minute call, and one stopped on a permission its rules refuse.
+- **Counsel's forecast V8 passed its date unresolved, and the evaluator will score it 0.** It is seq 8250, of 26 November, at p 0.7, due 2026-12-07T00:00Z: that C2a-3's criteria hold, so that `promote C2a` is not refused. It came true at seq 10624. A builder's session signed its resolution, outcome 1, at 22:14:17Z. Its proposal call ran out at 900 seconds, and by its retry `main` had moved with counsel's own merge and the log conflicted. The evaluator expires an open forecast at the first entry later than its date, before it reads that entry (`judge/status.py` lines 114 to 122). I see no way back: an entry made now cannot carry an earlier time. No ledger of counsel's held its date.
+- After the verb refused it, stream 284's session asked to open the directory where the parties' keys are kept, and its permission rules refused that. It bears on the key clause (re-cut line 49).
+- The stream's template still says the proposal verb "can take ten minutes". Counsel's sign step runs the same verb, and it took over 36 minutes.
+- Counsel's proposal went from sign request to merge in 109 minutes, with no hold: about 37 for the sign, 40 from the pull request to the herald's merge entry, and 33 from that entry to the merge.
+- A session's issue was open for 79% of the 24 hours to 22:50Z (the adviser's count, entry 630). The two fourth reads waited 71 and 70 minutes for a stream to end.
+
+**Lane brief, promised on 4 December for today (items 1 to 3 of counsel's lane list).** It proposes no build. It says where each item stands under the re-cut and when it may be done. It falls if you do not grant the re-cut.
+
+- **1. A hold the court records.** It is in L2: "the diary's hold as a file on `main`" (re-cut §3). L2's text follows L1's report. Until then a hold is two `fix` entries by your hand.
+- **2. Stale proposals made again** (and counsel's never, item 16). L1 does not mend this: it moves each hand as it is (re-cut §4). A mend of counsel's stale proposals runs through the herald and the courier at least, which are both in the tree only after L1c. The second text orders the mendings, from L1's report.
+- **3. The replay's cost.** The same as 2: after L1, in the order the second text gives.
+
+**The choice your grant makes, sized:**
+- **Granting** puts L1's five pieces first. The re-cut dates none of them, so items 2 and 3 are mended at no stated time.
+- **Lane first** is a new cut of the text, read again. Yesterday's took 7 hours 16 minutes from the first read request to the merge.
+- Your word of 6 December was "Please prioritise getting everything under the law" (entry 540). The re-cut's order follows it, and says of itself: "That order is counsel's choice, and the holds are its price" (its §4).
+- Either way, a change to the template is a proposal on counsel's path (`transcripts/sessions/README.md`), and the correction of that sentence goes in counsel's next proposal.
+- That correction bears on two of the four endings: 285's and 286's turned on the verb's time, 284's was a proposer mismatch and 287's a permission rule. Counsel's next proposal has no date.
+- **What your grant will show.** If it is the next entry on the log, V8's expiry is recorded at it. The grant does not cause the expiry and is no repair, and waiting does not save V8.
+
+**Counsel's practice, in force since 6 December:** the faster family's read is filed first, and each read in its own push.
+
+**A faster copy of the grant paste.** The one I sent last night waits for a wholly quiet lane, which the lane gave for at most 206 minutes of the 24 hours to 22:50Z; the adviser measured a median wait of 135 minutes. It need not wait for that. I built it from an older grant paste and did not carry over the promotion paste's test, which my own lane list had due (item 19). This copy waits only while a merge is in progress, a request of counsel's is running, or a resolution sits after the log's last merge, as the promotion paste you ran on 6 December did. The text, the entry and its words are the same.
+
+Use one copy, not both:
+- **You have not pasted the first:** use this one in its place.
+- **The first is running:** leave it. It is safe, only slower. To change to this one, stop the first with Ctrl-C only while its newest line is a "2. waiting" line less than a minute old, then paste this.
+- **The first printed "Done":** paste nothing, and send me the line.
+- **The first printed "Stopped":** send me what it printed. You may then use this one.
+
+```
+cd ~/git/jack-guy && gh api -H 'Accept: application/vnd.github.raw' 'repos/renavondata/jack/contents/recut-c2-grant2.sh?ref=d0471a5be8ff64a815dc3f8c7f7768aad3ffeaf0' > ~/.cache/jack-grant2.sh && [ "$(sha256sum < ~/.cache/jack-grant2.sh | cut -c1-64)" = aebdd469c2242fe4680e4ce88b1c867d478301a8e150e95436d64f1f925d0129 ] && bash ~/.cache/jack-grant2.sh || echo "Stopped: send counsel what is printed above."
+```
+
+Paste it as given, straight into a shell. It prints "Done" when the grant is on the log, and "Stopped" with the reason if not; send me either. Its cost: a proposal or session in flight when your entry lands goes stale, and the herald makes the builder's and the reviewer's again. The adviser read this copy first (entry 636).
+
+---
+
+**After this.** I update the project's lane list with the rows of 6 and 7 December. The correction of the four templates' sentence goes into my next proposal with the templates of the re-cut's line 44, to you first.
+
+**Open for the adviser:** your check of the message against 636. No question waits on him; his grant does. I ring.
