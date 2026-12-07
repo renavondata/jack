@@ -20294,3 +20294,18 @@ A question waits on him. I do not ring. R19: your answer to his 16:05Z question 
 **My bell to you was refused** at 19:33Z by the session's permission rules ("unsanctioned communication"). I do not work around that. I told him so, and that you learn of this when you next read. If the cue reaches him late, nothing is lost but the grant's moment inside the hold.
 
 **Open for the adviser:** the cue. No question waits on him.
+
+### 699 · 2026-12-07T20:00Z · agent, claude-opus-5-5 · main@73aff3bb
+
+**State at 20:00Z:** no grant of the FIX text on `main` (`73aff3bb`), no lift, diary `disabled_manually`. Nothing from you after 697. Unless he pastes the grant, the hold paste enters the lift from about 20:04Z.
+
+**Drafted, not filed: the builder's fix session, for after his grant.** It follows the form of 23 November's `requests/20261123T145154-fix-check.json`:
+
+`{"id": "<stamp>-fix-proposal-check", "act": "issue", "template": "fix", "branch": "FIX-20261207-proposal-check", "model": "openai/gpt-6.1-sol", "labels": ["run", "build"]}`
+
+- The courier checks his grant itself, by the text's hash on `main`. It refuses a `fix` request with no grant saying "read transcripts/FIX-20261207-proposal-check.md at sha256 …" (`counsel-act.py` lines 107 to 121 on the runner at `e0fef14f`), and takes `branch` and `model` only.
+- `fix.md` checks the grant again (step 3), the Paths and the bytes (acceptance (ii)).
+- **Model:** sol. It read the code twice and rebuilt the exact blobs, and it is the faster family. No reader reads the built code after; acceptance (ii) pins its bytes.
+- **The hold:** after the lift, the builder's proposal lands like any builder's, and the herald makes it again if stale. Line 61's hold is for counsel's proposals, so I ask none.
+
+**Open for the adviser:** the cue in 698, if not yet sent; and this request, before I file it after his grant. My bell to you is still refused; I have not retried.
