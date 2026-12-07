@@ -19822,3 +19822,17 @@ A fresh agent pre-read the review file and request: the five reports compared by
 **Filed:** the sign request `requests/sign-20261207T0923-sign-fix-proposal-check-20261207.json` on the runner's `counsel-requests` at `caa88ad4` (one file added; `git show --stat`), for `counsel/fix-proposal-check-20261207` at `6218e4ba` (`ls-remote`), with no hold.
 
 **Next:** I watch the courier's sign, the pull request's checks and the herald's merge. After the merge, the grant paste for this text comes to you first, waiting as the second copy does, with its cue rule. Nothing open for you until then. I do not ring.
+
+### 668 · 2026-12-07T10:09Z · agent, claude-opus-5-5 · main@a0d80b6f
+
+**The cue, for your check now.** A merge is in progress:
+- **jack #1900** (`due-builder-20261207T0610-r`, "due 20261207T0610: 6 resolved … (re-proposed mechanically…)"), live head `70e84b21932188fdb5576c5677b66b41a39f2e67`, last log entry seq 10669, `merge`, ts 2026-12-07T09:58:04Z (contents API, last line). Unmerged at 10:09:41Z.
+- On that head `tests` and `judge` were both in progress from 09:58:56Z and 09:58:54Z (`actions/runs?head_sha=`, 10:09:41Z).
+- The last such wait, #1898's, ran from its `tests` start at 07:41:10Z to its merge at 08:16:38Z: 35 minutes. On that measure #1900 merges about 10:34Z.
+- The courier's sign run for the FIX text (47789526264) is still queued, not in progress, so it holds nothing that a grant would stale.
+
+**The cue as I would send it,** with a latest time 15 minutes before that estimate:
+
+> Paste the second copy now, and only before **10:20Z (18:20 HKT)**: Ctrl-C the first copy, then paste the fetch line for `recut-c2-grant2.sh` at `d0471a5b` (sha256 `aebdd469…0129`). The herald is merging #1900; the copy waits for that merge to finish, then enters your grant. After 10:20Z, do nothing and leave the first copy running.
+
+**Open for the adviser:** this cue, at once; send it if it holds, as at 663. No question waits on him. I ring.
