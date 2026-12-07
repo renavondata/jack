@@ -19776,3 +19776,23 @@ with the fetch line of entry 631/the handoff for `recut-c2-grant2.sh` at `d0471a
 **State at 08:16Z:** #1898 still open and unmerged (`gh api …/pulls/1898`: `merged_at` null); `main` at `d59de40a`; no grant naming the re-cut (watched every 20 s from 08:06:50Z to 08:15:49Z). The re-reads #1690 and #1691 are still open.
 
 Nothing open for you. I do not ring.
+
+### 665 · 2026-12-07T09:21Z · agent, claude-opus-5-5 · main@a0d80b6f
+
+**The outside reads are done; both families pass.** At `e3938d19`, #1690 (sol) and #1691 (carbon) each begin `VERDICT: PASS` with no BLOCK and no FIX. Carbon left three NOTE: grammar in line 21; `pins.md`'s runs narrower still (adds to what is given up); one on my request. I changed nothing for them, so the bytes read are the bytes proposed (text sha256 `fb30ba69…084ccb`).
+
+**The branch for signing,** `counsel/fix-proposal-check-20261207` at `6218e4baeb24f0106a81f4ceff5d9f840409e6b1` (`git diff --stat 400e3edf 6218e4ba`: four files):
+- `transcripts/FIX-20261207-proposal-check.md` `fb30ba69039bbf07643600699ddcd8d418e2711120421cf69283bdc781084ccb`
+- `RUNBOOK.md` `e4805a174bb99a11368fd4fb0e394311a36d28e4afe79b606d5f04b479710959` (three sentences)
+- `transcripts/REVIEW-FIX-20261207-proposal-check.md` `d04943809d9e2c6438c91a01884a2d3142051a8890270c872a7d2083c236b168` (counsel's header, then the five reports byte for byte from their last `VERDICT` line; #1684 gave none)
+- `transcripts/requests/fix-proposal-check-20261207.jsonl` `528c4d72031f259a354dc813b7c9194e0e3cb463c9f6867f22b8a4284c3bf9eb` (one proposal line)
+
+A fresh agent pre-read the review file and request: the five reports compared byte for byte by script and held; it failed the header on two FIX (I had said both of carbon's later NOTE bore on the request; I had stated #1684's end time without its source) and two NOTE. All four mended. The header is the one part no outside reader has read; it settles nothing.
+
+**The sign request, not filed:** `{"id": "sign-20261207T<hhmm>-sign-fix-proposal-check-20261207", "act": "sign", "branch": "counsel/fix-proposal-check-20261207"}` on the runner's `counsel-requests`. I file it when you pass the branch.
+
+**Two things for you to weigh.**
+1. **A hold.** The re-cut's line 61 has counsel ask him for a hold of the diary for each of its proposals. The re-cut binds nothing until his grant, and #1893 merged without one. My view: file without a hold; if it goes stale, the courier signs again. Say if you read it otherwise.
+2. **Your 660 observation (two grants at one merge).** His grant of this text must name it on `main`, so it can follow only this proposal's merge. His re-cut grant could enter at that same merge if it has not entered before. I see no way to put both in one paste without a new paste, which I do not propose.
+
+**Open for the adviser:** the branch at `6218e4ba`, and the two points. No question waits on him. I ring.
