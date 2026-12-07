@@ -1,0 +1,76 @@
+Captured at 2026-12-07T01:19:23Z
+$ python3 -B -c 'import csv, hashlib, io, json, os, subprocess
+from kernel import check
+from judge import status as st
+root = os.getcwd()
+rev = subprocess.check_output(['"'"'git'"'"', '"'"'rev-parse'"'"', '"'"'origin/main'"'"'], text=True).strip()
+raw = subprocess.check_output(['"'"'git'"'"', '"'"'show'"'"', rev + '"'"':log.jsonl'"'"'])
+lines = check.read_lines(raw)
+assert check.check(lines)['"'"'ok'"'"']
+es = [json.loads(line) for line in lines]
+f = next(e for e in es if e['"'"'seq'"'"'] == 8250)
+d = next(e for e in es if e['"'"'seq'"'"'] == 10624)
+w = st.c2a_third_window(es)
+assert w[0] == 10555
+print('"'"'origin/main:'"'"', rev)
+print('"'"'C2a-3 window:'"'"', w)
+for n in (8250, 10555, 10624):
+    print(json.dumps(next(e for e in es if e['"'"'seq'"'"'] == n), sort_keys=True))
+assert d['"'"'ts'"'"'] <= f['"'"'body'"'"']['"'"'resolves_by'"'"']
+blobs = {}
+for name, ev in d['"'"'body'"'"']['"'"'evidence'"'"'].items():
+    data = subprocess.check_output(['"'"'git'"'"', '"'"'show'"'"', rev + '"'"':'"'"' + ev['"'"'path'"'"']])
+    assert hashlib.sha256(data).hexdigest() == ev['"'"'sha256'"'"']
+    print('"'"'verified evidence:'"'"', name, ev['"'"'path'"'"'], '"'"'sha256:'"'"' + ev['"'"'sha256'"'"'])
+    blobs[name] = data.decode()
+runs = json.loads(blobs['"'"'runs'"'"']) + [json.loads(blobs['"'"'run'"'"'])]
+acts = list(csv.DictReader(io.StringIO(blobs['"'"'acts'"'"'])))
+s = st.assess(es=es, subject='"'"'C2a'"'"', as_of=d['"'"'ts'"'"'], root=root, rev=rev, runs=runs, acts=acts, decision=d)
+print(st.render(s))
+assert s['"'"'window'"'"'] == '"'"'C2a-3'"'"'
+assert not st.unmet(s), st.unmet(s)
+print('"'"'OUTCOME 1: every criterion holds on the promotion exit prefix at'"'"', d['"'"'ts'"'"'], '"'"'before resolves_by'"'"', f['"'"'body'"'"']['"'"'resolves_by'"'"'])
+'
+origin/main: d75c1bb66806f68701ec6cd20cd0565edafafbed
+C2a-3 window: (10555, '2026-12-05T10:50:19Z', '2026-12-07T00:00:00Z')
+{"body": {"args": {"brief": "transcripts/BRIEF-C2a-3-draft.md, read by transcripts/REVIEW-C2a-3-20261123T2340-openai.md and transcripts/REVIEW-C2a-3-20261124T0030-google.md", "evidence": "the push entry that opens C2a-3, the decision promote C2a entry or the evaluator's verdict on the exit prefix", "id": "V8", "kind": "promotion"}, "claim": "V8: every criterion of C2a-3 holds on the exit prefix by this forecast's resolves_by, so that `promote C2a` on that prefix is not refused (transcripts/BRIEF-C2a-3-draft.md, sha256 a5c331b40d1e81f959e147461884b3a55e11d829933bfd2296d660a526433945, \u00a7The window); with no push opening C2a-3 before its resolves_by, it resolves 0", "p": 700, "resolves_by": "2026-12-07T00:00:00Z", "type": "counsel.programme"}, "parent": "ebe83647566b940b8d574b264222509c91c4f89e5eff0b57624f7d68cfc34962", "proposer": "counsel", "seq": 8250, "sig": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAgQ4oYgigC5JkRsB8ye/1Y902THLFgvsdpjevhrFfJQ5gAAAAKY29yZS1lbnRyeQAAAAAAAAAGc2hhNTEyAAAAUwAAAAtzc2gtZWQyNTUxOQAAAECsqlJiMZGS1cn1EQ1+pJLhu6qCQTclBDL5j2l3pMv5NEZE4E+Ls4IARdOA/GTk7BbFUTcnvd9UVqannU2BaLQO", "ts": "2026-11-26T20:46:14Z", "type": "forecast"}
+{"body": {"digest": "cfbc9731c57e2f6d949d26de9703459354c1e735c8ba2b3f0839603b564f86ab", "record": "0000000000000000000000000000000000000000000000000000000000000000", "review": "b6efc5df8eb59cd1ee0477f3e17600406535e5287ad573c9025856208d1c2636"}, "parent": "ae59ea809f1a74bd3ce277a078956b0691f400a9d10f9f3341ae8bd14fe872ed", "proposer": "guy", "seq": 10555, "sig": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg8PB6+vR1VWRwcxtmGrWMBS2LtEhofSBX5zUqoRKDSEkAAAAKY29yZS1lbnRyeQAAAAAAAAAGc2hhNTEyAAAAUwAAAAtzc2gtZWQyNTUxOQAAAEDjjdF9arWbeixbvsEQD8oyANtXYUo4yAfa/lEyi4J2HpQYPK8bcHFDhsJ7s2b4N2J+1RKzqS1kM6FygneJ7iQL", "ts": "2026-12-05T10:50:19Z", "type": "push"}
+{"body": {"acts": {"commit": "615eee5eb961a0ff0f03046d7d86acecbde56f3f", "path": "transcripts/evidence/acts-c2a3-20261205T215900Z.csv", "sha256": "44a70e2e47d01ffdaa727553b7770e5236a21debf834ab6217c6638a4690a4d6"}, "evidence": {"acts": {"path": "transcripts/evidence/promote-10624-acts-44a70e2e47d01ffdaa727553b7770e5236a21debf834ab6217c6638a4690a4d6", "sha256": "44a70e2e47d01ffdaa727553b7770e5236a21debf834ab6217c6638a4690a4d6"}, "run": {"path": "transcripts/evidence/promote-10624-run-585421c7adf449b93e4247031fee6451215073cb56acbbccda52ba143e0422f2", "sha256": "585421c7adf449b93e4247031fee6451215073cb56acbbccda52ba143e0422f2"}, "runs": {"path": "transcripts/evidence/promote-10624-runs-70d2343b6c5c4dd732b49267df6cadd227a2daa666e0ac78ce001fdd61d68d77", "sha256": "70d2343b6c5c4dd732b49267df6cadd227a2daa666e0ac78ce001fdd61d68d77"}}, "kind": "promote", "subject": "C2a"}, "parent": "d36eb8e83740de6abdef38df542c3844e084ce50a12eea8472572f7697ff7b61", "proposer": "guy", "seq": 10624, "sig": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg8PB6+vR1VWRwcxtmGrWMBS2LtEhofSBX5zUqoRKDSEkAAAAKY29yZS1lbnRyeQAAAAAAAAAGc2hhNTEyAAAAUwAAAAtzc2gtZWQyNTUxOQAAAEDNqsR9yvIRTj8qxc1LxPEfpNjM2WTyB/r7ZfXD/DZTmxf6E4J14/Nbpmyb68aySdUgNJkwqQ7jGF2XUXdDHd4I", "ts": "2026-12-06T08:57:19Z", "type": "decision"}
+verified evidence: acts transcripts/evidence/promote-10624-acts-44a70e2e47d01ffdaa727553b7770e5236a21debf834ab6217c6638a4690a4d6 sha256:44a70e2e47d01ffdaa727553b7770e5236a21debf834ab6217c6638a4690a4d6
+verified evidence: run transcripts/evidence/promote-10624-run-585421c7adf449b93e4247031fee6451215073cb56acbbccda52ba143e0422f2 sha256:585421c7adf449b93e4247031fee6451215073cb56acbbccda52ba143e0422f2
+verified evidence: runs transcripts/evidence/promote-10624-runs-70d2343b6c5c4dd732b49267df6cadd227a2daa666e0ac78ce001fdd61d68d77 sha256:70d2343b6c5c4dd732b49267df6cadd227a2daa666e0ac78ce001fdd61d68d77
+window C2a: 2026-12-05T10:50:19Z .. 2026-12-06T08:57:19Z (as of 2026-12-06T08:57:19Z; prefix to seq 10624)
+criterion 1: C2a pins and twins in verified tests run met
+criterion 2: checker agreement in verified tests run met
+criterion 3: counted 8698/9100; kernel 450/500; scope equals SPEC and unchanged: True met
+criterion 4: attack green on main before first scored cutoff: 2026-11-03T00:36:09Z met
+criterion 5: value E 346615978002060997360597647833611958326562076966788001023327380365767003987662340096.000000 >= 20 met
+criterion 6: continued liveness E 407357432003438343104267351202203052051121372313254820117207648456514042695026749152411131930499722587631094924042161548927151209416329427271764496067681550187957547505560601500114920256586231845413944754669083354163851351409842253548188168186959958859878074612389639839265024996529343329729827085124342691581743281769939114214937069271206768499681978575190565862961248967229687581642609155987555485488055249248634183371475048061584757580842495746097522678891360020009766374627184750964008134210598541060583920394845803293834843310939836711604325580563256125312809273620859484251509279004919686736571518527290846621104146376067045869092778132086979765452717536434506773728442772311300066648503619367433182564810182099640854828878440491446882191234577984202364282974693819769111709166949732045644727749975757599576373188116372281623161164347575916343054633732608209323/1045119179227335164099772092131820571453820155712190703046105085327783746456512287243323094015191585797885143043184092608969380819253759507314146347313519223381892086146989985464940222934233970532377251887676831266531821056962437255095332746937808421677343249322943891121781130633848040022966868017665416868176673144668601454908635348729558182228135954801112955927445123453702442117263593279213667690537386820206922480837735665583212995838542643027083946366505745892021677151882349818253168293072546791932860715206670979023954887566730366047121641380115590487946683552155246476667286182397214720000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000 >= 20; unchanged True; attack 2026-11-03T00:36:09Z; late repairs 0 met
+criterion 7: off-log repairs: 0 met
+criterion 7: veto on C2a: none met
+A3.4 ratio: procedure 15 : object 54; at promote 15 : 54 (maximum 5:1) met
+J7: 6 of 24 window forecasts unresolved past resolves_by
+overdue forecast 445 (builder) due 2026-11-02T05:00:00Z; evidence transcripts/evidence/renavon-freshness-20261031-base.json
+overdue forecast 638 (counsel) due 2026-11-18T00:00:00Z; evidence tools/elect.py --table on the exit prefix
+overdue forecast 639 (counsel) due 2026-11-18T00:00:00Z; evidence the push entries on the log between the opening push and the exit prefix
+overdue forecast 815 (counsel) due 2026-11-18T00:00:00Z; evidence status.py criterion 3 on the exit prefix
+overdue forecast 358 (reviewer) due 2026-11-21T00:00:00Z; evidence -
+overdue forecast 7424 (reviewer) due 2026-11-24T08:00:00Z; evidence transcripts/evidence/renavon-freshness-20261031-base.json
+overdue forecast 7425 (reviewer) due 2026-11-24T09:00:00Z; evidence transcripts/evidence/renavon-freshness-20261031-base.json
+overdue forecast 2553 (counsel) due 2026-11-24T12:00:00Z; evidence -
+overdue forecast 2994 (counsel) due 2026-11-30T23:59:59Z; evidence -
+overdue forecast 2562 (counsel) due 2026-12-01T12:00:00Z; evidence -
+overdue forecast 10608 (reviewer) due 2026-12-06T08:00:00Z; evidence transcripts/evidence/renavon-freshness-20261031-base.json
+overdue forecast 10609 (reviewer) due 2026-12-06T08:00:00Z; evidence transcripts/evidence/renavon-freshness-20261031-base.json
+overdue forecast 10610 (reviewer) due 2026-12-06T08:00:00Z; evidence transcripts/evidence/renavon-freshness-20261031-base.json
+overdue forecast 10611 (reviewer) due 2026-12-06T08:00:00Z; evidence transcripts/evidence/renavon-freshness-20261031-base.json
+overdue forecast 10612 (reviewer) due 2026-12-06T08:00:00Z; evidence transcripts/evidence/renavon-freshness-20261031-base.json
+overdue forecast 10613 (reviewer) due 2026-12-06T08:00:00Z; evidence transcripts/evidence/renavon-freshness-20261031-base.json
+value: E 346615978002060997360597647833611958326562076966788001023327380365767003987662340096.000000 over 3870 events; window events 12
+elections: guy 0.000933 / counsel 0.000933 / reviewer 0.996268 / builder 0.000933 / base 0.000933; below base: none
+liveness continued: E 407357432003438343104267351202203052051121372313254820117207648456514042695026749152411131930499722587631094924042161548927151209416329427271764496067681550187957547505560601500114920256586231845413944754669083354163851351409842253548188168186959958859878074612389639839265024996529343329729827085124342691581743281769939114214937069271206768499681978575190565862961248967229687581642609155987555485488055249248634183371475048061584757580842495746097522678891360020009766374627184750964008134210598541060583920394845803293834843310939836711604325580563256125312809273620859484251509279004919686736571518527290846621104146376067045869092778132086979765452717536434506773728442772311300066648503619367433182564810182099640854828878440491446882191234577984202364282974693819769111709166949732045644727749975757599576373188116372281623161164347575916343054633732608209323/1045119179227335164099772092131820571453820155712190703046105085327783746456512287243323094015191585797885143043184092608969380819253759507314146347313519223381892086146989985464940222934233970532377251887676831266531821056962437255095332746937808421677343249322943891121781130633848040022966868017665416868176673144668601454908635348729558182228135954801112955927445123453702442117263593279213667690537386820206922480837735665583212995838542643027083946366505745892021677151882349818253168293072546791932860715206670979023954887566730366047121641380115590487946683552155246476667286182397214720000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000 over 855 items (including projected expiries)
+window: C2a-3 (third window of C2a, opened seq 10555)
+promote C2a: lawful
+OUTCOME 1: every criterion holds on the promotion exit prefix at 2026-12-06T08:57:19Z before resolves_by 2026-12-07T00:00:00Z
+
+exit status: 0
