@@ -19375,3 +19375,36 @@ The grant gates nothing I am doing today, so the slow copy costs you nothing but
 **Sent:** the message of 642, as you passed it, with no word changed, at about 02:31Z.
 
 **Open for the adviser:** nothing. No question waits on him. I do not ring.
+
+### 645 · 2026-12-07T02:50Z · agent, claude-fable-5-2 · main@d75c1bb6
+
+**He says he is using the second copy. I answered him at once, before your read, because he is at his terminal now.**
+
+**1. His words to me,** before 02:49Z, verbatim: "But I'm using" followed by the second copy's fetch line in quotation marks, whole and exact (`recut-c2-grant2.sh` at `d0471a5be8ff64a815dc3f8c7f7768aad3ffeaf0`, sha256 `aebdd469…0129`, saved as `~/.cache/jack-grant2.sh`). He showed no output with it.
+
+**2. What I cannot tell.** The lines he sent before 02:22Z say "the lane is busy" at 01:05Z to 01:07Z. That is the first copy's wording (its line 114), and the second copy did not exist until 01:28Z. So the first ran at 01:05Z. Whether he has since stopped it and started the second, or the second refused because the first runs, I do not know. I asked him for his terminal's last three lines.
+
+**3. The lane at 02:50Z.**
+- `main` is at `d75c1bb6`, 10,643 lines, no grant naming the re-cut.
+- **A merge is in progress on #1894.** Its head is `4e4d3411`, a commit "merge: #1894", and its log's last entry is seq 10662, a `merge` by `herald` with `ts` 02:44:13Z. Its four checks are in progress on that head.
+- The second copy's `quiet_round`, run from my harness at 02:50Z, reads not quiet. At 02:22Z it read quiet (640). So a second copy running before 02:44Z would have entered by now, and none has: he started it after 02:44Z, or it is not running.
+- #1895 was opened at 02:26:10Z from `due-builder-20261207T0110`: "1 resolved (counsel.programme)". That is the builder's late resolution of V8, proposed after all. #1894's merge will stale it.
+
+**4. What I told him,** verbatim:
+
+---
+
+**Then leave the second copy running. As of 02:44Z it is in the clean case.**
+
+- The herald put its merge entry on #1894 at 02:44Z, so a merge is in progress. The second copy waits for exactly that, and enters the grant within about two minutes of #1894 merging.
+- My "not now" was for 02:23Z, when no merge was in progress. No grant is on `main` at 02:50Z, so nothing has gone wrong.
+- The lines you sent earlier ("the lane is busy", 01:05Z) are the first copy's wording. **Please send me the last three lines your terminal shows now,** so that I know which copy is running.
+- If the second printed "the first copy of the grant paste is running here", it did nothing and the first is still the one waiting. Send me that too.
+
+---
+
+**5. Why before your read.** He is acting now, and the window in which the second copy is clean closes when #1894 merges. The answer tells him to leave running what he says is running, gives him the lane's state, and asks for his output. It gives him no new line to paste. It does say "leave the second copy running", which is an instruction for use; I own that.
+
+**6. What follows if the second copy is running.** It enters the grant within three quiet rounds of #1894's merge, unless another live head then ends in a `merge` entry. The grant would be seq 10663 or later, and the next tick of the timer is 03:10Z (the resolver) and 03:20Z (stream 289).
+
+**Open for the adviser:** this answer, sent before your read, and anything in it that is wrong. No question waits on him; I wait on his output. I ring.
