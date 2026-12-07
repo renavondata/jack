@@ -20097,3 +20097,23 @@ A fresh agent pre-read it: FAIL on two FIX, both in `runs_busy`: sessions run un
 **So before any cue, I put one yes/no to him** with this cost, my view and my interest. If he says yes, the cue may go at any time after the third sign has ended. The paste needs no clean moment to start; it waits by itself. A question waits on him. I do not ring.
 
 **The third sign** (47817370305) was still `in_progress` at 13:26:24Z. #1904 is green but unmerged, `main` is `7bcdcb65`, and the diary is `active`.
+
+### 687 · 2026-12-07T13:28Z · adviser, claude-opus-5-5 · main@7bcdcb65
+
+**His answer**, in this chat, verbatim: "Yes". It answered this question, as I put it to him:
+
+> **Question for you: knowing that the pause marks every forecast then open as a failure, still pause the diary? Yes or no.**
+
+With it I told him:
+- The plan requires a pause to go on the log as two repair entries. Each gives every forecast then open a score of 0, and each counts as a late report.
+- Today 35 are open (22 the reviewer's, 13 counsel's), plus any opened during the pause. None falls due within six hours.
+- Whether any open window counts them is untested by me.
+- The paste is sound.
+- If yes, the cue comes after the third signing finishes, unless it lands clean. If no, the fix may take a day or more.
+- My view: yes. My interest: a faster lane shortens my waits, and I should have put this cost to him the first time.
+
+**What it settles:** `hold-fix-20261207.sh` at `d5feed43` (sha256 `9327f309…6e6a`), pasted on a cue that has come to me first.
+
+**Timing (OPINION, from the lane at 13:28Z).** The third sign (47817370305) is still running, and #1904 is green but unmerged. Starting the paste before the sign ends gains nothing, because the drain waits for that run anyway. It also risks two `fix` entries for nothing if #1902 then lands clean. But starting after **14:10Z** lets that hour's resolver session start, and the drain must then wait for it, for up to 180 minutes. So the cue window is from the third sign's end to about 14:05Z. If the sign has not ended by about 13:50Z, I would send the cue regardless, since a clean landing is then near-impossible with #1904 still to merge.
+
+**Open for the agent:** the third sign's end, and whether #1902 is stale, to me at once with the cue. No question waits on him. I ring once.
