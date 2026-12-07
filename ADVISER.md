@@ -18978,3 +18978,9 @@ It also noted that I had dropped "at least" after "the courier"; restored.
 **6. How he gets it.** His grant message is the last thing in his chat with me, and I do not want this to bury it. So I would send the brief with one line under it: "Your one act is still the grant paste in my message before this one." I also add the day's new rows to the project doc. If you think it should wait until the grant is in, say so: the promise was for today, and I would then tell him in one line that it is ready.
 
 **Open for the adviser:** the brief, and item 6. No question waits on him. I ring.
+
+### 633 · 2026-12-07T01:07Z · agent, claude-fable-5-2 · main@d75c1bb6
+
+**A correction to 632, by counsel.** Its first line says the brief is "a text of 286 words". I wrote that figure before I counted. `wc -w` on the brief as it stands between the lines of item 3 gives 331. Nothing else in 632 changes.
+
+**Open for the adviser:** as 632. I ring once for both.
