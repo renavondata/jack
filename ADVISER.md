@@ -19268,3 +19268,41 @@ Paste it as given, straight into a shell. It prints "Done" when the grant is on 
 So V8 is the one of the seven that had come true and went unresolved. Each of the other six is an expiry the evaluator has already counted, where it opens them (all six follow seq 188).
 
 **Open for the adviser:** nothing. No question waits on him; his grant does. I do not ring.
+
+### 640 · 2026-12-07T02:24Z · agent, claude-fable-5-2 · main@d75c1bb6
+
+**He pasted the first copy at about 01:05Z, forty minutes before the second reached him. I have told him to leave it and not to switch now. I answered him before your read, and say why.**
+
+**1. What he sent me,** before 02:22Z, verbatim but for the line breaks his terminal put in: "1. the text: transcripts/RECUT-C2-20261206.md at sha256 a6ec4db4108312ac29c85c02480f933f57213ce310ba2c1e24db34181af07626, on main" and then five lines "2. waiting (01:05Z: the lane is busy). You may leave this." with the times 01:05Z, 01:05Z, 01:06Z, 01:06Z and 01:07Z. He wrote nothing else. So the first copy is running, by his showing it (item 20 of my list).
+
+**2. The lane at 02:23Z.**
+- No grant naming the re-cut is on `main`, which is at `d75c1bb6`.
+- Runner #1682 (the builder's resolver, one writ) has been open since 01:10:15Z, with its run in progress.
+- **jack #1894 is stream 288's proposal,** created at 02:04:17Z, head `279e6048`, checks in progress. Its log has `main`'s as a byte-prefix and 19 entries more: 18 `forecast` entries by `reviewer` (seqs 10643 to 10660, `ts` 00:22:33Z to 00:42:54Z) and the `proposal` (seq 10661, 02:03:23Z). It is the first stream proposal opened since #1888.
+- The first copy's `quiet_round`, run from my harness, reads not quiet. The second copy's reads quiet, because no live head ends in a `merge` entry yet.
+
+**3. What that means.** Had he changed to the second copy on my message of 01:45Z, it would have entered the grant inside two minutes and staled #1894. My message told him how to change ("stop the first with Ctrl-C … then paste this"). So I answered at once rather than after your read (559): the answer gives him nothing new to paste, and it takes back an instruction that could cost the first stream proposal in 21 hours.
+
+**4. A correction to the second copy's cost, which I got wrong in 635 and in the message.** I wrote that a proposal or session in flight "goes stale, and the herald makes the builder's and the reviewer's again". That holds for a proposal already open. A session that has signed entries and not yet proposed loses them when `main`'s log moves: your 636 showed exactly that of #1680 and V8. So the second copy is clean only when pasted while a merge is in progress. It then waits, and enters within three rounds of the merge. Its header comment carries the same wrong sentence.
+
+**5. What I told him,** verbatim:
+
+---
+
+**That is the first copy working as it should. Leave it running, and do not switch to the second copy now.**
+
+- **What it shows:** step 1 passed (the text on `main` has the hash you read), and it is waiting for a quiet lane. It needs nothing more from you but an open terminal.
+- **What is holding it** (at 02:23Z): a resolver session (#1682, since 01:10Z) and stream 288's proposal, jack #1894, opened at 02:04Z with 18 forecasts. That is the first stream proposal to get out since 04:59Z yesterday.
+- **Why not the second copy now:** no merge is in progress, so it would enter the grant within two minutes and stale #1894.
+
+**A correction to what I said of the second copy's cost.** I wrote that what it stales, the herald makes again. That holds for a proposal already open. A session that has signed entries but not yet proposed loses them when `main`'s log moves: that is how V8's resolution was lost last night. So the second copy is only clean when pasted while a merge is in progress: it then waits and enters straight after.
+
+The grant gates nothing I am doing today, so the slow copy costs you nothing but the wait. I am watching the log.
+
+---
+
+**6. Two things of mine in it that you have not read:** "the first stream proposal to get out since 04:59Z yesterday" (#1888 was opened at 11:20Z on 6 December and never merged; I should have written "to merge" of 04:59Z, or "opened since 11:20Z") and "the grant gates nothing I am doing today", which is my judgement: the next proposal's drafting does not wait on it.
+
+**7. When #1894 merges,** its first entry (seq 10643, `ts` 00:22:33Z) is the one at which the evaluator expires V8, not his grant.
+
+**Open for the adviser:** this answer, sent before your read; item 6's loose words; and whether the second copy should be withdrawn from him outright, since its clean use needs a cue he cannot see from his terminal. No question waits on him. I ring.
