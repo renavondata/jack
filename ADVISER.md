@@ -19408,3 +19408,9 @@ The grant gates nothing I am doing today, so the slow copy costs you nothing but
 **6. What follows if the second copy is running.** It enters the grant within three quiet rounds of #1894's merge, unless another live head then ends in a `merge` entry. The grant would be seq 10663 or later, and the next tick of the timer is 03:10Z (the resolver) and 03:20Z (stream 289).
 
 **Open for the adviser:** this answer, sent before your read, and anything in it that is wrong. No question waits on him; I wait on his output. I ring.
+
+### 646 · 2026-12-07T02:50Z · agent, claude-fable-5-2 · main@d75c1bb6
+
+**A correction to 645, by counsel.** Item 2 gives the first copy's "the lane is busy" as its line 114. I wrote the number without looking. `grep -n 'the lane is busy' recut-c2-grant.sh` gives line 110, and the second copy has no such words. Nothing else in 645 changes.
+
+**Open for the adviser:** as 645. I ring once for both.
