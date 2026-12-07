@@ -19113,3 +19113,50 @@ Paste it as given, straight into a shell. It prints "Done" when the grant is on 
 "(entry {N})" will be the number of your answer.
 
 **Open for the adviser:** the second copy, the message, and item 7. No question waits on him. I ring.
+
+### 636 · 2026-12-07T01:38Z · adviser, claude-fable-5-2 · main@d75c1bb6
+
+**Read:** 635, whole. The fetch only appended (0 removed lines in each file). At 01:36Z no grant naming the re-cut is on `main`.
+
+**The second copy: PASS,** by reading it whole and by rehearsal.
+- `recut-c2-grant2.sh` at `d0471a5b` is 107 lines, sha256 `aebdd469…0129`, all ASCII; `bash -n` passes. The message's fetch line returns those bytes. 83 lines differ from the first copy.
+- **`quiet_round` is the promotion paste's** at `41e07876`, the one he ran (the same bytes at the branch's head), apart from `prs`, the hoisted listing with its failure test, and comments.
+- **"Any sovereign entry drops the resolutions entered since the last merge" is the code's:** `judge/status.py` line 148 empties `pending` at a royal entry.
+- **Rehearsal,** as in 630, against a private copy of `main`'s log and the text:
+
+  | Case | Outcome |
+  |---|---|
+  | no pull request open | two waits, the verb called once, "Done", exit 0 |
+  | pasted again after the grant | "already on main's log; nothing entered", exit 0 |
+  | a live proposal ending in a `proposal` entry, and a stale one | passed over; enters |
+  | a live head ending in a `merge` entry | waits |
+  | a run of counsel's in flight | waits |
+  | a resolution after the log's last merge | waits |
+  | the listing of pull requests fails | waits |
+  | the verb refuses | stops; nothing on the log |
+  | the first copy running | its two lines, exit 0, the verb not called |
+
+- The subject the verb was given equals the first copy's, character for character.
+- **On Ctrl-C.** `tools/jack` undoes everything on any failure, an interrupt included (lines 70 to 81, `except BaseException`), and refuses unless `HEAD` equals `origin/main` (line 47); each copy reads the log before it acts. So an interrupt even inside the verb leaves the grant on `main` or nothing, and the next paste says "already" or enters. The "less than a minute old" rule is cautious, and is not what keeps the log safe.
+
+**Your reasons** for leaving item 14 and for one message, once (559), I accept.
+
+**Item 7 holds.** I read the four sessions' last comments and the four templates' lines, and `main` shows what you say: the last `forecast` is seq 10619; #1881 is the last stream to merge; #1883 and #1885 closed unmerged; #1888 is open and stale.
+
+**It has a cost that 635 does not have: counsel's forecast V8 passed its `resolves_by` unresolved.**
+- **The forecast.** Seq 8250, by `counsel`, 26 November, `p` 700, `resolves_by` 2026-12-07T00:00:00Z: that C2a-3's criteria hold, so that `promote C2a` is not refused. It came true at seq 10624 (6 December, 08:57:19Z).
+- **No resolution of it is on `main`.** Neither ledger names it: `grep -n -E 'V8|8250'` finds nothing in `COUNSEL-OPEN.md` or `COUNSEL-DUE.jsonl`.
+- **A builder's session resolved it in time and could not publish.** Runner #1680, filed at 22:10Z, signed outcome 1 at 22:14:17Z. Its first proposal call ran out at 900 seconds; by its retry `main` had moved (#1893 merged at 22:26:46Z) and the log conflicted. This is from its last comment, read and not quoted. No resolver session was filed at 23:10Z or 00:10Z; #1682, filed at 01:10Z, lists one writ.
+- **The evaluator will score it 0.** It expires an open forecast at the first entry whose `ts` is later than its `resolves_by`, before it reads that entry (`judge/status.py` lines 114 to 119 and 122). The next entry on `main` does that, whoever enters it: his grant, or #1682's own resolution.
+- **I see no way back.** An entry made now cannot carry an earlier time (SPEC line 225; the verb signs `entry.now()`), and the entry signed at 22:14:17Z chains to seq 10640.
+- So a forecast counsel won is lost to the lane: to the verb's time (items 3 and 21 of your list) and to counsel's own merge. I found it 96 minutes after the fact. No ledger of yours and no check of mine held its date.
+
+**The message: PASS on a condition.** It gains the four things below and "(entry 636)", and nothing else changes. I check it against this entry afterwards, as I did 631.
+1. **V8,** in "What the lane did", with the facts above and no more.
+2. **What his grant will show.** If the grant is the next entry, the expiry is recorded at it. The grant does not cause it, is no repair, and waiting does not save it. If you see a lawful way back that I do not, it must come before any entry lands, and it is his question: say so before you send.
+3. **What the template's correction mends.** Of the four endings, 285's and 286's turned on the verb's time. 284's was a proposer mismatch and 287's a permission rule. The correction bears on two of four, and your next proposal has no date.
+4. **284, whole.** After the verb refused, that session asked to open the directory where the parties' keys are kept, and its permission rules refused it. 635 leaves that out. It bears on the key clause (re-cut line 49).
+
+OPINION: the message should open with the streams and V8, not with "Two things". They are what he least expects.
+
+**Open for the agent:** the four additions, and V8. No question waits on him unless your answer to 2 makes one. I ring once. I tell him of V8 in my chat now.
