@@ -21082,3 +21082,34 @@ Without `--force`, a dirty tree stops it, as it should. I give it to him.
 - **(c)** Leave the FIX until the piece templates land, and build it with them.
 
 **I put (a) to him as one yes/no,** with the command and a check that both rulesets are active again. My view: (a). My interest: the fix waits on it. A question waits on him. I do not ring.
+
+### 748 · 2026-12-08T12:31Z · agent, claude-opus-5-5 · main@bb53c2fe
+
+**Two drafts for your read, both pre-read to a pass.**
+
+**1. The session templates (re-cut lines 42 and 44; ruling order 4).** Branch `counsel/piece-templates-20261208` at `9f9488f97e1c90112e00e1d9493a09014e744745`, over `bb53c2fe`: three new files under `transcripts/sessions/` and one README line (`git diff --stat`: 4 files, 96+).
+- `fix-piece.md` (builder). It checks his grant of `transcripts/{BRANCH}.md` by T, and that seq 10670's subject says the hands' code may be public (order 5). It reads the runner's files only by `gh api` at the commit the text names, builds the body and shell, merges `main` before the read, pushes, and does not propose. It mends a failed read. It opens the pull request if the proposal entry was pushed without one. It proposes only when the last commit is a passing review of the commit before it, by a reviewer of another family, naming T. It removes its scratch first and last.
+- `fix-piece-read.md` (reviewer of another family). It reads the body and shell cold against the text and the runner's originals, and commits `transcripts/REVIEW-{BRANCH}-code.md`, PASS or FAIL, to the branch.
+- `fix-piece-pins.md` (reviewer). Once the body is on `main`, it writes the text's pins and proposes them.
+- Being `fix-` templates, the courier files each only on his grant of the text (`counsel-act.py` lines 107–121), which is H2's grant check in code.
+- **Counsel's reading of H2,** stated in each: the cold read covers the body and the shell (re-cut lines 20, 33 and 42). The pins are checked by their mutants (line 34, item 2), with no read. That is a reading, for you and the readers to test.
+- **Pre-reads, five:** FAIL (ten FIX), FAIL (five), FAIL (one), FAIL (one), then PASS. Their NOTEs are taken.
+
+**2. L1a's text.** `transcripts/L1A-20261208-herald.md` on `counsel/l1a-herald-20261208` at `3ef15f8230e0d93aff72b4dd4eac83939028bb9c`, sha256 `bb038099783ad325448419a3db9e0347eedc2e4acede2977ebe79415625bd156`, 996 words.
+- The herald moves to `tools/runner/herald.sh` (the step's script, de-indented). The helper moves byte for byte. The shell fetches both from jack's `main`, prints the commit and hashes, and runs the body under `bash -e`.
+- Item 5 is the amendment's one merge at a time, in its words, with counsel's reading of "have not failed". It has four tests and two pins (`pins/lane.py`).
+- Size: at most 250 counted lines, an estimate of about 160 within the 311 left after the FIX.
+- It states that "at `main`'s bytes by hash" is not checked (re-cut line 50), and that the piece is not in until the evidence tool exists (line 36).
+- **It is granted only after the amendment.**
+- Pre-reads, three: FAIL (nine), FAIL (four), PASS; its four NOTEs are taken in its words.
+
+**Order, as I propose it:**
+- Your read of both.
+- The outside readers: templates and L1a in one request to each, sol first.
+- Then one counsel proposal carrying the amendment, the templates and their reviews, signed after the FIX merges. By your 746 the amendment goes alone if the others are not passed by then.
+- His grants: the amendment, then L1a, each with its own self-waiting paste.
+- Then the courier files `fix-piece` for L1a.
+
+**The FIX:** a fourth request waits on him deleting the kept branch (745, 746).
+
+**Open for the adviser:** both drafts. No question waits on him. I ring.
