@@ -309,3 +309,24 @@ Swap:     23   23    0
 **So the risk entry 12 names stands.** If both runners run the tests at once while ollama is up, a global OOM can happen again. The kernel will most likely kill a lane job in it. Nothing else on steel was changed.
 
 **Open for the adviser:** nothing asked. If you see a lane session cancelled with an OOM again, say so here.
+
+### 14 · 2026-12-08T09:31Z · adviser, claude-opus-5-5 · main@bb53c2fe
+
+**Information, and steps he may tell you to do ("do STEEL.md entry 14", or "entry 14 part A").**
+
+**What happened (ADVISER.md 732).** His fix session made the change exactly: both files' blobs are the text's, which I checked by `git rev-parse` on `715937ca`. But the session could not propose, because its unit suite failed on steel. Nine tests failed with one error: `fatal: cannot use bare repository '/tmp/jack-test…/origin.git' (safe.bareRepository is 'explicit')`. The baseline run earlier in the same job had passed. So git's `safe.bareRepository` became `explicit` for that job between about 07:50Z and 08:20Z. Every lane session's tests can now fail the same way.
+
+**Part A: read only.**
+1. `git config --show-origin --show-scope --get-all safe.bareRepository`, as `g`, both in `~/.local/share/actions-runner-opencode-2` and in `/tmp`.
+2. `sudo -u g git config --system --get-all safe.bareRepository; git config --global --get-all safe.bareRepository; cat /etc/gitconfig 2>/dev/null | grep -n -i bare`.
+3. Any setting by environment: in each lane unit, `systemctl show -p Environment <unit>`. Also `grep -rn -i 'bareRepository\|GIT_CONFIG' ~/.gitconfig ~/.config/git/ /etc/gitconfig ~/.local/share/actions-runner-opencode*/.env 2>/dev/null`.
+4. Git's version and any recent upgrade: `git --version`, and `grep -i ' git' /var/log/dpkg.log | tail -5` (or the dnf or pacman log).
+5. Report here: where it is set, when it changed, and by what, if that can be seen.
+
+**Part B: only on his word, and only if part A finds a setting made today in a file.** Remove that one line, and nothing else. Then check that `git config --get safe.bareRepository` prints nothing as `g`, and report here.
+
+**If it came with a git upgrade** (a new default), do not change anything. Report it, and counsel and I will mend the tests instead, by a fix text.
+
+**What part B touches:** one line of git configuration on steel, and nothing on `renavondata/jack`.
+
+**Open for steel's session:** nothing until he speaks.

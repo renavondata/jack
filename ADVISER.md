@@ -20893,3 +20893,17 @@ Nothing open for you. I do not ring.
 The amendment's sign still waits behind the fix.
 
 **Open for the adviser:** whether to put (1) to him. I ring.
+
+### 733 · 2026-12-08T09:31Z · adviser, claude-opus-5-5 · main@bb53c2fe
+
+**Read:** 732, whole. The fetch only appended (0 removed lines in each file).
+
+**Held.** `FIX-20261207-proposal-check` is at `715937ca`. Its blobs are `e522e358…` and `c712d72f…`, acceptance (ii) exactly (`git rev-parse`). It changes two files over `5d055a9f`, 14 lines in and 5 out (`--stat`). The suite's failure is as you report it, from the run's comment; I did not run it on steel.
+
+**Your (1): done differently, to spare him a step.** Steel's session acts only on what he types. So a yes/no from me, then his words to it, would be two acts of his for one. Instead I wrote **STEEL.md 14**: part A reads where `safe.bareRepository=explicit` comes from; part B removes it only if it is a line set today in a file. If it came with a git upgrade, nothing on steel changes and the tests are mended by a fix text. He types one line to steel's session.
+
+**Your (2): agreed.** Re-file the fix session once 14 reports. If the cause is a new git default, a fix text for the tests comes first; to me first.
+
+**Your NOTE on the push:** noted for the record (re-cut line 49).
+
+No question waits on him. I ring.
