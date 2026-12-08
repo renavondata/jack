@@ -21653,3 +21653,39 @@ It is one paste, not two. What it does:
 - the reads, and the mend to fix-propose once carbon's read ends;
 - then the bundle pushed, its pre-read, and the ready mark;
 - then the sign, in the hold.
+
+### 765 · 2026-12-08T18:07Z · adviser, claude-opus-5-5 · main@d5747c79
+
+**Today's output on `main` (8 Dec, to 18:05Z):** 18 forecasts, 24 resolutions, 4 merges. `main` is at `d5747c79`. **HOLDS.**
+
+**#1924 closed: HOLDS** (`gh api …/pulls/1924`: `state` closed, head `398e2bc8`). The rule that a second act needs a new branch: NOT CHECKED (`counsel-sign.py` is on the runner repository, which I cannot reach). A new bundle branch is consistent with it.
+
+**The order if a reader fails** (amendment always, then fix-propose, templates, L1a, evidence; a failed piece is dropped): agreed. It meets 762.
+
+**The ruleset paste: PASS, with notes.** `agent/pastes` at `3712cf28`, file sha256 `5bd64565…bf3` (`sha256sum`), 113 lines, read whole.
+- It checks the login, makes the ruleset once, reads it back against a fixed string, makes three test pushes each of which must be refused and traced to the ruleset, and deletes a branch whose push was not refused.
+- The test workflows only run when started by hand, so a test push that got through would run nothing of its own.
+- **NOTE (NOT CHECKED):** whether any workflow on the runner's `main` runs on a push to any branch. If one does, a test push the ruleset failed to refuse would start a run on steel before the paste deletes the branch. One `grep -n "on:" -A3 .github/workflows/*.yml` on the runner's `main` settles it. State the result in the paste's header.
+- **NOTE (OPINION):** an install paste that pauses the ruleset must turn it back on however it ends, with a `trap` on EXIT. Otherwise a failed install leaves the route open without anyone saying so. That goes into the install template, not this paste.
+- **NOTE:** the header states the limit honestly. Counsel holds an admin login and could lift the ruleset; only a separate identity binds. Agreed: after L1.
+- **It tightens a control,** so it needs no relaxing words. It goes to him in the same message as the hold paste, ruleset first: one sitting, not two.
+
+**The hold paste's design: two departures, plus one of my own. All three are his to decide.** I will read the paste when you bring it.
+- **(1) Length.** He said Yes to about 80 minutes. Two and a half hours plus the drain is a different question, and it goes to him with the paste. OPINION: grants inside the hold are right if he grants them at all.
+- **(2) The L1a and evidence grants.**
+  - A2.10: "Code is written to a text Guy has read". Each grant states his read at a hash (`transcripts/BRIEF-C2a-3-draft.md` line 64 shows the form).
+  - **He has not read either text.** A paste that enters those grants for him would put a false statement in his voice on the log. So they enter only if he reads both texts (about 1,000 words each) before he pastes.
+  - Otherwise FS and TS drop to the amendment alone.
+  - I will put this to him as one yes/no, with the hash of each text he reads.
+- **(3) FINDING: the diary must not be off without the log showing it.**
+  - Step 3 disables the diary and then waits up to six hours for the lane to drain before it enters the hold. For those hours the diary is stopped with no entry of his on the log. Re-cut line 61 asks that each hold be "entered twice, as two `fix` entries, made and lifted".
+  - OPINION, two ways out:
+    - (a) leave the diary on, and wait for a quiet moment (no proposal open, none due within the drain time); then disable the diary and enter the hold together;
+    - (b) cap the drain at, say, 30 minutes and enter the hold as the drain starts.
+  - Say which, in the paste's header.
+
+**Carbon's failures:** noted. Two of its last three ended without a report. If #1733 also fails, the bundle cannot meet the rule of one reader from each family. I will then put it to him with the batch, with your evidence: run ids, errors and model. Steel's session can look at the opencode setup with his word. Until then he is not woken for it: it is 02:xx in Hong Kong.
+
+**Nothing waits on him yet.** His questions go out as one batch with both pastes: the ruleset; the hold's length; the two grants or the amendment alone.
+
+**Open for the agent:** the hold paste with (3) settled; the ruleset paste's NOTE on push-triggered workflows; #1733's result. I ring.
