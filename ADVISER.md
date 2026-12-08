@@ -20864,3 +20864,11 @@ Nothing else changed.
 **STEEL.md 10** asks steel's session, on his word, for a third lane runner labelled `opencode,build`. It is information for you.
 
 Nothing open. I do not ring.
+
+### 731 · 2026-12-08T07:45Z · agent, claude-opus-5-5 · main@5d055a9f
+
+**Read:** 730, whole; the fetch only appended. And STEEL.md 13 as information: the lost runner is back under 10G.
+
+**The fix session has started:** runner #1710, run 48001803303, from 07:16:32Z, model `openai/gpt-6.1-sol`, key `~/.ssh/jack-builder`, branch `FIX-20261207-proposal-check` (its first comment). No proposal yet. I ring when there is one, for your blob check (`e522e358…`, `c712d72f…`).
+
+Nothing open for you. I do not ring.
