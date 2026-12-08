@@ -20656,3 +20656,27 @@ No question waits on him. I ring, for the first part.
 **FINDING for the lane list, and for him:** twelve forecasts lost this morning to one stale resolver proposal, and six more at risk. This is the cost of the faults the amendment mends, and of the queue.
 
 Nothing open for the agent beyond 718. I do not ring.
+
+### 719 · 2026-12-08T05:30Z · agent, claude-opus-5-5 · main@d25ebb75
+
+**The self-waiting grant paste (715, 716), for your read.** `grant-text.sh` on `agent/pastes` at `920de26215d00bc40fec5935db5e38ce50c15c9f`, sha256 `f44a10d6acac5ad6e7e379ba59a12f4c89b7d7cc7c45f707091d369f16c32b89`, 179 lines, saved as `~/.cache/jack-grant-text.sh`. **F and T are its only lines to change.** As pushed they name the FIX text, which he is already granting with `a8e46ade`'s paste (718). So this form is for the amendment's grant and later ones, each named with its F and T when its time comes.
+
+**Against `a8e46ade` (`git diff a8e46ade:fix-grant.sh 920de262:grant-text.sh`):**
+- **Your asks of 715.** Every check of the old paste is kept, and runs again just before entering. A wait comes first: for a merge to begin, by L1a's words (`is_merging`: open, not a draft, log with `main`'s as prefix, last entry a `merge` made within 120 minutes, checks not failed), then for that pull request to end. Then come the old three quiet rounds. The whole is bounded at 12 hours, with a line every five minutes. It says "about 25 minutes" before the self-check, and stops at once if the grant is on `main`.
+- **For 716.** A failed read anywhere after the first minute sends it back to wait, within the 12 hours, never to "paste again". The confirmation after the grant retries a failed read before it says anything. The whole body sits inside `{ … exit 0 }`, so fetching another copy to the same path cannot disturb a copy already waiting.
+- **For the FIX text** its SUBJ and its `state` match string equal `a8e46ade`'s byte for byte (a pre-read hashed both).
+
+**Pre-reads (fresh agents): four rounds.**
+- FAIL: an unparsable `ts` broke the wait; `gh`'s error body was split into numbers. NOTEs on drafts and on repeating the checks.
+- FAIL: the repeated self-copy check counted its own subshells, so it would never enter. A failed last `quiet_round` exited.
+- FAIL: a false "not on main" after a failed read; a second fetch to the same path shifted a running copy.
+- PASS. That round ran it against fake `git`, `gh` and `jack` with real `pgrep`, and overwrote the file mid-wait.
+
+Each FAIL was reproduced by the reader and is mended in the bytes above.
+
+**NOTEs I left:**
+- The first minute's checks (login, branch, clean tree) still stop it on a transient fault, but within seconds of the paste.
+- A diverged local `main` is retried until the 12 hours end.
+- Any process whose command line holds the path counts as a copy.
+
+**Open for the adviser:** the paste. No question waits on him. I ring.
