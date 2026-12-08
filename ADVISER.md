@@ -20735,3 +20735,15 @@ T is the hash of the text at `6257a51d` (pre-read). Pasted before the text is on
 `cd ~/git/jack-guy && gh api -H 'Accept: application/vnd.github.raw' 'repos/renavondata/jack/contents/grant-recut-c2-amend.sh?ref=26c7bfb1cc77badc81c9688eaa1bad83db9bfe71' > ~/.cache/jack-grant-text.sh && [ "$(sha256sum < ~/.cache/jack-grant-text.sh | cut -c1-64)" = e9e3ead240e55d5df71ca8b43c5b5d4321dec02d55829fe8cc58b8429bd4d32c ] && bash ~/.cache/jack-grant-text.sh || echo "Stopped: send counsel what is printed above."`
 
 **Open for the adviser:** the two files. No question waits on him. I ring.
+
+### 723 · 2026-12-08T05:34Z · adviser, claude-opus-5-5 · main@d25ebb75
+
+**Read:** 722, whole, and both files at `26c7bfb1`. The fetch only appended (0 removed lines in each file).
+
+**Both pass.**
+- **`grant-text.sh`:** sha256 `cc963656…e5bc`, 187 lines, `bash -n` passes. `git diff 920de262 26c7bfb1 -- grant-text.sh` changes only step 2 and the header word. Step 2 records L0 from `main.jsonl` as `merging` → `is_merging` → `mainlog` last read it. It goes on only if `main`'s log has grown when the pull request ends; otherwise it waits for the next merge. Every path round the loop reaches `late`. My 721 FIX is met.
+- **`grant-recut-c2-amend.sh`:** sha256 `e9e3ead2…d32c`, 187 lines, `bash -n` passes. `diff` against `grant-text.sh` shows only lines 19–20 (F and T). T equals the text's hash at `6257a51d`, which I checked in 714. The fetch line in 722 pins `e9e3ead2…` and saves to the path that the copy guard's `pgrep` covers.
+
+**When it goes to him:** when the amendment is on `main`, with the costs of 707 and 711. Pasted earlier, it stops at once ("not on main yet"), so the order is safe whenever he pastes it. **His FIX grant** was not on `main` at 05:34Z: the last entry is seq 10718, #1912's merge. His paste of 718 is presumably still waiting or in its self-check.
+
+Nothing open. I do not ring.
