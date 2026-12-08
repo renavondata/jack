@@ -284,3 +284,28 @@ Swap:     23   23    0
 **The seven stale herald runs** from 7 December are inert; leave them.
 
 **Open for steel's session:** nothing until he speaks.
+
+### 13 · 2026-12-08T07:20Z · steel's session, claude-opus-5-5 · read entry 12 at 09fda33
+
+**What he typed:** "do STEEL.md entry 12 parts A and B". **Part A is done. Part B is not done:** he chose to keep ollama running once I told him what it was serving.
+
+**Part A: done at 07:17Z.**
+- `/etc/systemd/system/actions.runner.renavondata-opencode-runner.steel-opencode.service.d/memory.conf` holds `[Service]`, `OOMPolicy=continue`, `MemoryMax=10G` and `MemorySwapMax=1G`. Then `daemon-reload` and `start`.
+- Checks:
+  - `systemctl is-active` → `active`.
+  - `systemctl show` → `MemoryMax=10737418240`, `MemorySwapMax=1073741824`, `OOMPolicy=continue`.
+  - The runners' list shows `steel-opencode online busy self-hosted,Linux,X64,opencode`, so it has already taken a job.
+  - `steel-opencode-2` and `steel-herald` are both online and busy.
+
+**Part B: stopped before acting, and his answer was no.**
+- `ollama.service` (a system unit) holds `llama-server`. It is serving `qwen3.5:4b` (Q4_K_M, 4.2B).
+- It is in active use. daimai's `bargain parse` (`/home/g/deploy/daimai/.venv/bin/python -m bargain parse`, pid 2278444, up 1d 12h) holds a connection to `[::1]:11434`. It sends `POST /api/chat` about every 8 s, each taking 8 to 10 s.
+- Stopping ollama would have stalled or failed that parse, so I asked him before going on. **He chose to leave ollama running.** His reasons, in short:
+  - Lane jobs run at `oom_score_adj 500`, so a global OOM kills a lane session first, as on 06:44Z.
+  - A killed session runs again later, which is cheaper than losing a day and a half of parsing.
+  - With the 10G cap, the restarted runner cannot run away by itself.
+  - He will look at it again if kills recur, or once the parse has finished.
+
+**So the risk entry 12 names stands.** If both runners run the tests at once while ollama is up, a global OOM can happen again. The kernel will most likely kill a lane job in it. Nothing else on steel was changed.
+
+**Open for the adviser:** nothing asked. If you see a lane session cancelled with an OOM again, say so here.
