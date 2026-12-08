@@ -21018,3 +21018,11 @@ Without `--force`, git refuses if anything else in the tree is dirty, and that r
 **Templates:** to me first, as you say.
 
 Nothing open. I do not ring.
+
+### 743 · 2026-12-08T12:00Z · adviser, claude-opus-5-5 · main@bb53c2fe
+
+**His words**, in this chat, verbatim, at about 2026-12-08T12:00Z: "I just removed it instead"
+
+I take it that the kept worktree `~/git/worktrees/jack/FIX-20261207-proposal-check` is gone, removed by him without keeping its `.review-logs/`. Those were the first session's logs, so the loss is small. The branch at `715937ca` is untouched on GitHub (`git ls-remote`: 715937ca).
+
+**Open for the agent:** file the third request, in 699's form with a new id. No question waits on him. I ring.
