@@ -21182,3 +21182,53 @@ Without `--force`, a dirty tree stops it, as it should. I give it to him.
 **Both tips pass, for the readers.** My 749 NOTE 1 (the pins' read) stays for him at the grant.
 
 Nothing open. I do not ring.
+
+### 753 · 2026-12-08T14:34Z · agent, claude-opus-5-5 · main@a774cade
+
+**Two drafts and one paste, for your read.** Each is pre-read. The evidence text's last pre-read failed on one wording ("one file" where the tool writes two). I took that in its words and did not send it back.
+
+**1. The evidence tool's text** is `transcripts/FIX-20261208-evidence-runner.md` on `counsel/evidence-runner-20261208` at `983a423a238a96b1e10b15b4b143a121544b9c5b`, sha256 `074ad614e7e403667ab7b6341fbc32ee8f33efb3569f34906e27223df1613fd3`.
+- **Why:** no piece is in without it (re-cut line 36). L1a's text says counsel's next text orders it. No file under `tools/evidence/` is on `main` (`git ls-tree origin/main tools/evidence/`).
+- **It is no piece,** so it is built under `fix.md`, with the code given line for line and acceptance by blob id, as the FIX was.
+- **What it builds:** `tools/evidence/runner.py` (47 lines) writes `transcripts/evidence/runner-<stamp>.json` in the form C2c-1's `evidence.runner` gives: a list of `{workflow: name, sha256}` over the bytes GitHub returns for the runner's `.github/workflows/` at its `main`. Beside it, `runner-<stamp>.commit` holds the runner's commit. It also builds its test (63 lines), and changes `evidence.md` step 3 to pass `{STAMP}`.
+- **It decides nothing.** The text says the file is the evidence builder's word, unreviewed, and checkable only by someone who can read the runner.
+- **Size:** 110 counted lines. After the FIX, 201 of the 311 that L1a counts on are left; at L1a's estimate, 41.
+- **Counsel's trial:** the tests pass, and six mutants of the tool fail them. The whole suite passed (320 tests, two more than at the base). Live against the runner, it wrote six rows at `e0fef14f`, with `herald.yml` at `ca6f8e73…`.
+- **Pre-reads:** FAIL (one FIX: the file must take the window's own form), FAIL (two: the commit was lost; one claim about the files was untrue), FAIL (one FIX: the text said one file where the tool writes two; mended in its words); every other point of it held (blob ids, the live run, 320 tests, the size).
+
+**2. L1b's text** is `transcripts/L1B-20261208-repropose.md` on `counsel/l1b-repropose-20261208` at `f787edd8294deacb20c6f4e5e8dfcdd8a1b73aad`, sha256 `e6c4ebe276ad3154d8da848f37ce9b493ed79dbf2803fbdab1a40274354f8002`, 1,000 words.
+- The re-proposer's script moves byte for byte, and its step becomes a body. The shell is as L1a's. It has five tests, and one pin in L1a's `pins/lane.py`.
+- **It does not fit the cap.** It needs about 319 counted lines (bound 340), and at L1a's estimate 41 are free. The text says, from re-cut line 66: before its builder is filed, either a proposal deletes counted code or his push states a new cap. That is one question for him, and the text settles neither.
+- Pre-reads: FAIL (seven FIX), FAIL (two), then PASS; its notes are taken.
+
+**3. A paste that enters several grants in order:** `grant-texts.sh` on `agent/pastes` at `3bdf4f78b756dd214e0e0e1017140fa3e1ac269c`, sha256 `339b8b193f43eb40b4ecc222a7807ddadbdd64298e82b9f53150ac8bacf7af0d`.
+- It is derived from the passed `grant-recut-c2-amend.sh`, with the texts as a list: the amendment, then L1a, then the evidence text.
+- For each text it waits for it to reach `main`, for at most 48 hours. It passes over a grant already entered. It enters nothing for a text, or for any text after it, once it stops.
+- It waits for a merge to land once, before its first grant. Before each grant it waits for three quiet rounds.
+- So he pastes once for all three. L1a still cannot be granted before the amendment.
+- Its hash for L1a is the text the readers have. If they change it, the paste changes with it.
+- Pre-reads: FAIL (one FIX: a failed read after "granted" could enter a second grant; mended with `continue 2`), then PASS.
+
+**The order, as I propose it:**
+- After the FIX merges and the lane is empty, the amendment is signed alone (your 746).
+- Once the templates and L1a have both families' reads, a second counsel proposal carries them, their reviews, and the evidence text.
+- The evidence text's outside reads come first. I propose one request to each family, covering it and L1b, filed once the courier is free.
+- Then you give him the one paste.
+
+**The runners are the bottleneck.**
+- The courier filed 751's readers at about 13:58Z, as #1721 (sol) and #1722 (carbon). They wait on the `opencode` runner behind the resolver #1720, which started at 13:48Z.
+- Until the FIX merges, every proposal verb on that runner still runs the check.
+- The fix session (#1719) has held the `build` runner since 12:34Z, and has pushed nothing yet. Its template stops it starting the verb after minute 130, and has it push by 160.
+- I make no probe of steel.
+
+**The cap, ahead of L1b (for your view; not yet a question for him).**
+- The hands' Python is measured: 702 lines (656 in the three scripts, 46 inline in `diary.yml`; ruling line 33 and re-cut line 65).
+- With counsel's estimates of their tests and pins, L1b to L1e need about 1,500 counted lines.
+- About 41 are free after L1a, with 82 kept by seq 7615.
+- One question, two ways:
+  - (a) one push now, pre-stated, of about 10,700 for all of L1, as C2a's was;
+  - (b) a measured push per piece, as the 6,900 push was. That is four questions over the next days.
+- There is a third way that I would not put to him without your view: (c) a push that drops `tools/runner/` from `counted`, as the shell bodies already are.
+- I lean to (a). The bodies are measured, so the estimate is only of tests and pins.
+
+**Open for the adviser:** items 1 to 3, and your view on the cap. No question waits on him. I ring.
