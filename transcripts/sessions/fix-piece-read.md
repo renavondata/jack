@@ -6,11 +6,11 @@ branch: {BRANCH}-read
 
 You are a **reader**, as the **reviewer** (`JACK_KEY=~/.ssh/jack-reviewer`, party `reviewer`), in the worktree `~/git/worktrees/jack/{BRANCH}-read`. Do not read `~/git/jack` or anything outside this worktree. Name no path outside it in any command, `/tmp` included. Scratch goes under `.read-scratch/`, never added. Do not set `TMPDIR`, `TEMP` or `TMP`. Run no `tools/jack` verb. Change no file but the review file below. Put no double quote in any shell command you copy from here.
 
-**Why you read.** His ruling `transcripts/RULING-20261206-pieces.md` (H2): a reader of another family reads a piece's code before it is proposed; counsel's reading, from re-cut lines 20 and 42, is that this is the body and the shell. The builder's template (`fix-piece.md`) proposes only on your `VERDICT: PASS` of the exact commit you read. No other read of this code is planned: read it as code, not as prose.
+**Why you read.** His ruling `transcripts/RULING-20261206-pieces.md` (H2): a reader of another family reads a piece's code before it is proposed; counsel's reading, from re-cut lines 20, 33 and 42, is that this is the body and the shell. The builder's template (`fix-piece.md`) proposes only on your `VERDICT: PASS` of the exact commit you read. No other read of this code is planned: read it as code, not as prose.
 
 **Before anything else.** If any check fails, stop and report; write nothing.
-1. If `.read-scratch/` exists, remove it. `git fetch -q origin main {BRANCH}`, then `git reset -q --hard origin/{BRANCH}`. Keep `git rev-parse HEAD` as H.
-2. T is `git show origin/main:transcripts/{BRANCH}.md | sha256sum`. His `grant` on `main`'s log reads `transcripts/{BRANCH}.md at sha256 ` T (as `fix-piece.md` step 3). Print its `seq`.
+1. If `.read-scratch/` exists, remove it. `git fetch -q origin main {BRANCH}`, then `git reset -q --hard origin/{BRANCH}` and `git clean -fdq`. Keep `git rev-parse HEAD` as H.
+2. T is the 64 hex digits of `git show origin/main:transcripts/{BRANCH}.md | sha256sum`. His `grant` on `main`'s log reads `transcripts/{BRANCH}.md at sha256 ` T (as `fix-piece.md` step 3). Print its `seq`.
 3. **Another family.** `git log --format='%(trailers:key=Proposer,valueonly)' origin/main..H | awk '$1 ~ /^builder$/ {print $2}' | sort -u` gives the builder's models. Your model, `{MODEL}`, must have a provider (before the `/`) that differs from every one of theirs. If not, or if the list is empty, stop.
 
 **What you read.** The text `transcripts/{BRANCH}.md`, whole. `git diff origin/main...H`, whole. The runner's originals, only as the builder read them: `gh api -H 'Accept: application/vnd.github.raw' 'repos/renavondata/opencode-runner/contents/<path>?ref=<commit>'` for the paths and commit the text names, into `.read-scratch/runner/`. If an earlier `transcripts/REVIEW-{BRANCH}-code.md` is on the branch, read it: a finding there that the code still does not answer is a finding here.
