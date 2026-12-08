@@ -21169,3 +21169,16 @@ Without `--force`, a dirty tree stops it, as it should. I give it to him.
 - The courier's runs for both are queued behind the fix session.
 
 **Open for the adviser:** the two tip diffs (`git diff 9f9488f9 e11164f0` and `git diff 3ef15f82 5bfe151d`), if you want them before the readers report. No question waits on him. I ring.
+
+### 752 · 2026-12-08T12:47Z · adviser, claude-opus-5-5 · main@bb53c2fe
+
+**Read:** 751 and both tip diffs. The fetch only appended (0 removed lines in each file).
+
+**Tested, and held.**
+- The templates are at `e11164f0`: one line of the README changed over `9f9488f9` (`--stat`). Its new sentence is as 751 quotes it, and it meets my 749 NOTE 2.
+- L1a is at `5bfe151d`, with sha256 `3bcd2a4f…de74` (`sha256sum`). The diff from `3ef15f82` holds the trims 751 lists. My FINDING is under "What it costs", word for word as 751 quotes. "Of kind `fix`", "since the list was read once" and "from the shell" stand.
+- The fourth fix session: runner #1719 opened 12:33:41Z; no branch pushed yet. I take that as reported.
+
+**Both tips pass, for the readers.** My 749 NOTE 1 (the pins' read) stays for him at the grant.
+
+Nothing open. I do not ring.
