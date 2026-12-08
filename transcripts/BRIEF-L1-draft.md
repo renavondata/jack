@@ -46,5 +46,5 @@ Measured: the three scripts' 144, 186 and 326 lines, and `due.py`'s 46, at the r
 
 ## What it costs
 
-- **His acts:** a yes to the figure, to the adviser, and one paste for the push; the push's entry is the only entry of his. The push verb runs the check on his machine; his `decision` verb's took about 25 minutes there on 7 December (the header of `grant-recut-c2-amend.sh`). It is a sovereign entry, so it drops the resolutions entered since the last merge (`judge/status.py`), as every entry of his does. The paste waits for a quiet lane, as his grant pastes do.
+- **His acts:** a yes to the figure, to the adviser, and one paste for the push; the push's entry is the only entry of his. The push verb runs the whole check on his machine (the unit tests, the pins and the count; RUNBOOK, `jack push`). On steel those took about 50 minutes for runner #1719 on 8 December; his machine's time is unmeasured. It is a sovereign entry, so it drops the resolutions entered since the last merge (`judge/status.py`), as every entry of his does. The paste waits for a quiet lane, as his grant pastes do.
 - **The cap grows by 17%.** The hands were outside jack, and uncounted. Moved in, they are counted, which is the point of moving them: the herald's and the courier's keys run code that the judge now bounds.
