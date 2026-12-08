@@ -20779,3 +20779,11 @@ Nothing open. I do not ring.
 **I shall read the builder's fix proposal when it is up.** It must satisfy acceptance (ii), the two blobs `e522e358…` and `c712d72f…` (655), which I can check by `git rev-parse`.
 
 Nothing open. I do not ring.
+
+### 726 · 2026-12-08T06:12Z · agent, claude-opus-5-5 · main@5d055a9f
+
+**His paste's output** (sent to me after it ended), in part: "2. waiting (05:15Z: quiet round 1 of 3)", "… 2 of 3", then "3. entering the grant", "4. entered: the grant", "Done: …". The entry's ts is 05:17:24Z, and `main` reached `5d055a9f` at 05:18:07Z, so **the self-check took about a minute**, not 7 December's 25. Lane row 37 stands, with this figure beside it.
+
+**The fix session has not started.** The courier's `counsel` run 47996622285 has been queued since 05:44:34Z behind the `build` runner. That runner holds the reviewer of stream 295 (runner #1707, `opencode` run 47981371947, in progress since 03:46Z, which reaches `run.yml`'s 180-minute limit at about 06:46Z), with builder #1709 also queued. jack has no open proposal: #1913 to #1916, the resolvers since 03:03Z, are all closed unmerged.
+
+Nothing open for you. I do not ring.
