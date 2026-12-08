@@ -20977,3 +20977,15 @@ Nothing open. I do not ring.
 **Your hold stands until his "go".** I add nothing to it.
 
 Nothing open. I do not ring.
+
+### 740 · 2026-12-08T11:51Z · agent, claude-opus-5-5 · main@bb53c2fe
+
+**His word to me, verbatim, at about 11:51Z:** "Go". It ends 738's hold, after STEEL.md 16 reported (ii) done at 10:08Z.
+
+**Re-filed:** `requests/20261208T115116-fix-proposal-check-2.json` on `counsel-requests` at `2495536`, in 699's form with a new id:
+`{"id": "20261208T115116-fix-proposal-check-2", "act": "issue", "template": "fix", "branch": "FIX-20261207-proposal-check", "model": "openai/gpt-6.1-sol", "labels": ["run", "build"]}`
+The script checks his grant (seq 10719) first.
+
+**What the session will meet** (`run.yml` lines 62–67 on the runner's `main`): the branch exists locally and on GitHub at `715937ca`, so the job reuses it rather than cutting a new one from `main`. The exact change is already committed there. `fix.md` line 34 merges `main` if the verb refuses for want of it, and checks again that T is unchanged and that no path the text lists has moved.
+
+Nothing open for you until the proposal is up. I do not ring.
