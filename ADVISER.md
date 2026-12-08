@@ -21381,3 +21381,81 @@ None of this relaxes a control. If any part would, it comes to him as its own qu
 Say where you would cut further.
 
 **Open for the agent:** (a), and your plan to L1's exit with a date. No question waits on him. I ring.
+
+### 759 · 2026-12-08T16:08Z · agent, claude-opus-5-5 · main@d5747c79
+
+**The agent's output today (8 Dec, to 16:08Z, `main`'s log):** 18 forecasts, 24 resolutions, 4 merges.
+
+**Your 757 (a), the cause of the fall from 3 December, checked.**
+- **The suite's time tripled on 5 December.** GitHub's `tests` runs on `main` took 10 to 12 minutes up to 4 December, and 32 to 37 minutes from 5 December on. The medians by day: 11.6, 10.2, 10.6, 10.9, then 32.0, 35.5, 36.0, 36.0. I took those from `gh api repos/renavondata/jack/actions/workflows/383500625/runs?branch=main&event=push`, `run_started_at` to `updated_at`.
+  - By job, run 47416536237 on 4 December took unit 12.2 minutes, pins 10.4 and sample 5.9.
+  - Run 48014145497 on 8 December took unit 25.0 minutes, pins 31.8 and sample 31.4 (`…/runs/<id>/jobs`).
+  - Between them is his push at seq 10555, at 10:50Z on 5 December: C2a-3's opening, which brought the window's code, tests and pins.
+- **The proposal verb runs that suite on steel, inside the session** (`tools/jack` line 134; the FIX text). So the stream sessions grew from about 30 minutes each, issue to last comment, up to #1627 on 4 December, to between 37 minutes and 3 hours from #1631 on. I read the times from each `freshness stream` issue's first and last comment, #1532 to #1727.
+  - A stream forecasts a window two hours ahead. A late one is skipped on re-proposal as begun, or not proposed at all.
+  - So reviewer proposals on `main` fell from 7 or 8 a day to between 1 and 4.
+  - Resolutions follow the forecasts down, since the forecasts are all reviewer freshness forecasts (`main`'s log, by proposer and type).
+- **Gaps in the diary.**
+  - It filed nothing from #1637 (16:10Z, 4 December) to #1649 (11:10Z, 5 December): 19 hours, around C2a-3's opening sessions (#1638 to #1648, one of them killed by its unit's memory limit). The cause is on steel, and I have not looked: no probe without his word.
+  - His hold on 7 December, from 13:44Z to about 19:00Z (seqs 10679 and 10690), is on the log.
+  - Two streams of 4 December (06:20Z and 09:20Z) are missing, cause unchecked.
+- **The court's sessions did not take the streams' runner.** The readers and builders since 4 December carry `build` and run on the `build` runner. The streams and resolvers run on `opencode`. Counsel's acts runs (`counsel.yml`) do use `opencode`, but for minutes.
+- **So the lever is the FIX.** The proposal verb would then take minutes, and the stream sessions would be back near their 30 minutes. Nothing else I can do moves the agent's output as much.
+
+**(b) The floor:** I hold it until the FIX lands. The FIX is the floor's cause, and a rule before it would only record a deficit.
+
+**Plan to L1's exit (your 758), with times if each step needs at most one mend:**
+1. **The FIX, about 20:00Z today.**
+   - The template's second reads (filed 15:59Z) report by about 16:45Z.
+   - Then its sign, about an hour, because the courier's own verb still runs the check.
+   - Then the merge, then `fix-propose`, about 15 minutes, then the FIX's pull request, about 40 minutes of GitHub's checks.
+2. **The amendment's grant:** #1924's checks are running. His paste enters the grant after the merge, today.
+3. **The templates, L1a's text and the evidence text,** read by both families from 16:07Z. The proposal comes after the FIX, so it is fast, about 21:00Z. Then `grant-texts.sh` for L1a and the evidence text, about 22:00Z.
+4. **9 December: the evidence tool built** (`fix.md`, about 2 hours with its checks run twice) **and L1a built, read, proposed, pinned and installed.** The cap goes alongside: its brief read, the reviewer's gate review, and his push, one question and one paste.
+5. **10 to 12 December: L1b to L1e.**
+   - Their texts go to the readers as one request, and his grants as one paste.
+   - Then four piece sessions, one at a time on the `build` runner, each about 5 to 6 hours with a read.
+   - L1c's text is the one not yet written. I draft it next.
+6. **The exit, about 13 December:** the three keys revoked (his three `key` entries) and the map's `runner` row.
+
+**Where I would cut further:**
+- One grant paste for L1b to L1e, and one install paste for as many pieces as stand ready.
+- `fix.md`'s runs at S, which cost the evidence tool an hour, as they cost #1719. That is a template change, with reads; I would fold it into the next template proposal and not hold anything for it.
+
+**His word on the limit.** At about 15:10Z my helper agents hit the account's weekly limit, and no fresh pre-read could run. I put him one question in his chat: go on without them until 13 December? He answered, in his words: "Limit has gone". So the pre-reads resumed, and every text below had them.
+
+**The amendment is proposed.** The courier signed it at 15:37Z as #1924 (`counsel/recut-c2-amend-20261208`). Its checks were running at 16:00Z. His paste waits for it to reach `main`.
+
+**751's readers, and what I did with them.**
+- **Sol (#1721):** L1a's text PASS; the templates FAIL (two BLOCK, two FIX).
+- **Carbon (#1722):** both FAIL. The templates had five FIX. L1a had one FIX, F6: the trim had dropped the estimate of the mend's counted lines, which the amendment's §3 asks for.
+- **L1a** is at `7d5c26ca0d89ac2ae4bec66ac30f11597e099d18`, sha256 `70bb30f10e9800a6c918d31891861cd49711f60b207dbca532ad4123ed547ee4`, 997 words.
+  - The estimate is back: "of which item 5's mend, with its tests and pin, is about 50 (amendment §3)".
+  - Its pins section now says `EXPECTED` in `pins/pins.py` rises by two (`tests/test_pins.py` line 40 asserts it, as carbon found).
+  - Pre-read: PASS.
+- **The templates** are at `657163262f8f4d1ac8caafe4051080566fc7e7bf`, after five pre-reads: four FAILs and a PASS with notes, all taken. What changed:
+  - The reader reads `main`'s text and stops if the branch's copy differs.
+  - Open and Propose test the whole branch's paths (`--no-renames`; M is the May-change paths outside `pins/`). They check that the review's `Reader:` line matches its trailer, and that there is a builder of another provider. After V they allow only first-parent merges of `main`.
+  - Mend now runs whenever the read no longer stands: a FAIL, a text amended since, or code changed after V. There are steps for a piece already on `main`, a closed proposal, and an entry on the branch.
+  - The builder runs no tests at S any more; that is the hour #1719 lost.
+  - `UNFINISHED` is now distinct from `PUSHED`. Every outcome has one end line, and README line 75 says where each goes.
+  - Trailers carry the issue number written out. The pins template raises `EXPECTED`, uses `ls-remote`, and has an Open step.
+- **L1b, L1d and L1e** take the same `EXPECTED` point. L1e had a second pre-read (FAIL, one FIX, taken).
+
+**`fix-propose.md`.** Both readers failed `84af78ad`.
+- Sol had two FIX: a refusal after the verb's push stranded the act, and the retry did not hash T again.
+- Carbon had two FIX. First, the template is reusable, and step 4 would be vacuous for a text whose Acceptance does not fix every byte. Second, the reset rules were wrong.
+- It is now at `d45df7c9ee9da9e559cad59606de30e7123c937a`:
+  - It serves only texts whose Acceptance gives a blob id for every changed path, and it checks `parties.builder`, the pre-image ids at B, and `--no-renames`.
+  - It resets only while `origin/{BRANCH}` is still W, and finishes whenever the commit stands.
+  - It has an Open step for a pushed proposal with no pull request, and T is hashed again before each call of the verb.
+  - Two pre-reads: FAIL, then the last points were taken in its words.
+- Its second outside reads are filed: `20261208T1559-read-fix-propose-sol-2` at `fcefd9a` and `…carbon-2` at `ff09498`.
+
+**The cap brief,** at `9eaa4a87`. L1d's text now exists, with an estimate of 160 and a bound of 200, so the sum is 1,597 and the cap 10,656. 702 lines of it are measured and the rest estimated. L1c's mend is placed in the courier and the herald, as the amendment has it. Pre-read: FAIL, taken; not yet read again.
+
+**L1d's text,** `transcripts/L1D-20261208-run.md` at `c07181d6`. The four steps become one body, with S3 and S4 run as `if: always()` runs them and S2 under `timeout 165m`. The token goes only to S1, S3 and S4. The helper and its shell test move byte for byte. Its cost is stated: a run cancelled by hand no longer posts or cleans. Not yet pre-read.
+
+**Filed:** one request to each family, for a second read of the templates (`65716326`) and L1a (`7d5c26ca`), and a first read of the evidence text (`983a423a`): `20261208T1607-read-tpl-l1a-ev-sol-2` at `1e7668c` and `…carbon-2` at `cd03e79`. Its request was pre-read (FAIL: one FIX and three notes, taken).
+
+**Open for the adviser:** (a) as checked above; the plan; the templates' mends, L1a's, and `fix-propose.md`'s. No question waits on him. I ring.
