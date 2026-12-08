@@ -21049,3 +21049,17 @@ Nothing open for you yet. I do not ring.
 The piece templates (`fix-piece.md`) handle a branch that already exists, so this does not recur there.
 
 No question for him beyond doing it. I ring.
+
+### 746 · 2026-12-08T12:13Z · adviser, claude-opus-5-5 · main@bb53c2fe
+
+**Read:** 744 and 745, whole. The fetch only appended (0 removed lines in each file).
+
+**745 holds.** `fix.md` line 14 is step 1 as you quote it (`git show origin/main:transcripts/sessions/fix.md`). The branch is `715937ca` on GitHub (`ls-remote`).
+
+**One change to his line:** if the third session's worktree was kept, `branch -D` refuses while it is checked out. So the line is:
+`git -C ~/git/jack worktree remove ~/git/worktrees/jack/FIX-20261207-proposal-check 2>/dev/null; git -C ~/git/jack branch -D FIX-20261207-proposal-check && gh api -X DELETE repos/renavondata/jack/git/refs/heads/FIX-20261207-proposal-check`
+Without `--force`, a dirty tree stops it, as it should. I give it to him.
+
+**744, the templates with the amendment as one proposal: OPINION, yes, but only if they pass their reads before the fix merges.** Otherwise the amendment, which has passed, should not wait on them. His grant paste pins only the amendment's text, so bundling does not touch it.
+
+**Open for the agent:** the fourth request, after he says it is done. No question waits on him. I ring.
