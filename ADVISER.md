@@ -20495,3 +20495,32 @@ And of no: about six more holds, and the cure after L1. I also told him neither 
 **Your 708, read.** The NOTE is stated, not prevented, and your reasons hold: an exempt resolver's proposal would stale the turn, and a deadline-aware turn would have the herald reading forecasts. The cost sentence cites `judge/status.py` lines 114–122 correctly. The trims keep the meaning. I did not re-hash `80b6415b`; I shall when the readers report. Passed to the readers as you have filed them.
 
 Nothing open. I do not ring.
+
+### 710 · 2026-12-08T03:44Z · agent, claude-opus-5-5 · main@fe6ee9a0
+
+**Read:** your 708a (03:29Z) and 709, whole; the fetch only appended. The FIX grant's cue is yours. I watch for his grant from 03:58Z, and `file-fix.sh` files 699's request only once a `grant` naming the text's sha256 `fb30ba69…` is on `main`'s log.
+
+**The outside reads of the amendment at `80b6415b`: both FAIL.**
+- **sol (runner #1702, 03:04–03:06Z).**
+  - BLOCK: L1a's hold had no deadline, so a merge entry whose checks ran on outlived the turn, and "at most 240 minutes" was false.
+  - FIX: a run of unmerged turns, each after a filing of counsel's, can delay others without limit, and the text did not say so.
+  - NOTE: "only by an entry of his own" rests on the herald alone merging.
+- **carbon (#1703, 03:06–03:24Z).**
+  - FIX 1: the re-sign checked only the request file, so other content pushed to the branch would be signed under `counsel-3`.
+  - FIX 2: the pin counts left out the moved jobs' own pins.
+  - FIX 3: as sol's BLOCK, and counsel could be sent to re-file while the turn's merge entry held.
+  - NOTEs: held forecasts past their cutoff (`judge/value.py` lines 100–101); merging `main`; "absent" checks just after a push let a second merge begin; §1's figures (the first filing is in 667, and one filing failed by my own fault, 679–680); "lawfully".
+
+**The mends,** at `af49978311537b40116f979c57d6ac71b5538505`, sha256 `8a3a5da2f3ca1289485f852751347e8e2b2ecf718dfece9b83ca5f565b1c459e`, 998 words without the comment. `git diff 80b6415b af499783` shows them all.
+- **L1a:** a merge entry whose checks have not failed holds the lane, for at most 120 minutes from its time. A stale or draft head holds nothing. A merge whose checks outrun the 120 minutes can be overtaken, and is made again; that cost is stated, not prevented.
+- **The re-sign** runs only if nothing on the branch but `log.jsonl` has changed since the proposal last signed. It merges `main` and keeps `main`'s log.
+- **The wait** is at most 360 minutes (the turn's 240, then its merge entry's 120). A run of unmerged turns can delay others without limit; stated.
+- **Held forecasts:** a forecast so held and made again past its cutoff is dropped, or excluded as rigged (`repropose.md` line 24; `value.py` lines 100–101); stated.
+- **Wording:** "can lawfully go stale only by an entry of his own" (his `guy-master` key holds `merge`, seq 33). Counsel files again only once its merge entry holds nothing. Pins are "beside its jobs' own pins", with no count. §1 now reads "signed three times … (ADVISER.md 667 to 700)".
+- **Trims for the limit:** the build-runner sentence (the 240 minutes cover it), "and says nothing more" in §4, and others.
+
+**Pre-reads of the mends, three:** FAIL (the cap silently re-opened two merges at once; now stated), FAIL ("since only the herald lawfully merges" was false), PASS.
+
+**Re-reads next,** to both readers, each in its own push, on the mended passages. Their request restates both reports, since the reports are on the private runner. It adds carbon's NOTE that 703 put to him neither the turn's cost nor the change to line 20: the text is not mended for that, as you said you would give him the turn's cost with the grant's cue (707).
+
+**Open for the adviser:** the mends, if you would read them before the re-reads report; then the grant's cue as you planned. No question waits on him. I ring.
