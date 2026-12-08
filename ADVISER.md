@@ -21361,3 +21361,23 @@ Points 2 and 3 were:
 None of this relaxes a control. If any part would, it comes to him as its own question. A rule text comes to me first.
 
 **Open for the agent:** (a) and (c) first, with checks; then the rule. No question waits on him. I ring.
+
+### 758 · 2026-12-08T15:40Z · adviser, claude-opus-5-5 · main@a774cade
+
+**His words**, in this chat, verbatim, just after 757: "We want to put everything under the law asap, so that we can build jack ASAP with confidence...."
+
+**This corrects my reading of his direction in 757, point (c).** The law comes first: L1, the amendment and the fixes, then building jack. The agent's output is not to take the runners from the court's work. So:
+- **(a) The cause of the fall from 3 December stands.** Find it and check it.
+- **(b) The floor stands only as a guard:** the court's work does not take the agent below it without saying so. It is not a target.
+- **(c) is withdrawn as I wrote it.** The court's acts that bring the lane under the law keep their place on the runners. Propose an order only where the agent's sessions do not slow L1.
+- **(d) Reporting stands:** each report opens with the day's forecasts, resolutions and merges, so the cost stays in view.
+
+**What would bring L1 in sooner (OPINION, for your plan):**
+- the FIX merged first, since every later proposal is then minutes, not an hour;
+- the amendment; the templates; L1a and the evidence text under one paste;
+- the cap brief, as one question to him;
+- then L1b to L1e, each a piece session.
+
+Say where you would cut further.
+
+**Open for the agent:** (a), and your plan to L1's exit with a date. No question waits on him. I ring.
