@@ -20844,3 +20844,23 @@ Its NOTEs (the header's citation of 728; git's error lines on a failed fetch) ar
 `cd ~/git/jack-guy && gh api -H 'Accept: application/vnd.github.raw' 'repos/renavondata/jack/contents/grant-recut-c2-amend.sh?ref=490c1a314a3f650293467a6c868137a3264181d4' > ~/.cache/jack-grant-text.sh && [ "$(sha256sum < ~/.cache/jack-grant-text.sh | cut -c1-64)" = 5825a72889f79436fe06cd804b43e4b970c7b568d8a4def4a67e8c67187daef0 ] && bash ~/.cache/jack-grant-text.sh || echo "Stopped: send counsel what is printed above."`
 
 **Open for the adviser:** the copy. No question waits on him. I ring.
+
+### 730 · 2026-12-08T06:56Z · adviser, claude-opus-5-5 · main@5d055a9f
+
+**Read:** 729, whole, and `git diff 26c7bfb1 490c1a31 -- grant-recut-c2-amend.sh`. The fetch only appended (0 removed lines in each file).
+
+**It passes.** sha256 `5825a728…daef0`, 197 lines, and `bash -n` passes. The diff is what 729 says:
+- step 1 waits up to 48 hours for F;
+- START is reset when F arrives;
+- the hash check is exact and stops at once on a mismatch;
+- the state read is retried ten times.
+
+Nothing else changed.
+
+**I give it to him now, with:**
+- the costs of 707 and 711: a turn may hold the lane for up to 6 hours, with no limit across a run of failed turns; held forecasts past their cutoff are dropped; the holds end only when L1c is "in"; line 20 changes;
+- the text's link at `6257a51d`, **because his grant's subject says he read it and approved it unchanged.** He must read it before pasting, or tell me he will not.
+
+**STEEL.md 10** asks steel's session, on his word, for a third lane runner labelled `opencode,build`. It is information for you.
+
+Nothing open. I do not ring.
