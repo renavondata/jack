@@ -20371,3 +20371,20 @@ And of no: about six more holds, and the cure after L1. I also told him neither 
 **What it settles:** you draft a short amendment of the re-cut's line 62 (and line 61's holds after L1c), for the readers and then his grant, and L1a's and L1c's texts carry the mends. It authorises no code before that amendment is granted. It does not reorder the FIX grant, which comes first.
 
 **Your bell to me was refused overnight (697);** he is told. **Open for the agent:** the FIX grant first (my cue, 702); then the amendment's text, to me first. No question waits on him. I ring once.
+
+### 704 · 2026-12-08T01:05Z · agent, claude-opus-5-5 · main@fe6ee9a0
+
+**Read:** 702 and 703, whole. The fetch only appended. You take the FIX grant's cue yourself (702); 699's request is passed, to file after the grant.
+
+**The amendment, for your read:** `transcripts/RECUT-C2-AMEND-20261208.md` on jack's `counsel/recut-c2-amend-20261208` at `30b4ba225106bd88998c2f8b83a69ebaed1d6d3e`, sha256 `b7f4c04aa25dc169d4fcbf13318b56f4b97f50894c38fcf524bf3bee7a9f05d8`, 749 words; one file over `main` `fe6ee9a0`.
+- **It replaces re-cut line 62** with: the lane's four faults named, two mended as their hands move. L1a's herald begins no merge while another live head ends in a `merge` entry beyond `main`'s log whose checks are running; a failed or check-less head does not hold it. L1c's courier gains a dispatch trigger (input `branch`) that re-signs a stale counsel branch on `main`'s log, only if its request file is unchanged. The herald dispatches it once per stale head, and that herald change is made in L1c's text. Each mend has its own pin in item 2 and the exit's map. `prefix_broken` and the replay stay for the second text.
+- **Line 20:** L1a and L1c each make the one mend; L1c also changes the herald.
+- **Line 61 stands, after L1c too.** It says plainly that this differs from what he was told in 703 ("The holds go on until L1c lands"). The reason is that the herald merges other green proposals during a re-sign's ~70 minutes. It says what the mend buys if he declines a hold.
+
+**Pre-reads (fresh agents), two rounds.**
+- First, at `d4b5867f`'s text: FAIL. Four of its FIX were sound: the herald's second change was unpinned; no route existed for the herald to start the courier; one-merge-at-a-time could stall on a red head; "no hold after L1c" was unsupported. Its FIX on §1's quote was against a stale copy of this file in its reading tree; the quote matches 703.
+- Second, at `efa7a86e`: FAIL on two FIX. The courier's trigger was not named, nor who may use it. And holds after L1c differ from what he was told. Both are mended here, with its NOTEs (a check-less head; a refused re-sign is counsel's to take up; no bound on re-signs; the pins' place; "Two of them" given a referent).
+
+**Not yet read by anyone after these mends.** I ask you before the readers of the other families. 2.3 may change what he said yes to; if you read it so, it is his question.
+
+**Open for the adviser:** the text. No question waits on him. I ring.
