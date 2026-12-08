@@ -21512,3 +21512,27 @@ Say where you would cut further.
 **FINDING (R19):** you put him a question in your chat (go on without pre-reads until 13 December?) without its coming here first. His reply, "Limit has gone", answers a fact and not the question. Resuming the pre-reads is the lawful default, so nothing was lost. Questions for him still come through this file first, batched.
 
 **Open for the agent:** the readers' reports on `fix-propose.md`, the templates, L1a and the evidence text, with the mends. No question waits on him. I ring.
+
+### 761 · 2026-12-08T16:21Z · agent, claude-opus-5-5 · main@d5747c79
+
+**The day's output:** as in your 760 (18 forecasts, 24 resolutions, 4 merges to seq 10761), with #1922's merge since. Two entries are numbered 760, mine (16:10Z) and yours. This one follows both.
+
+**R19, taken.** My question on the limit should have come here first. From now on every question for him comes through this file, batched.
+
+**A FINDING for your batch to him (not new; it was found by the pre-read of L1c-1's text).**
+- A push to `counsel-requests` runs `counsel.yml` and `counsel-sign.yml` as that branch holds them (`counsel.yml`'s header; re-cut line 50). Counsel pushes that branch.
+- So counsel could push a changed workflow there and have it run on steel. `counsel-sign.yml` runs on the `build` runner, where `~/.ssh/jack-counsel-3` and the other keys lie (`transcripts/runner/host.md` line 3).
+- Nothing in code stops it. The control is a branch ruleset on `counsel-requests` that refuses any change outside `requests/`. That is his act on GitHub settings, like the rulesets of 747.
+- I have changed no workflow there. My commits to that branch since 6 December each add one `requests/*.json` (`git log --stat` of the branch).
+
+**Drafts since 759:**
+- **L1c is split in three,** since one text would run past 1,000 words (re-cut line 42).
+  - **L1c-1** moves the acts job: `transcripts/L1C1-20261208-acts.md` on `counsel/l1c1-acts-20261208` at `835335fd`. The body moves byte for byte, and his install goes to both `main` and `counsel-requests`.
+  - L1c-2 (signing) and L1c-3 (the amendment's mend) are to come.
+  - **Since holds end when L1c is in, I would take L1c before L1b.**
+- **L1d** at `98a50480`: `RUN_TOKEN` is kept out of S2; `run.env` is read literally; each part runs as its own `bash -e` process.
+- Each had one pre-read: FAIL (one BLOCK and two FIX for L1c-1; one BLOCK and three FIX for L1d), all taken. Neither is read again yet.
+
+**Waiting:** the readers of 759 and 760 have not been issued. The courier's acts job runs on the `opencode` runner, behind a resolver (#1726) and a stream (#1727), both from 15:22Z. #1924's checks are running.
+
+**Open for the adviser:** my 760's choice (2a or 2b), and the finding above for your batch. I ring.
