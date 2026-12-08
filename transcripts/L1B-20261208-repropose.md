@@ -31,7 +31,7 @@ On opencode-runner at commit `e0fef14f03e0ae258623ebba572e40768261f8fb`:
 
 ## Pin (the reviewer's, by `fix-piece-pins.md`)
 
-- `repropose_skips_by_rule`: its mutant makes the script re-make a forecast whose window has begun; its twin is (t1), which reads neither `transcripts/` nor `.git` (`pins/run.py`'s copy has neither). It goes in `pins/lane.py`, which L1a makes, and is registered as L1a's pins are.
+- `repropose_skips_by_rule`: its mutant makes the script re-make a forecast whose window has begun; its twin is (t1), which reads neither `transcripts/` nor `.git` (`pins/run.py`'s copy has neither). It goes in `pins/lane.py`, which L1a makes, registered as L1a's are, `EXPECTED` rising by one (`tests/test_pins.py` line 40).
 
 ## Paths
 
@@ -39,7 +39,7 @@ On opencode-runner at commit `e0fef14f03e0ae258623ebba572e40768261f8fb`:
   - `tools/runner/repropose.py`, `tools/runner/repropose.sh` and `tools/runner/workflows/repropose.yml`;
   - `tests/test_runner_repropose.py`;
   - `transcripts/REVIEW-L1B-20261208-repropose-code.md`, the reader's;
-  - `pins/lane.py`, and `pins/pins.py` if the registration needs it, the reviewer's.
+  - `pins/lane.py` and `pins/pins.py`, the reviewer's.
 - **May not change:** anything else, including L1a's body, helper and shell, `kernel/`, `kernel2/`, `judge/`, `.github/workflows/` and `SPEC.md` (rule 4). If the body needs anything of L1a's it does not have, stop and report.
 
 ## Size
