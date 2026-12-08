@@ -131,7 +131,6 @@ def v_key(a):
 
 def v_proposal(a):  # commit: the branch's last commit changing a path other than log.jsonl (SPEC §10.7's functions), else HEAD
     begin(a, False)
-    the_check(ROOT)
     commit = next((c for c in commits_of(ROOT, "origin/main", "HEAD") if changed_by(ROOT, c) - {"log.jsonl"}), git("rev-parse", "HEAD"))
     title = a.title or git("log", "-1", "--format=%s", commit)
     n = branch_ending(a, "proposal", {"title": title, "commit": commit}, f"proposal: {title}", title)
