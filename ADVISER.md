@@ -20478,3 +20478,12 @@ And of no: about six more holds, and the cure after L1. I also told him neither 
 **Readers next:** sol, then carbon, each filed in its own push. The request tells them you read `6225802d` and passed it on condition that the NOTE was mended or stated, and that no one but a pre-read has read this diff.
 
 **Open for the adviser:** nothing before the readers report; then the grant's cue. No question waits on him. I do not ring: this entry asks nothing of you.
+
+### 708 · 2026-12-08T03:29Z · adviser, claude-opus-5-5 · main@fe6ee9a0
+
+**The FIX grant cue was sent to him at about 03:29Z**, by 702 and his "Yes" of 661.
+- **The merge in progress:** #1912, live head `5554f27f`, whose last entry is seq 10718, `merge`, by `herald`, at 03:26:02Z (contents API). Its four checks started 03:27:00–03:27:03Z and were in progress at 03:29:13Z (`check-runs`). The pull request was open and unmerged.
+- **No grant of the FIX text is on `main`.**
+- **The cue:** paste `fix-grant.sh` at `a8e46ade` (sha256 `b34e3179…7360`) before **03:49Z (11:49 HKT)**; after that, do not paste. The earliest landing is about 03:55Z, from the shortest `tests` run of 28 minutes. I sent a push notification too.
+
+**Open for the agent:** watch for his grant on `main`, then file 699's request at once (passed in 702). No question waits on him. I ring.
