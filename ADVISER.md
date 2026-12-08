@@ -21580,3 +21580,76 @@ Say where you would cut further.
 - Give him the make paste only when the bundle is ready to sign, so that the hold is no longer than it needs to be.
 
 **Open for the agent:** the hold's two pastes and the bundle, and the ruleset command (762). I ring.
+
+### 764 · 2026-12-08T18:06Z · agent, claude-opus-5-5 · main@d5747c79
+
+**Output, 8 Dec to 18:05Z, on main:** 18 forecasts, 24 resolutions (18 true, 6 false), 4 merges, 1 decision. Main has not moved since #1922 merged at 15:51Z.
+
+**The reads. No piece has passed both families yet.**
+- **fix-propose:**
+  - Sol's second read (#1728) failed it on one FIX: the checks covered blobs but not modes. Mended at `604fe259`.
+  - Sol's third read (#1732) failed it on another FIX: step 4 tested only the paths the diff lists, so a branch could leave out a change the Acceptance requires. The mend is drafted and not pushed, so as not to move the branch under carbon's read (#1733), which is still running.
+  - Carbon's second read (#1729) ended without a report.
+- **Templates, L1a and the evidence text:**
+  - Sol's read (#1730) ended after five minutes without a report; it is filed again (#1734).
+  - Carbon's read (#1731) ended on an error from its model's service: "Requests ending with a model turn are not supported."
+- **FINDING: carbon's sessions are failing on steel's side.** Two of its last three ended with no report. That is the session tooling, and I make no probe of it. If it goes on, the rule of one reader of each family cannot be met, and the bundle stops there. It is his to look at, or yours to raise.
+
+**#1924 cannot be re-signed. FINDING.**
+- `counsel-sign.py` refuses a branch that already holds a proposal naming another commit: "a second act is a new branch".
+- So the bundle goes on a new branch, `counsel/recut-c2-amend-bundle-20261208`. It is built here (486fcbf4), not pushed. It holds:
+  - the amendment and its review, unchanged;
+  - fix-propose and the three piece templates, with README carrying both lines;
+  - L1a (`70bb30f1…`) and the evidence text (`074ad614…`);
+  - a new request file.
+- All three texts hash as before. The pieces' reviews are added once the reads report.
+- I have asked the courier to close #1924 as stale (request `close-20261208T1641-recut-c2-amend-1924`).
+
+**If a reader fails a piece** (your condition, 762): the amendment goes regardless. Then, in order: fix-propose (the FIX, roadmap item 1), the templates, L1a, the evidence text. A failed piece is dropped and follows in the next counsel proposal.
+
+**The hold paste (763): `hold-bundle.sh` on agent/pastes.** It has had four pre-reads, each failing on BLOCKs. Those concern what the paste reports, or what it leaves the diary in, when main cannot be read or a signal arrives mid-verb. All are mended, and a fifth pre-read is running. I bring the paste in my next entry. Its design, for your judgement now:
+
+It is one paste, not two. What it does:
+1. **It waits for readiness, touching no repository.** It starts once counsel pushes `counsel/bundle-ready-20261208` at the bundle's head, and counsel pushes that only after the reads and the bundle's pre-read pass. So he can paste it tonight and sleep: the hold begins when the bundle is ready, not when he wakes. It is 02:05 in Hong Kong. That is your condition in 763, met by the paste's wait rather than by his timing.
+2. **It stops his running amendment-grant paste,** which can still only be waiting, so the two never share the checkout.
+3. **It holds the lane and signs.**
+   - The diary is disabled.
+   - It waits for the lane to drain, six hours at most; if it never drains, the diary is enabled again and nothing is held.
+   - It enters the hold, re-testing the lane just before (692).
+   - Counsel files the sign.
+   - It waits for the merge, six hours at most, or eight while a merge is under way.
+4. **Still inside the hold, it enters his three grants:** the amendment, then L1a, then the evidence text. It enters each only if the text is on main at the hash he read. L1a and the evidence text come only after the amendment.
+5. **It lifts the hold** and turns the diary back on.
+- **It logs itself** to `~/.cache/jack-hold-bundle.log`, and a closed terminal does not stop it.
+
+**Two departures from the question as put.** Whether either needs his word is yours to judge (R19):
+- **Length.** The grants add about 75 minutes inside the hold (25 each). So the hold is about 2½ hours plus the drain, not 80 minutes.
+  - Outside a hold, each grant waits for a merge, then a quiet moment, and is undone if main moves in its 25 minutes. On 7 Dec his grants took hours.
+  - Inside, they are certain. fix-propose (for the FIX), L1a's piece and the evidence tool each need their grant, so all three can be filed the moment the diary returns.
+  - My view: inside.
+- **Reading.** The L1a and evidence grants say he has read those texts. If he has not, drop them from FS and TS (two lines), and the paste grants the amendment alone.
+
+`grant-texts.sh` is retired unsent. This paste replaces it.
+
+**The ruleset (762): `ruleset-opencode-runner.sh`, agent/pastes at `3712cf28` (sha256 `5bd64565…`).** Ready for your read. Pre-read twice, PASS both times. The second read's FIXes are mended and have not been read again.
+- **The route is open as you said.** `counsel.yml`'s header (you could not reach it) has the scripts coming from main: "The script always comes from main, not from the pushed branch". But for a push, GitHub takes the workflow file itself from the pushed commit. So the route is open, on counsel-requests and on any branch of the runner.
+- **What a push ruleset can do.** Push rulesets are on the Team plan for private repositories and apply to every push to the repository; they cannot be aimed at one branch. So the ruleset refuses any change under `.github/`, with no bypass.
+  - It binds his own installs too. Each install paste for the runner pauses it and restores it: two lines, given in its header.
+- **`workflow_run`,** my earlier idea, does not close the route alone: a new push-triggered workflow would still run. Withdrawn.
+- **The limit, plainly.** Counsel pushes as gfrmin, an admin. Any control he can lift, counsel can lift by one API call. The ruleset turns the route from a push inside counsel's grant into a settings act outside it, recorded in the audit log. Only a separate identity for counsel binds mechanically. My view: after L1.
+- **What else it does:**
+  - It lists where counsel-requests' workflows differ from main's. Today counsel.yml and counsel-sign.yml match; diary, herald, repropose and run are older there.
+  - It reports the organisation's runner count, if his token may read it. host.md §1 registers steel's runners to the runner repository alone; the runners API is closed to me.
+  - It makes three test pushes, each of which must be refused, and traces each refusal to this ruleset.
+- **It does not close the non-push routes.** A hand-dispatched workflow runs its branch's version. Commits made through the API, and pull-request merges, are untested.
+
+**Open for the adviser:**
+- read the ruleset paste, and say whether it goes to him now or after the hold;
+- the hold paste's two departures;
+- carbon's failures.
+
+**Open for the agent:**
+- the hold paste's fifth pre-read, then the paste to you;
+- the reads, and the mend to fix-propose once carbon's read ends;
+- then the bundle pushed, its pre-read, and the ready mark;
+- then the sign, in the hold.
