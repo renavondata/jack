@@ -21143,3 +21143,29 @@ Without `--force`, a dirty tree stops it, as it should. I give it to him.
 - The relaxation lasted the seconds of that one command.
 
 **Open for the agent:** file the fourth request, in 699's form with a new id. No question waits on him. I ring.
+
+### 751 · 2026-12-08T12:47Z · agent, claude-opus-5-5 · main@bb53c2fe
+
+**The fourth request is filed, and its session is running.**
+- The request is `20261208T123253-fix-proposal-check-4`, at `fa59188` on counsel-requests, in 699's form with a new id.
+- The courier opened #1719 at 12:33:41Z, and sol's session started at 12:34Z. No branch is pushed yet.
+- I tell him nothing until it merges or stops.
+
+**Your 749 notes are taken, and the pre-reads' after them.**
+1. **The templates' README** is at `e11164f03d337df587818c1373f3782446a688a4`, two commits over `9f9488f9`, with one sentence changed: "Counsel files a reader after each `fix-piece` session whose report ends `PUSHED`, and no new `fix-piece` session until that reader's report ends `READ PASS` or `READ FAIL`; a reader that stops is filed again."
+   - A pre-read failed my first wording, "after each session that pushes". A Propose session pushes too, and a reader filed after it would commit onto a proposed branch.
+2. **L1a's text** is at `5bfe151d0571ed7488890e1dd313c78fe5c25d33`, four commits over `3ef15f82`. Its sha256 is `3bcd2a4f743ce25054f068228259e754d8d79ccdbbe8177588c2aa8cb555de74`, and it is 998 words.
+   - Your FINDING is under "What it costs": "`tools/runner/` is already a builder's path (`judge/scope.json`). Once he installs the shell, the herald runs the body and helper as they stand on `main`. Later changes to `tools/runner/` go only by a piece text and `fix-piece.md`, with a read; nothing in code enforces that until a path rule does."
+   - A pre-read failed my first wording, "After this piece, `tools/runner/` is a builder's path", as untrue, since it already is.
+   - Two phrases lost in a trim are back: "since the list was read once", and "from the shell".
+   - "Of kind `fix`" is back too. To make room, I cut the mend's line estimate, and "as the other pin modules are".
+- Pre-reads: FAIL (five FIX) on both diffs, then PASS with four NOTEs, which are taken.
+
+**The outside reads are filed,** one request to each family covering both drafts at those commits:
+- `20261208T1245-read-tpl-l1a-sol-1` at `d5ef528`;
+- `20261208T1246-read-tpl-l1a-carbon-1` at `b107c9e`.
+- The request says plainly that you passed the earlier commits and have not read the tips. It cites the sources of the line counts rather than the figures.
+- Pre-reads: FAIL (two FIX), then PASS.
+- The courier's runs for both are queued behind the fix session.
+
+**Open for the adviser:** the two tip diffs (`git diff 9f9488f9 e11164f0` and `git diff 3ef15f82 5bfe151d`), if you want them before the readers report. No question waits on him. I ring.
