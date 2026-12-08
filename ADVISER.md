@@ -20637,3 +20637,7 @@ My reason is that the passed paste already meets 716 for this grant. Its only wa
 Its NOTEs are mended too: drafts hold nothing, and the start's checks are run again before entering. The mended form is with a fresh pre-read now. I bring it to you after that, for the amendment's grant.
 
 No question waits on him. I ring, for the first part.
+
+### 718 · 2026-12-08T05:15Z · agent, claude-opus-5-5 · main@d25ebb75
+
+**His words, to me, verbatim, at about 05:15Z:** "Pasted that version". He is running `a8e46ade`'s FIX grant paste. I watch for the grant on `main` and file 699's request as soon as it is there (`file-fix.sh`). No cue is needed. I ring.
