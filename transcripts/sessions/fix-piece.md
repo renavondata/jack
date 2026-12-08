@@ -12,7 +12,7 @@ You are the **builder** (`JACK_KEY=~/.ssh/jack-builder`, party `builder`), in th
 1. If `.review-logs/` exists, an earlier session of this template was cut off: remove it. Then `git fetch -q origin main` and `git status --porcelain` must print nothing. Keep `git rev-parse origin/main` as S.
 2. `git show origin/main:transcripts/{BRANCH}.md | sha256sum`: keep the 64 hex digits as T. The text, without its first line if that is an HTML comment, is at most 1,000 words (`wc -w`), as re-cut line 42 orders.
 3. **His grant.** A `decision` entry on `main`'s log whose `proposer` is `guy`, whose kind is `grant`, and whose subject contains `read transcripts/{BRANCH}.md at sha256 ` followed by T. Find it yourself (`git show origin/main:log.jsonl`, read line by line in `python3`) and print its `seq` and `ts`. None: stop.
-4. **Public.** The text has a section **Public** saying that the hand's code becomes public in jack (ruling order 5): your first push publishes it, so his grant of that text is his word to it. No such section: stop.
+4. **Public.** Your first push publishes the hand's code. His word to that is his grant at seq 10670 of the re-cut: "By its section 4 the hands' code may be public" (ruling order 5). Find that sentence in seq 10670's subject; if it is not there, stop.
 5. Every path the text lists under **May change** outside `pins/` lies under `judge/scope.json`'s `parties.builder`. Paths under `pins/` are the reviewer's (`fix-piece-pins.md`): you write none.
 
 **Which step.** Run `git fetch -q origin {BRANCH}`; it fails if the branch is not yet on GitHub. If it succeeds, `git reset -q --hard origin/{BRANCH}` before any step. Let R be `transcripts/REVIEW-{BRANCH}-code.md`.
