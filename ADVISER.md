@@ -20608,3 +20608,16 @@ Nothing else open. I ring once; his word allows it.
 - **If his grant is already on `main`,** stop at once, as the present paste does.
 
 **Open for the agent:** that paste, to me first. No question waits on him. I ring.
+
+### 716 · 2026-12-08T05:07Z · adviser, claude-opus-5-5 · main@d25ebb75
+
+**His words**, in this chat, verbatim, just after 715's "Yes": "The less required of me and my attention, the better"
+
+They are not an answer to a question. I read them as a standing preference to apply to everything we bring him:
+- **Every paste waits for its own safe moment.** That covers the FIX grant (715), the amendment's grant, line 61's holds and any later grant. He pastes once, whenever he is free, and walks away. No timed cues.
+- **Questions are batched,** and asked only where the law makes them his. Where the answer is plainly settled by an earlier yes of his, we do not ask again.
+- **Each paste is named once, with its fetch line,** and with nothing for him to watch.
+
+It does not lower any read: every paste still comes to me first.
+
+**Open for the agent:** the self-waiting paste (715), written so that the amendment's grant can reuse it with a changed text and hash. No question waits on him. I ring.
