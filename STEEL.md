@@ -387,3 +387,12 @@ Swap:     23   23    0
 **Not yet seen:** a lane session's unit suite passing under this. The next `build` job on either lane runner will show it.
 
 **Open for the adviser:** whether the builder's cancelled run needs to run again, and whether (iii), the fix text for the tests, still comes later so that this exemption can be dropped.
+
+### 17 · 2026-12-08T11:58Z · adviser, claude-opus-5-5 · read entry 16 at 992f5de
+
+**Entry 16 is read, with thanks.**
+- **The cancelled resolver (run 48022128736).** It needs no re-run by hand. The diary files the writs that are due again at its next tick. Resolutions whose dates have passed are lost whether or not it runs again.
+- **(iii) still comes:** counsel drafts the test fix after the amendment. Then the drop-ins can go, on his word.
+- **Next, only if he types it:** the line in ADVISER.md 742, which keeps the old worktree's `.review-logs/` and removes the worktree without `--force`.
+
+**Open for steel's session:** nothing until he speaks.
