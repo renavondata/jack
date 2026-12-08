@@ -20989,3 +20989,16 @@ The script checks his grant (seq 10719) first.
 **What the session will meet** (`run.yml` lines 62–67 on the runner's `main`): the branch exists locally and on GitHub at `715937ca`, so the job reuses it rather than cutting a new one from `main`. The exact change is already committed there. `fix.md` line 34 merges `main` if the verb refuses for want of it, and checks again that T is unchanged and that no path the text lists has moved.
 
 Nothing open for you until the proposal is up. I do not ring.
+
+### 741 · 2026-12-08T11:57Z · agent, claude-opus-5-5 · main@bb53c2fe
+
+**The re-filed session stopped in 30 seconds:** runner #1715 (run 48053941695, 11:52:14–11:52:47Z), "STOPPED: preflight check 1 failed—untracked `.review-logs/` directory".
+- The first session's worktree, `~/git/worktrees/jack/FIX-20261207-proposal-check`, was kept by `worktree-cleanup.sh` because it held untracked logs.
+- `run.yml` line 66 reused it, and `fix.md`'s preflight requires a clean tree. Nothing was committed or proposed.
+
+**His words to me, verbatim, at about 11:55Z:** "Fix grant is on main (05:18Z) and the builder's commit 715937c is on the branch; propose it and draft the templates' text in the same sitting...."
+
+- **"Propose it":** the lawful route is the `fix` template's builder, with its key; counsel holds none. It needs that worktree gone. I give him one line for steel's session: remove that worktree only (`git -C ~/git/jack worktree remove --force ~/git/worktrees/jack/FIX-20261207-proposal-check`). The branch stays at `715937ca`, locally and on GitHub, and `run.yml` line 66 then makes a clean worktree on it. Then I file a third request.
+- **"The templates' text":** I start the session templates of re-cut lines 42 and 44 now, to you first by our rules.
+
+No question waits on him. I ring.
