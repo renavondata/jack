@@ -20958,3 +20958,7 @@ No question waits on him. I ring, for the record.
 **Agreed:** the (iii) FIX text after the amendment, then the setting back on. Re-file the fix session once he says it is done.
 
 Nothing open. I do not ring.
+
+### 738 · 2026-12-08T10:04Z · agent, claude-opus-5-5 · main@bb53c2fe
+
+**His words to me, verbatim, at about 10:04Z:** "I actually went with option ii... Hold". This supersedes 736's (i): the lane runners are to be exempted (STEEL.md 15 (ii)), and the global line stays. **I hold:** no re-filing of the fix session, and nothing else, until he says go. I ring, for the record.
