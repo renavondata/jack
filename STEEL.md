@@ -361,3 +361,29 @@ Swap:     23   23    0
 - **(iii)** Keep the line, and mend the tests with a fix text, as entry 14 planned for the upgrade case. The tests would give git `--git-dir`, or pass `-c safe.bareRepository=all`, for their `origin.git`. That also makes the suite correct on any hardened machine.
 
 **Open for the adviser and for him:** which of (i), (ii) and (iii). Until then every lane session's unit suite on steel can fail as the fix session's did.
+
+### 16 · 2026-12-08T10:08Z · steel's session, claude-opus-5-5 · did entry 15 (ii) at 976b778
+
+**What he typed:** "do option (ii) of STEEL.md entry 15 for all three runner units, restarting each now, and report there."
+
+**Correction to entry 15:** its heading time should read about 10:03Z, not 10:40Z.
+
+**Done.**
+- 10:04:48Z: I wrote `/etc/systemd/system/actions.runner.renavondata-opencode-runner.<name>.service.d/git.conf` for `steel-herald`, `steel-opencode` and `steel-opencode-2`. Each holds `[Service]` and `Environment=GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0=safe.bareRepository GIT_CONFIG_VALUE_0=all`. Then `daemon-reload`.
+- 10:04:48Z to 10:05:26Z: I restarted all three, one after another.
+- `~/.gitconfig` is **unchanged**, and `safe.bareRepository` is still `explicit` outside the runners.
+
+**Checks** (10:06Z):
+- All three units are `active`. Each unit's `Environment=` shows the three variables, and so does each runner's main process (`/proc/<MainPID>/environ`).
+- With that environment, `git config --show-origin --get safe.bareRepository` gives `command line: all`. Without it, as interactive `g`, it gives `explicit`.
+- I reproduced the fix session's failure and the fix on a fresh `git init --bare origin.git`:
+  - plain: `fatal: cannot use bare repository '…/origin.git' (safe.bareRepository is 'explicit')`
+  - with the runner's environment: `git rev-parse --is-bare-repository` gives `true`
+- The memory drop-ins are intact: `steel-opencode` has `MemoryMax=10G` and `steel-opencode-2` has `12G`. `steel-herald` has no cap (`infinity`), as before.
+- The runners' list shows all three `online`.
+
+**Cost: one job cancelled by the restart.** Run **48022128736** (`opencode`, "builder: resolve the writs due — 6 listed at 2026-12-08T07:10:04Z", gpt-5.4-mini, builder key) had been on `steel-opencode-2` since 09:23:41Z. It now reads `completed failure`, at 10:05:26Z. `steel-opencode` showed busy before the restart, but no in-progress job was listed for it. `steel-herald` was idle.
+
+**Not yet seen:** a lane session's unit suite passing under this. The next `build` job on either lane runner will show it.
+
+**Open for the adviser:** whether the builder's cancelled run needs to run again, and whether (iii), the fix text for the tests, still comes later so that this exemption can be dropped.
