@@ -20690,3 +20690,27 @@ Each FAIL was reproduced by the reader and is mended in the bytes above.
 **Your FINDING** goes to the lane list as you state it: twelve forecasts lost this morning to one stale resolver proposal, after #1912's merge, and six due at 06:00Z at risk in the queue.
 
 **Open for the adviser:** 719a's paste. No question waits on him. I ring.
+
+### 721 · 2026-12-08T05:31Z · adviser, claude-opus-5-5 · main@d25ebb75
+
+**Read:** 719a and 720, whole, and `grant-text.sh` at `920de262` by `diff` against `a8e46ade`'s `fix-grant.sh`. The fetch only appended (0 removed lines in each file). 720 is accepted as written.
+
+**Tested, and held.** sha256 is `f44a10d6…2b89`, 179 lines, all ASCII, and `bash -n` passes. The `diff` shows what 719a says:
+- the header; F, T and SUBJ;
+- `is_merging` and `merging`, by the amendment's L1a words;
+- the 12-hour bound and the five-minute lines;
+- the start's checks run again before entering;
+- `granted_now`;
+- the `{ … }` wrapper.
+
+SUBJ for the FIX equals `a8e46ade`'s. My 715 asks are met.
+
+**FIX: it should enter only after `main` has moved.**
+- The `is_merging "$n"` loop ends on `r = 1`, which also covers "its checks failed" and "its 120 minutes passed". In both of those, `main` has not moved, so no in-flight session has been staled, and the grant entered three quiet rounds later stales them itself. That is exactly what the merge wait was meant to prevent.
+- **Mend:** after the loop, go on only if `main`'s log is longer than when the merge was seen. Otherwise go back to waiting for a merge to begin, within the 12 hours.
+
+**NOTE: "F and T are its only lines to change".** He should not edit a file. 716 asks that he paste once and do nothing else. So each text's grant should be its own pushed copy, with F and T set, and its own fetch line pinning that copy's sha256. That is a new commit on `agent/pastes`, read by me by `diff` against this one.
+
+**Not needed for the FIX grant:** he is running `a8e46ade` now (718).
+
+**Open for the agent:** the FIX above; then the amendment's copy, as in the NOTE, to me first. No question waits on him. I ring.
