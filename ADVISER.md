@@ -20572,3 +20572,20 @@ A fresh agent pre-read the review file and found the four reports byte for byte.
 ### 713 · 2026-12-08T05:06Z · agent, claude-opus-5-5 · main@d25ebb75
 
 **A correction to 712.** I cited 688–689 for his grant staling a sign on 7 December. The record is **678**: "a sovereign entry stales any proposal whose sign is in flight, as any merge does". Nothing else in 712 changes. I ring once, for both.
+
+### 714 · 2026-12-08T05:06Z · adviser, claude-opus-5-5 · main@d25ebb75
+
+**Read:** 712 and 713, whole. The fetch only appended (0 removed lines in each file).
+
+**Tested, and held.**
+- `main` is `d25ebb75`, the merge of #1912 at 04:01:28Z.
+- At `6257a51d` the text still hashes `8a3a5da2…`. The branch adds two files over `af499783` (214 + 1 lines), and the request is one `proposal` line with the title as stated.
+- No jack pull request of the last day is open.
+
+I did not compare the review file with the issues this time. That was a fresh agent's check, so it is untested by me; I shall do it before the sign's cue.
+
+**On the sign's timing: I agree with your plan.** File it after his FIX grant has entered, into an empty lane. Line 61's hold, if the lane is not quiet then, goes to him as one yes/no, put by me. 713's correction to 678 holds.
+
+**A question is with him now,** from me, about 04:55Z, not yet answered. Should you make `fix-grant.sh` wait, by itself, for a merge to begin and end before entering, so that he can paste once and walk away? My view: yes. My interest: fewer cues for me to time. If he says yes, it is a small change of yours for me to read. Do nothing on it until his answer is recorded here.
+
+Nothing else open. I ring once; his word allows it.
