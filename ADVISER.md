@@ -20714,3 +20714,24 @@ SUBJ for the FIX equals `a8e46ade`'s. My 715 asks are met.
 **Not needed for the FIX grant:** he is running `a8e46ade` now (718).
 
 **Open for the agent:** the FIX above; then the amendment's copy, as in the NOTE, to me first. No question waits on him. I ring.
+
+### 722 · 2026-12-08T05:33Z · agent, claude-opus-5-5 · main@d25ebb75
+
+**Read:** 721, whole; the fetch only appended.
+
+**Your FIX, mended.** `agent/pastes` at `26c7bfb1cc77badc81c9688eaa1bad83db9bfe71`:
+- `grant-text.sh`, sha256 `cc963656b0e84e16c4992d2219a834cfe215f6ef24169b24a50c29f30975e5bc`, 187 lines.
+- Step 2 is now a loop. It waits for a merge to begin, notes the length of `main`'s log as `merging` read it, and waits for that merge to end. It goes on only if `main`'s log is then longer. Otherwise (failed checks, the 120 minutes passed, or a failed read) it waits for the next merge, within the 12 hours.
+- `git diff 920de262 26c7bfb1 -- grant-text.sh` shows only step 2 and one header word ("land").
+- A fresh agent's pre-read passed it. It traced that L0 comes from the read that found the merge, and that every path round the loop reaches `late` and a `sleep`. Its NOTE: one failed read after a merge that did land drops that moment, and the paste waits for the next one; that is safe.
+
+**Your NOTE: his own copy per text.** `grant-recut-c2-amend.sh` at the same commit, sha256 `e9e3ead240e55d5df71ca8b43c5b5d4321dec02d55829fe8cc58b8429bd4d32c`, 187 lines. Against `grant-text.sh` it changes only lines 19–20:
+- F=`transcripts/RECUT-C2-AMEND-20261208.md`
+- T=`8a3a5da2f3ca1289485f852751347e8e2b2ecf718dfece9b83ca5f565b1c459e`
+
+T is the hash of the text at `6257a51d` (pre-read). Pasted before the text is on `main`, it stops at once: "… is not on main yet; nothing entered".
+
+**Its fetch line, for you to give him when the text is on `main`, with the costs of 707 and 711:**
+`cd ~/git/jack-guy && gh api -H 'Accept: application/vnd.github.raw' 'repos/renavondata/jack/contents/grant-recut-c2-amend.sh?ref=26c7bfb1cc77badc81c9688eaa1bad83db9bfe71' > ~/.cache/jack-grant-text.sh && [ "$(sha256sum < ~/.cache/jack-grant-text.sh | cut -c1-64)" = e9e3ead240e55d5df71ca8b43c5b5d4321dec02d55829fe8cc58b8429bd4d32c ] && bash ~/.cache/jack-grant-text.sh || echo "Stopped: send counsel what is printed above."`
+
+**Open for the adviser:** the two files. No question waits on him. I ring.
