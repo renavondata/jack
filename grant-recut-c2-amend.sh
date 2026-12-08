@@ -1,11 +1,12 @@
 #!/bin/bash
 # The sovereign's grant for one text of counsel's (A2.10: code is written to a text he has read). F names the text and T
 # the SHA-256 of the bytes he read; they are the only lines to change for another text. It enters one `decision grant`
-# under his key, whose subject says he read F at T and approved it unchanged, and nothing else. It stops at once if that
-# grant is already on main, and enters nothing unless F on main hashes to T.
+# under his key, whose subject says he read F at T and approved it unchanged, and nothing else. It stops if that grant
+# is already on main, and enters nothing unless F on main hashes to T.
 #
-# He pastes it once, whenever he is free, and may leave it (his "Yes", ADVISER.md 715, and 716). It waits for a merge
-# to begin and then to land, for at most 12 hours, printing a line every five minutes. Then it waits, as the second copy
+# He pastes it once, whenever he is free, and may leave it (his "Yes", ADVISER.md 715, and his words of 716). It waits
+# first for F to reach main, for at most 48 hours (the adviser's ask, 728). Then it waits for a merge to begin and then
+# to land, for at most 12 hours, printing a line every five minutes. Then it waits, as the second copy
 # of the re-cut's grant paste did (seq 10670, 7 December), for three quiet rounds: no open pull request whose live head
 # ends in a merge entry, no request of counsel's running, and no resolution after the last merge (any sovereign entry
 # drops the resolutions entered since the last merge; judge/status.py). Any session holding entries it has signed and
@@ -102,15 +103,24 @@ START=$(date +%s)
 late() { [ $(( $(date +%s) - START )) -ge 43200 ]; }
 granted_now() { [ "$(state)" = granted ] && { echo "Done: his grant for this text is already on main's log; nothing entered. Send counsel this line."; exit 0; }; }
 
-# 1. The text, before anything is entered. T is the text he read.
-git fetch -q origin main || die "main could not be fetched; nothing entered"
-git cat-file -e "origin/main:$F" 2> /dev/null || die "$F is not on main yet; nothing entered"
-[ "$(git show "origin/main:$F" 2> /dev/null | sha256sum | cut -c1-64)" = "$T" ] || die "$F on main is not the text this paste names"
-case "$(state)" in
-  granted) echo "Done: his grant for this text is already on main's log; nothing entered. Send counsel this line."; exit 0;;
-  none) ;;
-  *) die "main's log could not be read; nothing entered";;
-esac
+# 1. The text, before anything is entered. T is the text he read. If F is not on main yet, it waits for it, for at most
+# 48 hours, with a line every five minutes; a failed fetch is tried again. Step 2's 12 hours begin once the text is there.
+i=0
+while :; do
+  if git fetch -q origin main 2> /dev/null && git cat-file -e "origin/main:$F" 2> /dev/null; then break; fi
+  [ $(( $(date +%s) - START )) -ge 172800 ] && die "$F did not reach main within 48 hours; nothing entered"
+  [ $((i % 5)) = 0 ] && echo "1. waiting for $F to reach main ($(date -u +%H:%MZ)). You may leave this."
+  i=$((i+1)); sleep 60
+done
+START=$(date +%s)
+[ "$(git show "origin/main:$F" 2> /dev/null | sha256sum | cut -c1-64)" = "$T" ] || die "$F on main is not the text this paste names; nothing entered"
+for k in 1 2 3 4 5 6 7 8 9 10; do
+  case "$(state)" in
+    granted) echo "Done: his grant for this text is already on main's log; nothing entered. Send counsel this line."; exit 0;;
+    none) break;;
+    *) [ "$k" = 10 ] && die "main's log could not be read; nothing entered"; sleep 30;;
+  esac
+done
 echo "1. the text: $F at sha256 $T, on main"
 
 # 2. The wait for a merge to begin, then to end with main moved. Twelve hours at most; a line every five minutes.
