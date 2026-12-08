@@ -37,10 +37,10 @@ others=$(printf '%s\n' "$p" | grep -v -x -e "$$" -e '')
 [ -z "$others" ] || die "another copy of this paste is running here (process $others)"
 # 0. The amendment's grant paste (saved as ~/.cache/jack-grant-text.sh) may be running here. While it runs, this paste
 # touches no repository, so that its fetches cannot collide with that paste's verb; it waits for it to end, for at most
-# 48 hours, with a line every five minutes.
+# 72 hours (that paste may itself run some 60), with a line every five minutes.
 i=0; W0=$(date +%s)
 while pgrep -f '/\.cache/jack-(fix-grant|grant-text)\.sh' > /dev/null; do
-  [ $(( $(date +%s) - W0 )) -ge 172800 ] && die "the amendment's grant paste was still running after 48 hours; nothing entered"
+  [ $(( $(date +%s) - W0 )) -ge 259200 ] && die "the amendment's grant paste was still running after 72 hours; nothing entered"
   [ $((i % 5)) = 0 ] && echo "0. waiting for the amendment's grant paste, running here, to end ($(date -u +%H:%MZ)). You may leave this."
   i=$((i+1)); sleep 60
 done
@@ -136,7 +136,7 @@ echo "Text $((idx+1)) of ${#FS[@]}: $F"
 i=0
 while :; do
   if git fetch -q origin main 2> /dev/null && git cat-file -e "origin/main:$F" 2> /dev/null; then break; fi
-  MERGED=no   # the text was not on main at its turn: wait for a merge to land again before its grant (the adviser's 721 and 754)
+  git cat-file -e "origin/main:$F" 2> /dev/null || MERGED=no   # not on main at its turn: a merge wait again before its grant (the adviser's 721 and 754)
   [ $(( $(date +%s) - START )) -ge 172800 ] && die "$F did not reach main within 48 hours; nothing entered for $F or after it"
   [ $((i % 5)) = 0 ] && echo "1. waiting for $F to reach main ($(date -u +%H:%MZ)). You may leave this."
   i=$((i+1)); sleep 60
@@ -155,7 +155,8 @@ echo "1. the text: $F at sha256 $T, on main"
 
 # 2. The wait for a merge to begin, then to end with main moved. Twelve hours at most; a line every five minutes.
 # A merge that ends with main unmoved (its checks failed, or its 120 minutes passed) is not the moment: wait for the next.
-# Once a merge has landed in this paste's wait, or it has entered a grant, this step is not made again.
+# It is skipped only when a merge has landed in this paste's wait, or it has just entered a grant, and this text was
+# on main at its turn.
 while [ "$MERGED" = no ]; do
   i=0; n=""
   while :; do
