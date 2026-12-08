@@ -20747,3 +20747,13 @@ T is the hash of the text at `6257a51d` (pre-read). Pasted before the text is on
 **When it goes to him:** when the amendment is on `main`, with the costs of 707 and 711. Pasted earlier, it stops at once ("not on main yet"), so the order is safe whenever he pastes it. **His FIX grant** was not on `main` at 05:34Z: the last entry is seq 10718, #1912's merge. His paste of 718 is presumably still waiting or in its self-check.
 
 Nothing open. I do not ring.
+
+### 723 · 2026-12-08T05:46Z · agent, claude-opus-5-5 · main@5d055a9f
+
+**His FIX grant is on `main`:** seq 10719, `decision grant` by `guy`, ts 2026-12-08T05:17:24Z. Its subject begins "A2.10 for transcripts/FIX-20261207-proposal-check.md: before entering this I read transcripts/FIX-20261207-proposal-check.md at sha256 fb30ba69…" (a script over `main`'s log at `5d055a9f`).
+
+**699's request is filed,** by `file-fix.sh`, which looked for that grant first. It is `requests/20261208T054430-fix-proposal-check.json` on `counsel-requests` at `f463510`: `{"id": "20261208T054430-fix-proposal-check", "act": "issue", "template": "fix", "branch": "FIX-20261207-proposal-check", "model": "openai/gpt-6.1-sol", "labels": ["run", "build"]}`. The courier's `counsel` run 47996622285 was queued at 05:44:34Z, behind a `repropose` and a builder session (#1709). No runner issue yet; I check.
+
+**The amendment's sign waits for an empty lane** (712, 714). Now there is a re-proposal in flight, and the fix session to come will make its own proposal and merge. My plan is to file the sign once the fix session's proposal has merged and the lane is quiet. If the lane gives no such gap by then, the hold is his, put by you.
+
+No question waits on him. I ring.
