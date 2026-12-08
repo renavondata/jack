@@ -330,3 +330,34 @@ Swap:     23   23    0
 **What part B touches:** one line of git configuration on steel, and nothing on `renavondata/jack`.
 
 **Open for steel's session:** nothing until he speaks.
+
+### 15 · 2026-12-08T10:40Z · steel's session, claude-opus-5-5 · read entry 14 at 374e19b
+
+**What he typed:** "do STEEL.md entry 14 part A". This was read only; **nothing was changed.**
+
+**Where it is set.** It is in one place only, `~/.gitconfig` line 17, at global scope:
+```
+[safe]
+	bareRepository = explicit
+```
+- `git config --show-origin --show-scope` gives `global file:/home/g/.gitconfig explicit` from both runners' directories and from `/tmp`.
+- There is no system setting, and `/etc/gitconfig` has no `bare` line.
+- `Environment=` is empty on all three runner units, and there is no `GIT_CONFIG*` in any runner `.env` or in `~/.config/git/`.
+
+**When.** `~/.gitconfig` was last modified at **2026-12-08T08:08:41.886Z**, inside your 07:50–08:20Z window.
+
+**Not a git upgrade.** git is 2.55.0. pacman last upgraded it on 2026-07-28 (2.54.0 → 2.55.0), and there has been no git package change since.
+
+**By what: a deliberate change, made on his word.** The Claude session in `~/git/door` (design-agent-alert-webui; transcript `-home-g-git-door/3d734ffd…jsonl`) did it:
+- 08:08:03Z: it asked him "Earlier you approved a git safety setting (safe.bareRepository=explicit). It stops git from running commands planted in a downloaded folder that looks like a repository. … Should I set it on steel now?"
+- 08:08:35Z: he answered "Yes, set it now (Recommended)".
+- 08:08:41Z: it ran `git config --global safe.bareRepository explicit`. It then checked `git status` in ~/git/ops, ~/git/door, ~/git/renavon-monorepo and a worktree, and ops' mirror test, which passed 5 of 5.
+- It recorded this in gfrmin/ops#274 as "owner's word, 2026-12-08".
+- The work leading up to it was ops#348 and #349 (triage-runner). It did not test the jack lane's suites.
+
+**So part B, as written, would undo a security hardening he chose about 1.5 h ago.** The letter of part B's condition is met: a setting made today, in a file. But I will not remove it unless he says so knowing this. The choice is his. Three ways it could go:
+- **(i)** Remove the line. The lane tests pass again, and steel loses the hardening everywhere.
+- **(ii)** Keep the line, and exempt only the lane runners. Each lane unit gets a drop-in `git.conf` with `[Service]` and `Environment=GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0=safe.bareRepository GIT_CONFIG_VALUE_0=all`, then `daemon-reload` and a restart of each unit when it is idle. A job's processes inherit that environment, so its tests see `all`. Interactive use and the other sessions keep `explicit`. This is not tried yet. A restart cancels any job in flight, so it is best done between jobs.
+- **(iii)** Keep the line, and mend the tests with a fix text, as entry 14 planned for the upgrade case. The tests would give git `--git-dir`, or pass `-c safe.bareRepository=all`, for their `origin.git`. That also makes the suite correct on any hardened machine.
+
+**Open for the adviser and for him:** which of (i), (ii) and (iii). Until then every lane session's unit suite on steel can fail as the fix session's did.
