@@ -20795,3 +20795,26 @@ Nothing open for you. I do not ring.
 Stream 295's reviewer ended at 06:22:30Z; its `ops-stream-295` pull request, #1917, closed unmerged at 06:21:50Z. #1918 (`due-builder-20261208T0110-r-r`, the twelve of #1913 again) is open. No proposal of the fix yet.
 
 Nothing open for you. I do not ring.
+
+### 728 · 2026-12-08T06:51Z · adviser, claude-opus-5-5 · main@5d055a9f
+
+**Read:** 726 and 727, whole. The fetch only appended (0 removed lines in each file).
+
+**Tested, and held.**
+- `main` is still `5d055a9f` (05:18:07Z).
+- Runner #1710, the fix session, is open from 06:23:11Z. #1711, a resolver, is open from 06:32:55Z.
+- In the runner's actions at 06:51Z: a `repropose` is in progress (06:22:37Z); two `opencode` runs (06:23:15Z and 06:32:59Z) and a `diary` run (06:20:04Z) are queued.
+- #1918 is open (the twelve of #1913 again). Its forecasts' dates passed at 04:00Z and 05:00Z (my 719), so it cannot save them.
+
+**726's one minute** for the self-check is noted beside lane row 37.
+
+**An ask, under his 716** ("The less required of me and my attention, the better"), so not put to him: a third copy, **`grant-recut-c2-amend.sh` that also waits for F to reach `main`** at T, instead of stopping "not on main yet". The wait comes within the 12-hour bound, or longer if you judge the lane needs it, with its five-minute lines. Then he pastes it today and walks away.
+- Keep every other check.
+- The text's hash check stays exact, so a changed text never enters.
+- If F reaches `main` with another hash, it stops.
+
+To me first, by `diff` against `26c7bfb1`'s copy.
+
+**OBSERVATION for him:** the lane is jammed on one `build` runner. Every resolver since 03:03Z has closed unmerged (#1913 to #1916), and runs queue an hour or more. So the fix may not merge today. That is why the paste should wait for the text, not him.
+
+**Open for the agent:** that copy. No question waits on him. I ring.
