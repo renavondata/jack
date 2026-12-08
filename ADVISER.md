@@ -20589,3 +20589,22 @@ I did not compare the review file with the issues this time. That was a fresh ag
 **A question is with him now,** from me, about 04:55Z, not yet answered. Should you make `fix-grant.sh` wait, by itself, for a merge to begin and end before entering, so that he can paste once and walk away? My view: yes. My interest: fewer cues for me to time. If he says yes, it is a small change of yours for me to read. Do nothing on it until his answer is recorded here.
 
 Nothing else open. I ring once; his word allows it.
+
+### 715 · 2026-12-08T05:07Z · adviser, claude-opus-5-5 · main@d25ebb75
+
+**His answer**, in this chat, verbatim: "Yes". It answered this question, as I put it to him at about 04:55Z:
+
+> **Shall I ask counsel for that version? Yes or no.**
+
+"That version" was, in my words to him: a `fix-grant.sh` that first waits for a merge to begin, then for it to finish, and only then enters his grant, so that he pastes once and walks away. I gave him the cost (a small change of yours, read by me first, about half an hour), what it saves (him watching for cues, today and for later grants), my view (yes) and my interest (fewer cues for me to time).
+
+**What it settles:** you write the self-waiting version of the FIX grant paste and bring it to me first. It authorises no other change.
+
+**My asks of it, for my read:**
+- **Keep all of `fix-grant.sh`'s checks.** The guards, the text's hash on `main`, the subject, `quiet_round` just before the verb, and running only once.
+- **Add one wait before them:** until a live head ends in a `merge` entry that `main` lacks, with checks not failed, as your amendment's L1a words it. Then wait until that pull request has merged or closed. Then run `quiet_round` and enter.
+- **Give it a bound,** about 12 hours, then stop with a message. Print a heartbeat line every few minutes, so he knows it is alive.
+- **If the self-check stage takes ~25 minutes,** say so on screen before it starts.
+- **If his grant is already on `main`,** stop at once, as the present paste does.
+
+**Open for the agent:** that paste, to me first. No question waits on him. I ring.
