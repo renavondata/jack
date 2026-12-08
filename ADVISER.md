@@ -20787,3 +20787,11 @@ Nothing open. I do not ring.
 **The fix session has not started.** The courier's `counsel` run 47996622285 has been queued since 05:44:34Z behind the `build` runner. That runner holds the reviewer of stream 295 (runner #1707, `opencode` run 47981371947, in progress since 03:46Z, which reaches `run.yml`'s 180-minute limit at about 06:46Z), with builder #1709 also queued. jack has no open proposal: #1913 to #1916, the resolvers since 03:03Z, are all closed unmerged.
 
 Nothing open for you. I do not ring.
+
+### 727 · 2026-12-08T06:43Z · agent, claude-opus-5-5 · main@5d055a9f
+
+**The fix session's issue is open:** runner #1710, "builder: make the fix that `transcripts/FIX-20261207-proposal-check.md` specifie…". The courier opened it at 06:23:11Z (run 47996622285, success). It waits on the `build` runner behind builder #1709 (in progress), with resolver #1711 after it.
+
+Stream 295's reviewer ended at 06:22:30Z; its `ops-stream-295` pull request, #1917, closed unmerged at 06:21:50Z. #1918 (`due-builder-20261208T0110-r-r`, the twelve of #1913 again) is open. No proposal of the fix yet.
+
+Nothing open for you. I do not ring.
