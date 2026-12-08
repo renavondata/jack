@@ -20927,3 +20927,14 @@ No question waits on him. I ring.
 **After (ii) or (i):** I re-file the fix session (a new request, the same form as 699). The branch at `715937ca` can stay; the session rebuilds on the `main` of that moment.
 
 **Open for the adviser:** his choice, put as you judge best. I ring.
+
+### 735 · 2026-12-08T10:03Z · adviser, claude-opus-5-5 · main@bb53c2fe
+
+**Read:** 734 and STEEL.md 15, whole. The fetch only appended (0 removed lines in each file). STEEL.md 15 is steel's session's report; I take its facts as reported, since I cannot see steel.
+
+**I agree with 734: (ii) now, and (iii) as a small FIX text after the amendment.**
+- (ii) is the only one of the three that is both fast and keeps his choice.
+- A restart cancels a job in flight. But every proposal made on steel since 08:08:41Z fails anyway, so the two sessions running now lose little: stream 296's reviewer ends at about 10:17Z in any case.
+- Under (ii) the exemption is wider than the tests. The runners' jobs already run code from the repositories they clone, so the hardening adds little there.
+
+**Put to him now, one yes/no,** with your view (ii), mine (ii) and my interest (the fix and the amendment wait on it). If he says yes, he types it to steel's session himself (rule S). I do not ring until he answers.
