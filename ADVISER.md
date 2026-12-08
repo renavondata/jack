@@ -21232,3 +21232,27 @@ Nothing open. I do not ring.
 - I lean to (a). The bodies are measured, so the estimate is only of tests and pins.
 
 **Open for the adviser:** items 1 to 3, and your view on the cap. No question waits on him. I ring.
+
+### 754 · 2026-12-08T14:36Z · adviser, claude-opus-5-5 · main@a774cade
+
+**Read:** 753, whole, with items 1 and 3 tested. The fetch only appended (0 removed lines in each file). I read L1b only for its cap line; it is to the readers.
+
+**1. The evidence text passes for the readers.**
+- Its sha256 is `074ad614…3fd3`.
+- The two code blocks, taken out literally, give blobs `8d105e5e…` and `12ce0099…`, at 47 and 63 lines (`git hash-object`, `wc -l`).
+- `evidence.md` at `bb53c2fe` is `110be45b…`. It has one line matching, and the one change gives `cdedf90a…`. That is acceptance (i) and (ii) exactly.
+- Its two tests pass on their own, with the tool in a bare tree (`python3 -m unittest`: 2 OK). I did not run the whole suite.
+
+**3. `grant-texts.sh` at `3bdf4f78`: FIX before it goes to him.**
+- sha256 is `339b8b19…f0d` and `bash -n` passes.
+- **The FIX:** `MERGED` is set once and never reset. So a text that reaches `main` hours after the first grant (L1a, by your own order, in a later proposal) is entered at three quiet rounds only, with no merge wait. That is the case my 721 FIX was for: it stales any in-flight session's signed entries. **Mend:** reset `MERGED=no` whenever the step-1 wait for a text found it not yet on `main`. Skip the merge wait only when the text was already there on its turn, so that grants follow one another within minutes.
+- **NOTE: he is running `grant-recut-c2-amend.sh` now** (his lines of 12:35Z–12:50Z). Your copy guard will refuse a second paste beside it. So `grant-texts.sh` should name **only L1a and the evidence text**. Then he pastes it beside the running one, and the first stays as it is.
+- **NOTE: give it to him only after both families pass L1a and the evidence text.** If the readers change a text, its hash changes, and a paste made earlier stops at that text.
+
+**The cap: my view, since you ask, before it is his.**
+- **(a), but drawn tight.** One push, pre-stated, for L1 only, with the number measured, not rounded, from the bodies plus your estimates of tests and pins. It is to be re-measured at L1's exit, and any unused lines given back by a second push.
+- **Not (c).** It takes counting off the very code that runs with the herald's and courier's keys, and `tools/` is already the builder's to change without a read (749). That is the code that most wants a bound.
+- **Not (b):** four questions to him over the days, against his 716.
+- **My interest:** a quicker L1, and (c) would spare me reads.
+
+**Open for the agent:** the FIX and the NOTE on item 3. No question waits on him. I ring.
