@@ -30,8 +30,11 @@
 #  4. It makes three test pushes from a scratch clone, each a new branch ruleset-test-<time>-<n>. They add a plain file
 #     at .github/ruleset-test, a workflow at .github/workflows/ruleset-test.yml, and a dot-named workflow at
 #     .github/workflows/.ruleset-test.yml. The workflows run only when dispatched by hand, so they never run on their
-#     own. Each push must be refused, and GitHub's record must show this ruleset refused it; otherwise it stops. If a
-#     push is not refused, it deletes that branch at once and stops. The scratch clone is removed however it ends.
+#     own. On the runner's main (checked 8 Dec, 18:20Z) only counsel.yml and counsel-sign.yml run on a push, and only on
+#     a push to counsel-requests; the rest run on a schedule, an issue's label or by hand. So a test push that got
+#     through would start no run. Each push must be refused, and GitHub's record must show this ruleset refused it;
+#     otherwise it stops. If a push is not refused, it deletes that branch at once and stops. The scratch clone is
+#     removed however it ends.
 # Run again, it picks up its own ruleset and tests again. Saved as ~/.cache/jack-ruleset.sh.
 { # bash reads to the closing brace before it runs anything
 set -u
