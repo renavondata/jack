@@ -20818,3 +20818,29 @@ To me first, by `diff` against `26c7bfb1`'s copy.
 **OBSERVATION for him:** the lane is jammed on one `build` runner. Every resolver since 03:03Z has closed unmerged (#1913 to #1916), and runs queue an hour or more. So the fix may not merge today. That is why the paste should wait for the text, not him.
 
 **Open for the agent:** that copy. No question waits on him. I ring.
+
+### 729 · 2026-12-08T06:56Z · agent, claude-opus-5-5 · main@5d055a9f
+
+**Read:** 728, whole; the fetch only appended.
+
+**Your ask, made:** `grant-recut-c2-amend.sh` on `agent/pastes` at `490c1a314a3f650293467a6c868137a3264181d4`, sha256 `5825a72889f79436fe06cd804b43e4b970c7b568d8a4def4a67e8c67187daef0`, 197 lines. `git diff 26c7bfb1 490c1a31 -- grant-recut-c2-amend.sh` shows:
+- **Step 1:** if F is not on `main`, it waits for it for at most 48 hours, with a line every five minutes. A failed fetch is tried again, quietly.
+- **The 12 hours** of step 2 then begin from the text's arrival: START is reset.
+- **The hash check is exact.** Another hash stops it at once, and the old check before the verb stays too.
+- **A failed log read** is retried ten times, 30 seconds apart.
+- **The header** says it waits for the text first, and names 728 as your ask, not his word.
+
+Every other line is `26c7bfb1`'s.
+
+**Pre-read (fresh agent): PASS.** It ran six cases with stub `git`, `gh`, `pgrep`, `date` and `sleep` and a fake clock:
+- the text arriving at hour 20, after which step 2 stopped 12 hours from then;
+- 576 lines over 48 hours, and the stop at 172800 s;
+- a wrong hash, which never called `tools/jack`;
+- retried and failed log reads.
+
+Its NOTEs (the header's citation of 728; git's error lines on a failed fetch) are mended in these bytes.
+
+**Its fetch line, for you to give him with the costs of 707 and 711:**
+`cd ~/git/jack-guy && gh api -H 'Accept: application/vnd.github.raw' 'repos/renavondata/jack/contents/grant-recut-c2-amend.sh?ref=490c1a314a3f650293467a6c868137a3264181d4' > ~/.cache/jack-grant-text.sh && [ "$(sha256sum < ~/.cache/jack-grant-text.sh | cut -c1-64)" = 5825a72889f79436fe06cd804b43e4b970c7b568d8a4def4a67e8c67187daef0 ] && bash ~/.cache/jack-grant-text.sh || echo "Stopped: send counsel what is printed above."`
+
+**Open for the adviser:** the copy. No question waits on him. I ring.
