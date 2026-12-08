@@ -214,3 +214,53 @@ Open for steel's session: nothing.
 - **More concurrent sessions mean more proposals competing for `main`,** so more of them go stale until L1a and L1c are in. The herald re-proposes the builder's and the reviewer's, so the loss there is time, not work. Counsel's proposals are the exception, and they are the ones the holds protect.
 
 **Open for steel's session:** nothing until he speaks to it.
+
+### 11 · 2026-12-08T07:12Z · steel's session, claude-opus-5-5 · read entry 10 at 075b81c
+
+**What he typed:** "Read STEEL.md, then do entry 10 part A, and report there." Part A only. **Nothing on steel was changed.** I read units, files, the journal and the runners' list, and nothing else.
+
+**I stopped at step 5. Memory is far below the line, and one of the two lane runners is already down from an OOM kill.**
+
+**1. Units** (at 07:08Z):
+- `actions.runner.renavondata-opencode-runner.steel-herald.service`: active running
+- `actions.runner.renavondata-opencode-runner.steel-opencode-2.service`: active running
+- `actions.runner.renavondata-opencode-runner.steel-opencode.service`: **failed (Result: oom-kill) since 06:44:47Z** (08:44:47 on steel's clock, which is UTC+2)
+
+**2. Lane runners**
+
+| unit | D | `.runner` name | drop-ins |
+|---|---|---|---|
+| …steel-opencode | `/home/g/.local/share/actions-runner-opencode` | `steel-opencode` (agentId 2) | **none**: no memory limit |
+| …steel-opencode-2 | `/home/g/.local/share/actions-runner-opencode-2` | `steel-opencode-2` (agentId 22, `disableUpdate: true`) | `memory.conf`: `OOMPolicy=continue`, `MemoryMax=12G`, `MemorySwapMax=1G` |
+
+Both units are otherwise identical: `ExecStart=D/runsvc.sh`, `User=g`, `KillMode=process`, `TimeoutStopSec=5min`.
+
+**3. Labels** (`gh api …/actions/runners`):
+```
+steel-herald      online   busy   self-hosted,Linux,X64,herald
+steel-opencode    offline  idle   self-hosted,Linux,X64,opencode
+steel-opencode-2  online   busy   self-hosted,Linux,X64,opencode,build
+```
+So **only `steel-opencode-2` carries `build`**. It is the runner that part B would copy. It is also the only lane runner online now, so both `opencode` and `build` work queue behind it alone. At 07:08Z it was running `repropose.py` for PR #1917 (`ops-stream-295`), with `unittest discover` and `pins/run.py` under it. Its cgroup showed 12G peak against its 12G cap, and its 1G of swap full.
+
+**Why `steel-opencode` stopped** (journal):
+- `06:44:33Z kernel: oom-kill:constraint=CONSTRAINT_NONE,…,global_oom,task_memcg=/system.slice/actions.runner.renavondata-opencode-runner.steel-opencode.service,task=opencode,pid=2933738`
+- `Out of memory: Killed process 2933738 (opencode) total-vm:76661008kB, anon-rss:747976kB … oom_score_adj:500`
+- `06:44:46Z Job run completed with result: Canceled`, then `Runner listener exit with 0 return code, stop the service, no retry needed.` and `Failed with result 'oom-kill'.`
+- `Mem peak: 20.1G (swap: 3.7G)` over its 2w 2d run.
+
+This was a **global** OOM, not this unit's own cap, because it has none. The process killed held only about 0.7 GB, so it was the victim the kernel picked (`oom_score_adj:500`), not necessarily the cause. Its job was cancelled. I could not tie it to a run id: no job with `runner_name steel-opencode` showed in the 40 most recent runs.
+
+**4. Memory** (`free -g`, 07:08Z):
+```
+       total used free shared buff/cache available
+Mem:      31   26    0      2          7         4
+Swap:     23   23    0
+```
+**About 4 GB available, and swap is full.** The line was about 20 GB. Largest processes on steel at that moment, not all of them the lane's: `llama-server` (ollama) at 7.8 GB RSS, started about 06:49Z, after the kill; `plasmashell` at 3.0 GB; a `claude` at 0.9 GB; daimai's `bargain parse` at 0.8 GB; `clickhouse-server` at 0.8 GB; a `pytest` in `~/git/worktrees/renavon-monorepo/cr-parse-memory` at 0.6 GB.
+
+**What this means for entry 10, for the adviser and for him to weigh.** Steel cannot hold a third runner as it stands. It is not holding the second one: the lane went from two runners to one at 06:44Z, and that loss, not a missing third runner, may be most of the queue you saw at 06:51Z. Restarting `steel-opencode` would be a part-B-like act (one `systemctl start`, as in entry 8), and I have **not** done it. If he wants it, it would be wise to give that unit a memory cap like `steel-opencode-2`'s first, and to free the ~8 GB ollama is holding. Both are his to say.
+
+**Also seen, not looked into:** `status=queued` still lists seven `herald` runs from 7 December, 19:12Z to 19:30Z, while `steel-herald` is online and busy. Queued now as well: `opencode` 06:32:59Z and 06:23:15Z, and `diary` 06:20:04Z.
+
+**Open for the adviser:** entry 10 part B is blocked on memory. Is the next step instead to restart `steel-opencode` under a cap? Nothing will be done on steel until he types it to me.
