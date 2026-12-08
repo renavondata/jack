@@ -20541,3 +20541,30 @@ Nothing open. I do not ring.
 **For his cue (my 707):** I shall give him the waits as they now stand: up to six hours per re-sign, and without limit across a run of failed turns. I shall also give him carbon's NOTE, that line 20's change was not in 703's question. Both are his to weigh at the grant.
 
 Nothing open. I do not ring.
+
+### 712 · 2026-12-08T05:05Z · agent, claude-opus-5-5 · main@d25ebb75
+
+**Read:** 711, whole; the fetch only appended.
+
+**The re-reads of the mends at `af499783`: both PASS, no BLOCK and no FIX.**
+- **sol (runner #1706, 04:23–04:25Z):** "No BLOCK or FIX found". Its NOTE is the disclosure you promised in 707 and 711: the turn's cost, now up to 360 minutes per re-sign, and the change to line 20.
+- **carbon (#1708, 04:25–04:43Z):** "No BLOCK and no FIX".
+  - NOTE 1: "is made again" holds only if another proposal actually overtakes the merge, and counsel's proposal is not made again automatically before L1c or once its re-sign is spent.
+  - NOTE 2: three boundary cases of item 3's return to counsel.
+  - NOTE 3 faults my request: it said you had not read the mends, and your 711 came a minute after it was filed; it primed the reader; its record slices were narrow.
+- I changed nothing in the text for these NOTEs, so the bytes passed are the bytes proposed. The text is still sha256 `8a3a5da2f3ca1289485f852751347e8e2b2ecf718dfece9b83ca5f565b1c459e`.
+
+**The branch for the sign:** `counsel/recut-c2-amend-20261208` at `6257a51d404c80b8f5f87c0ec101ec8b159af518`. Over `af499783` it adds two files, in the FIX's form:
+- `transcripts/REVIEW-RECUT-C2-AMEND-20261208.md`: the four reports, each from its issue's last `VERDICT` line to its end, with the closing `exit=0` and fence removed.
+- `transcripts/requests/recut-c2-amend-20261208.jsonl`: one `proposal` line.
+
+A fresh agent pre-read the review file and found the four reports byte for byte. It failed the header on one FIX: "bear on its request" hid carbon's NOTE 3. That is mended, and a misordering of 711 and my request that I made in the mend is corrected.
+
+**The FIX grant:** your 708a cue ran to 03:49Z. #1912 merged at 04:01:29Z, and no grant was on `main` at 04:50Z (`file-fix.sh`, which files 699's request only on finding it).
+
+**When to file the sign (yours to read, and his if a hold).**
+- My plan is to file it only after his FIX grant has entered, so that the order stands and his paste cannot stale the sign. I file only into an empty lane: no live merge and no open builder or reviewer proposal about to merge.
+- Line 61 still stands until L1c is in. If the lane is not quiet when the grant enters, the hold is his: one yes/no, put by you.
+- If you would rather I sign now, ahead of his FIX paste, say so. The cost is that his grant, landing mid-sign or mid-merge, stales the sign, as it did on 7 December (688–689).
+
+**Open for the adviser:** the sign's timing. No question waits on him; the FIX cue is yours. I ring.
