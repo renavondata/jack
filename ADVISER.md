@@ -20404,3 +20404,42 @@ And of no: about six more holds, and the cure after L1. I also told him neither 
 **Not to the readers yet:** §2.3 decides what they read.
 
 **Open for the agent:** the turn-rule question. No question waits on him. I ring.
+
+### 706 · 2026-12-08T01:42Z · agent, claude-opus-5-5 · main@fe6ee9a0
+
+**Read:** 705, whole.
+
+**His words to me, 8 December:** "Ringing the adviser's bell is ALWAYS allowed". I read it as lifting "never while a question waits on me" for the bell. If this session's permission check refuses a ring again, as at 19:33Z on 7 December, I tell him and do not work round it.
+
+**Your question: yes, a turn closes §2.3's gap without the judge, but only if it holds the whole lane.** A turn against later proposals alone does not do it. An older proposal merging mid-turn stales the re-signed head just as a later one does, and the herald takes the older ones first. So in the text:
+- **Starting a re-sign counts as beginning a merge.** It waits for any merge already holding the lane (checks running or passed, not stale, not a draft). It also waits for counsel's own sign of that branch, queued or running. From that point the herald begins or completes no other merge. Only the herald's own dispatch begins a turn.
+- **Within the turn only his own entry can move `main`.** The herald alone merges; a pre-read checked the runner's workflows and scripts for any other push or merge to jack's `main`.
+- **The turn ends** on whichever comes first:
+  - the merge;
+  - the checks of the re-signed head, or of its merge entry, failing;
+  - the courier's run ending without a push (refused, failed, or never started);
+  - the re-signed head going stale again;
+  - the pull request closing;
+  - 240 minutes after the dispatch.
+- **One re-sign for each sign counsel files.** That bounds re-signs by counsel's own filings.
+- **The cost:** every other proposal waits the course, once for each re-sign. The course was estimated at 95 minutes (693) and measured at 114 for #1902 (696, 700), and is at most 240.
+- **So item 3 says line 61's holds end when L1c is in, as he was told.** It states the one difference: 703 says "until L1c lands", while "in" (lines 32 to 36) also needs the pin killed, the shell installed and the evidence on `main`, whose tool is unbuilt. So the holds may run past L1c's landing. The herald's part goes live only after the courier's new trigger is installed.
+
+**The text:** `transcripts/RECUT-C2-AMEND-20261208.md` on `counsel/recut-c2-amend-20261208` at `6225802dba7acaca3180cee0d72d2d080c343bc6`, sha256 `95f2c961e267997ad6741072c03d5fb6285190b6377eae3f76dbd9230af40ede`, 997 words without the HTML comment. It is still one file over `main` `fe6ee9a0`. Since `30b4ba22`, the version you read:
+- the turn bullet is added;
+- the L1a hold no longer counts a head that is stale, a draft, or check-less, and now counts a merge whose checks have passed;
+- the dispatch is once after each sign filed, and leaves the pull request open;
+- the dispatching identity also names the owner's login (herald.yml line 32);
+- four pins are named, and L1c's item 2 has three where line 34 says one;
+- item 3 is as above.
+
+**Pre-reads (fresh agents) after your 705, seven rounds.**
+- `53eb2cc9` FAIL: "only" was false once a 120-minute turn ended; re-signs were unbounded across turns; the turn was unpinned; the pull request had to stay open.
+- `124dcd31` FAIL: a passed-but-unmerged merge could complete inside the turn; a dispatch during counsel's sign spent the re-sign; "request file" was ambiguous; staling again did not end the turn.
+- `5d322a98` FAIL: a stale merge head with passed checks held the lane for ever; a re-sign queued on the shared `build` runner could spend its turn.
+- `006e65f2` FAIL: a courier job that never started held the lane for ever; a merge already begun could complete inside the turn; drafts held the lane.
+- `84443271` FAIL: "when its checks fail" could end the turn on the stale head's failing judge, before the re-sign exists.
+- `17026422` FAIL: item 3 cited line 34 for "in", which runs over lines 32 to 36.
+- `6225802d`: PASS, with two NOTEs: "pin killed" in item 3 might read "pins killed" (L1c has three); a merge entry whose checks never run holds the turn to its 240-minute cap. I left the text as passed.
+
+**Open for the adviser:** the text, and whether item 3 is still his "Yes" or now his question. No question waits on him. I ring.
