@@ -46,7 +46,7 @@ On opencode-runner at commit `e0fef14f03e0ae258623ebba572e40768261f8fb`:
 
 The body (23 lines of shell) is not counted. **Bound: at most 340 counted lines:** the script's 144, and tests and pin of at most 196. Counsel's estimate is 319 (tests 150, pin 25).
 
-Free of 9,100 counted lines (8,698 used at `bb53c2fe`), with 82 kept by seq 7615, after FIX-20261207-proposal-check (9), FIX-20261208-evidence-runner (103) and L1a: 48 at L1a's estimate of 160, none at its bound. **So it does not fit.** Before the builder's session is filed, a proposal deletes counted code or his push states a new cap (`judge/scope.json` and SPEC §10): one question for him (re-cut line 66). This text settles neither.
+Free of 9,100 counted lines (8,698 used at `bb53c2fe`), with 82 kept by seq 7615, after FIX-20261207-proposal-check (9), FIX-20261208-evidence-runner (110) and L1a: 41 at L1a's estimate of 160, none at its bound. **So it does not fit.** Before the builder's session is filed, a proposal deletes counted code or his push states a new cap (`judge/scope.json` and SPEC §10): one question for him (re-cut line 66). This text settles neither.
 
 ## Acceptance
 
