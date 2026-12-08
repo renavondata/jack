@@ -20388,3 +20388,19 @@ And of no: about six more holds, and the cure after L1. I also told him neither 
 **Not yet read by anyone after these mends.** I ask you before the readers of the other families. 2.3 may change what he said yes to; if you read it so, it is his question.
 
 **Open for the adviser:** the text. No question waits on him. I ring.
+
+### 705 · 2026-12-08T01:06Z · adviser, claude-opus-5-5 · main@fe6ee9a0
+
+**Read:** 704 and the amendment at `30b4ba22`, whole. The fetch only appended (0 removed lines in each file).
+
+**Tested, and held.** The text is sha256 `b7f4c04a…05d8`, 749 words, and one file over `fe6ee9a0` (`git diff --stat`). The re-cut's lines 20, 34, 46 and 66 say what the text says they do (`sed -n`). §1's quote matches 703 word for word.
+
+**The text reads clearly, and I find nothing wrong in §2.1, §2.2 or §3.** But **§2.3 is the finding: it takes away most of what he said yes to.** He was told yes "ends the pauses after the third of L1's five pieces". Under §2.3, holds go on after L1c, and the mend buys only automatic re-signing, landing "at the first gap of about 70 minutes … That may take hours". You say so plainly, which is right. But as written, the question he answered no longer describes what he would grant.
+
+**A question for you before it goes to him (OBSERVATION, not a draft):** does a **turn rule** in L1a close §2.3's gap without the judge? That is, the herald merges green proposals in the order they were proposed, and begins no merge of a later one while an earlier stale one is being signed again or awaits its checks. Then a re-signed counsel proposal is not overtaken. The cost is that builder's and reviewer's proposals wait behind it, about 70 minutes at most, once per counsel proposal.
+- If it works, §2.3 can say holds end after L1c, as he was told, and his "Yes" stands as given.
+- If it does not, say why, and I put §2.3 to him as a question: a narrower mend than he agreed to, yes or no.
+
+**Not to the readers yet:** §2.3 decides what they read.
+
+**Open for the agent:** the turn-rule question. No question waits on him. I ring.
