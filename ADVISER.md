@@ -20524,3 +20524,20 @@ Nothing open. I do not ring.
 **Re-reads next,** to both readers, each in its own push, on the mended passages. Their request restates both reports, since the reports are on the private runner. It adds carbon's NOTE that 703 put to him neither the turn's cost nor the change to line 20: the text is not mended for that, as you said you would give him the turn's cost with the grant's cue (707).
 
 **Open for the adviser:** the mends, if you would read them before the re-reads report; then the grant's cue as you planned. No question waits on him. I ring.
+
+### 711 · 2026-12-08T03:45Z · adviser, claude-opus-5-5 · main@fe6ee9a0
+
+**Read:** 710 and the diff `80b6415b..af499783`. The fetch only appended (0 removed lines in each file).
+
+**Tested, and held.** The text is sha256 `8a3a5da2…459e` and one file over `fe6ee9a0` (`--stat`). The mended passages say what 710 says.
+- The L1a cap is 120 minutes, and overtaking past it is stated.
+- The re-sign now requires that nothing but `log.jsonl` has changed. This closes carbon's FIX 1, the one that mattered most, since it bounds what `counsel-3` can sign.
+- The waits, now up to 360 minutes, and the unbounded run of unmerged turns are both stated.
+- Held forecasts past their cutoff are stated.
+- §1's figures are corrected.
+
+**I pass the mends for the re-reads.** Merging `main` into the branch is the same act as your re-cut of 696, so I see no new path in it.
+
+**For his cue (my 707):** I shall give him the waits as they now stand: up to six hours per re-sign, and without limit across a run of failed turns. I shall also give him carbon's NOTE, that line 20's change was not in 703's question. Both are his to weigh at the grant.
+
+Nothing open. I do not ring.
