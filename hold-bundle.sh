@@ -21,19 +21,22 @@
 #  2. If the amendment's grant paste (~/.cache/jack-grant-text.sh) is running here, it stops that paste. That paste is
 #     still waiting for its text to reach main, so it has entered nothing. This paste enters that grant itself, in
 #     step 6. If this paste stops later without entering it, the grant is left for counsel to bring again.
-#  3. It waits, with the diary still on, for a quiet moment: three rounds, half a minute apart, with no merge in
-#     progress and no resolution after the last merge. Then it disables the diary workflow on renavondata/opencode-runner,
-#     cancels any diary run not yet started, and at once enters the first `fix`: the hold made. So the diary is off
-#     without the hold on the log only while that verb runs (about 25 minutes), or while it is tried again, two hours at
-#     most; if the hold cannot be entered, the diary is enabled again and nothing is held. If no quiet moment comes in
-#     six hours, it stops with nothing done.
+#  3. It first checks that his signing key signs without a prompt. It waits, with the diary still on, for a quiet
+#     moment: three rounds, half a minute apart, with no merge in progress or about to begin (a pull request whose checks
+#     have all passed) and no resolution after the last merge. Then it disables the diary workflow on
+#     renavondata/opencode-runner, cancels any diary run not yet started (one already running finishes), and enters the
+#     first `fix`, the hold made, after three more quiet rounds. A merge by the herald during the verb's 25 minutes
+#     refuses it, and it is tried again. So the diary is off without the hold on the log while that verb runs, and while
+#     it is tried again: no attempt starts later than ninety minutes after the disable, so at most about two hours, and
+#     about twenty minutes more if main cannot then be read. If the hold cannot be entered, the diary is enabled
+#     again and nothing is held. If no quiet moment comes in six hours, it stops with nothing done.
 #  4. With the hold on, it waits for the lane to drain. Drained means:
 #     - no session, re-proposal or request of counsel's is queued or running;
 #     - no pull request on jack opened in the last day is still open, except the bundle's and #1924's branch;
 #     - no merge is in progress;
 #     - no resolution comes after the last merge.
 #     Sessions already running are left alone, so this can take an hour or more. If the lane has not drained in six
-#     hours, it lifts the hold (step 7) with the bundle unsigned.
+#     hours, counsel does not sign, and it goes to step 7 (or to step 6, if the bundle merged meanwhile).
 #  5. Once the lane is drained, counsel files the sign of the bundle. The paste waits for the bundle to merge, for six
 #     hours at most, or up to eight while a merge of it is under way.
 #  6. If the bundle merged, it enters his grant for each text in FS, in order, provided the text is on main at its hash
@@ -79,8 +82,9 @@ die() {
   [ -n "${pids:-}" ] && kill -CONT $pids 2> /dev/null
   echo "Stopped ($(date -u '+%F %H:%MZ')): $*"
   if [ -n "$VERB" ]; then   # a verb was running, or one ran and failed: look for its entry, briefly
-    echo "Looking on main for the $VERB (up to about five minutes)."
+    echo "Looking on main for the $VERB (up to about six minutes; Ctrl-C does nothing meanwhile)."
     vr=2; for k in 1 2 3; do "${VARGS[@]}" > /dev/null 2>&1; vr=$?; [ "$vr" != 2 ] && break; sleep 20; done
+    if [ "$vr" = 1 ] || [ "$vr" = 4 ]; then sleep 30; "${VARGS[@]}" > /dev/null 2>&1; k=$?; [ "$k" = 0 ] && vr=0; [ "$k" = 2 ] && vr=2; fi
     case "$vr" in
       0) echo "The $VERB that was being entered is on main."
          case "$VERB" in
@@ -252,35 +256,42 @@ busy_runs() {  # the sessions, re-proposals and requests of counsel's queued or 
   done
   out=${out%, }; echo "${out# }"; }
 fresh_prs() {  # numbers of open jack pull requests opened in the last day, the bundle's and #1924's branch apart; "unread"
-  gh api "repos/$R/pulls?state=open&per_page=100" --jq "[.[]|select(.head.ref != \"$B\" and .head.ref != \"$OLD\" and .created_at > \"$(date -u -d '-1 day' +%FT%TZ)\")|\"#\\(.number)\"]|join(\" \")" 2> /dev/null || echo unread; }
+  gh api "repos/$R/pulls?state=open&per_page=100" --jq "[.[]|select(.draft != true and .head.ref != \"$B\" and .head.ref != \"$OLD\" and .created_at > \"$(date -u -d '-1 day' +%FT%TZ)\")|\"#\\(.number)\"]|join(\" \")" 2> /dev/null || echo unread; }
 # A merge under way, as the amendment's grant paste tests it: pull request $1 is open and not a draft, its live head's log
 # holds main's as a byte prefix and ends in a merge entry main lacks, made within 120 minutes, and its checks have not
-# failed. 0: under way; 1: not; 2: unread (callers take it as under way). main.jsonl must be fresh.
+# failed. 0: under way; 3: about to be: its log ends in a proposal and every check has passed, so the herald may merge it
+# within ten minutes; 1: neither; 2: unread (callers take it as under way). main.jsonl must be fresh.
 ends_in_merge() {
-  local st h ts e c
-  st=$(gh api "repos/$R/pulls/$1" --jq '.state + " " + (.draft | tostring) + " " + .head.sha') || return 2
+  local st h ts e c ty
+  st=$(timeout 60 gh api "repos/$R/pulls/$1" --jq '.state + " " + (.draft | tostring) + " " + .head.sha') || return 2
   [ "${st%% *}" = open ] || return 1
   st=${st#* }; [ "${st%% *}" = false ] || return 1
   h=${st#* }
-  git fetch -q origin "$h" 2> /dev/null || git fetch -q origin "+refs/pull/$1/head:refs/remotes/pr/$1" 2> /dev/null
+  timeout 60 git fetch -q origin "$h" 2> /dev/null || timeout 60 git fetch -q origin "+refs/pull/$1/head:refs/remotes/pr/$1" 2> /dev/null
   git cat-file -e "$h^{commit}" 2> /dev/null || return 2
   git show "$h:log.jsonl" > "$X/pr.jsonl" 2> /dev/null || return 1
   [ "$(stat -c %s "$X/pr.jsonl")" -gt "$(stat -c %s "$X/main.jsonl")" ] || return 1
   cmp -s <(head -c "$(stat -c %s "$X/main.jsonl")" "$X/pr.jsonl" 2> /dev/null) "$X/main.jsonl" || return 1
-  ts=$(tail -n 1 "$X/pr.jsonl" | python3 -c 'import json, sys; e = json.load(sys.stdin); print(e["ts"] if e["type"] == "merge" else "")') || return 2
-  [ -n "$ts" ] || return 1
+  ty=$(tail -n 1 "$X/pr.jsonl" | python3 -c 'import json, sys; e = json.load(sys.stdin); print(e["type"], e["ts"])') || return 2
+  if [ "${ty%% *}" = proposal ]; then
+    c=$(timeout 60 gh api "repos/$R/commits/$h/check-runs?per_page=100" --jq '[(.check_runs | length), ([.check_runs[] | select(.status != "completed" or (.conclusion != "success" and .conclusion != "neutral" and .conclusion != "skipped"))] | length)] | map(tostring) | join(" ")') || return 2
+    [ "${c%% *}" != 0 ] && [ "${c#* }" = 0 ] && return 3
+    return 1
+  fi
+  [ "${ty%% *}" = merge ] || return 1
+  ts=${ty#* }
   e=$(date -d "$ts" +%s 2> /dev/null) || return 1
   [ $(( $(date +%s) - e )) -lt 7200 ] || return 1
-  c=$(gh api "repos/$R/commits/$h/check-runs?per_page=100" --jq '[.check_runs[] | select(.conclusion != null and .conclusion != "success" and .conclusion != "neutral" and .conclusion != "skipped")] | length') || return 2
+  c=$(timeout 60 gh api "repos/$R/commits/$h/check-runs?per_page=100" --jq '[.check_runs[] | select(.conclusion != null and .conclusion != "success" and .conclusion != "neutral" and .conclusion != "skipped")] | length') || return 2
   [ "$c" = 0 ]; }
-quiet_round() {  # no merge in progress, and no resolution after the last merge; a failed read is not quiet
+quiet_round() {  # no merge in progress or about to begin, and no resolution after the last merge; a failed read is not quiet
   local n prs
   timeout 60 git fetch -q origin main 2> /dev/null || return 1
   mainlog || return 1
-  prs=$(gh api "repos/$R/pulls?state=open&per_page=100" --jq '.[].number') || return 1
+  prs=$(timeout 60 gh api "repos/$R/pulls?state=open&per_page=100" --jq '.[].number') || return 1
   for n in $prs ; do
     ends_in_merge "$n"
-    case $? in 0|2) return 1;; esac
+    case $? in 0|2|3) return 1;; esac
   done
   python3 -c '
 import json, sys
@@ -303,7 +314,7 @@ bundle_merging() {  # 0: an open pull request from the bundle's branch is mergin
   ns=$(gh api "repos/$R/pulls?state=open&head=renavondata:$B&per_page=100" --jq '.[].number') || return 0
   for n in $ns; do
     ends_in_merge "$n"
-    case $? in 0|2) return 0;; esac
+    case $? in 0|2|3) return 0;; esac
   done
   return 1; }
 # enter KIND SUBJECT DEADLINE LANE TEST [ARGS]: one decision of his, entered at a quiet moment, by the epoch DEADLINE.
@@ -336,7 +347,8 @@ enter() {
     [ "$r" = 4 ] && return 4
     [ "$r" = 2 ] && { sleep 30; continue; }
     quiet_round || continue
-    git pull -q --ff-only || { echo "   main could not be pulled ($(date -u +%H:%MZ)); waiting again"; sleep 30; continue; }
+    [ $(( dl - $(date +%s) )) -lt 1800 ] && { echo "   less than 30 minutes left before the $kind's deadline; no verb is started"; return 5; }
+    timeout 120 git pull -q --ff-only || { echo "   main could not be pulled ($(date -u +%H:%MZ)); waiting again"; sleep 30; continue; }
     echo "   entering the $kind ($(date -u +%H:%MZ)): the verb signs, then runs the judge's self-check, about 25 minutes, printing nothing. Leave it."
     VERB=$kind; VARGS=("$@"); RAN=$kind
     if tools/jack decision "$kind" "$subj"; then
@@ -347,7 +359,7 @@ enter() {
     t=$((t+1))
     if [ "$t" -ge 3 ]; then
       "$@"; r=$?; [ "$r" = 0 ] && { VERB=""; echo "   the $kind is on main after all"; return 0; }
-      [ "$r" = 1 ] && VERB=""
+      [ "$r" = 2 ] || VERB=""
       echo "   the $kind was refused three times"; return 1
     fi
     echo "   the $kind was refused (above); it is tried again once the lane is quiet"
@@ -362,7 +374,13 @@ esac
 m=$(merged_read 2000-01-01T00:00:00Z) || die "whether the bundle has merged could not be read; nothing else done"
 [ -z "$m" ] || die "the bundle has already merged (jack #${m%% *}); nothing else done"
 
-# 3. A quiet moment with the diary on; then the diary disabled and the hold entered at once.
+# The signing key must sign without a prompt, as the verb will need it to unattended.
+echo key-test > "$X/keytest" && rm -f "$X/keytest.sig"
+timeout 30 setsid -w ssh-keygen -Y sign -f "${JACK_KEY:-$HOME/.ssh/id_ed25519}" -n core-entry "$X/keytest" < /dev/null > /dev/null 2>&1 \
+  || die "the signing key (${JACK_KEY:-$HOME/.ssh/id_ed25519}) did not sign without a prompt; load it into ssh-agent and paste this again; nothing else done"
+rm -f "$X/keytest" "$X/keytest.sig"
+
+# 3. A quiet moment with the diary on; then the diary disabled and the hold entered.
 i=0; q=0; E3=$(date +%s)
 while :; do
   if quiet_round; then q=$((q+1)); else q=0; fi
@@ -371,28 +389,37 @@ while :; do
   [ $((i % 10)) = 0 ] && echo "3. waiting, with the diary on, for a quiet moment ($(date -u +%H:%MZ): quiet round $q of 3). You may leave this."
   i=$((i+1)); sleep 30
 done
+m=$(merged_read 2000-01-01T00:00:00Z) || die "whether the bundle has merged could not be read; nothing held, and the diary left on"
+[ -z "$m" ] || die "the bundle has already merged (jack #${m%% *}); nothing held, and the diary left on"
 DISABLED=yes
 if ! gh workflow disable diary -R "$RR"; then
   [ "$(diary_state)" = disabled_manually ] || { [ "$(diary_state)" = active ] && DISABLED=no; die "the diary could not be disabled; nothing else done"; }
 fi
 T0=$(date -u +%FT%TZ)
-echo "3. diary disabled at $T0; the hold is entered now"
+echo "3. diary disabled at $T0; the hold is entered next (a diary run already running finishes)"
 for s in queued requested waiting pending; do
   for id in $(gh api "repos/$RR/actions/runs?status=$s&per_page=100" --jq '.workflow_runs[]|select(.name=="diary")|.id' 2> /dev/null | grep -E '^[0-9]+$'); do
     gh run cancel "$id" -R "$RR" > /dev/null && echo "   diary run $id ($s) cancelled"
   done
 done
-undo() {  # no hold on main: the diary enabled again, then stop
-  if gh workflow enable diary -R "$RR" || [ "$(diary_state)" = active ]; then DISABLED=no; die "$1; the diary is enabled again and nothing is held"; fi
+undo() {  # no hold on main: the diary enabled again (tried for ten minutes), then stop
+  local k
+  VERB=""
+  for k in 1 2 3 4 5 6 7 8 9 10; do
+    if gh workflow enable diary -R "$RR" || [ "$(diary_state)" = active ]; then DISABLED=no; die "$1; the diary is enabled again and nothing is held"; fi
+    sleep 60
+  done
   die "$1; nothing is held, but the diary could not be enabled"; }
 HS="held the diary of renavondata/opencode-runner (gh workflow disable diary) from ${T0:11:5}Z on $(LC_ALL=C date -u -d "$T0" '+%-d %b %Y'), at my word of 8 Dec 2026 under transcripts/RECUT-C2-20261206.md line 61, until counsel's proposal of the amendment bundle ($B) has merged"
 enter fix "$HS" $(( $(date +%s) + 7200 )) quiet fix_count 1; r=$?
 if [ "$r" != 0 ] && [ "$r" != 3 ]; then
   [ -z "$RAN" ] && undo "the hold could not be entered"
-  case "$(fixes_read)" in
+  c=unread
+  for k in $(seq 14); do c=$(fixes_read); [ "$c" != unread ] && break; sleep 60; done
+  case "$c" in
     0) undo "the hold could not be entered";;
     unread) [ -z "$VERB" ] && undo "the hold could not be entered (main showed none after the last verb)"
-            UNKNOWN=yes; die "the hold could not be entered, and main's log could not be read to see whether it is there";;
+            UNKNOWN=yes; die "the hold could not be entered, and main's log could not be read for twenty minutes to see whether it is there";;
   esac
 fi
 HELD=yes; VERB=""
@@ -407,13 +434,17 @@ while :; do
   [ -z "$b" ] && fp=$(fresh_prs) && [ -n "$fp" ] && b="pull requests opened in the last day still open: $fp"
   [ -z "$b" ] && ! quiet_round && b="a merge is in progress, a resolution follows the last merge, or main could not be read"
   [ -z "$b" ] && { DRAINED=yes; break; }
-  if [ $(( $(date +%s) - E4 )) -ge 21600 ]; then echo "4. the lane did not drain within six hours ($b); the hold is to be lifted with the bundle unsigned"; break; fi
+  if [ $(( $(date +%s) - E4 )) -ge 21600 ]; then echo "4. the lane did not drain within six hours ($b); counsel does not sign"; break; fi
   [ $((i % 10)) = 0 ] && echo "4. draining, with the hold on ($(date -u +%H:%MZ): $b). You may leave this."
   i=$((i+1)); sleep 30
 done
 
 # 5. The sign and the bundle's merge.
 M=""
+if [ "$DRAINED" = no ]; then
+  M=$(merged_read "$T0") || die "whether the bundle has merged could not be read; the hold is kept"
+  [ -n "$M" ] && echo "4. the bundle merged meanwhile"
+fi
 if [ "$DRAINED" = yes ]; then
 echo "4. the lane is drained ($(date -u +%H:%MZ)). Counsel files the sign of the bundle now; this waits for it to merge."
 E5=$(date +%s); i=0
@@ -441,7 +472,7 @@ if [ -n "$M" ]; then
     echo "6. the grant for $F"
     enter grant "A2.10 for $F: before entering this I read $F at sha256 $T and approved it unchanged." $(( $(date +%s) + 21600 )) drained grant_test "$F" "$T"; r=$?
     case "$r" in
-      0) echo "6. his grant for $F is on main, seq $(seqs "read $F at sha256 $T")"; DONE="$DONE $F";;
+      0) DONE="$DONE $F"; echo "6. his grant for $F is on main, seq $(seqs "read $F at sha256 $T")";;
       3) echo "6. his grant for $F was pushed; main could not be read to see it"; DONE="$DONE $F(unseen)";;
       4) echo "6. $F is not on main at the hash you read: no grant entered for it"; SKIP="$SKIP $F";;
       *) if [ -n "$VERB" ]; then UG=$F; VERB=""; echo "6. whether his grant for $F reached main is not known (above)"
@@ -457,26 +488,26 @@ if [ -n "$M" ]; then
     fi
   done
   WHY="which merged at $TM (jack #${M%% *})"
-elif [ "$DRAINED" = yes ]; then
-  echo "5. the bundle had not merged when this stopped waiting ($(date -u +%H:%MZ)); no grant is entered, and the hold is to be lifted"
-  WHY="which had not merged when the paste stopped waiting for it, at $(LC_ALL=C date -u '+%H:%MZ on %-d %b %Y')"
-  SKIP=" ${FS[*]}"
 else
-  WHY="which was not signed: the lane had not drained six hours after the hold, at $(LC_ALL=C date -u '+%H:%MZ on %-d %b %Y')"
+  TW=$(LC_ALL=C date -u '+%H:%MZ on %-d %b %Y')
+  if [ "$DRAINED" = yes ]; then echo "5. the bundle had not merged by $TW, when this stopped waiting; no grant is entered, and the hold is to be lifted"
+  else echo "5. the bundle had not merged by $TW, and the lane had not drained; no grant is entered, and the hold is to be lifted"; fi
+  WHY="which had not merged by $TW, when the paste stopped waiting"
   SKIP=" ${FS[*]}"
 fi
 
 # 7. The second fix: the hold lifted, then the diary enabled.
 if [ -z "$M" ] && m=$(merged_since "$T0") && [ -n "$m" ]; then
-  WHY="which merged at ${m#* } (jack #${m%% *}), after the paste had stopped waiting for it, so no grant is entered in this hold"
+  WHY="which merged at ${m#* } (jack #${m%% *}); the paste had stopped waiting at $TW, so no grant is entered in this hold"
 fi
 [ "$(diary_state)" = disabled_manually ] || echo "   note: the diary is not disabled_manually now ($(diary_state)); the lift is entered all the same"
 PUSHED=""; RAN=""
-enter fix "lifted my hold of the diary of renavondata/opencode-runner made for the amendment bundle ($B), $WHY; the diary is enabled again straight after this entry" $(( $(date +%s) + 21600 )) drained fix_count 2; r=$?
+LL=drained; [ "$DRAINED" = yes ] || LL=quiet
+enter fix "lifted my hold of the diary of renavondata/opencode-runner made for the amendment bundle ($B), $WHY; the diary is enabled again straight after this entry" $(( $(date +%s) + 21600 )) "$LL" fix_count 2; r=$?
 if [ "$r" != 0 ] && [ "$r" != 3 ]; then
   [ -z "$RAN" ] && die "the hold could not be lifted"
   case "$(fixes_read)" in
-    1) die "the hold could not be lifted";;
+    0|1) die "the hold could not be lifted";;
     unread) [ -z "$VERB" ] && die "the hold could not be lifted (main showed no lift after the last verb)"
             UNKNOWN=yes; die "the hold could not be lifted, and main's log could not be read to see whether the lift is there";;
   esac
@@ -487,6 +518,11 @@ DISABLED=no
 echo "7. entered: the hold lifted; diary enabled at $(date -u +%H:%MZ)"
 c=$(fixes_read)
 [ "$c" = 2 ] || echo "   note: main's log shows $c fixes naming $B, not two"
+if [ -n "$UG" ]; then   # a grant whose state was not known: read main again
+  for j in "${!FS[@]}"; do [ "${FS[$j]}" = "$UG" ] && TU=${TS[$j]}; done
+  for k in 1 2 3 4 5; do grant_test "$UG" "$TU"; r=$?; [ "$r" != 2 ] && break; sleep 30; done
+  case "$r" in 0) DONE="$DONE $UG"; UG="";; 1|4) SKIP="$SKIP $UG"; UG="";; esac
+fi
 [ "$STOPPED" = yes ] && [ "$UG" != "${FS[0]}" ] && case " $DONE " in *" ${FS[0]} "*|*" ${FS[0]}(unseen) "*) ;; *) echo "   note: this paste stopped the amendment's grant paste, and his grant of ${FS[0]} is not entered";; esac
 echo "Done ($(date -u '+%F %H:%MZ')): the hold and its lift are seq $(seqs "$B"); his grants entered or found for:${DONE:- none}${UG:+; not known whether entered: $UG}${SKIP:+; passed over:$SKIP}. Send counsel this line."
 exit 0
