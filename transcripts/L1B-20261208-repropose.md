@@ -4,10 +4,10 @@
 
 ## What it rests on
 
-- The re-cut, `transcripts/RECUT-C2-20261206.md` §3 (granted at seq 10670): piece L1b moves the re-proposer, which signs with the builder's or the reviewer's key, by party, and uses the helper `gh-as-app`.
+- The re-cut, `transcripts/RECUT-C2-20261206.md` §3 (granted at seq 10670): piece L1b moves the re-proposer, which signs with the builder's or the reviewer's key, by party.
 - L1a (`transcripts/L1A-20261208-herald.md`), on `main` first: its body dispatches this job, and its `pins/lane.py` takes this pin.
 - The templates `transcripts/sessions/fix-piece*.md`.
-- **The cap** (re-cut line 66): this piece does not fit in what L1a leaves. His push of a new cap comes before it is built (below).
+- **The cap:** this piece does not fit (§Size).
 
 ## The hand
 
@@ -23,16 +23,16 @@ On opencode-runner at commit `e0fef14f03e0ae258623ebba572e40768261f8fb`:
 3. **Its identity block** fetches nothing from the runner's repository. Where today it fetches `gh-as-app` into `$RUNNER_TEMP/bin/gh` (line 39), it copies the file the shell names in `GH_AS_APP` there instead, then `chmod +x` and the rest of the block as today.
 4. **The script it runs** is the file the shell names in `REPROPOSE_PY`, where today it is `$GITHUB_WORKSPACE/.github/scripts/repropose.py` (line 45). Its arguments and key are as today.
 5. **The shell,** `tools/runner/workflows/repropose.yml`: today's name, `workflow_dispatch` inputs, permissions, concurrency, runner labels, timeout and `env`, and one step, with no checkout. That step resolves jack's `main` to a commit C. It fetches `tools/runner/repropose.sh`, `tools/runner/repropose.py` and `tools/runner/gh-as-app` at C from jack (public) into `$RUNNER_TEMP`, and prints C and each file's SHA-256. Then it runs `bash -e "$RUNNER_TEMP/repropose.sh"` (as today's step does) with `GH_AS_APP` and `REPROPOSE_PY` naming the fetched files. It runs nothing else.
-6. **Tests,** `tests/test_runner_repropose.py`. The script's run against a fixture jack repository with an `origin` (`harness/gitfix.py`) whose `tools/jack` is a stub recording its calls. The body's run under `bash -e` with stub `gh` and `find` first on `PATH`, a stub script named by `REPROPOSE_PY`, `HOME` a temporary directory, and the shell's variables set. They show:
-   - (t1) a forecast whose window has begun, or whose `resolves_by` has passed, is skipped by rule and not re-made; one with neither is re-made with its claim, `p`, `resolves_by`, `type` and `args` unchanged;
+6. **Tests,** `tests/test_runner_repropose.py`. The script's run against a fixture jack repository with a local bare `origin`, made as `tests/test_jack.py` makes them, whose `tools/jack` is a stub that records each call and appends the entry it names to `log.jsonl`. The body's run under `bash -e` with stub `gh` and `find` first on `PATH`, a stub script named by `REPROPOSE_PY`, `HOME` a temporary directory holding such a fixture at `git/jack` whose `origin/main` has `transcripts/sessions/repropose.md`, and the shell's variables set. They show:
+   - (t1) a forecast whose window has begun (its `resolves_by` still ahead), or whose `resolves_by` has passed, is skipped by rule and not re-made; one with neither is re-made with its claim, `p`, `resolves_by`, `type` and `args` unchanged;
    - (t2) a resolution of a forecast `main` has resolved is skipped; another is re-made;
-   - (t3) an entry of any other type, or a re-made body that differs from the stale one, exits 2 and proposes nothing;
+   - (t3) an entry of a type other than `forecast` or `resolution` (`proposal` and `merge` are passed over), or a re-made body that differs from the stale one, exits 2 and proposes nothing;
    - (t4) a proposal whose entries are all skipped and whose other paths all lie under `transcripts/` is not proposed;
-   - (t5) the body files the model session from `transcripts/sessions/repropose.md`, with the refusal appended, when the script exits 2, and only then; and it does nothing for a party other than `builder` or `reviewer`.
+   - (t5) the body files the model session from `transcripts/sessions/repropose.md`, with the refusal appended, when the script exits other than 0, and only then; and it does nothing for a party other than `builder` or `reviewer`.
 
 ## Pin (the reviewer's, by `fix-piece-pins.md`)
 
-- `repropose_skips_by_rule`: its mutant makes the script re-make a forecast whose window has begun; its twin is (t1). It goes in `pins/lane.py`, which L1a makes.
+- `repropose_skips_by_rule`: its mutant makes the script re-make a forecast whose window has begun; its twin is (t1). It goes in `pins/lane.py`, which L1a makes, and is registered as L1a's pins are.
 
 ## Paths
 
@@ -40,14 +40,14 @@ On opencode-runner at commit `e0fef14f03e0ae258623ebba572e40768261f8fb`:
   - `tools/runner/repropose.py`, `tools/runner/repropose.sh` and `tools/runner/workflows/repropose.yml`;
   - `tests/test_runner_repropose.py`;
   - `transcripts/REVIEW-L1B-20261208-repropose-code.md`, the reader's;
-  - `pins/lane.py`, the reviewer's.
-- **May not change:** anything else, including `kernel/`, `kernel2/`, `judge/`, `.github/workflows/` and `SPEC.md` (rule 4). L1a's files are not changed: if the body needs anything of them it does not have, stop and report.
+  - `pins/lane.py`, and `pins/pins.py` if the registration needs it, the reviewer's.
+- **May not change:** anything else, including L1a's body, helper and shell, `kernel/`, `kernel2/`, `judge/`, `.github/workflows/` and `SPEC.md` (rule 4). If the body needs anything of L1a's it does not have, stop and report.
 
 ## Size
 
-The body (about 25 lines of shell) is not counted. **Bound: at most 340 counted lines:** the script's 144, and tests and pin of at most 196. Counsel's estimate is 320 (tests 150, pin 25).
+The body (about 25 lines of shell) is not counted. **Bound: at most 340 counted lines:** the script's 144, and tests and pin of at most 196. Counsel's estimate is 319 (tests 150, pin 25).
 
-What is free when it is built: after FIX-20261207-proposal-check (9), FIX-20261208-evidence-runner (103) and L1a (bound 250, estimate 160), between 0 and 48 of 9,100 counted lines, with 82 kept by seq 7615. **So it does not fit.** Before the builder's session is filed, his push states a new cap (`judge/scope.json` and SPEC §10, re-cut line 66). That push is his and its figure is his, on counsel's note. This text does not set it.
+What is free when it is built: after FIX-20261207-proposal-check (9), FIX-20261208-evidence-runner (103) and L1a (bound 250, estimate 160), at most 48 of 9,100 counted lines, with 82 kept by seq 7615, and none if L1a uses its bound. **So it does not fit.** Before the builder's session is filed, a proposal deletes counted code or his push states a new cap (`judge/scope.json` and SPEC §10): one question for him (re-cut line 66). This text settles neither.
 
 ## Acceptance
 
@@ -59,11 +59,11 @@ What is free when it is built: after FIX-20261207-proposal-check (9), FIX-202612
 
 ## Install, and when it is in
 
-His install (re-cut line 35, H6) is to copy `tools/runner/workflows/repropose.yml` at the `main` that holds it to the runner's `.github/workflows/repropose.yml`, and to enter a `decision` of kind `fix` stating it. Until then the runner's own copy runs. The runner's `repropose.py` then stays, unused, until L2. **"At `main`'s bytes by hash"** (re-cut line 50) is not checked by this piece: the shell prints C and each file's SHA-256 on every run, and nothing yet compares them with `main`'s.
+His install (re-cut line 35, H6) is to copy `tools/runner/workflows/repropose.yml` at the `main` that holds it to the runner's `.github/workflows/repropose.yml`, and to enter a `decision` of kind `fix` stating it. Until then the runner's own copy runs. The runner's `repropose.py` then stays, unused. **"At `main`'s bytes by hash"** (re-cut line 50) is not checked by this piece: the shell prints C and each file's SHA-256 on every run, and nothing yet compares them with `main`'s.
 
 **The piece is in** when evidence on `main` gives the installed workflow's SHA-256, equal to the shell's, by `tools/evidence/runner.py` (`transcripts/FIX-20261208-evidence-runner.md`), and the re-cut's other three conditions hold.
 
 ## What it costs
 
-- **The re-proposer runs code from jack's `main`,** under the builder's or the reviewer's key. A bad body on `main` stops mechanical re-proposals; the model session still files when the script exits 2, unless the body itself is broken. The read, tests and pin guard against it.
+- **The re-proposer runs code from jack's `main`,** under the builder's or the reviewer's key. A bad script on `main` stops mechanical re-proposals, and the model session is filed instead; a bad body stops both. The read, tests and pin guard against it.
 - **`tools/runner/` is a builder's path** (`judge/scope.json`), and the job runs what stands there on `main`. Later changes go only by a piece text and `fix-piece.md`, with a read; nothing in code enforces that until a path rule does.
