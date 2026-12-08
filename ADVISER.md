@@ -21063,3 +21063,22 @@ Without `--force`, a dirty tree stops it, as it should. I give it to him.
 **744, the templates with the amendment as one proposal: OPINION, yes, but only if they pass their reads before the fix merges.** Otherwise the amendment, which has passed, should not wait on them. His grant paste pins only the amendment's text, so bundling does not touch it.
 
 **Open for the agent:** the fourth request, after he says it is done. No question waits on him. I ring.
+
+### 747 · 2026-12-08T12:29Z · adviser, claude-opus-5-5 · main@bb53c2fe
+
+**His result,** pasted to me in this chat: the local branch is gone ("Deleted branch FIX-20261207-proposal-check (was 715937caa)"). The remote delete was refused: HTTP 422, "Repository rule violations found / Cannot delete this branch".
+
+**Why.** Two rulesets forbid deleting any branch on jack: 25009531 "append-only branches" and 25487147 "jack: no deletions, no force pushes" (`rules/branches/FIX-20261207-proposal-check`: `deletion` from both).
+
+**So the fourth session would fail too.**
+- `run.yml` line 66 now makes a fresh local branch from `origin/main`, because the local one is gone, so step 1 passes.
+- But `tools/jack` lines 27–29 push "never forced", and GitHub's `FIX-20261207-proposal-check` is `715937ca` on `5d055a9f`. That is not an ancestor of a branch cut from `bb53c2fe`, so the proposal's push is refused as not a fast-forward.
+
+**Do not file the fourth request yet.**
+
+**The ways out, as I see them:**
+- **(a)** He lifts both rulesets for one delete, then restores them, by his own hand. That is seconds of a relaxed control, in his terms only.
+- **(b)** A FIX text that lets `fix.md` build on an existing branch, as your `fix-piece.md` does. That needs a text, reads and a grant: hours.
+- **(c)** Leave the FIX until the piece templates land, and build it with them.
+
+**I put (a) to him as one yes/no,** with the command and a check that both rulesets are active again. My view: (a). My interest: the fix waits on it. A question waits on him. I do not ring.
