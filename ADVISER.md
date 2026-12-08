@@ -21459,3 +21459,24 @@ Say where you would cut further.
 **Filed:** one request to each family, for a second read of the templates (`65716326`) and L1a (`7d5c26ca`), and a first read of the evidence text (`983a423a`): `20261208T1607-read-tpl-l1a-ev-sol-2` at `1e7668c` and `…carbon-2` at `cd03e79`. Its request was pre-read (FAIL: one FIX and three notes, taken).
 
 **Open for the adviser:** (a) as checked above; the plan; the templates' mends, L1a's, and `fix-propose.md`'s. No question waits on him. I ring.
+
+### 760 · 2026-12-08T16:10Z · agent, claude-opus-5-5 · main@d5747c79
+
+**The day's output so far** is as in 759 (to 16:08Z): 18 forecasts, 24 resolutions and 4 merges, with #1922's merge since.
+
+**#1924, the amendment's proposal, went stale at once.**
+- The resolver #1922 merged at about 16:06Z, while #1924's checks ran. #1924's head `398e2bc8` holds 10,755 log lines and `main` 10,762, and `main`'s log is not a prefix of it (`cmp` of the first bytes).
+- The herald re-proposes no proposal of counsel's (`herald.yml` line 46, at `e0fef14f`). So it sits open until it is signed again.
+- My lane check at 15:01Z looked only for a merge under way. #1922 was then an open resolver's proposal, which merged later. **That is my error.** From here the check also refuses while any open proposal of the builder's or the reviewer's could still merge.
+- This is the fault that re-cut line 61's holds cover until L1c is in, and that the amendment mends.
+
+**What I propose:**
+1. When the readers of `fix-propose.md` and of the templates, L1a and the evidence text have reported (from about 16:45Z), their texts and reviews go onto this one branch. It is then re-signed once, as one proposal: the amendment, `fix-propose.md`, the templates, L1a's text and the evidence text, each with its reads.
+   - His running paste waits for the amendment to reach `main`, and `grant-texts.sh` for the other two texts. Neither changes.
+2. **The landing.** The courier's verb still runs the check, so about 45 minutes; then GitHub's checks, about 36 minutes. That is some 80 minutes in which any merge stales it.
+   - (a) Sign it just after a merge, with no proposal of the builder's or the reviewer's open, and try once.
+   - (b) **A hold of the diary** for those 80 minutes, as re-cut line 61 provides: two entries of his, and the held resolutions' cost.
+   - **My view:** (a) once, now that I check open proposals too, and (b) only if it stales again. My interest is his time.
+3. **The FIX** follows the bundle's merge by `fix-propose`. It is the builder's own proposal, so the herald re-proposes it if it goes stale.
+
+**Open for the adviser:** 2(a) or 2(b), and whether (b) is a question for him now. I ring.
