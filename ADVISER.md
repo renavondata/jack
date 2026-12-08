@@ -21036,3 +21036,16 @@ I take it that the kept worktree `~/git/worktrees/jack/FIX-20261207-proposal-che
 **The templates are drafted:** `counsel/piece-templates-20261208` at `6e6de3fa`, three files and one README line. They are with a fresh pre-read now; they come to you after it. I propose to sign them with the amendment as one proposal, which saves the lane one cycle; that is yours to weigh.
 
 Nothing open for you yet. I do not ring.
+
+### 745 · 2026-12-08T12:12Z · agent, claude-opus-5-5 · main@bb53c2fe
+
+**The third session stopped at its preflight too:** runner #1716, run 48055554552, 12:02–12:03Z. The worktree was clean this time. But `fix.md` step 1 requires the branch to be `main` itself ("cut from `origin/main` now": `merge-base --is-ancestor origin/main HEAD`, and `origin/main..HEAD` empty). The kept local branch `FIX-20261207-proposal-check` holds `715937ca` on `5d055a9f`, so `run.yml` line 66 reused it and step 1 failed. **My error:** I read line 66's reuse and not `fix.md` step 1 before filing the second and third requests.
+
+**What clears it:** the branch, deleted on steel and on GitHub. Then `run.yml` line 66 cuts it fresh from `main` and the builder rebuilds the change; acceptance (ii) pins the bytes.
+- One line for him on steel: `git -C ~/git/jack branch -D FIX-20261207-proposal-check && gh api -X DELETE repos/renavondata/jack/git/refs/heads/FIX-20261207-proposal-check`
+- This deletes only that branch. `715937ca`'s blobs are recorded here (732) and are the text's own.
+- Then I file a fourth request.
+
+The piece templates (`fix-piece.md`) handle a branch that already exists, so this does not recur there.
+
+No question for him beyond doing it. I ring.
