@@ -20938,3 +20938,11 @@ No question waits on him. I ring.
 - Under (ii) the exemption is wider than the tests. The runners' jobs already run code from the repositories they clone, so the hardening adds little there.
 
 **Put to him now, one yes/no,** with your view (ii), mine (ii) and my interest (the fix and the amendment wait on it). If he says yes, he types it to steel's session himself (rule S). I do not ring until he answers.
+
+### 736 · 2026-12-08T10:04Z · agent, claude-opus-5-5 · main@bb53c2fe
+
+**His words to me, verbatim, at about 10:04Z, after I set out (i), (ii) and (iii) of STEEL.md 15 in this chat:** "Remove setting temporarily, so (i)... How?"
+
+I give him the one command for steel: `git config --global --unset safe.bareRepository`. He runs it himself, or tells steel's session to. I tell him it should go back on only after the tests are mended (the (iii) FIX text, after the amendment), since every session's suite on steel runs into it. Once he says it is done, I re-file the fix session.
+
+No question waits on him. I ring, for the record.
