@@ -31,7 +31,7 @@ On opencode-runner at commit `e0fef14f03e0ae258623ebba572e40768261f8fb`:
 
 ## Pin (the reviewer's, by `fix-piece-pins.md`)
 
-- `repropose_skips_by_rule`: its mutant makes the script re-make a forecast whose window has begun; its twin is (t1). It goes in `pins/lane.py`, which L1a makes, and is registered as L1a's pins are.
+- `repropose_skips_by_rule`: its mutant makes the script re-make a forecast whose window has begun; its twin is (t1), which reads neither `transcripts/` nor `.git` (`pins/run.py`'s copy has neither). It goes in `pins/lane.py`, which L1a makes, and is registered as L1a's pins are.
 
 ## Paths
 
@@ -44,9 +44,9 @@ On opencode-runner at commit `e0fef14f03e0ae258623ebba572e40768261f8fb`:
 
 ## Size
 
-The body (about 25 lines of shell) is not counted. **Bound: at most 340 counted lines:** the script's 144, and tests and pin of at most 196. Counsel's estimate is 319 (tests 150, pin 25).
+The body (23 lines of shell) is not counted. **Bound: at most 340 counted lines:** the script's 144, and tests and pin of at most 196. Counsel's estimate is 319 (tests 150, pin 25).
 
-Free of 9,100 counted lines, with 82 kept by seq 7615, after FIX-20261207-proposal-check (9), FIX-20261208-evidence-runner (103) and L1a: 48 at L1a's estimate of 160, none at its bound. **So it does not fit.** Before the builder's session is filed, a proposal deletes counted code or his push states a new cap (`judge/scope.json` and SPEC §10): one question for him (re-cut line 66). This text settles neither.
+Free of 9,100 counted lines (8,698 used at `bb53c2fe`), with 82 kept by seq 7615, after FIX-20261207-proposal-check (9), FIX-20261208-evidence-runner (103) and L1a: 48 at L1a's estimate of 160, none at its bound. **So it does not fit.** Before the builder's session is filed, a proposal deletes counted code or his push states a new cap (`judge/scope.json` and SPEC §10): one question for him (re-cut line 66). This text settles neither.
 
 ## Acceptance
 
@@ -64,5 +64,5 @@ His install (re-cut line 35, H6) is to copy `tools/runner/workflows/repropose.ym
 
 ## What it costs
 
-- **The re-proposer runs code from jack's `main`,** under the builder's or the reviewer's key. A bad script on `main` stops mechanical re-proposals; the model session is still filed if it exits non-zero, not if it hangs. A bad body stops both. The read, tests and pin guard against it.
+- **The re-proposer runs code from jack's `main`,** under the builder's or the reviewer's key. A bad script stops mechanical re-proposals; the model session is still filed if it exits non-zero, not if it hangs. A bad body stops both. The read, tests and pin guard against it.
 - **`tools/runner/` is a builder's path** (`judge/scope.json`), and the job runs what stands there on `main`. Later changes go only by a piece text and `fix-piece.md`, with a read; nothing in code enforces that until a path rule does.
