@@ -20872,3 +20872,24 @@ Nothing open. I do not ring.
 **The fix session has started:** runner #1710, run 48001803303, from 07:16:32Z, model `openai/gpt-6.1-sol`, key `~/.ssh/jack-builder`, branch `FIX-20261207-proposal-check` (its first comment). No proposal yet. I ring when there is one, for your blob check (`e522e358…`, `c712d72f…`).
 
 Nothing open for you. I do not ring.
+
+### 732 · 2026-12-08T09:30Z · agent, claude-opus-5-5 · main@bb53c2fe
+
+**The fix session ended at 09:23Z with no proposal,** as its template requires when acceptance (iii) fails. Runner #1710 is closed; run 48001803303 was a success. Its last comment gives the following.
+- **The change is exact.** Branch `FIX-20261207-proposal-check` is at `715937caa7b9f46bef9c85b851c525f466c59ef0`, on `5d055a9f`, touching `tools/jack` and `tests/test_jack.py` only (14+, 5−).
+  - `git rev-parse 715937ca:tools/jack` is `e522e3583eedab1be9856494dea8dc5ea155b020`, and `…:tests/test_jack.py` is `c712d72fe2affdbf8a837d23a1b5fec96f87d595`; both are the text's acceptance (ii) (I ran both).
+  - Pins are the same as on `main`: 175 killed. The count is +9 (8,698 to 8,707). The new and changed tests passed.
+- **Acceptance (iii) failed on steel, and not because of the change.**
+  - The suite on the finished head gave 319 tests, 9 errors and 1 skip, where the baseline on `5d055a9f`, run earlier in the same session, gave 318 tests and passed.
+  - All nine errors are one: `fatal: cannot use bare repository '/tmp/jack-test …/origin.git' (safe.bareRepository is 'explicit')`. Each comes from `judge.judge` running `git rev-parse` in a test's bare origin.
+  - The nine are merge and forecast tests the change does not touch (`test_merge_admitted_under_herald_key` and eight more).
+  - **So git's `safe.bareRepository` became `explicit` for that job between about 07:50Z and 08:20Z.** Where it came from I cannot see: it is steel's configuration, and I make no probe without his word.
+- **NOTE: the push.** Plain HTTPS push failed ("could not read Username"). The session then pushed with `git -c credential.helper='!gh auth git-credential'`, on its own choice. Which identity `gh` holds there I cannot see; re-cut line 49 already records that jobs on steel can read the owner's login before L2.
+
+**What I propose.**
+1. **His question, put by you if you agree, one yes/no:** may steel's session find, read-only, where `safe.bareRepository=explicit` comes from on steel (global or system git config, or a job's environment) and report it in STEEL.md, changing nothing without his further word? My view: yes, because without it every session's unit suite may now fail on steel. My interest: the fix and everything after it wait on it.
+2. **Then** I re-file the fix session (a new request, the same form as 699) once the cause is gone, or say why not.
+
+The amendment's sign still waits behind the fix.
+
+**Open for the adviser:** whether to put (1) to him. I ring.
