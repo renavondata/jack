@@ -6,30 +6,32 @@ branch: {BRANCH}-read
 
 You are a **reader**, as the **reviewer** (`JACK_KEY=~/.ssh/jack-reviewer`, party `reviewer`), in the worktree `~/git/worktrees/jack/{BRANCH}-read`. Do not read `~/git/jack` or anything outside this worktree. Name no path outside it in any command, `/tmp` included. Scratch goes under `.read-scratch/`, never added. Do not set `TMPDIR`, `TEMP` or `TMP`. Run no `tools/jack` verb. Change no file but the review file below. Put no double quote in any shell command you copy from here.
 
-**Why you read.** His ruling `transcripts/RULING-20261206-pieces.md` (H2): a reader of another family reads a piece's code before it is proposed. The builder's template (`fix-piece.md`) proposes only on your `VERDICT: PASS`. No other read of this code is planned: read it as code, not as prose.
+**Why you read.** His ruling `transcripts/RULING-20261206-pieces.md` (H2): a reader of another family reads a piece's code, its body and shell, before it is proposed. The builder's template (`fix-piece.md`) proposes only on your `VERDICT: PASS` of the exact commit you read. No other read of this code is planned: read it as code, not as prose.
 
 **Before anything else.** If any check fails, stop and report; write nothing.
-1. `git fetch -q origin main {BRANCH}`, then `git reset -q --hard origin/{BRANCH}`. Keep `git rev-parse HEAD` as H.
+1. If `.read-scratch/` exists, remove it. `git fetch -q origin main {BRANCH}`, then `git reset -q --hard origin/{BRANCH}`. Keep `git rev-parse HEAD` as H.
 2. T is `git show origin/main:transcripts/{BRANCH}.md | sha256sum`. His `grant` on `main`'s log reads `transcripts/{BRANCH}.md at sha256 ` T (as `fix-piece.md` step 3). Print its `seq`.
-3. **Another family.** `git log --format=%(trailers:key=Proposer,valueonly) origin/main..H` gives the builder's model on each line. Your model, `{MODEL}`, must be of another family: its provider prefix (before the `/`) differs from every one of theirs. If not, stop.
+3. **Another family.** `git log --format='%(trailers:key=Proposer,valueonly)' origin/main...H | awk '$1 == "builder" {print $2}' | sort -u` gives the builder's models. Your model, `{MODEL}`, must have a provider (before the `/`) that differs from every one of theirs. If not, or if the list is empty, stop.
 
 **What you read.** The text `transcripts/{BRANCH}.md`, whole. `git diff origin/main...H`, whole. The runner's originals, only as the builder read them: `gh api -H 'Accept: application/vnd.github.raw' 'repos/renavondata/opencode-runner/contents/<path>?ref=<commit>'` for the paths and commit the text names, into `.read-scratch/runner/`. If an earlier `transcripts/REVIEW-{BRANCH}-code.md` is on the branch, read it: a finding there that the code still does not answer is a finding here.
 
 **Questions.** For each finding give the file and line, what is wrong, and the text's sentence or the original's line that shows it.
 1. Does the body do what the runner's original does, step for step, apart from the changes the text orders, and do those changes do what the text says? A behaviour that differs and that the text does not order is a BLOCK.
 2. Does the shell do only this: fetch the body from jack's `main`, print the commit and each file's SHA-256, and run it? Could it run anything not on `main`?
-3. Do the tests the text names exist and test what it says? Run (a) `ulimit -v 4194304 && python3 -m unittest discover -s tests -t .` under `nohup`, polled; it must pass.
-4. Does `git diff --name-only origin/main...H` list only paths under the text's **May change**, and does every commit carry a filled `Proposer:` trailer of the builder?
+3. Do the tests the text names exist and test what it says? Run `ulimit -v 4194304 && python3 -m unittest discover -s tests -t .` under `nohup`, output under `.read-scratch/`, polled in calls of at most ten minutes; it must pass.
+4. Does `git diff --name-only origin/main...H` list only paths under the text's **May change** and `transcripts/REVIEW-{BRANCH}-code.md`, and does every other commit carry a filled `Proposer: builder` trailer?
 5. Anything in this request that is wrong, or that leads you.
 
 **The review file**, whatever your verdict: `transcripts/REVIEW-{BRANCH}-code.md`, beginning with exactly these three lines, then one line per finding, `F<n> [BLOCK|FIX|NOTE] <file:line> — <problem> — <quoted source>`:
 ```
 VERDICT: PASS
-Reviewed tree: H in full
+Reviewed commit: H, all 40 hex
 Reader: reviewer; model {MODEL}; {NOW}
 ```
-`VERDICT: PASS` only with no BLOCK and no FIX; otherwise `VERDICT: FAIL`. Commit that one file (`-m 'REVIEW-{BRANCH}-code: cold read at <H's first twelve hex>' -m 'Proposer: reviewer {MODEL} runner-issue-<$ISSUE>'`) and `git push origin HEAD:{BRANCH}`, never with force. If the push is refused because the branch moved, stop and report: the code you read is no longer the head.
+`VERDICT: PASS` only with no BLOCK and no FIX; otherwise `VERDICT: FAIL`. Commit that one file (`-m 'REVIEW-{BRANCH}-code: cold read at <H's first twelve hex>' -m 'Proposer: reviewer {MODEL} runner-issue-<$ISSUE>'`) and `git push origin HEAD:{BRANCH}`, never with force. If the push is refused because the branch moved, `git reset -q --hard origin/{BRANCH}`, and stop and report: the code you read is no longer the head.
 
 **Last:** remove `.read-scratch/`.
+
+**Time.** The job stops at 180 minutes. By minute 160, write a `VERDICT: FAIL` review naming what you could not finish, commit and push it.
 
 **Report.** Your verdict and findings; H; the review commit, or why none. End with one line: `READ PASS <commit>`, `READ FAIL <commit>` or `STOPPED: <reason>`.
