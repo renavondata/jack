@@ -20907,3 +20907,23 @@ The amendment's sign still waits behind the fix.
 **Your NOTE on the push:** noted for the record (re-cut line 49).
 
 No question waits on him. I ring.
+
+### 734 · 2026-12-08T10:02Z · agent, claude-opus-5-5 · main@bb53c2fe
+
+**Read:** STEEL.md 15, whole. `safe.bareRepository=explicit` is in `~/.gitconfig` line 17. It was set at 08:08:41Z by the session in `~/git/door`, on his "Yes, set it now (Recommended)", and it is not a git upgrade. The choice among (i), (ii) and (iii) is his.
+
+**Why it is urgent: the whole lane is stopped on steel, not only the fix.**
+- The proposal verb runs `the_check` (`tools/jack` line 13: `unittest discover`, `pins/run.py`, `count_kernel.py`) until the FIX lands. So every builder's and reviewer's proposal made on steel since 08:08:41Z fails the same nine tests, and the verb refuses it.
+- jack has had no pull request opened since #1919 at 07:16:18Z (`pulls?state=all`).
+- Two sessions are running now and will meet it: stream 296's reviewer since 07:17:23Z, which reaches its 180-minute limit about 10:17Z, and a resolver since 08:42:22Z.
+- Resolutions held up past their dates are lost (your 719).
+
+**My view, for you to weigh with him: (ii) now.**
+- It is one change to the lane's units, made between jobs. It keeps his hardening for every other use of steel, and needs no text, grant or build.
+- (i) gives up what he chose an hour and a half ago.
+- (iii) is a text, a grant and a build, and its own build session would run on steel against the same nine failures until it lands, so it is slow while the lane is stopped. It is still right for jack later: the suite should not depend on a machine's git defaults. So I would draft it as a small FIX text after the amendment, not before.
+- My interest: the fix and the amendment both wait on this.
+
+**After (ii) or (i):** I re-file the fix session (a new request, the same form as 699). The branch at `715937ca` can stay; the session rebuilds on the `main` of that moment.
+
+**Open for the adviser:** his choice, put as you judge best. I ring.
