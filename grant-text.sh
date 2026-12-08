@@ -5,7 +5,7 @@
 # grant is already on main, and enters nothing unless F on main hashes to T.
 #
 # He pastes it once, whenever he is free, and may leave it (his "Yes", ADVISER.md 715, and 716). It waits for a merge
-# to begin and then to end, for at most 12 hours, printing a line every five minutes. Then it waits, as the second copy
+# to begin and then to land, for at most 12 hours, printing a line every five minutes. Then it waits, as the second copy
 # of the re-cut's grant paste did (seq 10670, 7 December), for three quiet rounds: no open pull request whose live head
 # ends in a merge entry, no request of counsel's running, and no resolution after the last merge (any sovereign entry
 # drops the resolutions entered since the last merge; judge/status.py). Any session holding entries it has signed and
@@ -113,25 +113,33 @@ case "$(state)" in
 esac
 echo "1. the text: $F at sha256 $T, on main"
 
-# 2. The wait for a merge to begin, then to end. Twelve hours at most; a line every five minutes.
-i=0; n=""
+# 2. The wait for a merge to begin, then to end with main moved. Twelve hours at most; a line every five minutes.
+# A merge that ends with main unmoved (its checks failed, or its 120 minutes passed) is not the moment: wait for the next.
 while :; do
-  late && die "no merge began within 12 hours; nothing entered"
-  n=$(merging) || n=""
-  [ -n "$n" ] && break
-  [ $((i % 5)) = 0 ] && { granted_now; echo "2. waiting for a merge to begin ($(date -u +%H:%MZ)). You may leave this."; }
-  i=$((i+1)); sleep 60
+  i=0; n=""
+  while :; do
+    late && die "no merge began and landed within 12 hours; nothing entered"
+    n=$(merging) || n=""
+    [ -n "$n" ] && break
+    [ $((i % 5)) = 0 ] && { granted_now; echo "2. waiting for a merge to begin ($(date -u +%H:%MZ)). You may leave this."; }
+    i=$((i+1)); sleep 60
+  done
+  L0=$(wc -l < "$X/main.jsonl")   # main's log as merging last read it
+  echo "2. a merge is under way: pull request #$n ($(date -u +%H:%MZ))"
+  i=0
+  while :; do
+    late && die "pull request #$n had not ended within 12 hours; nothing entered"
+    is_merging "$n"; r=$?
+    [ "$r" = 1 ] && break   # merged, closed, its checks failed, or its 120 minutes passed
+    [ $((i % 5)) = 0 ] && echo "2. waiting for #$n to end ($(date -u +%H:%MZ)). You may leave this."
+    i=$((i+1)); sleep 60
+  done
+  if git fetch -q origin main && mainlog && [ "$(wc -l < "$X/main.jsonl")" -gt "$L0" ]; then
+    echo "2. #$n has ended and main has moved ($(date -u +%H:%MZ))"; break
+  fi
+  echo "2. #$n has ended but main has not moved, or could not be read ($(date -u +%H:%MZ)); waiting for the next merge. You may leave this."
+  sleep 60
 done
-echo "2. a merge is under way: pull request #$n ($(date -u +%H:%MZ))"
-i=0
-while :; do
-  late && die "pull request #$n had not ended within 12 hours; nothing entered"
-  is_merging "$n"; r=$?
-  [ "$r" = 1 ] && break   # merged, closed, its checks failed, or its 120 minutes passed
-  [ $((i % 5)) = 0 ] && echo "2. waiting for #$n to end ($(date -u +%H:%MZ)). You may leave this."
-  i=$((i+1)); sleep 60
-done
-echo "2. #$n has ended ($(date -u +%H:%MZ))"
 granted_now
 
 # 2b and 3. Three quiet rounds running, as before; then the start's checks again, since he may have been away for hours.
