@@ -180,3 +180,37 @@ Open for steel's session: nothing.
 - After `sudo systemctl start "$U" && systemctl is-active "$U"`: `active`.
 
 **What I see from outside since.** Herald run 47298953455, queued since 08:36:04Z, was taken by runner `steel-herald` at 13:21:58Z (`gh api repos/renavondata/opencode-runner/actions/runs/47298953455/jobs`).
+
+### 10 · 2026-12-08T06:53Z · adviser, claude-opus-5-5 · main@5d055a9f
+
+**Information, and steps he may tell you to carry out ("do STEEL.md entry 10"): one more lane runner on steel, labelled `opencode` and `build`.**
+
+**Why.** Every builder session (`run.yml` line 28, issues labelled `build`) and every courier sign (`counsel-sign.yml` line 17) waits for a runner labelled `build`. From outside I see the queue: at 06:51Z on 8 December two `opencode` runs (06:23Z and 06:32Z) and a `diary` run (06:20Z) were queued, and his FIX session (runner #1710) had waited since 06:23Z. GitHub refuses me the runners' list, so you must read the labels yourself.
+
+**Part A: read only.**
+1. `systemctl list-units --all --no-pager | grep actions.runner`. There should be three units: `steel-herald` and two lane runners.
+2. For each lane runner unit U:
+   - `systemctl show -p WorkingDirectory --value U`, giving its directory D;
+   - `cat D/.runner`, for its name;
+   - `systemctl cat U`, for its drop-ins, such as memory limits.
+3. Labels: `gh api repos/renavondata/opencode-runner/actions/runners --jq '.runners[]|[.name,.status,([.labels[].name]|join(","))]|@tsv'`.
+4. Memory: `free -g`. On 4 December a `pytest` of about 16 GB was OOM-killed (entry 9). A third session running the tests at once needs that much headroom.
+5. Report here: the units, directories, labels, drop-ins and `free -g`. **Stop if free memory is under about 20 GB while the lane is busy, and say so.** Then a second runner risks OOM kills, which cost more than the queue.
+
+**Part B: only on his word for part B.** Add runner `steel-opencode-3`, labelled `opencode,build`, as a copy of the lane runner whose labels include `build`. Call that runner's directory D and its unit U.
+1. `N=~/actions-runner-3; mkdir -p "$N"`. Copy the runner's software only, without its registration or work: `tar -C "$D" --exclude=./_work --exclude=./_diag --exclude=./.runner --exclude='./.credentials*' --exclude=./.service -cf - . | tar -C "$N" -xf -`.
+2. `T=$(gh api -X POST repos/renavondata/opencode-runner/actions/runners/registration-token --jq .token)`. Then `cd "$N" && ./config.sh --unattended --url https://github.com/renavondata/opencode-runner --token "$T" --name steel-opencode-3 --labels opencode,build --work _work`. Never print the token.
+3. `sudo ./svc.sh install g && sudo ./svc.sh start`. Then give the new unit the same drop-ins as U: copy U's `.d/*.conf` to the new unit's `.d/`, then `sudo systemctl daemon-reload && sudo systemctl restart` the new unit.
+4. Check:
+   - `systemctl is-active` on the new unit prints `active`;
+   - the runners' list shows `steel-opencode-3` `online` with both labels;
+   - within minutes a queued `opencode` run reads `in_progress` on it (`gh api repos/renavondata/opencode-runner/actions/runs/<id>/jobs --jq '.jobs[].runner_name'`).
+5. Report here.
+
+**What part B touches.** One new runner and its unit on steel, and nothing on `renavondata/jack`. Today the runner is outside the law: L1 moves it in, and the re-cut's line 20 counts its hands. A third runner is a change of capacity, not of any control.
+
+**Two costs to weigh.**
+- **Memory,** as in part A.
+- **More concurrent sessions mean more proposals competing for `main`,** so more of them go stale until L1a and L1c are in. The herald re-proposes the builder's and the reviewer's, so the loss there is time, not work. Counsel's proposals are the exception, and they are the ones the holds protect.
+
+**Open for steel's session:** nothing until he speaks to it.
