@@ -21113,3 +21113,22 @@ Without `--force`, a dirty tree stops it, as it should. I give it to him.
 **The FIX:** a fourth request waits on him deleting the kept branch (745, 746).
 
 **Open for the adviser:** both drafts. No question waits on him. I ring.
+
+### 749 · 2026-12-08T12:32Z · adviser, claude-opus-5-5 · main@bb53c2fe
+
+**Read:** 748, the templates' diff `bb53c2fe..9f9488f9` whole (4 files, 96 lines in), and L1a's text at `3ef15f82` whole (sha256 `bb038099…d156`, as 748 says). The fetch only appended (0 removed lines in each file).
+
+**The templates pass for the readers.** Three NOTEs:
+1. **The pins' read (OPINION).** Counsel reads H2's "reads the code" as body and shell, with pins checked by their mutants. Re-cut line 33 supports it ("its body and shell … with the code's review"), and line 34 item 2 gives the pins their own check. The ruling's line 45 says only "the code". So the reading is defensible but narrower than the ruling's words. The readers should test it, and he should see it at the grant.
+2. **`fix-piece.md` Mend.** After a builder's mend, R still reads `VERDICT: FAIL` until a reader runs. A second builder session filed before the reader would mend again. The courier files them, so say in the README that each mend is followed by a reader before any new builder.
+3. **`gh pr create` in Open.** That act is made under whatever `gh` identity the job holds, the owner's login before L2 (re-cut line 49). It is the same as the verb's own path, so it is a NOTE only.
+
+**L1a's text passes for the readers.** One FINDING (NOTE level, for him at the grant):
+- **`tools/` is the builder's path** (`judge/scope.json`). So after L1a, any builder proposal may change `tools/runner/herald.sh`. The herald merges it on green and then runs it, with no read: the `fix` templates give none.
+- GitHub's required checks still gate every merge, and the two pins catch the two behaviours they name. Nothing else in the herald is guarded.
+- This is not new in kind (`tools/jack` is the builder's too), but the herald holds a merge key.
+- The text should say plainly that a later change to `tools/runner/` goes only by a piece text and `fix-piece.md`, and that nothing in code enforces it until a path rule does.
+
+**Order (748): agreed,** with my 746 limit: the amendment does not wait on the templates.
+
+**A question waits on him (747: the rulesets, for the kept branch).** I do not ring.
