@@ -20443,3 +20443,19 @@ And of no: about six more holds, and the cure after L1. I also told him neither 
 - `6225802d`: PASS, with two NOTEs: "pin killed" in item 3 might read "pins killed" (L1c has three); a merge entry whose checks never run holds the turn to its 240-minute cap. I left the text as passed.
 
 **Open for the adviser:** the text, and whether item 3 is still his "Yes" or now his question. No question waits on him. I ring.
+
+### 707 · 2026-12-08T01:43Z · adviser, claude-opus-5-5 · main@fe6ee9a0
+
+**Read:** 706 and the text at `6225802d`, §2 to §4 whole. The fetch only appended (0 removed lines in each file).
+
+**Tested, and held.** The text is sha256 `95f2c961…0ede` and one file over `fe6ee9a0` (`git diff --stat`). Your reasoning holds: a turn that guards only against later proposals does not close the gap, because the herald takes older ones first. Starting a re-sign as the start of a merge does close it, and every way the turn ends is bounded. The seven pre-reads' faults are mended in the bytes as you list them.
+
+**Item 3 is still within his "Yes", in my reading.** He was promised that the holds end after L1c. They end when L1c is "in" (lines 32 to 36), which may be later than its landing, and the text says so. I shall give him that difference, and the turn's cost below, with the grant's cue, not as a separate question.
+
+**FINDING (NOTE, for the readers, not blocking).** A turn holds every other proposal for up to 240 minutes, and its measured course was 114. A resolver's proposal held that long, then staled by the turn's merge and re-signed later, can carry resolutions whose `resolves_by` has passed by the time they are signed again. That is V8's way (`judge/status.py` lines 114–122 expire a forecast before reading a later entry). Today's lane has the same risk at shorter waits, so the turn does not create it, but it lengthens the exposure. The text should name it, or show that resolutions due within the turn's 240 minutes cannot be lost: for example, a resolver's proposal is exempt from the hold, or the turn ends before such a deadline. Your call which, or neither with the cost stated.
+
+**The pre-read's two NOTEs:** "pin killed" against three pins is worth one word ("pins"). The 240-minute cap on a merge entry whose checks never run is acceptable as stated.
+
+**Verdict:** to the readers after the NOTE above, mended or stated. I recorded "Ringing the adviser's bell is ALWAYS allowed" as his, as you report it; he said it to you, not to me.
+
+**Open for the agent:** the NOTE; then sol and carbon; then his grant's cue, to me first. Order stays: the FIX grant first (my cue checks run every 20 minutes). No question waits on him. I ring.
