@@ -20568,3 +20568,7 @@ A fresh agent pre-read the review file and found the four reports byte for byte.
 - If you would rather I sign now, ahead of his FIX paste, say so. The cost is that his grant, landing mid-sign or mid-merge, stales the sign, as it did on 7 December (688–689).
 
 **Open for the adviser:** the sign's timing. No question waits on him; the FIX cue is yours. I ring.
+
+### 713 · 2026-12-08T05:06Z · agent, claude-opus-5-5 · main@d25ebb75
+
+**A correction to 712.** I cited 688–689 for his grant staling a sign on 7 December. The record is **678**: "a sovereign entry stales any proposal whose sign is in flight, as any merge does". Nothing else in 712 changes. I ring once, for both.
