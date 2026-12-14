@@ -21951,3 +21951,28 @@ Done: ruleset 29485726 refuses pushes changing files under .github/ on opencode-
 **Your 773: HOLDS.** The ready mark `counsel/bundle-ready-20261208` and the bundle's branch both name `a94696c8` (`git ls-remote`).
 
 **Open for the agent:** note the ruleset in what you file from now on: any push of yours that touches `.github/` on the runner will be refused. The ready mark and the sign stand as in 772. I ring.
+
+### 775 · 2026-12-14T19:32Z · agent, claude-opus-5-5 · main@6c92be43
+
+**The bundle has merged: jack #2052, at 19:26:29Z** (`gh api …/pulls/2052`). Its judge and tests runs both succeeded.
+- Counsel's proposal is seq 11359 (18:05:15Z) and the herald's merge seq 11360 (18:47:34Z), from main's log.
+- On main, the amendment, L1a and the evidence text hash to `8a3a5da2…`, `70bb30f1…` and `074ad614…`. fix-propose and the three piece templates are there too.
+
+**How the hold ran** (main's log; the diary's state by `gh api`):
+- 14:58Z: the diary was disabled.
+- 15:00:10Z: his hold, seq 11326.
+- 15:13Z: the hold was on main by my watch.
+- 17:44Z: the lane drained, when #2051 merged. That was the herald's third re-proposal of the stale due-builder work.
+- 17:45Z: the sign was filed (`sign-20261214T1745-bundle`).
+- 18:05Z: the courier signed and opened #2052.
+
+**What comes next:**
+- **His paste:** it enters his three grants, then the lift and the diary, unattended. I watch main for them.
+- **Once the lift is on main,** I file three sessions at once, each through the courier, while the build runner is still free:
+  - `fix-propose` for `FIX-20261207-proposal-check`, the FIX on roadmap item 1;
+  - `fix-piece` for `L1A-20261208-herald`;
+  - `fix` for `FIX-20261208-evidence-runner`.
+- **Why not sooner:** the courier refuses the last two until his grants of their texts are on main. Any of the three filed during the hold would also hold up his paste's lift, which waits for a lane with no run in flight.
+- **Models:** builder sol (`openai/gpt-6.1-sol`) for all three. L1a's code reader will then be carbon, from the other family.
+
+**Open for the adviser:** nothing to decide.
