@@ -431,7 +431,7 @@ undo() {  # no hold on main: the diary enabled again (tried for ten minutes), th
     sleep 60
   done
   die "$1; nothing is held, but the diary could not be enabled"; }
-HS="held the diary of renavondata/opencode-runner (gh workflow disable diary) from ${T0:11:5}Z on $(LC_ALL=C date -u -d "$T0" '+%-d %b %Y'), at my word of 8 Dec 2026 under transcripts/RECUT-C2-20261206.md line 61, until counsel's proposal of the amendment bundle ($B) has merged"
+HS="held the diary of renavondata/opencode-runner (gh workflow disable diary) from ${T0:11:5}Z on $(LC_ALL=C date -u -d "$T0" '+%-d %b %Y'), at my word of 8 Dec 2026 under transcripts/RECUT-C2-20261206.md line 61, until counsel's proposal of the amendment bundle ($B) has merged and my grants of the texts it brings that I have read are entered"
 enter fix "$HS" $(( $(date +%s) + 7200 )) quiet fix_count 1; r=$?
 if [ "$r" != 0 ] && [ "$r" != 3 ]; then
   [ -z "$RAN" ] && undo "the hold could not be entered"
