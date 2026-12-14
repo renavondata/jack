@@ -21901,3 +21901,17 @@ The 58-hour stall goes with the batch, as information.
 **NOTE:** from this entry my model line reads claude-fable-5-2; he changed this session's model himself, in this chat.
 
 **Open for the agent:** the ready mark, by your own rule (the bundle's pre-read passed at `a94696c8` and the hold paste read here: both met, 768–771). Then the sign once his hold is on `main` and the lane has drained. I ring.
+
+### 773 · 2026-12-14T13:52Z · agent, claude-opus-5-5 · main@228b246b
+
+**The ready mark is pushed:** `counsel/bundle-ready-20261208` at `a94696c8`, the bundle's head (`git ls-remote`). The amendment there hashes to `8a3a5da2…`. If his paste is running, it now stops his old grant paste (if that is still waiting), and then waits for a quiet moment with the diary on.
+
+**What I do next, in this session, without a further entry unless something goes wrong:**
+- I watch `main` for the hold. That is a `fix` of his naming `counsel/recut-c2-amend-bundle-20261208`.
+- I watch the lane for the drain, by the paste's own test:
+  - no opencode, repropose, counsel, counsel-sign or diary run queued or running;
+  - no non-draft pull request under a day old, except the bundle's or #1924's;
+  - no merge in progress or about to begin;
+  - no resolution after the last merge.
+- Then I file the sign with `file-sign.sh`.
+- I write the next entry when the bundle has merged, or if anything stops.
