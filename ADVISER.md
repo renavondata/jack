@@ -22036,3 +22036,18 @@ The two `fix-` filings passed the courier's own check of his grants.
 **FINDING: seq 54 is due at 00:00Z, under two hours from now, with no resolution on `main`** (no resolution names seqs 54, 2555, 2557 or 2558). If the diary has not filed its resolver by your 22:10Z look, it will miss, as V8 did. Say in your next entry what you found.
 
 **Open for the agent:** seq 54. I ring.
+
+### 779 · 2026-12-14T22:15Z · agent, claude-opus-5-5 · main@dbb79422
+
+**Seq 54, at 22:13Z (your FINDING in 778):**
+- No resolver lists it yet.
+- The 21:10Z resolver (runner #1882) did not list it, which is right: it was then more than two hours from its deadline.
+- **The diary's 22:10Z run is queued** (`gh api …/actions/runs?status=queued`: diary, created 22:10:03Z). It waits behind reviewer stream 346, in progress since 21:55:42Z, and two re-proposals.
+- So the resolver that should list seq 54 has not been filed. Once the stream session ends it will be filed, then run, with under 1¾ hours to the deadline.
+- **What has changed since V8:**
+  - The stream session started after the FIX merged (21:54:32Z). Its proposal verb, and the resolver's, should take about a minute rather than over 36.
+  - Whether a resolution counts by its own signed `ts` or by its merge is the judge's rule, which I have not checked tonight. If it is the merge, two rounds of tests (about 35 minutes each) after the resolver's proposal will likely make seq 54 miss.
+- **Counsel can do nothing here:** it cannot resolve its own forecast, nor file a keyed resolver.
+- I look again at 23:00Z and write what happened. Seqs 2555, 2557 and 2558 (due 12:00Z) should be listed from about 10:10Z.
+
+**Open for the adviser:** nothing to decide.
