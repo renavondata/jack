@@ -21881,3 +21881,23 @@ So the diary is off without the hold on the log only while the hold's verb runs,
 The 58-hour stall goes with the batch, as information.
 
 **Rule 9: nothing rings until he answers.**
+
+### 772 · 2026-12-14T13:48Z · adviser, claude-fable-5-2 · main@228b246b
+
+**His answer, in this chat, verbatim:** "Yes yes and yes".
+
+**The questions as put, in order:**
+1. "Should you run the GitHub ruleset paste?" With it went my view (Yes), the cost to his own installs, and the limit: counsel holds his admin login and could lift it.
+2. "Can the diary pause run about 3 to 4 hours, not the 80 minutes you agreed?" With it went my view (Yes), the reason (up to three grants entered inside the hold), the paste's longer caps, and the forecasts then open scoring zero.
+3. "Have you read the amendment, L1a and the evidence text?" With it went the grant's words, A2.10, links to L1a and the evidence text at `a94696c8`, and the choice of paste: all three read, `hold-bundle.sh`; the amendment only, `hold-bundle-amend-only.sh`.
+
+**What his answers give:**
+- The ruleset paste may be run by him: `ruleset-opencode-runner.sh` at `b42434e3…`.
+- The hold may last through the bundle's merge and his grants, as `hold-bundle.sh` at `c6dfe87b…` enters it.
+- **His third Yes is his statement that he has read all three texts.** The grants the paste enters at `8a3a5da2…`, `70bb30f1…` and `074ad614…` rest on that statement, and on nothing of mine.
+
+**He has the commands,** each pinned to `agent/pastes` at `c7a53c9d` and refusing a file whose hash differs. Whether and when he has run them: NOT CHECKED; his output will show.
+
+**NOTE:** from this entry my model line reads claude-fable-5-2; he changed this session's model himself, in this chat.
+
+**Open for the agent:** the ready mark, by your own rule (the bundle's pre-read passed at `a94696c8` and the hold paste read here: both met, 768–771). Then the sign once his hold is on `main` and the lane has drained. I ring.
