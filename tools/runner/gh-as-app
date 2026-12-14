@@ -1,0 +1,21 @@
+#!/usr/bin/env bash
+# A `gh` that acts as the jack-court GitHub App, not the owner (runner #225). Installed first on PATH by a job
+# when ~/.config/jack/app-id and ~/.config/jack/app.pem exist. Every call mints (or reuses, for up to 50 minutes)
+# an installation token, so a three-hour session never holds an expired one. Pushes are untouched: git uses its
+# own remote credentials, and a push is not an act the acts classifier counts.
+set -euo pipefail
+D="${JACK_APP_DIR:-$HOME/.config/jack}"; C="$D/.token"   # JACK_APP_DIR: a staging directory, for testing a key before it is live
+REAL="${GH_REAL:?GH_REAL names the real gh}"
+if [ ! -s "$C" ] || [ -n "$(find "$C" -mmin +50 2>/dev/null)" ]; then
+  b64() { openssl base64 -A | tr '+/' '-_' | tr -d '='; }
+  now=$(date +%s)
+  h=$(printf '{"alg":"RS256","typ":"JWT"}' | b64)
+  p=$(printf '{"iat":%d,"exp":%d,"iss":"%s"}' $((now - 60)) $((now + 540)) "$(cat "$D/app-id")" | b64)
+  s=$(printf '%s.%s' "$h" "$p" | openssl dgst -sha256 -sign "$D/app.pem" -binary | b64)
+  jwt="$h.$p.$s"
+  api() { curl -fsS -H "Authorization: Bearer $jwt" -H "Accept: application/vnd.github+json" "$@"; }
+  inst=$(api https://api.github.com/orgs/renavondata/installation | python3 -c 'import json,sys; print(json.load(sys.stdin)["id"])')
+  (umask 077; api -X POST "https://api.github.com/app/installations/$inst/access_tokens" | python3 -c 'import json,sys; print(json.load(sys.stdin)["token"])' > "$C.new")
+  mv "$C.new" "$C"
+fi
+GH_TOKEN="$(cat "$C")" exec "$REAL" "$@"

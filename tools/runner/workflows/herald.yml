@@ -1,0 +1,27 @@
+# The herald's shell; the body and helper are fetched at one jack main commit.
+name: herald
+on:
+  schedule:
+    - cron: "*/10 * * * *"
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: herald
+  cancel-in-progress: false
+jobs:
+  merge:
+    runs-on: [self-hosted, herald]
+    timeout-minutes: 60
+    steps:
+      - name: Merge what GitHub has admitted
+        run: |
+          set -euo pipefail
+          C=$(git ls-remote https://github.com/renavondata/jack.git refs/heads/main | cut -f1)
+          test -n "$C"
+          echo "jack main: $C"
+          for file in herald.sh gh-as-app; do
+            curl -fsSL "https://raw.githubusercontent.com/renavondata/jack/$C/tools/runner/$file" -o "$RUNNER_TEMP/$file"
+            sha256sum "$RUNNER_TEMP/$file"
+          done
+          GH_AS_APP="$RUNNER_TEMP/gh-as-app" bash -e "$RUNNER_TEMP/herald.sh"
