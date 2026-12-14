@@ -1,0 +1,53 @@
+Forecast 176; outcome 1. Evidence produced in this resolver session.
+Claim: lawful promotion of the v7 C1b window, all pre-stated criteria on
+the exit prefix by L0's resolves_by. The historical assessment uses the
+pre-decision tree, not the current replacement tree, and verifies its run.
+Source main: dbb794227c718c009d85f8f3a7cc428667bb8656.
+The committed v7 brief and REPORT.md:396-423 identify the window and witnesses.
+
+Command run:
+python3 - <<'PY'
+import csv,json,os,subprocess
+from judge import status as st
+es=[json.loads(l) for l in subprocess.check_output(['git','show','origin/main:log.jsonl']).splitlines()]
+d=next(e for e in es if e['seq']==337)
+runs=json.load(open('transcripts/evidence/runs-tests-20261101b.json'))
+acts=list(csv.DictReader(open('transcripts/evidence/acts-20261101.csv')))
+s=st.assess(es,'C1b',d['ts'],os.getcwd(),'7814940b9bfc538959ba7ab000a2f4c6394fcd90',runs=runs,acts=acts,decision=d)
+print(st.render(s))
+print('C1b opening and L0 maximum:',st.c1b_window(es))
+print('First-window item table:')
+for i in s['items']: print(json.dumps(i,default=str,sort_keys=True))
+print('Maximum first-window E:',max(i['E'] for i in s['items']))
+PY
+
+Stdout through the window-boundary line (item table saved for forecast 54):
+window C1b: 2026-10-31T10:42:10Z .. 2026-11-01T11:31:58Z (as of 2026-11-01T11:31:58Z; prefix to seq 337)
+criterion 1: pins and twins in verified tests run met
+criterion 2: checker agreement in verified tests run met
+criterion 3: counted 6882/6900; kernel 450/500; scope equals SPEC: True met
+criterion 4: attack green on main before first item: 2026-10-31T13:32:21Z met
+criterion 5: live E 214358881/8398080 >= 20; items 9; at promote E 214358881/8398080 met
+criterion 7: C1b enforcement map rows code met
+late-reported repairs: 0 met
+off-log repairs: 0 met
+criterion 6: veto on C1b: none met
+A3.4 ratio: procedure 67 : object 82; at promote 67 : 82 (maximum 5:1) met
+map A5: windows are maxima; exit at the crossing | code: tools/jack v_decision
+map W1: obligations from state and clock, with deadlines | code: tools/clerk.py forecast_writs
+map W3: the herald merges only on green CI | code: tools/clerk.py merge_writs
+map W4: window criteria and the procedure:object ratio | code: tools/status.py assess; tools/clerk.py window_writs
+map admission: trusted base unchanged except by push | code: judge in CI
+map elections: elections of proposers | hand: no witness yet; C2
+map irreversible: keys, pushes, settings gated by the sovereign | code: keys, rulesets
+map runner: no party acts except through entries; second checker for text | hand: sessions
+map validity: keys, chain, types, no self-judgement | code: kernel; two checkers
+J7: 0 of 48 window forecasts unresolved past resolves_by
+promote C1b: lawful
+C1b opening and L0 maximum: (188, '2026-10-31T10:42:10Z', '2026-11-14T09:00:00Z')
+
+Command run to confirm the historical tests witness against GitHub now:
+gh api repos/renavondata/jack/actions/runs/41299806101 --jq '{id,path,event,head_branch,head_sha,status,conclusion,created_at,updated_at}'
+
+Stdout:
+{"conclusion":"success","created_at":"2026-11-01T10:58:40Z","event":"push","head_branch":"main","head_sha":"b8f08bf6ab1e072bc89de48fc7aabf7eff89166c","id":41299806101,"path":".github/workflows/tests.yml","status":"completed","updated_at":"2026-11-01T11:06:55Z"}

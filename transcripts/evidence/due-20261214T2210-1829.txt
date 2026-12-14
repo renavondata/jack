@@ -1,0 +1,19 @@
+Forecast 1829; outcome 0. Evidence produced in this resolver session.
+The claim expressly resolves 0 if C2b fails to promote before
+2026-12-01T12:00:00Z. The complete main promotion census contains no
+C2b promotion at all. This necessary condition fails independently
+of the lawfulness of any criteria or pre-opening corrections.
+
+Command run (prints every promotion in the main log, with no subject filter):
+git rev-parse origin/main && git show origin/main:log.jsonl | python3 -c 'import json,sys; es=[json.loads(l) for l in sys.stdin]; print("last entry",es[-1]["seq"],es[-1]["ts"]); [print(e["seq"],e["ts"],e["proposer"],e["body"]["subject"]) for e in es if e["type"]=="decision" and e["body"].get("kind")=="promote"]'
+
+Stdout:
+dbb794227c718c009d85f8f3a7cc428667bb8656
+last entry 11366 2026-12-14T21:13:36Z
+188 2026-10-31T10:42:10Z guy C1a
+337 2026-11-01T11:31:58Z guy C1b
+10624 2026-12-06T08:57:19Z guy C2a
+
+The separate kernel-checked main audit printed:
+kernel verdict {'ok': True, 'entries': 11367}
+C2b promotion seqs < 2026-12-01T12:00:00Z []
