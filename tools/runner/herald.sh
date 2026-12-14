@@ -42,13 +42,13 @@ except (ValueError, KeyError, IndexError, TypeError):
 sys.exit(0 if holds else 1)
 PY
     then
-      failed=$(gh api "repos/renavondata/jack/actions/runs?head_sha=$head&per_page=10" --jq '[.workflow_runs[] | select(.name=="judge" or .name=="tests") | .conclusion] | any(.=="failure" or .=="cancelled" or .=="timed_out" or .=="startup_failure")')
+      failed=$(gh api "repos/renavondata/jack/actions/runs?head_sha=$head&per_page=100" --paginate --slurp --jq '[.[].workflow_runs[] | select(.name=="judge" or .name=="tests") | .conclusion] | any(.=="failure" or .=="cancelled" or .=="timed_out" or .=="startup_failure")')
       if [ "$failed" = false ]; then
         echo "#$N: lane held by #$other on $head; waiting"
         return 0
       fi
     fi
-  done < <(gh pr list -R renavondata/jack --state open --base main --json number,headRefOid,isDraft -q '.[] | [.number, .headRefOid, .isDraft] | @tsv')
+  done < <(gh api 'repos/renavondata/jack/pulls?state=open&per_page=100' --paginate --jq '.[] | [.number, .head.sha, .draft] | @tsv')
   return 1
 }
 for N in $(gh pr list -R renavondata/jack --state open --base main --json number,createdAt -q 'sort_by(.createdAt) | .[].number'); do   # oldest first: the stream's proposal, filed earlier, is not staled by a later one that happened to go green first

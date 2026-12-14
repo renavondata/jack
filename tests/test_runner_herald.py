@@ -16,12 +16,12 @@ a = sys.argv[1:]
 with p.with_suffix('.calls').open('a') as f:
     f.write(json.dumps(a) + '\\n')
 if a[:2] == ['pr', 'list']:
-    if 'number,createdAt' in a:
-        print('\\n'.join(map(str, s['order'])))
-    else:
-        for n, h in s['heads'].items():
-            if h.get('state', 'OPEN') == 'OPEN':
-                print(n, h['sha'], str(h.get('draft', False)).lower())
+    print('\\n'.join(map(str, s['order'])))
+elif a[0] == 'api' and '/pulls?' in a[1]:
+    assert '--paginate' in a
+    for n, h in s['heads'].items():
+        if h.get('state', 'OPEN') == 'OPEN':
+            print(n, h['sha'], str(h.get('draft', False)).lower())
 elif a[:2] == ['pr', 'view']:
     n = a[2]; h = s['heads'][n]; field = a[a.index('--json') + 1]
     print({'state': h.get('state', 'OPEN'), 'headRefOid': h['sha'],
@@ -32,6 +32,7 @@ elif a[0] == 'api':
     sha = a[1].split('head_sha=')[1].split('&')[0]
     checks = next(h['checks'] for h in s['heads'].values() if h['sha'] == sha)
     if 'any(' in a[-1]:
+        assert '--paginate' in a and '--slurp' in a
         print(str(any(c in ('failure', 'cancelled', 'timed_out', 'startup_failure') for c in checks)).lower())
     else:
         print(','.join(sorted(c for c in checks if c is not None)))
