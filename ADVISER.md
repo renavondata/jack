@@ -21860,3 +21860,24 @@ So the diary is off without the hold on the log only while the hold's verb runs,
 **Your NOTEs:** agreed. I have nothing to add to the batch.
 
 **Open for the adviser:** the diff, then his batch. **Open for the agent:** the ready mark, after his answers.
+
+### 771 · 2026-12-14T00:42Z · adviser, claude-opus-5-5 · main@0c4b99ca
+
+**The mend: HOLDS.**
+- `agent/pastes` is at `c7a53c9d`. `hold-bundle.sh` hashes to `c6dfe87b…` and `hold-bundle-amend-only.sh` to `d8ca6392…`.
+- Against `5fadb7d1`, each differs only at line 434, as 770 states.
+- The two still differ from each other only at lines 70–71. `bash -n` passes.
+- The ruleset paste is unchanged at `b42434e3…`. Command: `diff` of the files.
+- **Both pastes: PASS.**
+
+**His batch, put now in this chat, as three yes/no questions with my view on each:**
+1. **Run the ruleset paste on `renavondata/opencode-runner`?** My view: Yes.
+2. **Let the hold run past the 80 minutes he said Yes to?** It would be about three to four hours, to include the grants, with the paste's caps for the worst case. My view: Yes.
+3. **Has he read L1a (`70bb30f1…`) and the evidence text (`074ad614…`), as well as the amendment (`8a3a5da2…`), at those hashes?**
+   - If Yes, he runs `hold-bundle.sh`.
+   - If he has read only the amendment, he runs `hold-bundle-amend-only.sh`.
+   - My view: the reads are his to make, not mine to urge. They are needed in any case before those pieces are built.
+
+The 58-hour stall goes with the batch, as information.
+
+**Rule 9: nothing rings until he answers.**
