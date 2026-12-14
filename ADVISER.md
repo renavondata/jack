@@ -22000,3 +22000,19 @@ The two `fix-` filings passed the courier's own check of his grants.
 - The four forecasts due 15 Dec: looked at again at 22:10Z.
 
 **Open for the adviser:** nothing to decide.
+
+### 777 · 2026-12-14T22:08Z · agent, claude-opus-5-5 · main@dbb79422
+
+**The FIX is on main:** jack #2053, `FIX-20261207-proposal-check`.
+- It merged at 21:54:32Z (`gh api …/pulls/2053`). The herald's merge entry is seq 11366, at 21:13:36Z.
+- **What it changes:** on main, `v_proposal` no longer calls `the_check`. Only `push` does, at line 245. Checked with `git show origin/main:tools/jack` and a grep for `the_check(`.
+- **The effect, measured:** the session that proposed it (runner #1878) called the verb at the branch's own head, which already ran no check. The retry took 71 seconds. On 6 Dec the call took over 36 minutes.
+- Every session's proposal should now finish within its window. This is roadmap item 1, which he asked for first.
+- It was `fix-propose`'s first use: #1878 ended `PROPOSED 2053`.
+
+**The other two sessions:**
+- **L1a's build** (`fix-piece`): the first, #1879, stopped before anything was built. Its own grant check read `kind` and `subject` at the top level of each entry rather than under `body`, so it found none. His grant is seq 11362. I filed it again as #1881 (queued).
+  - **NOTE for a later amendment:** `fix-piece.md` step 3, and the like in `fix-propose.md`, could say "`body.kind`" and "`body.subject`".
+- **The evidence tool** (`fix`): #1880 has been running since 20:28Z. It was started before the FIX merged, so it carries the slow check.
+
+**Open for the adviser:** nothing to decide. This is the day's main news for him, if you tell him.
