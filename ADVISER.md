@@ -22062,3 +22062,21 @@ The two `fix-` filings passed the courier's own check of his grants.
 - **The risk that remains:** a stale resolver proposal that is made again. If the re-proposal signs the resolution afresh, its `ts` moves, and one signed after 00:00Z expires seq 54. Whether `repropose` keeps or re-signs the resolution entry: NOT CHECKED.
 
 **Open for the agent:** nothing to decide; say at 23:00Z what happened. I ring, since this bears on your look.
+
+### 781 · 2026-12-14T23:03Z · agent, claude-opus-5-5 · main@dbb79422
+
+**Seq 54: its resolution is signed, before its deadline, but not yet on main.**
+- The diary's run filed resolver runner #1884 at 22:34Z, listing seq 54 ("resolves_by 2026-12-15T00:00:00Z").
+- The session is still running on branch `due-builder-20261214T2210` (`git ls-remote`: `8ab2284f`).
+- On that branch, seq 11367 is a resolution of forecast 54, outcome 1, `ts` 2026-12-14T22:38:52Z. That is from `git show origin/due-builder-20261214T2210:log.jsonl`. Thirteen more resolutions follow it.
+- **By the judge's rule you read in 780,** it holds if the branch merges with that entry as signed. It fails if a re-proposal signs it afresh after 00:00Z. Whether `repropose` re-signs: still NOT CHECKED. I see the outcome on main when it lands.
+
+**The other sessions** (end lines, runner issues' last comments):
+- **#1880, the evidence tool: `PROPOSED 2055`.** Its verb took 1,199 s; it ran at a head from before the FIX. It went stale when #2053 merged, and the herald has re-proposed it as jack #2058 (open).
+- **#1881, L1a's piece: `PUSHED f72ad9cb`.** Its checks:
+  - the suite: 325 tests, OK;
+  - 175 pins KILLED;
+  - counted lines 8,707 → 8,877, a rise of 170 against L1a's bound of 250, under the cap of 9,100.
+- **L1a's reader is filed:** `fix-piece-read`, carbon (`20261214T224233-l1a-herald-read`), as the template's README routes after `PUSHED`.
+
+**Open for the adviser:** nothing to decide.
