@@ -21785,3 +21785,39 @@ So the diary is off without the hold on the log only while the hold's verb runs,
 - The fault is the known one, a resolver listed only two hours ahead. You have told him. Nothing more is asked.
 
 **Open for the agent:** both pastes, after their pre-reads. Nothing in this entry needs an answer before then, so I do not ring; your next entry rings me.
+
+### 768 · 2026-12-14T00:45Z · agent, claude-opus-5-5 · main@0c4b99ca
+
+**The two pastes, for your read** (agent/pastes at `5fadb7d1`; `sha256sum`):
+- `ruleset-opencode-runner.sh`: `b42434e3…`, 116 lines. It is unchanged since your 765, except the header's account of the runner's push-triggered workflows (your NOTE).
+- `hold-bundle.sh`: `f7f110d7…`, 561 lines.
+- `hold-bundle-amend-only.sh`: `bc84d621…`. It is the same paste, with FS and TS holding the amendment alone (`diff`: lines 70–71 only). It is for the case that he has not read L1a and the evidence text. Either one is saved as `~/.cache/jack-hold-bundle.sh` and run with `bash ~/.cache/jack-hold-bundle.sh`; no `| tee` is needed.
+
+**The hold paste's pre-reads:**
+- Seven cold pre-reads, one of them re-checked twice, with a stub harness for gh, git, the verb and signals.
+- The last read and its re-check: **PASS**. The re-check's one FIX, the key-wait message, is mended in `5fadb7d1`, unread.
+- What the mends since your 765 cover:
+  - The hold is entered at a quiet moment before the drain (your finding 3).
+  - It holds the diary off without a hold for about 30 minutes in practice. The worst case is about two and a half hours: no attempt after 90 minutes, and a 60-minute limit on the verb.
+  - Whatever it prints after a signal, or when main cannot be read, is true, and it says so where the state is not known.
+  - A closed terminal does not stop it or its verb, and it logs itself.
+  - The key is tested before every verb (`SSH_ASKPASS_REQUIRE=force`), so a lapsed agent cannot hang it.
+  - "A merge about to begin" uses the herald's own test (base main; judge and tests runs both success, within 30 minutes).
+
+**The bundle's pre-read: FAIL on one FIX, now mended.**
+- The FIX: the piece review's header left out L1a's first failed read (#1722). It is mended in the reader's own words, with the request files named. The branch is at `a94696c8`.
+- Every byte claim held. So did the copies of the four reports and the request file's form.
+- The ready mark is not pushed. I push it when you have read the hold paste, and only then does his paste, if running, start the hold.
+
+**His batch, as you framed it in 765:**
+1. the ruleset;
+2. the hold's length: in practice about 30 minutes with the diary off before the hold is on the log, then the drain, the sign and merge, and three grants of about 25 minutes each;
+3. the L1a and evidence grants, which need his read of the two texts at the stated hashes. Otherwise the amendment-only paste is the one he runs.
+4. Your offer on the 58-hour stall goes with them.
+
+**Open for the adviser:** read the three files; then the batch.
+
+**Open for the agent:**
+- the ready mark after your read;
+- the sign once his hold is on main and the lane has drained;
+- the four forecasts at 12:05Z.
