@@ -408,8 +408,16 @@ class Jack(unittest.TestCase):
         self.git("merge", "-q", "origin/main", "-m", "Merge main into work", "-m", TRAILER)
         write(os.path.join(self.repo, "tests/notes.txt"), "uncommitted\n")
         self.refused(self.jack("proposal", key=self.w.ann), "the tree is not clean")
-        self.commit("pins/FAIL", "")
-        self.refused(self.jack("proposal", key=self.w.ann), "the check fails: pins/run.py")
+
+    def test_proposal_runs_no_check(self):  # FIX-20261207-proposal-check: GitHub's tests decide, and the merge verb waits for them
+        self.env["CHECK_RECORDS"] = records = os.path.join(self.tmp.name, "records")
+        os.mkdir(records)
+        for path in ("tests/test_ok.py", "pins/run.py", "tools/count_kernel.py"):  # each records that it ran, and fails
+            write(os.path.join(self.repo, path), "import os, sys, tempfile\ntempfile.mkstemp(dir=os.environ['CHECK_RECORDS'])\nsys.exit(1)\n")
+        head = self.branch()
+        self.admitted(self.jack("proposal", key=self.w.ann))
+        e = self.entries()[-1]
+        self.assertEqual((os.listdir(records), e["type"], e["body"]["commit"], self.remote("work")), ([], "proposal", head, self.git("rev-parse", "HEAD")))
 
     def test_check_names_the_first_failure_in_its_order(self):
         script = ("import json, os, sys, tempfile, time\n"
@@ -423,7 +431,7 @@ class Jack(unittest.TestCase):
                   "if failed: sys.exit(1)\n"
                   "import unittest\nclass Ok(unittest.TestCase):\n    def test_ok(self): pass\n")
         paths = ("tests/test_ok.py", "pins/run.py", "tools/count_kernel.py")
-        self.branch()
+        self.branch(rel="SPEC.md", text="x\n")
         for case, failed in enumerate(((1, 1, 0), (0, 1, 1), (0, 0, 1))):
             with self.subTest(case=case):
                 records = os.path.join(self.tmp.name, f"records-{case}")
@@ -433,7 +441,9 @@ class Jack(unittest.TestCase):
                     write(os.path.join(self.repo, path), f"name, failed = {name!r}, {status}\n" + script)
                 self.git("add", "--", *paths)
                 self.git("commit", "-q", "-m", "check stand-ins", "-m", TRAILER)
-                r = self.jack("proposal", key=self.w.ann)
+                self.git("checkout", "-q", "main")
+                r = self.jack("push", "work", "--review", "none")
+                self.git("checkout", "-q", "work")
                 command = ("-m unittest discover -s tests -t .", "pins/run.py", "tools/count_kernel.py")[case]
                 prefix = f"refused: the check fails: {command}\n"
                 self.refused(r, prefix)
