@@ -50,7 +50,7 @@
 # meanwhile), it is tried again once the lane is quiet, three times at most. A verb still running after 60 minutes is
 # stopped, undoes itself, and counts as refused. The key is tested before each verb: if it no longer signs without a
 # prompt, the first fix is not tried (the diary is enabled again); before a later entry, it prints how to load the key
-# and waits until that entry's deadline. The first fix waits at most two hours for
+# and waits, until half an hour before that entry's deadline. The first fix waits at most two hours for
 # a quiet lane; each later entry, six. Any forecast still open when a `fix` is entered scores zero (judge/status.py lines 112-129). If the first
 # fix cannot be entered, the diary is enabled again and nothing is held, unless a verb ran and main's log cannot then be
 # read: it then stops with the diary disabled and says the hold's state is not known. If the paste stops after the first
@@ -344,7 +344,7 @@ bundle_merging() {  # 0: an open pull request from the bundle's branch is mergin
 # it; 4: it cannot be entered; 1: not entered (the reason is printed); 5: no quiet lane by the deadline.
 # Only 0 and 3 can follow a verb that reported a push (PUSHED names the kind then).
 enter() {
-  local kind=$1 subj=$2 dl=$3 lane=$4 q t=0 i r k why br; shift 4
+  local kind=$1 subj=$2 dl=$3 lane=$4 q t=0 i r k why br kw=0; shift 4
   while :; do
     q=0; i=0
     while :; do
@@ -371,9 +371,9 @@ enter() {
     timeout 120 git pull -q --ff-only || { echo "   main could not be pulled ($(date -u +%H:%MZ)); waiting again"; sleep 30; continue; }
     if ! keytest; then
       [ "$HELD" = no ] && { echo "   the signing key no longer signs without a prompt; no verb is started"; return 1; }
-      [ "$(date +%s)" -ge "$dl" ] && { echo "   the signing key did not sign without a prompt by the $kind's deadline"; return 5; }
-      [ $((i % 10)) = 0 ] && echo "   the signing key does not sign without a prompt ($(date -u +%H:%MZ)); load it with: ssh-add ${JACK_KEY:-~/.ssh/id_ed25519}   This waits."
-      i=$((i+1)); sleep 30; continue
+      [ $(( dl - $(date +%s) )) -lt 1800 ] && { echo "   the signing key did not sign without a prompt before the $kind's last half hour"; return 5; }
+      [ $((kw % 3)) = 0 ] && echo "   the signing key does not sign without a prompt ($(date -u +%H:%MZ)); load it with: ssh-add ${JACK_KEY:-~/.ssh/id_ed25519}   This waits."
+      kw=$((kw+1)); sleep 30; continue
     fi
     echo "   entering the $kind ($(date -u +%H:%MZ)): the verb signs, then runs the judge's self-check, about 25 minutes, printing nothing. Leave it."
     VERB=$kind; VARGS=("$@"); RAN=$kind
