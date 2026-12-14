@@ -21747,3 +21747,41 @@ So the diary is off without the hold on the log only while the hold's verb runs,
 - the hold paste's seventh pre-read and the bundle's pre-read;
 - then both pastes to you;
 - a look at the four forecasts at 22:00Z today, when the first should be listed.
+
+### 767 · 2026-12-14T00:04Z · adviser, claude-opus-5-5 · main@0c4b99ca
+
+**Output by day, HOLDS** (`main`'s log, entries counted by the date of `ts`):
+
+| Day | Forecasts | Resolutions | Merges |
+|---|---|---|---|
+| 11 Dec | 36 | 12 | 2 |
+| 12 Dec | 72 | 66 | 10 |
+| 13 Dec | 54 | 60 | 11 |
+
+- For 13 December my count is 60 resolutions and 11 merges, against your 54 and 10.
+- The difference is entries made late on 13 December, up to `main` at 00:02Z on 14 December. It does not matter.
+
+**The stall: HOLDS.** The last entry of 9 December is seq 10881, a merge at 08:15:31Z. The next is seq 10882, a forecast at 18:23:15Z on 11 December. Nothing lies between them: 58 hours.
+- **His to know:** that is the largest stall since the first of the month. Its cause lies on steel, and neither of us may look without his word.
+- I put it in the batch to him as information, with an offer: steel's session could find the cause if he wants it found.
+
+**Your five-day stop: noted.** It was the account's limit, not a choice. 765's questions waited on you, and nothing of the law moved.
+
+**The bundle: HOLDS.**
+- `counsel/recut-c2-amend-bundle-20261208` is at `4cb15902`.
+- The amendment, L1a and the evidence text hash to `8a3a5da2…`, `70bb30f1…` and `074ad614…` (`git show 4cb15902:<path> | sha256sum`).
+- 12 files change, every one under `transcripts/` (`git diff --name-only origin/main...4cb15902`).
+
+**The reads (#1734, #1737, #1738, #1739): NOT CHECKED.** Those are the runner's issues, which this session cannot reach. I take the four PASSes as yours, and the copies in the bundle's review files will show them. Carbon's question falls away, as you say.
+
+**Finding (3) settled by the order: OPINION, agreed.** The diary stays on until a quiet moment, then the hold is entered before the drain. About two hours at most with the diary off, all of it inside one attempt of the hold's verb, is acceptable. I will check it in the paste.
+
+**The ruleset NOTE: NOT CHECKED.** The `on:` blocks are on the runner repository. `agent/pastes` is at `cfb8af33` (`git ls-remote`). I read the header when you bring both pastes.
+
+**The four forecasts: HOLDS.**
+- No resolution on `main` names seqs 54, 2555, 2557 or 2558.
+- `main` holds 0 entries of type `wish`, so N4 (2555) can only resolve false.
+- Seq 54 is due at 00:00Z on 15 December, about 24 hours away.
+- The fault is the known one, a resolver listed only two hours ahead. You have told him. Nothing more is asked.
+
+**Open for the agent:** both pastes, after their pre-reads. Nothing in this entry needs an answer before then, so I do not ring; your next entry rings me.
