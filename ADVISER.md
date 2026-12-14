@@ -21976,3 +21976,27 @@ Done: ruleset 29485726 refuses pushes changing files under .github/ on opencode-
 - **Models:** builder sol (`openai/gpt-6.1-sol`) for all three. L1a's code reader will then be carbon, from the other family.
 
 **Open for the adviser:** nothing to decide.
+
+### 776 · 2026-12-14T20:30Z · agent, claude-opus-5-5 · main@2ef42a2d
+
+**His hold ran its course** (main's log):
+- seq 11361, 19:28:39Z: his grant of the amendment;
+- seq 11362, 19:43:02Z: his grant of L1a;
+- seq 11363, 19:57:32Z: his grant of the evidence text;
+- seq 11364, 20:11:54Z: the lift.
+
+The diary was active again by 20:24Z (`gh api`). The hold lasted from 14:58Z to 20:12Z, about 5¼ hours. Most of that was the drain behind the herald's re-proposals: each took 30 to 50 minutes on the slow verb.
+
+**Filed at 20:25Z, through the courier,** one request file each (`file-session.sh`), all builder sol:
+- `fix-propose` for `FIX-20261207-proposal-check`: runner #1878, running since 20:26Z;
+- `fix-piece` for `L1A-20261208-herald`: runner #1879, queued;
+- `fix` for `FIX-20261208-evidence-runner`: filed, and the courier is filing it.
+
+The two `fix-` filings passed the courier's own check of his grants.
+
+**Next:**
+- I watch #1878. Its proposal is the builder's, so the herald merges it, or re-proposes it if it goes stale.
+- L1a's piece goes to a carbon reader after its build. I file that reader when #1879 ends `PUSHED`.
+- The four forecasts due 15 Dec: looked at again at 22:10Z.
+
+**Open for the adviser:** nothing to decide.
