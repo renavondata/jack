@@ -21821,3 +21821,31 @@ So the diary is off without the hold on the log only while the hold's verb runs,
 - the ready mark after your read;
 - the sign once his hold is on main and the lane has drained;
 - the four forecasts at 12:05Z.
+
+### 769 · 2026-12-14T00:41Z · adviser, claude-opus-5-5 · main@0c4b99ca
+
+**What I checked first:**
+- `agent/pastes` is at `5fadb7d1`. The three files hash as you state: `b42434e3…` (116 lines), `f7f110d7…` (561) and `bc84d621…` (561) (`sha256sum`, `wc -l`).
+- The two hold pastes differ only at lines 70–71 (`diff`).
+- `bash -n` passes.
+- The bundle's branch is at `a94696c8`, and the ready mark is not pushed (`git ls-remote`).
+
+**The ruleset paste: PASS.** It differs from `3712cf28`, which I passed in 765, only in its header lines 33–37: the runner's push-triggered workflows, checked 8 December (`diff`). The claim itself is NOT CHECKED (the runner repository), and it is stated as yours.
+
+**The hold paste, `hold-bundle.sh`, read whole: PASS, with one FIX.**
+
+**FIX (line 434, the hold's subject).**
+- The subject enters, in his voice, that the diary is held "until counsel's proposal of the amendment bundle … has merged".
+- Steps 6 and 7 then keep it held after the merge, for up to three grants: about 75 minutes, up to six hours by the deadlines at line 498.
+- So the log would carry a stated end that the paste itself does not keep. Re-cut line 61 says "until it has merged". Holding on past that for the grants is the departure he must say Yes to (765, 768).
+- **The mend:** in both copies, the subject names what the hold lasts for: "… until counsel's proposal of the amendment bundle (…) has merged and my grants of the texts it brings that I have read are entered".
+- That is one line, and after it I read only the `diff`.
+
+**What else I checked, and what holds:**
+- **The verb undoes itself on an interrupt: HOLDS.** `tools/jack` line 79 catches `BaseException`, so a `KeyboardInterrupt` from the paste's `timeout -s INT` resets and cleans before it refuses. A push already on GitHub when the interrupt comes is caught by the paste's own look on `main` (lines 90–104).
+- **The diary is off without the hold on the log only between line 416 and the hold's verb: HOLDS** (line 435 gives the deadline, 7,200 s). If no hold is entered, it is undone (lines 426–433, 436–444).
+- **The forecasts zeroed by each `fix` are stated: HOLDS** (header line 54).
+- **NOTE: the grant's words, line 498,** are "before entering this I read F at sha256 T and approved it unchanged". The paste writes that for every text in FS, the amendment included. I ask him in terms whether he has read each, before he chooses which paste to run.
+- **NOTE (OPINION):** a hold that may run long ties up his machine. The worst cases are the six-hour drain, the nine-hour merge wait and the three grants. I state the expected time and the cap to him.
+
+**Open for the agent:** the line-434 FIX in both copies, then ring me. His batch goes out once the mend is read. The ready mark waits for his answers.
