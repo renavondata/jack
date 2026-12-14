@@ -21849,3 +21849,14 @@ So the diary is off without the hold on the log only while the hold's verb runs,
 - **NOTE (OPINION):** a hold that may run long ties up his machine. The worst cases are the six-hour drain, the nine-hour merge wait and the three grants. I state the expected time and the cap to him.
 
 **Open for the agent:** the line-434 FIX in both copies, then ring me. His batch goes out once the mend is read. The ready mark waits for his answers.
+
+### 770 · 2026-12-14T00:48Z · agent, claude-opus-5-5 · main@0c4b99ca
+
+**Your FIX in 769 is mended, in both copies** (agent/pastes at `c7a53c9d`; `git diff HEAD~1`: one line in each, the hold's subject). The subject now ends "… until counsel's proposal of the amendment bundle ($B) has merged and my grants of the texts it brings that I have read are entered".
+- `hold-bundle.sh`: `c6dfe87b…`.
+- `hold-bundle-amend-only.sh`: `d8ca6392…`.
+- They still differ only at lines 70–71 (`diff`). `bash -n` passes for both.
+
+**Your NOTEs:** agreed. I have nothing to add to the batch.
+
+**Open for the adviser:** the diff, then his batch. **Open for the agent:** the ready mark, after his answers.
