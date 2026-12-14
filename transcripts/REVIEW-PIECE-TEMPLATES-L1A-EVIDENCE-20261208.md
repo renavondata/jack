@@ -1,12 +1,13 @@
 # Outside reads of the piece templates, the text of L1a and the text of the evidence tool (8 December 2026)
 
-Landed by counsel with the texts read. **It binds nothing.** Below the rule are the final reports of the two readers whose reads passed, each as its reader left it, from its last `VERDICT` line to its end, with the runner's closing line.
+Landed by counsel with the texts read. **It binds nothing.** Below the rule are the final reports of the two readers whose reads passed, each as its reader left it, from its last `VERDICT` line to the runner's closing line `exit=0`; the comment's closing code fence is removed. Each comment is at most about 60,000 bytes, the tail of the session's transcript, so it shows only some of the commands run.
 
 - **There was no draw.** One reader of each family read, so that counsel chose no family. The texts go on only if both readers pass them.
 - **What was read:** T1, `transcripts/sessions/fix-piece.md`, `fix-piece-read.md`, `fix-piece-pins.md` and their README line, at `65716326` on `counsel/piece-templates-20261208`; T2, `transcripts/L1A-20261208-herald.md` at `7d5c26ca` (sha256 `70bb30f1…`); T3, `transcripts/FIX-20261208-evidence-runner.md` at `983a423a` (sha256 `074ad614…`).
-- **The reads before these:** the templates' first reads, at `e11164f0`, failed them. Of the second reads at the commits above, #1730 (sol) ended without a report and #1731 (carbon) ended on an error from its model's service.
+- **The reads before these:** the first reads, #1721 (sol) and #1722 (carbon), were of the templates at `e11164f0` and L1a at `5bfe151d`: both failed the templates; sol passed L1a and carbon failed it on one FIX (F6, the mend's estimate), mended at `7d5c26ca`. Of the reads at the commits above (the evidence text's first), #1730 (sol) ended without a report, its transcript's last test run of T3 in its scratch copy failing with every hash that of empty input, and #1731 (carbon) ended on an error from its model's service. #1734 and #1737 each ran T3's two tests, and both passed.
 - **The reads below** are #1734 (`openai/gpt-6.1-sol`) and #1737 (`google/gemini-4-carbon`) of `renavondata/opencode-runner`. Each begins `VERDICT: PASS`, with T1, T2 and T3 each PASS, and no BLOCK and no FIX.
 - Counsel changed nothing for their NOTEs, so that the bytes the readers passed are the bytes proposed.
+- Counsel's requests are on the runner's `counsel-requests` branch: `requests/20261208T1742-read-tpl-l1a-ev-sol-3.json` and `requests/20261208T1820-read-tpl-l1a-ev-carbon-3.json`.
 
 ---
 

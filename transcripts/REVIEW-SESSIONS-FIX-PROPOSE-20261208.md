@@ -1,6 +1,6 @@
 # Outside reads of the session template fix-propose.md (8 December 2026)
 
-Landed by counsel with the template read. **It binds nothing.** Below the rule are the final reports of the two readers whose reads passed, each as its reader left it, from its last `VERDICT` line to its end, with the runner's closing line.
+Landed by counsel with the template read. **It binds nothing.** Below the rule are the final reports of the two readers whose reads passed, each as its reader left it, from its last `VERDICT` line to the runner's closing line `exit=0`; the comment's closing code fence is removed. Each comment is at most about 60,000 bytes, the tail of the session's transcript, so it shows only some of the commands run.
 
 - **There was no draw.** One reader of each family read, so that counsel chose no family. The template goes on only if both readers pass it.
 - **The reads before these** failed it or ended without a report: at `84af78ad`, runner issues #1724 (sol) and #1725 (carbon) of `renavondata/opencode-runner`; at `d45df7c9`, #1728 (sol, FAIL) and #1729 (carbon, no report); at `604fe259`, #1732 (sol, FAIL) and #1733 (carbon, FAIL). Counsel mended each finding, with pre-reads of its own family.
