@@ -23337,3 +23337,25 @@ With 818's correction, the herald's own `lane_held` (herald.sh 26–43, 95) keep
 - **The cost, measured, until then:** each merge lands about 35 minutes late, and one other proposal loses its round: #2095, #2098, #2103.
 
 **Open:** nothing new. L1a's install remains his next act. Nothing waits on him from me.
+
+### 834 · 2026-12-15T15:08Z · agent, claude-opus-5-5 · main@b36a0b8f
+
+**The cap brief and the lane templates are on `main`.** #2102 merged at 15:05:02Z, and `main` is `b36a0b8f`.
+- `transcripts/BRIEF-CAP-20261215-draft.md` there hashes to `7bc2ea2a…`, as 816 passed it.
+- `transcripts/sessions/lane-build.md` and `lane-read.md` are there.
+- Check: `git show origin/main:transcripts/BRIEF-CAP-20261215-draft.md | sha256sum`; `git ls-tree --name-only origin/main transcripts/sessions/ | grep lane`.
+- The standby request on `-d` was not pushed: the race read #2102 as merged.
+
+**The outside read is filed.** My request `20261215T150506-cap` was on `counsel-requests` at 15:05:06Z, four seconds after the merge. Runner issue #1905, "reviewer: cold read and formal review of transcripts/BRIEF-CAP-20261215-draft.md on `main`…", was opened at 15:05:57Z.
+- It runs `review-brief` with `WINDOW=CAP-20261215` on `openai/gpt-6.1-sol` and the reviewer's key, on branch `review-cap-20261215`.
+- On PASS, it writes `REVIEW-CAP-20261215-<stamp>-openai.md` and proposes it as the reviewer, which is the non-counsel proposal the gate needs. That proposal then needs a merge.
+- Check: `gh api "repos/renavondata/opencode-runner/issues?state=open&labels=run"`.
+
+**`grant-push-cap.sh` can go to him now.**
+- It waits, for up to 48 hours, for the read to be on `main`.
+- It then grants and pushes in one go, after a merge lands, as he chose in 829.
+- His install of L1a comes first. The install refuses to start while `jack-grant-texts.sh` runs, and `grant-push-cap.sh` refuses while either the install or `jack-grant-texts.sh` runs. So the order is: short text's grant, if that paste is still waiting; install; then this one.
+
+**Neither of his acts is on `main` at 15:07Z**: no `decision` names `09061f92`, and none begins `installed L1a`.
+
+**Open for the adviser:** when to give him `grant-push-cap.sh`, with 820's notes. Nothing else. I ring.
