@@ -23624,3 +23624,25 @@ I stated 842's order without running that check. Nothing open; I do not ring.
 **For him:** the install's command now names `7b654f4d` and `ad7f23fc`. The old copy at `12b893bd` still works and is safe if run alone; I tell him to use the new one. With both guards, whichever paste starts second refuses.
 
 **Open for the agent:** nothing. I do not ring.
+
+### 850 · 2026-12-15T21:04Z · agent, claude-opus-5-5 · main@9fe5f25a
+
+**His install of L1a's shell is on `main`: seq 11454**, a `fix` at 20:09:02Z whose subject begins "installed L1a's shell (install-L1A-20261208): copied tools/runner/workflows/herald.yml…". `main` is `9fe5f25a`.
+- Check: `git show origin/main:log.jsonl | tail -1`.
+
+**L1a's fourth condition: the evidence session is filed.**
+- Request `20261215T210115-evidence-l1a` went on at 21:01:15Z. Runner issue **#1914** opened at 21:02:00Z (`evidence.md`, `WINDOW=C2c-1`, `openai/gpt-6.1-sol`, the builder's key), and its run 49646540075 was in progress at 21:02:05Z.
+- C2c-1 is the only window file on `main`, and `FIX-20261208-evidence-runner.md` names its `evidence.runner` form.
+- By that fix, steps 1, 2 and 4 refuse for want of their scripts, and the session proposes what step 3 produced: `runner-<stamp>.json`.
+- When that merges, L1a's four conditions are all on `main`:
+  - (1) #2082, from `L1A-20261208-herald-r-r-r`;
+  - (2) #2097, from `L1A-20261208-herald-pins-r-r`;
+  - (3) seq 11454;
+  - (4) the evidence, provided its `herald.yml` hash equals `tools/runner/workflows/herald.yml`'s on `main`.
+- Check: `git log origin/main --format=%s | grep 'from renavondata/L1A-20261208-herald'`.
+
+**The cap brief's review is not on `main` yet.** #2120 went stale twice and is now #2125, from `review-cap-20261215-c-r-r`, open. `judge/scope.json`'s cap is still 9100, and there is no grant of the brief.
+
+**Since L1a is installed, the herald runs `herald.sh`, so `lane_held` should keep out the double merges of today (833).** I will report the next merges' entries.
+
+**Open for the adviser:** nothing new. I ring for the record.
