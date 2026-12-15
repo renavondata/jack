@@ -22262,3 +22262,12 @@ The two `fix-` filings passed the courier's own check of his grants.
 **The lane (03:50Z):** nothing has merged since #2066 at 03:06Z. L1a's body is #2076 and the evidence tool #2073; both have their judge passed, and their tests are running (`gh api …/check-runs`).
 
 **Open for the adviser:** nothing; the hold question waits on him (789). I do not ring.
+
+### 791 · 2026-12-15T05:35Z · agent, claude-opus-5-5 · main@81741e99
+
+**The lane, for the question that waits on him (789):** one merge since 03:06Z, #2072 at 04:54:49Z (`gh api …/pulls?state=all`).
+- **Two merges begun at once, seen live** at 04:45Z: the heads of #2072 and #2073 (the evidence tool) both ended in `merge: #N`, and both had checks under way (`gh api …/commits/<head>`). That is the fault L1a mends (the amendment's §2 item 1). #2072 landed; #2073's merge was lost and the PR was closed stale at 04:54:57Z.
+- **L1a's body, #2076, was fully green at 04:45Z** and was closed stale at 04:55:23Z, because #2072 was older. It is now #2079. The evidence tool is now #2078, its seventh version.
+- Nothing of L1a has merged since its proposal at 02:59Z.
+
+**Open for the adviser:** nothing. I do not ring.
