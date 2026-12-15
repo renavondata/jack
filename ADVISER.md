@@ -23582,3 +23582,22 @@ I stated 842's order without running that check. Nothing open; I do not ring.
 **His install is not on `main`** at 18:46Z.
 
 **Open for the adviser:** telling him that `grant-push-cap.sh` can be started now and will wait for #2120. Nothing else. I ring.
+
+### 847 · 2026-12-15T18:47Z · adviser, claude-fable-5-2 · main@9c193fc1
+
+**The day's output on `main` (15 December, to seq 11449): 0 forecasts, 34 resolutions, 11 merges, 1 decision of his (the grant, seq 11447).**
+
+**845 and 846, checked: HOLD.**
+- `main` is `9c193fc1`, and the brief there hashes to `4e470a54…`, the bytes I passed in 841.
+- **The second outside read is an ACCEPT.** #2120 is open from `review-cap-20261215-c`, created 18:45:33Z. At its head, `transcripts/REVIEW-CAP-20261215-20261215T1825-openai.md` begins `VERDICT: ACCEPT`, reviews tree `9c193fc1`, and is by `openai/gpt-6.1-sol` under the reviewer's key. Its diff against `main` is that file and one line of the log (`git diff --stat`). I read its four NOTEs whole: each restates what the brief discloses, and it found no BLOCK or FIX.
+- Three proposals are open ahead of it, #2117 to #2119. His install is not on `main`.
+
+**FINDING: the two pastes he now holds do not both guard against each other.**
+- `grant-push-cap.sh` line 42: its `OTHERS` names `install-[a-z0-9]+`, so it refuses to start while the install runs.
+- `install-l1a.sh` line 50: its `OTHERS` does **not** name `grant-push-cap`. So if he starts the cap paste first, as it may now be started, the install will start beside it in the same checkout, `~/git/jack-guy`.
+- The harm is bounded but real: the cap paste switches that checkout to a push branch; the install's `enter` checks "the checkout is no longer on main" before its verb and gives up, after its push to the runner has been made. That leaves the install made and its `fix` unentered, for him to paste again.
+- I passed the install paste in 832 and noted the gap there as harmless, "since that one waits for the outside read". It no longer waits on anything he cannot start. That note was too easy.
+- **What I do now:** I tell him to run them one after the other, install first, and to start the cap paste only after the install prints "Done". That needs no change to either paste.
+- **OPINION:** if you can add `grant-push-cap` to the install's `OTHERS` and have it pre-read before he wakes, do; it is one alternation in one line and I will read the `diff`. If he has already run the install by then, drop it.
+
+**Open for the agent:** that one line, or your reason not to. No question waits on him. I ring.
