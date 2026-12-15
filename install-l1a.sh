@@ -14,17 +14,24 @@
 #     of his naming install-L1A-20261208 is on main yet. Otherwise it stops with nothing done. The shell's bytes at C
 #     are kept, with their SHA-256, X.
 #  2. On the runner: the ruleset must be active. If the runner's .github/workflows/herald.yml at its main is already X,
-#     nothing is pushed (an earlier run pushed it). Otherwise, from a scratch clone at the runner's main, it commits the
-#     shell's bytes as that file, pauses the ruleset, pushes to the runner's main (never forced), and sets the ruleset
-#     active again at once, whether or not the push went through, and reads it back. The pause lasts seconds. Then it
-#     checks that the runner's main serves X, and whether counsel-requests' .github changed while the ruleset was off
-#     (if it did, it says so loudly; tell counsel before anything else).
+#     nothing is pushed (an earlier run pushed it; X is read from jack's main afresh each run). Otherwise, from a scratch
+#     clone at the runner's main, it commits the shell's bytes as that file, prints that it is pausing the ruleset and the
+#     command that sets it active, pauses it, pushes to the runner's main (never forced), sets the ruleset active again
+#     at once whether or not the push went through, and reads it back, its rules and bypass list unchanged. The pause
+#     takes seconds when GitHub answers, up to about two minutes when it is slow; if the ruleset cannot be set active
+#     again it keeps trying for five minutes, then stops with the command. It then reads what the runner's main serves,
+#     and on every stop after a pause it reports that, whatever the push's exit said. It also checks whether
+#     counsel-requests' .github changed while the ruleset was off, and lists any run started by a push meanwhile. If
+#     either shows anything, it stops before the fix: tell counsel before anything else.
 #  3. It enters his `fix` stating the install, at a quiet moment, within six hours: the decision verb, whose self-check
 #     takes about 25 minutes and prints nothing; tried again if refused, three times at most.
 # From the push on, the runner's herald runs the shell, which runs the body as it stands on jack's main (L1a, "What it
-# costs"). On any stop after a pause it sets the ruleset active first, and says if it could not. If it stops after the
-# push and before the fix, paste it again: step 2 then pushes nothing and step 3 enters the fix. Ctrl-C stops it; a verb
-# running then undoes itself first. Send counsel what it printed.
+# costs"). Any forecast still open when the fix is entered scores zero (judge/status.py, the repairs of an open
+# forecast). On any stop after a pause it sets the ruleset active first, and says if it could not. If it stops after the
+# push and before the fix, paste it again: step 2 then pushes nothing, unless jack's shell has changed since, and step 3
+# enters the fix. Ctrl-C stops it, after the GitHub call or push then running (up to two minutes); a verb running then
+# undoes itself first. A verb still running after 60 minutes is stopped and counts as refused. `kill` on the paste's
+# process waits for a running verb to end, then stops it. Send counsel what it printed.
 # Saved as ~/.cache/jack-install-l1a.sh.
 { # bash reads to the closing brace before it runs anything
 set -u
@@ -38,8 +45,10 @@ IP="installed L1a's shell"   # the install's subject begins so, and names $TOK
 NAME="no push changes a file under .github (ADVISER.md 762)"   # the ruleset, by its name
 X=~/.cache/jack-install-l1a
 OTHERS='/\.cache/jack-(grant2?|grant-texts?|fix-grant|hold-fix|hold-bundle(-amend-only)?|hold-l1a|paste(-read|-open|-replay)?|propose|promote2?|ruleset)\.sh'
-CHANGED=no     # yes once the runner's file is the shell's bytes
+CHANGED=no     # yes once the runner's file is the shell's bytes; unknown when a push may have landed but cannot be read
 PAUSED=no      # yes while this paste may have left the ruleset paused
+PAUSE_MADE=no  # yes once this paste has asked GitHub to pause the ruleset
+G0=""; T0=""; RS0=""   # counsel-requests' .github before the pause; the pause's time; the ruleset's rules, bypass and conditions
 RSID=""; D=""; XS=""; C=""; R1=""
 PUSHED=""; RAN=""; VERB=""; VARGS=()
 QUIET3=busy    # a merge about to begin is not quiet
@@ -60,6 +69,15 @@ die() {
     else echo "THE RULESET COULD NOT BE SET ACTIVE AGAIN. Set it now: gh api -X PUT repos/$RR/rulesets/$RSID -f enforcement=active"; fi
   fi
   [ -n "$D" ] && rm -rf "$D"
+  if [ "$PAUSE_MADE" = yes ]; then
+    cr_report > /dev/null || true
+    if [ "$CHANGED" != yes ]; then
+      k=$(runner_sha main)
+      if [ -z "$k" ]; then CHANGED=unknown
+      elif [ "$k" = "$XS" ]; then CHANGED=yes
+      else CHANGED=no; fi
+    fi
+  fi
   if [ -n "$VERB" ]; then
     echo "Looking on main for the $VERB (up to about six minutes; Ctrl-C does nothing meanwhile)."
     vr=2; for k in 1 2 3; do "${VARGS[@]}" > /dev/null 2>&1; vr=$?; [ "$vr" != 2 ] && break; sleep 20; done
@@ -70,11 +88,11 @@ die() {
       *) echo "The $VERB stating the install is not on main.";;
     esac
   fi
-  if [ "$CHANGED" = yes ]; then
-    echo "The runner's $RUNNER_F is the shell's bytes${R1:+ (runner commit ${R1:0:8})}: the install is made on the runner. If the fix is not on main, paste this again to enter it."
-  else
-    echo "The runner's $RUNNER_F is unchanged by this paste$([ -n "$PUSHED" ] && echo ", unless its reported push shows there later")."
-  fi
+  case "$CHANGED" in
+    yes) echo "The runner's main serves the shell's bytes as $RUNNER_F: the install is made on the runner. If the fix is not on main and counsel agrees, paste this again to enter it.";;
+    unknown) echo "Whether the runner's main serves the shell's bytes could not be read. Paste nothing until counsel has read the runner.";;
+    *) echo "The runner's main does not serve the shell's bytes: nothing is installed.";;
+  esac
   if [ -n "$RAN" ] && git -C ~/git/jack-guy rev-parse -q --verify origin/main > /dev/null 2>&1; then
     if ! git -C ~/git/jack-guy merge-base --is-ancestor HEAD origin/main 2> /dev/null || [ -n "$(git -C ~/git/jack-guy status --porcelain)" ]; then
       echo "~/git/jack-guy holds a commit or a change not on GitHub's main (a verb may have been cut off). Push nothing from it."
@@ -235,10 +253,23 @@ runner_sha() {  # the SHA-256 of the runner's $RUNNER_F at ref $1; nothing if un
   f=$(mktemp) || return 1
   timeout 60 gh api -H 'Accept: application/vnd.github.raw' "repos/$RR/contents/$RUNNER_F?ref=$1" > "$f" 2> /dev/null && s=$(sha256sum < "$f" | cut -c1-64)
   rm -f "$f"; [ -n "${s:-}" ] && echo "$s"; }
-cr_github() {  # the tree id of .github on counsel-requests; nothing if unread
-  local t
-  t=$(timeout 60 gh api "repos/$RR/commits/counsel-requests" --jq .commit.tree.sha 2> /dev/null) || return 1
-  timeout 60 gh api "repos/$RR/git/trees/$t" --jq '.tree[] | select(.path == ".github") | .sha' 2> /dev/null; }
+cr_github() {  # the tree id of .github on counsel-requests, read up to three times; nothing if unread
+  local t g k
+  for k in 1 2 3; do
+    t=$(timeout 60 gh api "repos/$RR/commits/counsel-requests" --jq .commit.tree.sha 2> /dev/null) && \
+      g=$(timeout 60 gh api "repos/$RR/git/trees/$t" --jq '.tree[] | select(.path == ".github") | .sha' 2> /dev/null) && \
+      [ -n "$g" ] && { echo "$g"; return 0; }
+    sleep 10
+  done
+  return 1; }
+cr_report() {  # after a pause: 0 when counsel-requests' .github is as before and no run was started by a push since T0;
+  local g n     # prints what it found; 1 otherwise
+  g=$(cr_github) || g=""
+  n=$(timeout 60 gh api "repos/$RR/actions/runs?event=push&created=%3E%3D$T0&per_page=100" --jq '[.workflow_runs[] | "\(.name) on \(.head_branch)"] | join(", ")' 2> /dev/null) || n="(unread)"
+  if [ -z "$G0" ] || [ -z "$g" ]; then echo "   COUNSEL-REQUESTS' .github COULD NOT BE READ before or after the pause; tell counsel before anything else"; return 1; fi
+  if [ "$G0" != "$g" ]; then echo "   COUNSEL-REQUESTS' .github CHANGED WHILE THE RULESET WAS PAUSED ($G0 to $g); tell counsel before anything else"; return 1; fi
+  if [ -n "$n" ]; then echo "   RUNS STARTED BY A PUSH SINCE THE PAUSE: $n; tell counsel before anything else"; return 1; fi
+  echo "   counsel-requests' .github is unchanged, and no run was started by a push since the pause"; return 0; }
 
 # 1. jack's main.
 mainlog || die "main's log could not be read; nothing done"
@@ -261,12 +292,15 @@ case "$(installs_read)" in
 esac
 git show "$C:$SHELL_F" > "$X/herald.yml" || die "the shell could not be read at ${C:0:8}; nothing done"
 XS=$(sha256sum < "$X/herald.yml" | cut -c1-64)
-echo "1. jack main ${C:0:8}: his grant is there, the body is there; the shell's SHA-256 is $XS"
+echo "1. jack main ${C:0:8}: his grant is there, the body is there; the shell's SHA-256 is $XS, last changed by $(git log -1 --format='%h %an: %s' "$C" -- "$SHELL_F" | cut -c1-100)"
 
 # 2. The runner.
 RSID=$(timeout 60 gh api "repos/$RR/rulesets?per_page=100&targets=push" --jq "[.[] | select(.source_type == \"Repository\" and .name == \"$NAME\" and .target == \"push\") | .id] | first // \"\"" 2> /dev/null)
 case "$RSID" in ''|*[!0-9]*) die "the runner's push ruleset could not be found; nothing done";; esac
-[ "$(timeout 60 gh api "repos/$RR/rulesets/$RSID" --jq .enforcement 2> /dev/null)" = active ] || die "ruleset $RSID is not active now; counsel must look before any install; nothing done"
+en=$(timeout 60 gh api "repos/$RR/rulesets/$RSID" --jq .enforcement 2> /dev/null) || en="unread"
+[ "$en" = active ] || die "ruleset $RSID is not active now ($en); counsel must look before any install; nothing done"
+RS0=$(timeout 60 gh api "repos/$RR/rulesets/$RSID" --jq '[.target, .rules, (.bypass_actors // []), .conditions] | tojson' 2> /dev/null) || RS0=""
+[ -n "$RS0" ] || die "ruleset $RSID could not be read whole; nothing done"
 R0=$(timeout 60 gh api "repos/$RR/git/ref/heads/main" --jq .object.sha 2> /dev/null) || die "the runner's main could not be read; nothing done"
 now=$(runner_sha "$R0")
 [ -n "$now" ] || die "the runner's $RUNNER_F could not be read at ${R0:0:8}; nothing done"
@@ -274,7 +308,7 @@ if [ "$now" = "$XS" ]; then
   CHANGED=yes; R1=$R0
   echo "2. the runner's $RUNNER_F at ${R0:0:8} is already the shell's bytes; nothing pushed"
 else
-  G0=$(cr_github) || G0=""
+  G0=$(cr_github) || die "counsel-requests' .github could not be read before the pause; nothing done"
   D=$(mktemp -d) || die "no scratch directory; nothing done"
   gh repo clone "$RR" "$D/r" -- -q --depth 1 || die "the scratch clone of the runner failed; nothing done"
   cd "$D/r" || die "the scratch clone is missing; nothing done"
@@ -284,20 +318,26 @@ else
   git add "$RUNNER_F" && git -c commit.gpgsign=false commit -q --no-verify -m "Install L1a's shell: $SHELL_F at jack main $C (sha256 $XS), under $F (granted, seq 11362)" \
     || die "the install commit could not be made; nothing done"
   R1=$(git rev-parse HEAD)
-  PAUSED=yes
-  timeout 60 gh api -X PUT "repos/$RR/rulesets/$RSID" -f enforcement=disabled > /dev/null || die "the ruleset could not be paused; nothing pushed"
-  PUSHED=install; timeout 120 git -c push.gpgSign=false push -q --no-verify origin HEAD:main; pr=$?
-  reactivate || die "the push $([ "$pr" = 0 ] && echo "went through" || echo "failed"), but the ruleset could not be set active again"
-  echo "2. ruleset $RSID paused and set active again ($(date -u +%H:%MZ))"
-  [ "$pr" = 0 ] || { PUSHED=""; R1=""; die "the push to the runner's main was refused or failed (above); nothing changed on the runner"; }
-  CHANGED=yes; cd ~/git/jack-guy || die "there is no ~/git/jack-guy"
+  T0=$(date -u +%FT%TZ)
+  echo "2. pausing ruleset $RSID ($T0). If \"set active again\" does not follow, run at once: gh api -X PUT repos/$RR/rulesets/$RSID -f enforcement=active"
+  PAUSED=yes; PAUSE_MADE=yes
+  timeout 60 gh api -X PUT "repos/$RR/rulesets/$RSID" -f enforcement=disabled > /dev/null || die "the ruleset could not be paused, or GitHub did not answer; nothing pushed"
+  timeout 120 git -c push.gpgSign=false push -q --no-verify origin HEAD:main; pr=$?
+  reactivate || die "the push exited $pr, and the ruleset could not be set active again"
+  rs=$(timeout 60 gh api "repos/$RR/rulesets/$RSID" --jq '[.target, .rules, (.bypass_actors // []), .conditions] | tojson' 2> /dev/null) || rs=""
+  echo "2. ruleset $RSID set active again ($(date -u +%H:%MZ))"
+  [ "$rs" = "$RS0" ] || die "ruleset $RSID reads back with other rules, bypass or conditions than before the pause (${rs:-unread})"
+  cd ~/git/jack-guy || die "there is no ~/git/jack-guy"
   rm -rf "$D"; D=""
   for k in 1 2 3 4 5 6; do now=$(runner_sha main); [ "$now" = "$XS" ] && break; sleep 20; done
-  [ "$now" = "$XS" ] || die "after the push the runner's main does not serve the shell's bytes (${now:-unread})"
-  G1=$(cr_github) || G1=""
-  if [ -z "$G0" ] || [ -z "$G1" ]; then echo "2. NOTE: counsel-requests' .github could not be read before or after the pause; tell counsel"
-  elif [ "$G0" != "$G1" ]; then echo "2. COUNSEL-REQUESTS' .github CHANGED WHILE THE RULESET WAS PAUSED ($G0 to $G1). Tell counsel before anything else."
-  else echo "2. pushed: runner main ${R1:0:8} serves the shell's bytes; counsel-requests' .github is unchanged"; fi
+  if [ "$now" = "$XS" ]; then CHANGED=yes
+  elif [ -z "$now" ]; then CHANGED=unknown; die "the push exited $pr, and what the runner's main serves could not be read"
+  else die "the push exited $pr, and the runner's main does not serve the shell's bytes"; fi
+  [ "$pr" = 0 ] || echo "   note: the push exited $pr, yet the runner's main serves the shell's bytes"
+  RM=$(timeout 60 gh api "repos/$RR/git/ref/heads/main" --jq .object.sha 2> /dev/null) || RM=""
+  [ "$RM" = "$R1" ] || die "the runner's main is at ${RM:-(unread)}, not the install commit $R1; the fix is not entered"
+  cr_report || die "something changed on the runner while the ruleset was paused (above); the fix is not entered"
+  echo "2. pushed: runner main ${R1:0:8} serves the shell's bytes"
 fi
 
 # 3. His fix stating the install.
