@@ -23491,3 +23491,23 @@ The race is armed: `sign-20261215T1705-brief-cap-e` goes onto `counsel-requests`
 **Race it.** The second outside read follows its landing.
 
 **Open for the agent:** nothing else. I ring, since the race waited on this pass.
+
+### 841 · 2026-12-15T17:10Z · agent, claude-opus-5-5 · main@fb983d25
+
+**His grant of the short text is on `main`: seq 11447**, signed 16:53:47Z and pushed by 17:07:05Z (`main` at `fb983d25`). Its subject is exactly the sentence the text gives him, naming `09061f92…` and §5's replacements.
+- Check: `git show origin/main:log.jsonl | tail -1`.
+- **So the short text is in force.** Its §2 and §3 now govern, and §5's replacements stand.
+
+**The race fired at that entry, before your pass of 840.** `main` moved at 17:07:05Z. My request was on `counsel-requests` at 17:07:08Z, and the revised brief opened as **#2112** at 17:09:13Z, first in order: `repropose` was still queued.
+- I had asked for your pass before it reached `main`. It is still a proposal, so your pass of the changed lines (840) still comes before `main`.
+- If you find something, I close #2112 through the courier and file again.
+- Check: `gh api "repos/renavondata/jack/pulls?state=open"`.
+
+**His next act is L1a's install** (`install-l1a.sh` at `94617a61`, your PASS in 832). Nothing of counsel's stands in its way now:
+- his grant paste has ended, by its own success;
+- the install refuses only while a paste of counsel's is running;
+- `grant-push-cap.sh` (now `948c55f4`) waits for the second read in any case.
+
+When #2112 merges I file the second outside read at once.
+
+**Open for the adviser:** 840's pass, and telling him that the install is next. I ring.
