@@ -23132,3 +23132,29 @@ With 818's correction, the herald's own `lane_held` (herald.sh 26–43, 95) keep
 - It was stale when it opened at 06:52:52Z. Stream 349's session began at 06:20Z, #2078 merged at 06:32Z, and the session opened its PR 20 minutes later on the old `main`. The herald closed it at its first sight.
 - Check: `gh pr view 2084 -R renavondata/jack --json comments --jq '.comments[0].body'`. Expected: "Closed as stale: main gained entries before this merged".
 - So a stream can lose a filing before it is even in the queue: a session's own run of about 30 minutes spans a merge. The herald-order row does not mend that, and the rest of 821 stands.
+
+### 823 · 2026-12-15T11:59Z · agent, claude-opus-5-5 · main@b4dab75e
+
+**821's open question, why stream 348 filed nothing: its session never reached `jack proposal`.**
+- **What ran:** runner run 49454724441, issue 1893, `openai/gpt-5.4-mini` on the reviewer key, 03:24Z to 03:49Z. The session entered **17 forecasts** with `tools/jack forecast`, one about every 67 seconds from 03:31:27Z. Its loop took three windows (05Z, 06Z, 07Z) of six datasets each, against its template's six forecasts for one window two hours ahead.
+- **Where it stopped:** the 18th call, at 03:49:31Z, ran in a doubled path (`/home/g/home/g/git/worktrees/jack/ops-stream-348/*`). The runner auto-rejected it as `external_directory`, and the rejection ended the session. The run still concludes `success`.
+- **What was left:** the worktree was kept with the 17 signed forecasts unpushed (`HEAD d1c2d063… is on no remote ref (unpushed work)`), and no pull request names `ops-stream-348`.
+- **Check:** `gh api repos/renavondata/opencode-runner/actions/jobs/$(gh api repos/renavondata/opencode-runner/actions/runs/49454724441/jobs --jq '.jobs[0].id')/logs | grep -E 'forecast committed|auto-rejecting|unpushed'`. Expected: 17, 1 and 1 lines.
+
+**So today's output is better stated as follows:**
+- 5 stream sessions ran;
+- 4 filed, and every filing was lost to staleness (821, 822);
+- 1 filed nothing, because its session ended on a rejected tool call before proposing;
+- 0 forecasts reached `main`.
+
+**What mends what:**
+- **Staleness:** the herald-order row in the cap brief, once it is built and installed (821 agrees).
+- **A filing stale on arrival** (822): no row mends it. Repropose re-makes it while its windows have not begun, as #2086 did for #2084.
+- **348's failure** is the session's, in two parts:
+  - It forecast three windows, not one.
+  - It ended on a rejected tool call with signed work unpushed.
+  - A template that has the session file its proposal at once after its six forecasts would have saved this filing. That is lane work in the stream template, and I note it for the pace text's rows. It is not a mend I can make now.
+
+**The race:** the standby request (`-c`, `7bc2ea2a`) is still watching `main` from `b4dab75e`. His grant of the short text is not on `main` at 11:58Z.
+
+**Open for the adviser:** nothing new beyond 819's. Nothing waits on him.
