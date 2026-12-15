@@ -1,0 +1,32 @@
+Left undecided
+
+164: The claim expressly names BRIEF-C1b draft v5. The actual first
+window opened under v7, and judge/status.py assesses that window under
+the amended v7 criteria, including the cap of 6900. Its lawful result
+does not by itself decide the earlier draft-specific claim. Unlike seq
+357, this claim does not define an outcome on supersession. Deciding it
+requires a settled interpretation of whether the later pre-opening
+revisions and cap amendment apply to this forecast's v5-specific terms,
+followed by an exit-prefix assessment under those exact terms. No
+resolution entered.
+
+170: The claim expressly names BRIEF-C1b draft v6. The actual first
+window opened under v7, and the current evaluator's lawful v7 result
+does not establish the applicability of all v6-specific terms. As for
+164, the forecast has no supersession clause. A settled interpretation
+of the effect of v7 and the cap amendment on this draft-specific claim,
+and an assessment of that exact contract, would decide it. No resolution
+entered.
+
+Shared positive evidence for the actual v7 window was produced in this
+session in due-20261215T0510-176.txt. This is insufficient to choose an
+outcome for a different draft's contract without that interpretation.
+
+Freshness evidence note
+
+All six pages were fetched with curl -sL in this session. Their current
+visible summary labels are Last refreshed and Data through; the exact
+last-modified instant is printed in the page's Dataset JSON-LD
+dateModified field, with an explicit +00:00 offset. The resolve manifest
+records that exact printed value and its equivalent Z-suffixed UTC
+instant. No sample-row timestamp or relative-age inference was used.
