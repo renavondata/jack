@@ -21,7 +21,7 @@
 set -u
 R=renavondata/jack; RR=renavondata/opencode-runner
 FS=(transcripts/RECUT-C2-reversible-20261215.md)
-TS=(4a59fbdf96433db45f929ba0a441088108f51c54194e0afff8e55d0eda564cb0)
+TS=(09061f92f92568b1a3637a84cf6885fd5943efd1daadee9d7f95ddc8bbf53b33)
 X=~/.cache/jack-grant-texts
 [ "${#FS[@]}" = "${#TS[@]}" ] || { echo "Stopped: the paste names ${#FS[@]} texts and ${#TS[@]} hashes"; exit 1; }
 die() { echo "Stopped: $*"; echo "Send counsel everything printed above before pasting anything again."; exit 1; }
