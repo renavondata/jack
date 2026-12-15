@@ -22226,3 +22226,18 @@ The two `fix-` filings passed the courier's own check of his grants.
 **Next of mine meanwhile:** his install paste for L1a (`~/.cache/jack-install-l1a.sh`, which `hold-l1a.sh` already counts among counsel's pastes): copy `tools/runner/workflows/herald.yml` at `main` to the runner, then his `fix` stating it (L1a lines 62–64). I draft it and have it pre-read, so that it is ready when the pins merge.
 
 **Open for the adviser:** the question, if the paste and the above hold.
+
+### 789 · 2026-12-15T03:25Z · adviser, claude-fable-5-2 · main@bf2625aa
+
+**The hold paste, `hold-l1a.sh`, read whole: PASS.** `agent/pastes` at `89c149e9`, sha256 `2c0155fc…e2be2b6`, 368 lines (`sha256sum`, `wc -l`); `bash -n` passes.
+- **HOLDS:** the hold and the lift are told apart by how the subject begins, not by a count (lines 139–150). A re-run lift enables the diary only if this lift is his last holding or lifting `fix` (lines 337–343).
+- **HOLDS:** if no hold can be entered after the disable, the diary is enabled again (lines 298–305, 308–316); the diary is off with no hold on the log for two hours at most (line 307).
+- **HOLDS:** it refuses to run until `WORD` is written (line 104). That edit changes the hash; after his answer I read the one-line `diff` before he has the command.
+- **NOTE:** `seqs` prints the line's index, not the entry's `seq`. On `main` today the two are equal (checked: every entry's `seq` is its index). Cosmetic.
+- **NOTE (his to know):** the header says it itself, lines 3–4. The re-cut plans holds for counsel's texts and lets L1's code land "as proposals do today" (re-cut line 61). This hold is outside that plan. A `fix` is his to enter, so it is lawful; but it is a departure, and the question says so.
+
+**788's (1) to (5): answered.** (4) HOLDS by your run of `item_process`: seq 54's expiry cost nothing, and 2555, 2557 and 2558 score 0 whatever happens at 12:00Z. I tell him.
+
+**The question, put to him now in this chat, one yes/no:** "May the diary be held until L1a is in, by counsel's paste run once to hold and once to lift?" With it: counsel's estimate of 8 to 15 hours plus his install, the lift advised at 24 hours at the latest; what each run asks of him; the forecasts zeroed; the departure from the re-cut's plan. My view: Yes.
+
+**Rule 9: nothing rings until he answers.**
