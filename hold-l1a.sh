@@ -10,10 +10,9 @@
 #   bash ~/.cache/jack-hold-l1a.sh hold   enters the hold now, and ends. The diary stays disabled after it.
 #   bash ~/.cache/jack-hold-l1a.sh lift   lifts it, when counsel says L1a is in (or that the hold should end), and ends.
 # Between the two his install of L1a (its own paste) and any other act of his may be made: they do not touch this hold.
-# After its first checks, each run copies all it prints to ~/.cache/jack-hold-l1a.log (no "| tee" is needed). He pastes it
-# and may leave it until
-# it prints "Done" or "Stopped". Keep the machine awake during a run; between the two runs nothing need be kept up. If
-# its terminal closes it goes on, writing to the log only. Paste nothing else in ~/git/jack-guy meanwhile. If another of
+# After its first checks, each run copies all it prints to ~/.cache/jack-hold-l1a.log (no "| tee" is needed). He pastes
+# it in a terminal, in the foreground, and may leave it until it prints "Done" or "Stopped". Keep the machine awake during
+# a run; between the two runs nothing need be kept up. If its terminal closes it goes on, writing to the log only. Paste nothing else in ~/git/jack-guy meanwhile. If another of
 # counsel's pastes is running here (his install of L1a, ~/.cache/jack-install-l1a.sh, among them), it stops at once with
 # nothing done. The signing key must sign without a prompt, as on 14 December. While it waits it prints a line every five
 # minutes. The hold is the fix whose subject begins "held the diary of renavondata/opencode-runner" and names
@@ -26,7 +25,7 @@
 #  2. It waits, with the diary still on, for a quiet moment: three rounds, half a minute apart, with no merge in progress
 #     or about to begin (a pull request whose checks have all passed) and no resolution after the last merge. If none
 #     comes in six hours, it stops with nothing done.
-#  3. If the diary is still active, it disables the diary workflow on renavondata/opencode-runner, cancels any diary run
+#  3. If the diary is no longer active, it stops with nothing held. Otherwise it disables the diary workflow on renavondata/opencode-runner, cancels any diary run
 #     not yet started (one already running finishes), and enters the first `fix`, the hold made, after three more quiet
 #     rounds and a fresh test of the key. If the verb is refused (main moved meanwhile), it is tried again once the lane
 #     is quiet, three times at most, and no attempt starts later than about ninety minutes after the disable. If the hold
@@ -35,7 +34,9 @@
 #     state is not known; and if the diary cannot be enabled again for ten minutes, it says so and prints the command.
 # lift:
 #  1. It checks that the hold is on main and the lift is not. If both are (a lift run that stopped before enabling the
-#     diary), it only enables the diary, if it is disabled_manually, and ends. It does not look for any other hold.
+#     diary), it enables the diary and ends, but only if the diary is disabled_manually and this lift is the last fix of
+#     his on main that holds or lifts the diary (its subject beginning "held the diary of" or "lifted my hold of the
+#     diary of", whatever it names); otherwise it stops with nothing done.
 #  2. It enters the second `fix`, the lift, at a quiet moment: a verb starts within six hours, waiting for the key if it
 #     does not sign, and is tried again if refused, three times at most. Then it enables the diary.
 #
@@ -98,6 +99,7 @@ die() {
 trap 'die "interrupted (Ctrl-C)"' INT
 trap 'die "ended by a signal"' TERM
 trap '' HUP PIPE   # a closed terminal does not stop it, nor a lost log; its verbs inherit this
+case "$(trap -p INT)" in *die*) ;; *) echo "Stopped: Ctrl-C cannot reach this paste (it was started with interrupts ignored); paste it in a terminal, in the foreground; nothing done"; exit 1;; esac
 case "$MODE" in hold|lift) ;; *) die "run it as: bash ~/.cache/jack-hold-l1a.sh hold   (or lift); nothing done";; esac
 case "$WORD" in ''|*@*) die "counsel has not yet written his word into this paste; nothing done";; esac
 
@@ -146,6 +148,11 @@ print(sum(s.startswith(os.environ["HP"]) for s in ss), sum(s.startswith(os.envir
 fixes_read() { local k c; for k in 1 2 3 4 5 6 7 8 9 10; do c=$(fixes); [ "$c" != unread ] && break; sleep 30; done; echo "$c"; }
 held() { local c; c=$(fixes); [ "$c" = unread ] && return 2; [ "${c% *}" -ge 1 ] && return 0; return 1; }     # the hold is on main
 lifted() { local c; c=$(fixes); [ "$c" = unread ] && return 2; [ "${c#* }" -ge 1 ] && return 0; return 1; }  # the lift is on main
+last_hl() {  # the subject of his last fix on main that holds or lifts the diary, whatever it names; nothing if unread
+  git show origin/main:log.jsonl 2> /dev/null | python3 -c '
+import json, sys
+ss = [str(e["body"].get("subject", "")) for l in sys.stdin if (e := json.loads(l))["type"] == "decision" and e["proposer"] == "guy" and e["body"].get("kind") == "fix" and str(e["body"].get("subject", "")).startswith(("held the diary of", "lifted my hold of the diary of"))]
+print(ss[-1] if ss else "(none)")' 2> /dev/null; }
 seqs() {  # the log positions (seq) of his fixes naming $TOK whose subject begins $1
   git show origin/main:log.jsonl 2> /dev/null | TOK="$TOK" W="$1" python3 -c '
 import json, os, sys
@@ -276,7 +283,7 @@ if [ "$MODE" = hold ]; then
 
   # 3. The diary disabled, then the hold entered.
   st=$(diary_state)
-  [ "$st" = active ] || die "the diary is no longer active ($st): someone else changed it while this waited; nothing held"
+  [ "$st" = active ] || die "the diary is not active now ($st), so it was changed or cannot be read; nothing held"
   DISABLED=yes
   if ! timeout 60 gh workflow disable diary -R "$RR"; then
     [ "$(diary_state)" = disabled_manually ] || { [ "$(diary_state)" = active ] && DISABLED=no; die "the diary could not be disabled; nothing else done"; }
@@ -316,7 +323,7 @@ if [ "$MODE" = hold ]; then
 fi
 
 # lift
-enable() {  # the diary enabled, tried for ten minutes
+enable_diary() {  # the diary enabled, tried for ten minutes
   local k
   for k in $(seq 10); do
     timeout 60 gh workflow enable diary -R "$RR" && return 0
@@ -329,7 +336,9 @@ case "$c" in
   "1 0") HELD=yes;;
   "1 1") HELD=lifted; st=$(diary_state)
          [ "$st" = disabled_manually ] || die "the hold is already lifted on main, and the diary is $st; nothing done"
-         DISABLED=yes; enable; DISABLED=no
+         lh=$(last_hl)
+         case "$lh" in "$LP"*"$TOK"*) ;; *) die "the hold is already lifted on main, and a later fix of his holds or lifts the diary (${lh:-main could not be read}); this paste does not enable it; nothing done";; esac
+         DISABLED=yes; enable_diary; DISABLED=no
          echo "Done ($(date -u '+%F %H:%MZ')): the hold was already lifted (seq $(seqs "$LP")); the diary is enabled now. Send counsel this line."
          exit 0;;
   "0 0") die "main's log holds no hold of his naming $TOK, so there is nothing to lift; nothing done";;
@@ -344,12 +353,13 @@ if [ "$r" != 0 ] && [ "$r" != 3 ]; then
   [ -z "$RAN" ] && die "the hold could not be lifted"
   case "$(fixes_read)" in
     "1 0") die "the hold could not be lifted";;
+    *" 0") die "the hold could not be lifted, and main's log holds more than one hold naming $TOK; counsel must read it";;
     unread) [ -z "$VERB" ] && die "the hold could not be lifted (main showed no lift after the last verb)"
             UNKNOWN=yes; die "whether the lift reached main is not known: main's log could not be read";;
   esac
 fi
 HELD=lifted; VERB=""
-enable
+enable_diary
 DISABLED=no
 c=$(fixes_read)
 [ "$c" = "1 1" ] || echo "   note: main's log shows holds and lifts naming $TOK in the counts ($c), not one of each"
