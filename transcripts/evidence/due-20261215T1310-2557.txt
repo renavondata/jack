@@ -1,0 +1,33 @@
+Forecast 2557 (N6), left undecided; no resolution entered.
+The full canonical entry and transcripts/runner/monitor.md were read.
+The claim requires verified publication for every non-owner push from the
+monitor's first run through 2026-12-15T12:00:00Z, and no monitor refusal.
+
+Command run:
+git ls-tree -r --name-only origin/main .github/workflows tools/runner transcripts/windows
+Output:
+.github/workflows/judge.yml
+.github/workflows/tests.yml
+tools/runner/gh-as-app
+tools/runner/herald.sh
+tools/runner/workflows/herald.yml
+transcripts/windows/C2c-1.json
+
+Command run:
+gh api repos/renavondata/opencode-runner/actions/workflows --jq '.workflows[] | {id,name,path,state}'
+Output:
+{"id":410300533,"name":"counsel-sign","path":".github/workflows/counsel-sign.yml","state":"active"}
+{"id":409371543,"name":"counsel","path":".github/workflows/counsel.yml","state":"active"}
+{"id":403639613,"name":"diary","path":".github/workflows/diary.yml","state":"active"}
+{"id":402767737,"name":"herald","path":".github/workflows/herald.yml","state":"active"}
+{"id":406042816,"name":"repropose","path":".github/workflows/repropose.yml","state":"active"}
+{"id":401778974,"name":"opencode","path":".github/workflows/run.yml","state":"active"}
+{"id":450922425,"name":"watch","path":".github/workflows/watch.yml","state":"active"}
+
+These observations do not establish a first-run instant or complete historical
+execution/publication coverage. Absence of current files and workflows does
+not settle the claim or justify treating its interval as empty or failed.
+A dated first-run record and complete verifier/publication records through
+the deadline tied to relevant non-owner push events would decide it; a single
+documented refusal in the interval would suffice for outcome 0. No such
+deciding witness was produced in this session.

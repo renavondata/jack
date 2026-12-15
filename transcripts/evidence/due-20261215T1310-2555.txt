@@ -1,0 +1,43 @@
+Forecast 2555 (N4), outcome 0
+Assessed at 2026-12-15T13:11:35Z; deadline 2026-12-15T12:00:00Z.
+The full forecast was read from canonical log entry 2555.
+
+Command run:
+gh api repos/renavondata/jack/branches/main --jq '{sha:.commit.sha}'
+Output:
+{"sha":"b4dab75eb2c59c097b3ca10ea2532dd8fb9001dc"}
+
+Computation run (also decides forecast 2558):
+python3 - <<'PY'
+import datetime,json,subprocess
+ref='origin/main'; deadline='2026-12-15T12:00:00Z'
+print('assessed_at',datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'))
+print('ref',ref,'commit',subprocess.check_output(['git','rev-parse',ref],text=True).strip())
+p=subprocess.Popen(['git','show',ref+':log.jsonl'],stdout=subprocess.PIPE,text=True)
+n=0; last=None; wishes=[]; amendments=[]
+for line in p.stdout:
+ e=json.loads(line)
+ if e['ts']>deadline: continue
+ n+=1;last=(e['seq'],e['ts'])
+ if e['type']=='wish':wishes.append((e['seq'],e['proposer'],e['ts']))
+ if e['type']=='amend':amendments.append((e['seq'],e['body']['id'],e['ts']))
+assert p.wait()==0
+print('deadline',deadline);print('entries_through_deadline',n);print('last_entry',last)
+print('wish_entries_all_proposers',wishes);print('amendments',amendments)
+print('N4 outcome 0: no entry of type wish exists by the deadline, irrespective of proposer.')
+print('N7 outcome 0: B1(c) explicitly requires A7 or later; no prefix through the deadline has such an amendment. Thus B1 fails on every possible window exit prefix.')
+PY
+
+Output:
+assessed_at 2026-12-15T13:11:35Z
+ref origin/main commit b4dab75eb2c59c097b3ca10ea2532dd8fb9001dc
+deadline 2026-12-15T12:00:00Z
+entries_through_deadline 11439
+last_entry (11438, '2026-12-15T10:43:35Z')
+wish_entries_all_proposers []
+amendments [(4, 'A2', '2026-10-19T04:33:38Z'), (30, 'A3', '2026-10-25T16:44:10Z'), (67, 'A4', '2026-10-27T07:04:05Z'), (137, 'A5', '2026-10-30T09:59:31Z'), (7179, 'A6', '2026-11-22T11:42:15Z')]
+N4 outcome 0: no entry of type wish exists by the deadline, irrespective of proposer.
+N7 outcome 0: B1(c) explicitly requires A7 or later; no prefix through the deadline has such an amendment. Thus B1 fails on every possible window exit prefix.
+
+The claim asks for an entry of type wish, not merely a transcript or a planned
+kind. The empty set covers every proposer, including the sovereign.
