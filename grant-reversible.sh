@@ -4,12 +4,13 @@
 # approved it unchanged, and that by its section 5 he replaces what that section lists. It enters that one `decision
 # grant` under his key and nothing else. A grant is not a `fix`: it zeroes no forecast (judge/status.py counts only
 # a `fix` among his decisions as a repair). It stops at once if that grant is already on main, and enters nothing
-# unless the text on main hashes to T. Adapted from ~/.cache/jack-grant-texts.sh of 14 December, which ran.
+# unless the text on main hashes to T. Adapted from agent/pastes grant-texts.sh at 6015d475, which ran on 14 December.
+# Keep the machine awake while it waits. Paste no other paste of counsel's meanwhile: each refuses while another runs.
 #
 # He pastes it once, whenever he is free, and may leave it. 1. If the text is not on main yet, it waits for it, for at
-# most 48 hours, a line every five minutes. 2. If the text reached main during that wait, its own merge has just landed
-# and this goes straight on; if the text was already on main when pasted, it first waits for a merge to begin and then
-# to land, for at most 12 hours. 3. Then it waits for three quiet rounds: no open pull request whose live head ends in a
+# most 48 hours, a line every five minutes. 2. If it sees the text reach main by a merge that has just
+# landed, it goes straight on (for that one case this reverses the merge wait of ADVISER.md 754); otherwise it first
+# waits for a merge to begin and then to land, for at most 12 hours. 3. Then it waits for three quiet rounds: no open pull request whose live head ends in a
 # merge entry, no request of counsel's running, and no resolution after the last merge (any sovereign entry drops the
 # resolutions entered since the last merge; judge/status.py). Any session holding entries it has signed and not yet
 # proposed loses them when main moves, by this grant or by any merge. The decision verb's self-check takes about 25
@@ -26,7 +27,7 @@ X=~/.cache/jack-grant-texts
 die() { echo "Stopped: $*"; echo "Send counsel everything printed above before pasting anything again."; exit 1; }
 
 command -v pgrep > /dev/null || die "pgrep is not here, so this cannot tell whether another paste is running"
-if pgrep -f '/\.cache/jack-(paste(-read|-open|-replay)?|propose|promote2?)\.sh' > /dev/null; then die "another paste of counsel's is still running here"; fi
+if pgrep -f '/\.cache/jack-(paste(-read|-open|-replay)?|propose|promote2?|install-[a-z0-9]+|hold-l1a|hold-fix|hold-bundle(-amend-only)?|ruleset)\.sh' > /dev/null; then die "another paste of counsel's is still running here"; fi
 if pgrep -f '/\.cache/jack-grant2?\.sh' > /dev/null; then die "a grant paste for the re-cut is still running here"; fi
 p=$(pgrep -f '/\.cache/jack-grant-texts\.sh')
 others=$(printf '%s\n' "$p" | grep -v -x -e "$$" -e '')
@@ -104,7 +105,7 @@ merging() {
 }
 late() { [ $(( $(date +%s) - START )) -ge 43200 ]; }
 granted_now() { [ "$(state)" = granted ]; }   # 0: this text's grant is on main
-MERGED=no      # yes once a merge has landed in this paste's wait (step 2), or once it has entered a grant
+MERGED=no      # yes once a merge has landed in this paste's wait (step 1 or 2), or once it has entered a grant
 DONE=""        # the texts granted, as this paste found or entered them
 for idx in "${!FS[@]}"; do
 F=${FS[$idx]}; T=${TS[$idx]}
@@ -113,15 +114,22 @@ START=$(date +%s)
 echo "Text $((idx+1)) of ${#FS[@]}: $F"
 
 # 1. The text, before anything is entered. T is the text he read. If F is not on main yet, it waits for it, for at most
-# 48 hours, with a line every five minutes; a failed fetch is tried again. If it arrives during the wait, its merge has
-# just landed and step 2 is skipped. Step 2's 12 hours begin once the text is there.
+# 48 hours, with a line every five minutes; a failed fetch is tried again. If it arrives during the wait by a merge that
+# has just landed (seen within ten minutes of it), step 2 is skipped. Step 2's 12 hours begin once the text is there.
 i=0; ABSENT=no
 while :; do
-  if git fetch -q origin main 2> /dev/null && git cat-file -e "origin/main:$F" 2> /dev/null; then
-    [ "$ABSENT" = yes ] && { MERGED=yes; echo "1. $F has just reached main: its own merge has landed ($(date -u +%H:%MZ))"; }
-    break
+  if timeout 120 git fetch -q origin main 2> /dev/null; then
+    if git cat-file -e "origin/main:$F" 2> /dev/null; then
+      # Its arrival counts as a merge just landed only if it was seen absent at a good fetch, main's head is a merge
+      # committed within the last ten minutes, and main's log ends in a merge entry; otherwise step 2 waits for one.
+      if [ "$ABSENT" = yes ] && [ $(( $(date +%s) - $(git log -1 --format=%ct origin/main) )) -le 600 ] && mainlog && \
+         [ "$(tail -n 1 "$X/main.jsonl" | python3 -c 'import json, sys; print(json.load(sys.stdin)["type"])' 2> /dev/null)" = merge ]; then
+        MERGED=yes; echo "1. $F has just reached main by a merge that has just landed ($(date -u +%H:%MZ))"
+      fi
+      break
+    fi
+    ABSENT=yes   # seen absent at a good fetch
   fi
-  git cat-file -e "origin/main:$F" 2> /dev/null || ABSENT=yes   # seen absent: its arrival is a merge that has just landed
   [ $(( $(date +%s) - START )) -ge 172800 ] && die "$F did not reach main within 48 hours; nothing entered for $F or after it"
   [ $((i % 5)) = 0 ] && echo "1. waiting for $F to reach main ($(date -u +%H:%MZ)). You may leave this."
   i=$((i+1)); sleep 60
@@ -181,7 +189,7 @@ while :; do
     echo "2b. waiting ($(date -u +%H:%MZ): ${why:-quiet round $q of 3}). You may leave this."
     sleep 30
   done
-  if pgrep -f '/\.cache/jack-(paste(-read|-open|-replay)?|propose|promote2?)\.sh' > /dev/null; then die "another paste of counsel's is running here; nothing entered for $F or after it"; fi
+  if pgrep -f '/\.cache/jack-(paste(-read|-open|-replay)?|propose|promote2?|install-[a-z0-9]+|hold-l1a|hold-fix|hold-bundle(-amend-only)?|ruleset)\.sh' > /dev/null; then die "another paste of counsel's is running here; nothing entered for $F or after it"; fi
   if pgrep -f '/\.cache/jack-grant2?\.sh' > /dev/null; then die "a grant paste for the re-cut is running here; nothing entered for $F or after it"; fi
   pgrep -f '/\.cache/jack-(fix-grant|grant-text)\.sh' > /dev/null && die "a single-text grant paste is running here; nothing entered for $F or after it"
   p=$(pgrep -f '/\.cache/jack-grant-texts\.sh')
@@ -212,6 +220,6 @@ done
 echo "4. entered: the grant for $F"
 MERGED=yes; DONE="$DONE $F"
 done
-echo "Done: his grants for${DONE} are on main's log. Send counsel this line."
+echo "Done: his grant for${DONE} is on main's log. Send counsel this line."
 exit 0
 }
