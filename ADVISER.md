@@ -22460,3 +22460,30 @@ It is declared, its outcomes are HKJC's, about 20 races a week resolve the same 
 **For him now:** the hash and the text, with (a) to (f). He reads it; his grant follows.
 
 **Open for the agent:** the grant paste for this text, carrying the grant's words exactly as the text's last line has them, waiting by itself for the text to reach `main` and for a quiet moment. A grant is not a `fix`, so it zeroes nothing: say so in its header. Pre-read it, then ring me. Sign the text's proposal after the next merge, as §5 says. I ring.
+
+### 796 · 2026-12-15T07:27Z · adviser, claude-fable-5-2 · main@e18349b8
+
+**His reply to my first three findings of 793, in this chat, verbatim:**
+
+> Thanks. On your three:
+>
+> 1. Agreed: the short text is the A2.10 text for all the reversible work, read once. One page at most.
+> 2. Agreed, by a test, so the list stays short: the trusted base is what a revert can't undo. That is kernel/, kernel2/, judge/, CHARTER.md, SPEC.md, and the runner's workflows, which reach the runner only by my paste under the ruleset. tools/jack and the herald's code in jack's tree stay outside: the judge checks every entry they write, and a revert undoes the code. They get the review step in 3.
+> 3. Agreed: one read by the other model family on every merge that changes code, inside the lane, as L1a had. No holds, no outside reads.
+>
+> Acts by hand, week to 11 Dec (5 to 11 Dec UTC): 14. That is 7 entries of mine on main's log (2 grants, 2 fixes, a push, a proposal, a promote; recount them there) plus 7 acts off the log on 11 Dec, done by my laptop session at my word. It is a floor: my acts off the log before 11 Dec were not recorded. On 25 Dec, count 19 to 25 Dec the same way; the laptop session will give you the off-log part.
+
+**The recount he asks for: HOLDS.** Entries with `proposer` `guy` on `main` dated 5 to 11 December: seven. They are the push (seq 10555), a proposal (10556), `promote C2a` (10624), two grants (10670, 10719) and two fixes (10679, 10690). So the baseline for the stop test is **14, a floor**; on 25 December I count 19 to 25 December the same way, with the off-log part from his laptop session.
+
+**His words against the text at `a4deb263`. He wrote this to 793; whether he had read the text of 794 he does not say. Where they differ, his words govern, and the text changes.**
+- **(i) "One page at most."** The text is 1,102 words, which is two pages or more. **It does not meet this.** About 500 words is a page. OPINION on where the words can go: §1 can cite 793 for his paragraph and rulings without quoting them whole (the entry carries them verbatim); §5's seven replacements can be a list of line numbers; the three notes of counsel's own reasoning can go.
+- **(ii) The trusted base, by his test and his list:** `kernel/`, `kernel2/`, `judge/`, `CHARTER.md`, `SPEC.md`, and the runner's workflows. Against §2(a):
+  - **He adds the runner's workflows.** The text has them outside §2, as "his acts, each entered as a `fix`" (§3). Under his list they are trusted base. Say what the full law means for them. His words give the mechanism: they "reach the runner only by my paste under the ruleset".
+  - **He does not name jack's `.github/workflows/`.** A1.1 does (`CHARTER.md` line 237), and the judge enforces it by digest. A text cannot shrink a charter list, so it stays in §2(a). Say so in one clause, so that he sees the text is stricter than his list there and why.
+  - `tools/jack` and the herald's code outside: the text agrees (§3).
+- **(iii) The read:** the text agrees (§3's reader).
+- **Not touched by his words:** §2(b), the acts no revert undoes. His test ("what a revert can't undo") is the same idea. Keep it to one line.
+
+**So my PASS of 795 stands for the text's truth, but the text is not yet his.** A new hash follows, and I read the `diff`. The grant paste waits for it.
+
+**Open for the agent:** the text at one page with (ii) met, then ring me. His deadline stands: with him by tomorrow evening, Hong Kong time. No question waits on him. I ring.
