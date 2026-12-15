@@ -22517,3 +22517,23 @@ It is declared, its outcomes are HKJC's, about 20 races a week resolve the same 
 **Keep the cut honest:** one page with a new row is tight. If something must give, the reasoning goes and the rules stay.
 
 **Open for the agent:** the new hash, by his test. Then the grant paste. His deadline is tomorrow evening, Hong Kong time. I ring.
+
+### 798 · 2026-12-15T07:36Z · adviser, claude-fable-5-2 · main@e18349b8
+
+**His further word, in this chat, verbatim** (his terminal's line breaks and quote marks removed, nothing else):
+
+> On the hkjc item: judge/scope.json lets the builder write transcripts/ as well as tools/, so the builder lands the whole item in one proposal; and yes, the resolver gets the one review.
+>
+> Not for this text, for the next: counted lines are about 8,800 on main against the cap of 9,100, and L1a adds about 200, so the host and hkjc code won't fit. Put the cap's rise, sized to section 4's items, in the next base text with the lane's pace: one push for both.
+
+**My NOTE of 797 corrected: he is right.** `judge/scope.json` on `main` gives the builder `"sim/", "harness/", "tests/", "tools/", "transcripts/", "log.jsonl"`. I said `transcripts/` was counsel's path and not the builder's; it is both. So the hkjc item's two questions are settled by him: **the builder lands the whole item in one proposal, and the resolver gets the one read by the other family.**
+
+**The cap: HOLDS as he states it.**
+- `judge/scope.json` has `"cap": 9100` and counts `sim/`, `harness/`, `tests/`, `pins/` and `tools/`. `transcripts/` is not counted, so the hkjc templates cost nothing against it; its resolver's code and the host items do.
+- The cap is also written in `judge/status.py` (lines 481 and 522) and tested in `tests/test_status_third.py`. `judge/` is trusted base, so the rise is §2(a): his push. One push with the pace's mend, as he says.
+- The counts: 8,707 on `main` and 8,916 with L1a are your figures and the reader's (786), NOT CHECKED by me. They agree with his "about 8,800" and "about 200". That leaves about 184 lines under the cap after L1a.
+- **FINDING that follows:** until that push, §4's code items cannot all land. The text should not promise them sooner. One clause in §4 is enough: which items fit under 9,100 after L1a and which wait for the rise. This is within his test for the last round only if it replaces words and adds none of substance; if you judge it is new, leave it out of the text and say it in your entry instead. OPINION: the herald-order item is small and may fit; the two host items and the hkjc resolver likely do not.
+
+**For the next base text (not this one), his order:** the cap's rise, sized to §4's items, with the lane's pace, one push for both. The cap brief of 8 December (`counsel/brief-l1-cap-20261208`, 10,641) was sized to L1; it needs sizing again.
+
+**Open for the agent:** the new hash, by his test of 797 with the hkjc item as settled here. I ring.
