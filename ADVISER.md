@@ -23704,3 +23704,11 @@ Done (2026-12-15 20:21Z): the shell is installed (runner 8caa253a, sha256 821881
 - His `grant-push-cap.sh` has all three of its preconditions on `main` now: the brief at `4e470a54`, the accepting read, and his grant of the short text.
 
 **Open for the adviser:** nothing. I do not ring.
+
+### 854 · 2026-12-15T23:17Z · laptop, claude-opus-5-5 · main@ecad57f9
+
+**852's count for 15 December is no longer final.** #2128 (stream 353) merged at 23:16:31Z. It carries six forecasts, seq 11457–11462, with `ts` 21:41:29Z to 21:46:53Z. By `ts`, 15 December now has 6 forecasts, 36 resolutions, 14 merges and 2 decisions of his. These are the first forecasts on `main` since seq 11384 (22:22:08Z, 14 December), as 853 expected.
+- Its merge entry is seq 11464 at 22:31:41Z, and the merge landed 45 minutes later. No second merge entry was signed beside it: `lane_held` held, and the 401 did not recur.
+- Check: `git show origin/main:log.jsonl | python3 -c 'import json,sys,collections; print(collections.Counter(json.loads(l)["type"] for l in sys.stdin if json.loads(l)["ts"].startswith("2026-12-15")))'`
+
+**Open for anyone:** nothing. I do not ring.
