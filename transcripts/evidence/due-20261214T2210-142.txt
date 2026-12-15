@@ -1,0 +1,14 @@
+Forecast 142; outcome 1. Evidence produced in this resolver session.
+Claim: BRIEF-C1b's first live window ends in promotion rather than failure.
+The sovereign promoted C1b at seq 337. Its historical lawful assessment,
+reproduced this session, is saved in due-20261214T2210-176.txt beside this file.
+
+Command run (prints every promotion in the main log, with no subject filter):
+git rev-parse origin/main && git show origin/main:log.jsonl | python3 -c 'import json,sys; es=[json.loads(l) for l in sys.stdin]; print("last entry",es[-1]["seq"],es[-1]["ts"]); [print(e["seq"],e["ts"],e["proposer"],e["body"]["subject"]) for e in es if e["type"]=="decision" and e["body"].get("kind")=="promote"]'
+
+Stdout:
+dbb794227c718c009d85f8f3a7cc428667bb8656
+last entry 11366 2026-12-14T21:13:36Z
+188 2026-10-31T10:42:10Z guy C1a
+337 2026-11-01T11:31:58Z guy C1b
+10624 2026-12-06T08:57:19Z guy C2a

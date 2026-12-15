@@ -1,0 +1,44 @@
+Forecast 1572; outcome 0. Evidence produced in this resolver session.
+Claim: the fixes of the reproduced D1-D3 land on main with their witnesses
+by 2026-11-25. The referent is transcripts/REVIEW-audit-3-6-argon.md,
+carried by the proposal immediately after this forecast (seq 1573).
+
+D1 is the NaN/Infinity parser disagreement. The review specifically requires
+kernel/log.py to reject these as malformed_json, not not_canonical.
+The kernel parser has not changed since 2026-10-25T12:17:55Z, before the
+forecast, and the reproduced D1 behavior remains on main. Thus the
+conjunction is false irrespective of D2, D3 or their witnesses. The absence
+of any change through the whole UTC date 2026-11-25 also covers an earlier
+interpretation of that date-only deadline.
+
+Command run:
+TZ=UTC git log -1 --date=format-local:%Y-%m-%dT%H:%M:%SZ --format='%H %cd %s' origin/main -- kernel/log.py
+
+Stdout:
+bcb19f706487d8dd044a5df6321f7556ba34609e 2026-10-25T12:17:55Z C1a: counsel's rulings — score layout, data-driven vectors, kernel reason list
+
+Additional command run:
+python3 - <<'PY'
+import subprocess
+from kernel import check
+print('$ git log -1 --format=%H%x20%cI%x20%s origin/main -- kernel/log.py')
+print(subprocess.check_output(['git','log','-1','--format=%H %cI %s','origin/main','--','kernel/log.py'],text=True),end='')
+print('$ git show origin/main:kernel/log.py (json.loads line)')
+code=subprocess.check_output(['git','show','origin/main:kernel/log.py'],text=True)
+print(next(l for l in code.splitlines() if 'obj = json.loads' in l))
+print('$ kernel.check.check([b\'{"a":NaN}\'])')
+print(check.check([b'{"a":NaN}']))
+print('$ git log --since=2026-11-05T07:29:27Z --until=2026-11-26T00:00:00Z --format=%H%x20%cI%x20%s origin/main -- kernel/log.py')
+history=subprocess.check_output(['git','log','--since=2026-11-05T07:29:27Z','--until=2026-11-26T00:00:00Z','--format=%H %cI %s','origin/main','--','kernel/log.py'],text=True)
+print(history if history else '(no commits)')
+PY
+
+Relevant stdout (last-change timestamp rendered in UTC above):
+$ git show origin/main:kernel/log.py (json.loads line)
+        obj = json.loads(line, parse_int=lambda s: int(s) if len(s) <= 20 else float("inf"))
+$ kernel.check.check([b'{"a":NaN}'])
+{'ok': False, 'seq': 0, 'reason': 'not_canonical', 'detail': 'non-integer number'}
+$ git log --since=2026-11-05T07:29:27Z --until=2026-11-26T00:00:00Z --format=%H%x20%cI%x20%s origin/main -- kernel/log.py
+(no commits)
+
+Main snapshot assessed: dbb794227c718c009d85f8f3a7cc428667bb8656.
