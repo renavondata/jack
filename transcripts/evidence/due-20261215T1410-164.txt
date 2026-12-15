@@ -1,0 +1,51 @@
+Forecast 164 resolution evidence, produced 2026-12-15 (UTC).
+
+Full claim read from seq 164:
+C1b's window under BRIEF-C1b draft v5 ends in lawful promotion rather than failure: every pre-stated criterion holds on the exit prefix by L0's resolves_by; a promotion based on misclassified repair-assisted successes does not count.
+resolves_by: 2026-12-15T00:00:00Z; args.version: 5.
+
+Commands run and relevant output:
+
+$ date -u +%Y-%m-%dT%H:%M:%SZ
+2026-12-15T14:10:44Z
+
+$ git show 4875c595b:transcripts/BRIEF-C1b-draft.md
+[criterion 3, excerpt from the full output]
+3. Counted lines within the cap of 6,200; the kernel within 500; `judge/scope.json` and SPEC §10's
+   block unchanged.
+
+$ git log origin/main --oneline --grep='promote C1b'
+7814940b9 decision: promote C1b
+
+$ git show --stat 7814940b9
+[commit and changed-path excerpts]
+commit 7814940b9bfc538959ba7ab000a2f4c6394fcd90
+    decision: promote C1b
+ log.jsonl | 1 +
+ 1 file changed, 1 insertion(+)
+
+$ python3 - <<'PY'
+from judge.judge import counted_lines
+import subprocess
+h=subprocess.check_output(['git','rev-parse','7814940b9^'],text=True).strip()
+print('exit prefix commit:',h)
+print('counted_lines:',counted_lines('.',h,['sim/','harness/','tests/','pins/','tools/']))
+PY
+exit prefix commit: b8f08bf6ab1e072bc89de48fc7aabf7eff89166c
+counted_lines: 6882
+
+Additional checks in this session read origin/main:log.jsonl with git show,
+selected entries 180, 188 and 337, and counted both parent and decision:
+- L0 is forecast 180, resolves_by 2026-11-14T09:00:00Z, naming draft v7.
+- Opening: decision promote C1a, seq 188, 2026-10-31T10:42:10Z.
+- Exit: decision promote C1b, seq 337, 2026-11-01T11:31:58Z.
+- Parent's last seq: 336; the decision changes only log.jsonl.
+- Counted lines at decision: 6882 (same as its parent).
+- Full v5 brief commit: 4875c595b39244f81cd472becca039dc900a411f.
+
+Decision: outcome 0. The exact version named in forecast 164 requires every
+pre-stated criterion, including the 6200-line limit, on the exit prefix.
+6882 > 6200, so criterion 3 is false. Later v7 amendments raising the cap
+to 6900 do not make the draft-v5 6200-line criterion true. The promotion
+entry alone is insufficient for this claim's explicit all-criteria test.
+The failed conjunct suffices; no repair-success classification is needed.
