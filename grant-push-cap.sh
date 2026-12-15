@@ -6,11 +6,13 @@
 # counsel/push-cap-20261215 --opens CAP-20261215 --review none`, and its diff against main is exactly the brief's three
 # edits, checked byte for byte before it runs.
 #
-# He pastes it once, whenever he is free, and may leave it. Keep the machine awake. Paste no other paste of counsel's
-# meanwhile: each refuses while another runs.
+# He pastes it once, whenever he is free, and may leave it. Keep the machine awake. Start no other paste of counsel's
+# while it runs: this one refuses to start while another runs, but grant-reversible.sh (saved as jack-grant-texts.sh)
+# and install-l1a.sh do not know this one's name, and two verbs at once in ~/git/jack-guy can undo each other.
 #   1. It waits, for at most 48 hours, until main holds the brief at T and a REVIEW-CAP-20261215-*.md whose first line
-#      accepts (the brief's step 2; the push's read gate checks the rest).
-#   2. It checks counsel's commit C: one parent, the Proposer: trailer `counsel counsel-3`, and exactly the three edits.
+#      accepts (the brief's step 2).
+#   2. It checks counsel's commit C: one parent, the Proposer: trailer `counsel counsel-3`, and exactly the three edits;
+#      builds the push branch; and runs the push's own read gate (tools/jack's push_read_gate) before entering anything.
 #   3. Unless his grant is already on main, it waits for a merge to begin and then land, and then for three quiet
 #      rounds, and enters the grant. The verb signs, then runs the judge's self-check, which prints nothing while it
 #      runs (about 15 minutes on 14 December, 25 on 7 December).
@@ -18,7 +20,9 @@
 #      three edits applied to main's own, and pushes. Main moving under a push is what refuses it. Every entry on main,
 #      his grant or a merge, leaves each open pull request stale, so the lane's next merge needs a new head's checks and
 #      then a merge entry's, which have taken over an hour together. If main moves anyway, the verb refuses and undoes
-#      itself; the paste then waits for the next merge to land and tries again, three tries in all.
+#      itself; the paste then waits for the next merge to land and tries again, three tries in all. Any other refusal
+#      stops it. This is the brief's step 5 with its wait for a quiet lane met by his own grant: right after an entry
+#      of his, nothing can land. The tests and pins have not been timed on his machine; the self-check takes 15 to 25.
 # It is saved as ~/.cache/jack-grant-push-cap.sh.
 { # bash reads to the closing brace before it runs anything
 set -u
@@ -197,6 +201,30 @@ fresh() {
   [ "$(git show "origin/main:$F" | sha256sum | cut -c1-64)" = "$T" ] || die "$F on main is not the brief this paste names; $1"
 }
 
+# The push branch, built afresh: origin/main with C cherry-picked on it, checked; sets H and the local branch B.
+build() {  # $1: what stands, for a stop
+  rm -rf "$X/wt"; git worktree prune
+  git worktree add -q --detach "$X/wt" origin/main || die "cannot make the push's worktree; $1"
+  git -C "$X/wt" cherry-pick "$C" > /dev/null 2>&1 || { git -C "$X/wt" cherry-pick --abort 2> /dev/null; git worktree remove --force "$X/wt"; die "counsel's commit does not apply to main; $1"; }
+  H=$(git -C "$X/wt" rev-parse HEAD)
+  git worktree remove --force "$X/wt"
+  [ "$(git rev-parse "$H^")" = "$(git rev-parse origin/main)" ] || die "the branch is not one commit on main; $1"
+  matches origin/main "$H" || die "the branch is not exactly the three edits on main; $1"
+  [ "$(git log -1 --format='%(trailers:key=Proposer,valueonly)' "$H" | sed '/^$/d')" = "counsel counsel-3" ] || die "the branch's commit lost its trailer; $1"
+  git branch -f "$B" "$H" || die "cannot set $B; $1"
+}
+gate() {  # the push verb's own read gate on B, as tools/jack defines it: prints its refusal, if any
+  python3 - "$B" "$LAYER" <<'PY'
+import importlib.machinery, importlib.util, sys
+l = importlib.machinery.SourceFileLoader('jackcli', 'tools/jack')
+s = importlib.util.spec_from_loader('jackcli', l); m = importlib.util.module_from_spec(s); l.exec_module(m)
+try:
+    m.push_read_gate(sys.argv[1], sys.argv[2])
+except m.Refused as x:
+    print(x); sys.exit(1)
+PY
+}
+
 # 1. The brief and its read on main. 48 hours at most; a line every five minutes; a failed fetch is tried again.
 S1=$(date +%s); i=0
 while :; do
@@ -223,6 +251,9 @@ git cat-file -e "$C^{commit}" 2> /dev/null || die "counsel's commit $C is not he
 [ "$(git log -1 --format='%(trailers:key=Proposer,valueonly)' "$C" | sed '/^$/d')" = "counsel counsel-3" ] || die "counsel's commit lacks the trailer Proposer: counsel counsel-3; nothing entered"
 matches "$C^" "$C" || die "counsel's commit is not exactly the brief's three edits; nothing entered"
 echo "2. counsel's commit ${C:0:12}: exactly the three edits"
+build "nothing entered"
+g=$(gate) || die "the push's read gate refuses $B: $g; nothing entered"
+echo "2. the push's read gate admits $B at ${H:0:12}"
 
 # 3. The grant.
 s=$(state_ok) || die "main's cap or log could not be read ($s); nothing entered"
@@ -234,9 +265,14 @@ case "$s" in
         fresh "nothing entered"
         case "$(state_ok)" in
           none) echo "3. entering the grant ($(date -u +%H:%MZ)): the verb signs, then runs the judge's self-check, which prints nothing while it runs. Leave it."
-                tools/jack decision grant "$SUBJ" || die "the grant was refused; nothing entered"
-                [ "$(state_ok)" = granted ] || die "the grant is not on main as entered"
-                echo "3. entered: the grant ($(date -u +%H:%MZ))";;
+                if ! tools/jack decision grant "$SUBJ"; then
+                  s=$(state_ok)
+                  [ "$s" = granted ] || die "the grant was refused, and main's log shows no grant of the brief ($s); nothing entered"
+                  echo "3. the verb reported a failure, but his grant of the brief is on main's log; going on"
+                else
+                  [ "$(state_ok)" = granted ] || die "the grant is not on main as entered"
+                  echo "3. entered: the grant ($(date -u +%H:%MZ))"
+                fi;;
           granted) echo "3. his grant of the brief is already on main's log; nothing entered for it";;
           *) die "main changed or could not be read while this waited; nothing entered";;
         esac;;
@@ -251,23 +287,18 @@ while :; do
     granted) ;;
     *) die "his grant is not on main's log, or the log could not be read; nothing pushed";;
   esac
-  rm -rf "$X/wt"; git worktree prune
-  git worktree add -q --detach "$X/wt" origin/main || die "cannot make the push's worktree; his grant stands; nothing pushed"
-  git -C "$X/wt" cherry-pick "$C" > /dev/null 2>&1 || { git -C "$X/wt" cherry-pick --abort 2> /dev/null; die "counsel's commit does not apply to main; his grant stands; nothing pushed"; }
-  H=$(git -C "$X/wt" rev-parse HEAD)
-  git worktree remove --force "$X/wt"
-  [ "$(git rev-parse "$H^")" = "$(git rev-parse origin/main)" ] || die "the branch is not one commit on main; his grant stands; nothing pushed"
-  matches origin/main "$H" || die "the branch is not exactly the three edits on main; his grant stands; nothing pushed"
-  [ "$(git log -1 --format='%(trailers:key=Proposer,valueonly)' "$H" | sed '/^$/d')" = "counsel counsel-3" ] || die "the branch's commit lost its trailer; his grant stands; nothing pushed"
-  git branch -f "$B" "$H" || die "cannot set $B; his grant stands; nothing pushed"
+  build "his grant stands; nothing pushed"
   echo "4. try $try of $TRIES: pushing $B at ${H:0:12} ($(date -u +%H:%MZ)): the verb runs the tests and pins, then the self-check. Leave it."
-  if tools/jack push "$B" --opens "$LAYER" --review none; then
-    [ "$(state_ok)" = pushed ] || die "the push ran but main's cap is not 9700"
+  tools/jack push "$B" --opens "$LAYER" --review none 2>&1 | tee "$X/push.out"; rc=${PIPESTATUS[0]}
+  s=$(state_ok)
+  if [ "$s" = pushed ]; then
+    [ "$rc" = 0 ] || echo "4. the verb reported a failure, but main's cap is 9700: the push is on main"
     echo "Done: his grant of the brief and his push that opens $LAYER are on main ($(date -u +%H:%MZ)). Send counsel this line."
     exit 0
   fi
-  git fetch -q origin main
-  [ "$(git rev-parse HEAD)" = "$(git rev-parse origin/main)" ] && die "the push was refused with main unmoved: that is not the lane; his grant stands; nothing pushed"
+  [ "$rc" = 0 ] && die "the verb reported success but main's cap is not 9700 ($s); his grant stands"
+  [ "$s" = granted ] || die "the push was refused, and main's log or cap could not be read as expected ($s); his grant stands; nothing pushed"
+  grep -q -e 'rejected (not a fast-forward' -e 'main is not up to date' "$X/push.out" || die "the push was refused for a reason other than main moving (above); his grant stands; nothing pushed"
   [ "$try" -ge "$TRIES" ] && die "the push was refused $TRIES times as main moved; his grant stands; nothing pushed"
   echo "4. main moved under the push ($(date -u +%H:%MZ)); the verb undid itself. Waiting for the next merge to land."
   try=$((try+1))
