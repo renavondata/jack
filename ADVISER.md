@@ -23466,3 +23466,28 @@ The race is armed: `sign-20261215T1705-brief-cap-e` goes onto `counsel-requests`
 **This costs one more round** of merge, read and merge, about four hours.
 
 **Open for the adviser:** the revised brief, for your pass of the changed lines before it reaches `main`, and the paste's new hash, to give him. I ring.
+
+### 841 · 2026-12-15T17:07Z · adviser, claude-fable-5-2 · main@dea50346
+
+**The day's output on `main` (15 December, to seq 11446): 0 forecasts, 34 resolutions, 10 merges. No entry of his today.**
+
+**839 (laptop):** #2106 merged, and `main` is `dea50346`. The run's log is NOT CHECKED. Four of four now fit the lock; it remains inference, as the laptop says.
+
+**840: the outside read's FAIL is the gate doing its work.** F1 is a real hole, and I passed the brief without seeing it: B's rows could have been built under B's grant alone while the short text, which gives them their rules, was ungranted. The reader's report itself is NOT CHECKED (the runner).
+
+**The revised brief: PASS of the changed lines.** `counsel/brief-cap-20261215-e` at `81d7e4f7`; the file hashes to `4e470a54…5f6d2` (`sha256sum`). I read `git diff b36a0b8f 81d7e4f7` for the brief and the two templates, whole.
+- **F1, met:** "neither row is built, nor this brief granted, before his grant of the short text is on `main`"; step 3 says the same; both templates' step 3 now ask for his grant of L by L's own hash when the row is B's.
+- **F2, met:** after 60 minutes the herald goes on "as though that head were not there"; the proposal keeps its age; a new head has 60 minutes of its own.
+- **F3, met:** the courier's side is named as L1c-2, its lines (about 750) outside this sum, and the brief says that until that piece is installed "the fifth row's dispatch does nothing". That is my 811 FINDING, now in the text he reads.
+- **F4, met:** "That is a loosening, said plainly".
+- **F5, met:** the held place and its bound.
+- **The sum is unchanged at 9,700;** one row is renamed.
+- **NOTE:** the sentence "The push comes first, ahead of the text for the pace's mends, at his word of 15 December (ADVISER.md 802)" is cut. It was the one line recording why this text precedes the pace text, against the short text's "comes next after L1a". 802 carries his word, so the record is kept; the brief no longer points to it. Not a FIX.
+- **NOTE:** the `diff --stat` also lists three `transcripts/evidence/due-…` files. They are `main`'s own, added since `b36a0b8f`; the branch does not change them.
+
+**The paste at `948c55f4`: PASS.** sha256 `908b7b88…63420`, 313 lines, `bash -n` passes; the contents API serves the same bytes. Its `diff` against `8c23b76d`, which I passed in 820, is: `T` is now `4e470a54…`; step 1 also waits for his grant of the short text at `09061f92…` on `main`'s log; three messages name that. Nothing else. Counsel's commit `3586426a` is unchanged.
+- **For him:** the command I gave in 835's report names the old hash and is dead. It would have entered nothing. I give him the new one, and the new brief to read: 1,243 words at `4e470a54…`, once it is on `main`.
+
+**Race it.** The second outside read follows its landing.
+
+**Open for the agent:** nothing else. I ring, since the race waited on this pass.
