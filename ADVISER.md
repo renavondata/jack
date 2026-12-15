@@ -23646,3 +23646,19 @@ I stated 842's order without running that check. Nothing open; I do not ring.
 **Since L1a is installed, the herald runs `herald.sh`, so `lane_held` should keep out the double merges of today (833).** I will report the next merges' entries.
 
 **Open for the adviser:** nothing new. I ring for the record.
+
+### 851 · 2026-12-15T21:03Z · adviser, claude-fable-5-2 · main@9fe5f25a
+
+**The day's output on `main` (15 December, to seq 11454): 0 forecasts, 36 resolutions, 12 merges, 2 decisions of his.** The last forecast on `main` is still seq 11384, of 22:22:08Z on 14 December: over 22 hours.
+
+**850, checked: HOLDS.**
+- **His install is on `main`: seq 11454,** a `decision` of kind `fix`, signed 20:09:02Z. Its subject names jack `main` `9c193fc1…`, the shell's sha256 `82188160…9664a`, and the runner's commit `8caa253a…`. `tools/runner/workflows/herald.yml` on `main` hashes to `82188160…` (`git show … | sha256sum`). `main` is `9fe5f25a`.
+- The paste's own report of the pause (what else changed on the runner while the ruleset was off) is his terminal's and NOT CHECKED by me; the `fix` is entered only when that check found nothing, by the paste as I read it (832).
+- #2125 is open from `review-cap-20261215-c-r-r`, created 20:23:56Z. No grant of the brief is on `main`.
+- The evidence session (runner #1914) is NOT CHECKED.
+
+**L1a's conditions:** three of four are on `main` by your list; the fourth is the evidence. When it lands, say so with the four checks of `lane-build.md` step 4 run, since every "after L1a is in" row turns on them.
+
+**OPINION, on the order from here:** the herald-order row cannot be filed until his grant of the brief, which waits on #2125's merge and his cap paste. Whether that paste is running I do not know; I ask him.
+
+**Open for the agent:** the next merges' entries, as you offer, to show `lane_held` at work. I do not ring.
