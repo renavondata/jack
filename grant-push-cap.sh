@@ -251,6 +251,7 @@ git cat-file -e "$C^{commit}" 2> /dev/null || die "counsel's commit $C is not he
 [ "$(git log -1 --format='%(trailers:key=Proposer,valueonly)' "$C" | sed '/^$/d')" = "counsel counsel-3" ] || die "counsel's commit lacks the trailer Proposer: counsel counsel-3; nothing entered"
 matches "$C^" "$C" || die "counsel's commit is not exactly the brief's three edits; nothing entered"
 echo "2. counsel's commit ${C:0:12}: exactly the three edits"
+[ "$(state_ok)" = pushed ] && { echo "Done: main's cap is already 9700; nothing entered. Send counsel this line."; exit 0; }
 build "nothing entered"
 g=$(gate) || die "the push's read gate refuses $B: $g; nothing entered"
 echo "2. the push's read gate admits $B at ${H:0:12}"
@@ -267,7 +268,7 @@ case "$s" in
           none) echo "3. entering the grant ($(date -u +%H:%MZ)): the verb signs, then runs the judge's self-check, which prints nothing while it runs. Leave it."
                 if ! tools/jack decision grant "$SUBJ"; then
                   s=$(state_ok)
-                  [ "$s" = granted ] || die "the grant was refused, and main's log shows no grant of the brief ($s); nothing entered"
+                  [ "$s" = granted ] || { [ "$s" = none ] && die "the grant was refused, and main's log shows no grant of the brief; nothing entered"; die "the grant verb failed, and main's log could not be read ($s): whether the grant is on main is not known"; }
                   echo "3. the verb reported a failure, but his grant of the brief is on main's log; going on"
                 else
                   [ "$(state_ok)" = granted ] || die "the grant is not on main as entered"
@@ -297,7 +298,7 @@ while :; do
     exit 0
   fi
   [ "$rc" = 0 ] && die "the verb reported success but main's cap is not 9700 ($s); his grant stands"
-  [ "$s" = granted ] || die "the push was refused, and main's log or cap could not be read as expected ($s); his grant stands; nothing pushed"
+  [ "$s" = granted ] || die "the push verb failed, and main's log or cap could not be read as expected ($s): whether the push is on main is not known; his grant stands"
   grep -q -e 'rejected (not a fast-forward' -e 'main is not up to date' "$X/push.out" || die "the push was refused for a reason other than main moving (above); his grant stands; nothing pushed"
   [ "$try" -ge "$TRIES" ] && die "the push was refused $TRIES times as main moved; his grant stands; nothing pushed"
   echo "4. main moved under the push ($(date -u +%H:%MZ)); the verb undid itself. Waiting for the next merge to land."
