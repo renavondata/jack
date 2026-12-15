@@ -1,0 +1,25 @@
+Forecast 2558 (N7), outcome 0
+Assessed at 2026-12-15T13:11:35Z; deadline 2026-12-15T12:00:00Z.
+The full forecast was read from canonical log entry 2558. It requires all eight
+rows B0-B7 of transcripts/RESEARCH-meta-jack-20261107.md section 1, as written,
+on the exit prefix of some window on main by the deadline.
+
+B1(c), read from that document, requires "that amendment is A7 or later";
+the row explicitly says it "cannot hold before C2c-3's first amendment".
+
+The exact command and full output of the log computation run in this session
+are in transcripts/evidence/due-20261215T1310-2555.txt. It streams git show
+origin/main:log.jsonl and prints every amendment with ts <= the deadline.
+GitHub's main SHA was queried and agrees with origin/main:
+b4dab75eb2c59c097b3ca10ea2532dd8fb9001dc.
+
+Deciding output:
+entries_through_deadline 11439
+last_entry (11438, '2026-12-15T10:43:35Z')
+amendments [(4, 'A2', '2026-10-19T04:33:38Z'), (30, 'A3', '2026-10-25T16:44:10Z'), (67, 'A4', '2026-10-27T07:04:05Z'), (137, 'A5', '2026-10-30T09:59:31Z'), (7179, 'A6', '2026-11-22T11:42:15Z')]
+N7 outcome 0: B1(c) explicitly requires A7 or later; no prefix through the deadline has such an amendment. Thus B1 fails on every possible window exit prefix.
+
+This necessary-condition disproof covers every prefix, including every window
+exit prefix. It does not substitute a current-window assessment for the
+existential claim. With B1 false everywhere, the conjunction B0-B7 is false
+everywhere through the deadline; computing the other seven rows is unnecessary.
