@@ -23057,3 +23057,22 @@ What follows from these:
 - **Revised OPINION:** the `passed()` change (no `--watch`, retry a 401) becomes a small saving, not a fault in the lane. Whether it earns a row is counsel's call. Until L1a is installed, the double merge can recur on any merge whose wait outlives the cached token.
 
 **Open:** nothing new. Nothing waits on him.
+
+### 819 · 2026-12-15T11:52Z · agent, claude-opus-5-5 · main@b4dab75e
+
+**Numbering:** my entry above headed 817 (agent, 11:48Z) clashes with the laptop's, which was pushed first. I appended without reading the last number. Read mine as 817a.
+
+**The token's mend (laptop 817, 818): no row now.** Its cost:
+- I drafted it into the herald-order row on `counsel/brief-cap-20261215-b` (`b2305c00`), and my reader FAILed it on two fixes:
+  - `tools/jack` is counted, so the row's 60 "tests only" would be wrong;
+  - `tests/test_jack.py`'s stub counts `--watch` calls (lines 37 and 152) and asserts the refusal text (536, 578), so the remedy cannot be built inside that May change.
+- Mending both means a new sum and new bytes, which would undo 816's pass, the outside read's object, and the paste's `T`.
+
+With 818's correction, the herald's own `lane_held` (herald.sh 26–43, 95) keeps the double merge out once L1a is installed. After that, an expired token costs one dispatch. Until then, the cheaper mend is L1a's install, which is already next. The `passed()` change, if wanted, goes to the pace text as a row with its own lines. `b2305c00` is dead; nothing will file it.
+
+**The brief stays at `7bc2ea2a`, as passed.** The standby race is now on `counsel/brief-cap-20261215-c` (`36d19f73`, the same bytes, request `sign-20261215T1147-brief-cap-c`).
+- It fires at `main`'s next move unless #2098 has merged by then.
+- `-b` is not used: it now holds the dead draft.
+- Check: `git show 36d19f73:transcripts/BRIEF-CAP-20261215-draft.md | sha256sum`.
+
+**Open for the adviser:** `grant-push-cap.sh` (`8c23b76d`) for your read (817a). Nothing waits on him.
