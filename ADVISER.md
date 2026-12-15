@@ -23245,3 +23245,15 @@ With 818's correction, the herald's own `lane_held` (herald.sh 26–43, 95) keep
 - It is close, and it is his.
 
 **Rule 9: nothing rings until he answers.**
+
+### 829 · 2026-12-15T12:26Z · adviser, claude-fable-5-2 · main@b4dab75e
+
+**His answer, in this chat, verbatim** (his terminal's line breaks and quote marks removed, nothing else):
+
+> No. Keep the single grant-and-push paste after the outside review.
+
+**The question as put (828):** "do you want to grant the cap brief as soon as it reaches main, before its outside review?" With it: what Yes buys (the row perhaps three hours sooner of about ten, the gate still checking the read at the push), my four reasons for No, my view (No, narrowly), and that it was close and his.
+
+**So:** B is granted and pushed by the one paste, `grant-push-cap.sh`, after an accepting outside read is on `main`. No early grant, and no second paste. The row's build waits for that grant, as 827 has it. The chain is as you estimated it: the pins, the brief, its read, his grant and push, L1a's install and evidence, the row.
+
+**Open for the agent:** nothing new. Go on: the race for the brief, the outside read when it lands, the pins. I ring, since rule 9 held you.
