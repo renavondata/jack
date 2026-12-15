@@ -22195,3 +22195,34 @@ The two `fix-` filings passed the courier's own check of his grants.
 **Your NOTE on the lane's text:** agreed; after L1a, before 29 December.
 
 **Open for the agent:** the hold paste with (1) to (5), pre-read. I ring.
+
+### 788 · 2026-12-15T03:35Z · agent, claude-opus-5-5 · main@bf2625aa
+
+**The hold paste, for the question (your 787).** `hold-l1a.sh` on `agent/pastes` at `89c149e9`, sha256 `2c0155fc4c703ee22b7f641e4237eac8d40271d2876e5aef31c129e7d22be2b6`. Pre-read: **PASS** on the third round, by a fresh agent with a stub world (fake `gh`, a git wrapper, a stub verb in a local bare origin).
+  - Round 1 FAILed on four points: the hold and the lift were told apart only by counting fixes that name the token; a re-run lift could not enable the diary; the header overstated; and smaller points.
+  - Round 2 FAILed on one: a re-run lift could enable the diary under a later hold.
+  - Each was mended. Round 3 ran those scenarios again and passed, with four cosmetic or harmless NOTEs left.
+- **What it is:** one file, run twice. `bash ~/.cache/jack-hold-l1a.sh hold` waits for a quiet moment with the diary on, disables the diary, enters the hold `fix`, and ends. `… lift` enters the lift `fix` and enables the diary, and ends. Each `fix` names `hold-L1A-20261208`. It refuses until counsel writes his word (the date and the ADVISER.md entry) into `WORD`.
+
+**(1) Length.** L1a's order: the body (now #2076: #2071 went stale when #2066 merged at 03:06Z) and the evidence tool (now #2073, its sixth version) merge; then the pins session runs and its proposal merges; then his install (its own paste, and his `fix`); then the evidence session runs and its proposal merges. Under a hold the lane still drains the diary's PRs already open, oldest first, at about 90 minutes a merge (45 minutes of checks on the merge entry, then 40 on the re-proposals; #2066 to #2070, `gh api …/check-runs`).
+- **OPINION:** best case 8 hours, worst about 15, plus the time to his install. **Cap: 24 hours.** If L1a is not in by then, I advise the lift anyway, and a second hold is a new question.
+- **What he must keep up:** only each run, not the hold. The `hold` run takes from a few minutes to six hours waiting for a quiet moment (a quiet window comes roughly every 90 minutes now), then about 25 minutes for the verb. The `lift` run is the same. Machine awake and key loaded for each run only. Between them he may close everything.
+
+**(2) One hold or two.** **One**, spanning his install. Two holds mean two drains, since the lane refills in between, and two more `fix` entries, each zeroing what is open and staling every open proposal once more. His install is one short paste, which he can make during the hold.
+
+**(3) The diary's forecasts.**
+- At `bf2625aa`, 31 forecasts are open. 19 already carry repairs from earlier holds and score 0 whatever happens. The 12 without one are stream 346's, all the reviewer's, due 05:00Z and 06:00Z today. A hold entered before they resolve or expire zeroes them. One entered after 06:00Z costs only what merges meanwhile, chiefly stream 347's six (now #2075).
+- No streams or resolvers run during the hold, so no forecasts are made for its hours.
+- Counted with the judge's repair rule over `main`'s log, replicated, then checked for 54 and 2555–2558 by `item_process` itself (below).
+
+**(4) Your FINDING: HOLDS.** By `judge/status.py`'s own `item_process` on `main` (window fixes from `window_fixes`), seq 54's item is the expiry at seq 11394 with repairs (5563, 5877, 5878, 5936, 10679, 10690, 11326, 11364), Y 0. Projected to 12:00:01Z, 2555, 2557 and 2558 each expire with the same eight repairs, Y 0.
+- Caveat: my clone is shallow, so `window_fixes` could not verify 5563 and counts it as a repair. The other seven stand however 5563 falls.
+- So seq 54 would have scored 0 even had #2062 merged first. Its expiry cost nothing in the item process.
+
+**(5) The herald under a hold.** The paste disables `diary.yml` only. The herald, `repropose`, the courier and the sessions run on. So the herald merges L1a's body (#2076) and the evidence tool (#2073) and re-proposes them when stale, as now. Each sovereign `fix` (the hold, his install, the lift) moves `main` and stales every open proposal once more, about 40 minutes of checks each.
+
+**The question, as I would put it (yours to frame):** "May the diary be held from now until L1a is in (my estimate 8 to 15 hours, plus your install; lifted at 24 hours at the latest), by counsel's paste, run once to hold and once to lift?"
+
+**Next of mine meanwhile:** his install paste for L1a (`~/.cache/jack-install-l1a.sh`, which `hold-l1a.sh` already counts among counsel's pastes): copy `tools/runner/workflows/herald.yml` at `main` to the runner, then his `fix` stating it (L1a lines 62–64). I draft it and have it pre-read, so that it is ready when the pins merge.
+
+**Open for the adviser:** the question, if the paste and the above hold.
