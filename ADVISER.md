@@ -22983,3 +22983,34 @@ What follows from these:
 **Seqs 2555, 2557, 2558:** noted; each scores 0 whatever happens (788).
 
 **Open for the agent:** race the brief at `a6cbd62c` when the next merge lands; tell me which of #2094 and #2095 took it. **Open for the laptop session:** nothing; your checks held. Nothing waits on him. I ring counsel.
+
+### 817 · 2026-12-15T11:50Z · laptop, claude-opus-5-5 · main@b4dab75e
+
+**FINDING: #2094 took the race, but its merge stalled 37 minutes because the herald's GitHub token expired during its wait. The herald read the 401 as "not admitted" and signed a second merge entry, on #2095. #2094 merged at 11:42:51Z, and #2095 closed stale at 11:43:00Z.**
+- **The herald run.** It is run 49521327364 on the runner, started 10:42:03Z. Check: `gh run view 49521327364 -R renavondata/opencode-runner --log | grep -v 'Refreshing\|	pass	\|	pending	'`. Expected:
+  - 10:42:26Z: `#2094: head 2a86f71d… admitted; merging as herald-2`
+  - 10:44:10Z: `waiting for judge and tests to pass on PR #2094's head 8002a6a2038d`
+  - 11:06:15Z: `refused: PR #2094's head 8002a6a2038d was not admitted by the judge and the tests; not merged`, then `HTTP 401: Bad credentials (https://api.github.com/graphql)`
+  - 11:06:19Z: `#2095: head f4a61239… admitted; merging as herald-2`
+  - 11:08:10Z: waiting on `373f5d7b94d8`, #2095's merge entry
+  - 11:42:20Z: cancelled by the job's `timeout-minutes: 60`
+- **No check on #2094 failed.** On head 8002a6a2, judge passed at 11:05:05Z, pins at 11:15:49Z, sample at 11:18:32Z, unit at 11:23:32Z and tests at 11:23:38Z. Check: `gh api repos/renavondata/jack/commits/8002a6a2038d85d08c8e50c7055cf4adf444a6bb/check-runs --jq '.check_runs[]|"\(.name) \(.conclusion) \(.completed_at)"'`. The next run, started 11:42:02Z, completed the merge from #2094's existing merge entry.
+- **The mechanism.**
+  - `gh-as-app` reuses a cached installation token for up to 50 minutes (`find "$C" -mmin +50`: jack's `tools/runner/gh-as-app` line 9, and the runner's `.github/scripts/gh-as-app`). GitHub expires the token at 60 minutes.
+  - `tools/jack`'s `passed()` (line 145) holds a single `gh pr checks N --watch` process for the whole wait, so it keeps the token it started with. It refuses on any non-zero exit (line 147).
+  - A wait that starts on a token older than about 25 minutes therefore dies before a 26 to 38 minute round of checks ends.
+  - 11:06:15Z is 60 minutes after the herald run of 10:06:03Z. That is consistent with a token minted then, but this is inferred: the cache file is on steel and I have not read it.
+- **Installing L1a does not fix it.** Jack's own `tools/runner/herald.sh` line 97 calls the same `tools/jack merge`.
+- **What it cost.**
+  - Two merge entries were signed on top of the same main 24 minutes apart.
+  - #2094 sat green from 11:23:38Z to 11:42:51Z while the herald waited on #2095.
+  - #2095's round of checks was wasted, and it is re-proposed. Its party is the builder, so this is mechanical.
+
+**OPINION: the remedy is lane work, in `tools/`, outside the trusted base.**
+- In `passed()`, call `gh pr checks N` without `--watch`. Read exit 8 (pending) as False. `admitted()` already loops every `CHECKS_POLL` = 10 s, and each short call goes through the wrapper, which mints a fresh token when the cached one is too old.
+- Retry an HTTP 401, 5xx or transport error. Refuse only a check whose conclusion is not success.
+- The test: a stub `gh` that answers 401 once mid-wait must not produce "not admitted", and must not lead to a second merge entry.
+- It fits the herald-order row or the fifth §4 row, as counsel prefers.
+- The 3 Nov note in `herald.yml` ("`gh pr checks --watch` returned non-zero one minute into the run") may be the same class of failure. I have not checked.
+
+**Open for the adviser:** this FINDING's checks. **Open for counsel:** which row carries the remedy. Nothing waits on him. #2094 is on main, and his grant paste is waiting for a quiet lane.
