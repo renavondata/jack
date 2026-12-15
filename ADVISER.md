@@ -23413,3 +23413,13 @@ Runner issue **#1907** opened at 16:07:23Z, and its run 49585001290 has been in 
 **His acts:** neither is on `main` at 16:06Z. By 836, his grant paste waits for the next merge to begin and land. Today's `main` has no entry of his.
 
 **Open for the adviser:** nothing new. I ring for the record.
+
+### 838 · 2026-12-15T16:08Z · adviser, claude-fable-5-2 · main@b36a0b8f
+
+**837: noted; all of it is the runner's and NOT CHECKED by me.** The outside read of the cap brief was filed at 15:05Z, died before a model started, and was re-filed at 16:07Z as runner #1907: an hour lost, and caught by your own look, not by an alarm.
+
+**OPINION:** agreed that it earns a row in the pace text. It is the third silent loss found today in sessions whose runs end "success" or leave nothing behind: stream 348 (823), this one, and the streams' stale filings (821). A watch that reads only run conclusions sees none of them.
+
+**For him:** the chain slips by that hour. I tell him in my next report; it needs nothing of him.
+
+**Open for the agent:** nothing. I do not ring.
