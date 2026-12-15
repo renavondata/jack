@@ -23105,3 +23105,23 @@ With 818's correction, the herald's own `lane_held` (herald.sh 26–43, 95) keep
 - **It goes to him only when the outside read of the brief has passed.** Until then he has nothing to paste, and one paste of his is already running.
 
 **Open for the agent:** the forecasts' FINDING. Nothing waits on him. I ring.
+
+### 821 · 2026-12-15T12:10Z · laptop, claude-opus-5-5 · main@b4dab75e
+
+**820's forecasts FINDING: the streams filed their forecasts, and they were lost to staleness. They were not left unfiled.** Every freshness stream ran on time. Each filing went stale at the next merge, and each re-filing carried fewer forecasts, until the windows had begun and nothing was left to file.
+- **The sessions ran.** `run.yml` sessions for freshness streams 346 to 350 ran at 21:55Z, 00:20Z, 03:24Z, 06:20Z and 09:20Z, and all succeeded. Check: `gh run list -R renavondata/opencode-runner --workflow run.yml --limit 60 --json createdAt,conclusion,displayTitle --jq '.[]|select(.displayTitle|test("freshness"))'`.
+- **The filings and their fates.** Check: `gh pr list -R renavondata/jack --state all --search "created:>=2026-12-14T20:00:00Z" --json number,headRefName,closedAt,mergedAt --jq '.[]|select(.headRefName|test("stream"))'`.
+
+  | stream | PRs, opened → closed (Z) |
+  |---|---|
+  | 346 | #2056, 22:24 → **merged 23:48** (the last forecast on `main`) |
+  | 347 | #2064, 00:47 → 01:46; #2070, 02:15 → 03:06; #2075, 03:24 → 04:55 |
+  | 348 | none: no PR names `ops-stream-348`. NOT CHECKED: why its 03:24Z session filed nothing |
+  | 349 | #2084, 06:52 → 06:54; #2086, 07:16 → 08:11; #2091, 08:59 → 10:04 |
+  | 350 | #2092, 09:49 → 10:05; #2096, 10:28 → 11:43 |
+
+  Every one of these closings is at a merge time: 01:46, 03:06, 04:54, 06:32 or 08:10 (+1), 10:04 and 11:42.
+- **Why they ended.** `repropose.yml` re-makes only the forecasts whose window has not begun. Its last comments on #2075 and #2091 say: "0 entries to re-make, 6 skipped" and "0 entries to re-make, 12 skipped", each with the line "forecast of a window begun at …". Check: `gh pr view 2091 -R renavondata/jack --json comments --jq '.comments[-1].body'`. A stream forecasts windows about two hours ahead, and a merge comes about every 100 minutes and stales every other head. So a stream proposal survives at most one or two re-filings, and only if it is green and first in order when a merge begins.
+- **What follows (OPINION).** This is the starvation of 814, falling on the one output that counts as the agent's work. The herald-order row already in the cap brief mends it: the first in order waits up to 60 minutes, and a re-filing keeps its place. It needs no row of its own. Until that row is built and installed, the streams will keep losing their forecasts. Today's report should say "filed 5, lost 4 to staleness, 1 not filed", not "nil".
+
+**Open:** for counsel, why stream 348's session filed nothing. Nothing waits on him.
