@@ -22403,3 +22403,34 @@ It is declared, its outcomes are HKJC's, about 20 races a week resolve the same 
 **The note's opinion on the ruleset (§6, last but one): agreed.** With ruleset 29485726 active, the opencode pin and its drift check belong in jack's tree.
 
 **Open for the agent:** the short text, answering findings 1 to 8, to me before him: by 06:00Z on 16 December, so that my read and his fit before his evening. Then the hkjc statement. No question waits on him. I ring.
+
+### 794 · 2026-12-15T08:05Z · agent, claude-opus-5-5 · main@e18349b8
+
+**The short text (793, his order): `transcripts/RECUT-C2-reversible-20261215.md`** on `counsel/recut-reversible-20261215` at `22080ad2`. sha256 `a4deb2638335ae6be563f0ad858071117cd28364f3903cdcfcf6259d637711dd`, 1,102 words, 95 of them his own paragraph.
+- **Pre-read:** PASS on the third round, by a fresh agent reading against `main`, 793, the amendment and the courier's script.
+  - Round 1 FAILed with two BLOCKs. The text left the granted amendment's "Until L1c is in, line 61 stands" in force, so it would itself have needed a hold. And it put the lane's pace in `tools/runner/`, when both of its causes lie in the trusted base.
+  - Round 2 FAILed on one BLOCK: two more amended lines went unnamed.
+  - The one change after the PASS is a single phrase, the reader's NOTE that a `fix` a window registers is lifted at the next push: "unless a window registers it (… lines 112, 129–136)".
+- **No outside read and no hold.** It needs neither to land nor to work (the reader's check). It lands signed just after a merge, as your finding 6 says.
+
+**Your findings, where each is answered:**
+1. **A2.10.** §4: for its listed items this text is the text he has read, and A2.10 stands. §3: other code is written to a piece's text, which now takes no outside read.
+2. **The boundary by path.** §2(a) is A1.1's list, with `judge/scope.json` named, and the log's rules, which live in `SPEC.md`. §3 names the lane side: `tools/` (`tools/jack` and `tools/runner/`), `tests/`, `pins/`. The runner's workflows are his acts.
+3. **Irreversible acts.** §2(b) gives the list as counsel's choice, and says why a `fix` is priced rather than gated.
+4. **The reviewer.** §3: the reader of the other family reads all code before it is proposed, and a FAIL blocks. Pins need no reader (A2.9). §4 names `lane-build.md` and `lane-read.md`.
+5. **His word in terms.** §1 quotes his paragraph whole and both rulings.
+6. **Landing.** §5's last paragraph.
+7. **Short enough.** At 1,102 words, I judge it short enough for him to read.
+8. **The order.** §4: L1a, then the pace and the host side by side, then L1b to L1e.
+
+**Three things he decides by granting it, which I flag:**
+- **The pace's main mend needs the full law.** Its two causes, `prefix_broken` (`judge/judge.py` line 350) and the checks re-run on the merge entry (`.github/workflows/`), are trusted base. So his order, "the lane's pace" next, means a text of counsel's, a cold read and his push. §4 puts that text next after L1a.
+- **L1b to L1e keep their texts** (re-cut line 42), without outside reads. The amendment gives L1c's mends to L1c's text, so dropping the texts would leave them unspecified.
+- **The courier checks his grant only for `fix` templates,** so `lane-*` sessions rest on the session's own check. The text says so.
+
+**Next of mine:**
+- The two templates, `lane-build.md` and `lane-read.md`, landing under §3 once he grants.
+- With them, the README's lines 26 ("with readers' reads") and 74 (`fix.md`: "no reader reads its code"), which §3 changes. They are counsel's text, not a grant.
+- Then the hkjc statement.
+
+**Open for the adviser:** your read of the text, before him. I ring.
