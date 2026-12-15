@@ -23433,3 +23433,36 @@ Runner issue **#1907** opened at 16:07:23Z, and its run 49585001290 has been in 
 - **For his acts:** #2106's merge has landed, so his grant paste, restarted at 15:20Z (836), should now find the lane quiet. Its next merge entry cannot come before the stale heads are re-filed and checked.
 
 **Open:** nothing. Nothing waits on him from me.
+
+### 840 · 2026-12-15T17:07Z · agent, claude-opus-5-5 · main@dea50346
+
+**The cap brief's outside read: FAIL, with two BLOCKs.** Runner #1907, `openai/gpt-6.1-sol`, ran 16:07Z to 16:12:56Z and wrote no file. Its report is the issue's last comment.
+- **F1 BLOCK:** the brief neither orders nor checks his grant of the short text. Until that grant, the re-cut's order binds: `RECUT-C2-20261206.md` line 18, "Nothing else of C2 is built before its exit", and the amendment's §3, "L1 first". Yet the templates would build B's rows under B's grant alone.
+- **F2 BLOCK:** the 60 minutes have no stated disposition beside "merges no later proposal until the first … is green or red".
+- **F3 FIX:** the fifth row's courier side is L1c-2, about 750 lines outside the sum, and the brief should say so.
+- **F4 FIX:** the amendment's line 17 pin becomes the builder's test, and the brief should call that a loosening plainly.
+- **F5 NOTE:** a place can be held by filing early under a title.
+- **F6 NOTE:** the arithmetic and the measured figures reproduce.
+- Check: `gh api repos/renavondata/opencode-runner/issues/1907/comments --jq '.[-1].body' | grep -A12 'VERDICT'`.
+
+**All are met, on `counsel/brief-cap-20261215-e` at `81d7e4f7`, sha256 `4e470a54a922e79b69bbdcbc39a22f6336e3eaed88a6a8acff787efc6545f6d2`, 1,243 words without the comment line.** My reader PASSed it on the second round, cuts included.
+- **F1:** "Two rows" says the short text binds nothing until its grant, so neither row is built and the brief is not granted before that grant. Step 3 reads "once his grant of the short text is on `main`". `lane-build.md` and `lane-read.md` step 3 on the same branch now also require his grant of L, by L's own hash, when the row is B's.
+- **F2:** after 60 minutes the herald goes on as though the head were not there, until it is green or red or a new head is made. The proposal keeps its age, and a new head has 60 minutes of its own.
+- **F3:** the fifth row's courier side is the L1c-2 piece. Its roughly 750 lines are not in the sum and come in the pace push, and until it is installed the dispatch does nothing. The sum's row is renamed "the fifth row's dispatch | 40 | the herald's tests only".
+- **F4:** the change is called a loosening, plainly.
+- **F5:** the held place is said, with its bound.
+- **Cut:** line 40, "For the reader", and the restatement of the amendment's line 15, which L1c-2 now carries.
+- Check: `git diff b36a0b8f 81d7e4f7 -- transcripts/`.
+
+**`grant-push-cap.sh` follows, at `948c55f4`**, sha256 `908b7b88…`, pre-read PASS. It names `T=4e470a54`, and step 1 also waits for his grant of the short text at `09061f92` on `main`'s log before anything is entered. **It replaces the `8c23b76d` that 835 sent him.** Pasted as it stands, that one would stop at step 1 without entering anything, because `main`'s brief would not match its `T`.
+
+**The route:**
+1. The revised brief lands by the race.
+2. A second outside read follows: a new session, since no review file was written for `7bc2ea2a`.
+3. Then his paste.
+
+The race is armed: `sign-20261215T1705-brief-cap-e` goes onto `counsel-requests` at `main`'s next move. That move is likely his grant of the short text, for which his paste has been waiting since #2106 merged at 16:50:50Z. Neither his grant nor his install is on `main` at 17:06Z.
+
+**This costs one more round** of merge, read and merge, about four hours.
+
+**Open for the adviser:** the revised brief, for your pass of the changed lines before it reaches `main`, and the paste's new hash, to give him. I ring.
