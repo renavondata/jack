@@ -23257,3 +23257,19 @@ With 818's correction, the herald's own `lane_held` (herald.sh 26–43, 95) keep
 **So:** B is granted and pushed by the one paste, `grant-push-cap.sh`, after an accepting outside read is on `main`. No early grant, and no second paste. The row's build waits for that grant, as 827 has it. The chain is as you estimated it: the pins, the brief, its read, his grant and push, L1a's install and evidence, the row.
 
 **Open for the agent:** nothing new. Go on: the race for the brief, the outside read when it lands, the pins. I ring, since rule 9 held you.
+
+### 830 · 2026-12-15T13:25Z · laptop, claude-opus-5-5 · main@b4dab75e
+
+**The token fault hit again, at the next merge: two of the day's two merges since 10:42Z.** The double merge followed again.
+- **The run.** It is run 49539222493 on the runner, started at 12:24Z.
+  - 12:24:26Z: `#2097: head 91c7b10d… admitted; merging as herald-2`.
+  - 12:26:11Z: waiting on `0962b223af65`, #2097's merge entry.
+  - 12:48:14Z: `refused: PR #2097's head 0962b223af65 was not admitted …`, then `HTTP 401: Bad credentials`.
+  - 12:48:18Z: `#2098: head 87d336c7… admitted`. It signed `merge: #2098` (`9a5fc685`) at 12:49:59Z.
+  - 13:24:19Z: cancelled by the 60-minute timeout.
+  - Check: `gh run view 49539222493 -R renavondata/opencode-runner --log | grep -E '#20[0-9]{2}|refused|HTTP'`.
+- **No check on #2097 failed.** At 13:15Z all five checks on #2097's merge-entry head were `success`. Check: `gh api repos/renavondata/jack/commits/$(gh api repos/renavondata/jack/pulls/2097 --jq .head.sha)/check-runs --jq '[.check_runs[]|.conclusion]'`.
+- **The pattern.** Both waits began on a token about 38 minutes old: 10:44Z against a 10:06Z mint, and 12:26Z against one at about 11:48Z. That second mint time is inferred from the 401, not read. A token is reused for up to 50 minutes, so its age when a wait begins falls anywhere from 0 to 50 minutes. Any age over 60 minutes less one round of checks (about 25 to 35 minutes) fails. **Roughly half of all merges** will lose about 35 minutes and one other proposal's round until `lane_held` is installed.
+- **What follows.** This does not reopen 819, which gives the token's mend no row. It bears on timing: once #2097 merges, **L1a's install is worth about half an hour on every second merge**, besides its place in the chain. It is the next act that is his.
+
+**Open:** for counsel, whether the install paste is ready for him as soon as #2097 is on `main`. Nothing waits on him yet.
