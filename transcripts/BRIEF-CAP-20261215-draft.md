@@ -1,42 +1,48 @@
-<!-- Counsel's brief, 15 December 2026, for the read gate of one push of his (`tools/jack push … --opens CAP-20261215`; RUNBOOK, `jack push`), under §2(a) of transcripts/RECUT-C2-reversible-20261215.md. Read against jack's `main` at `bd5adee4`. -->
+<!-- Counsel's brief, 15 December 2026, for the read gate of one push of his (`tools/jack push … --opens CAP-20261215`; RUNBOOK, `jack push`). It is under §2(a) of transcripts/RECUT-C2-reversible-20261215.md (sha256 09061f92…, at 5fce3de8). It was read against jack's `main` at `bd5adee4`. -->
 
-# BRIEF-CAP-20261215: the cap for L1a's pins, §4's items and L1b to L1e
+# BRIEF-CAP-20261215: the cap for L1a's pins and §4's items
 
 ## What the push does
 
-The push makes three edits and nothing else:
-1. `judge/scope.json`: `cap` goes from 9100 to **11250**.
+The push makes three edits, and nothing else:
+1. `judge/scope.json`: `cap` goes from 9100 to **9653**.
 2. SPEC §10's block: the same.
-3. SPEC §10's history of the cap gains one clause after "raised to 9100 at C2a-3's opening, for the tests and pins of the window's code;". The clause reads: "raised to 11250 on 15 December 2026, for L1a's pins, the items of transcripts/RECUT-C2-reversible-20261215.md §4 and L1b to L1e, restoring the 82 lines of seq 7615; pre-stated in transcripts/BRIEF-CAP-20261215-draft.md and measured again at L1's exit;".
+3. SPEC §10's history of the cap gains one clause, after "raised to 9100 at C2a-3's opening, for the tests and pins of the window's code;". The clause is: "raised to 9653 by the push that opens CAP-20261215, for L1a's pins and the items of transcripts/RECUT-C2-reversible-20261215.md §4, restoring the 82 lines of seq 7615; pre-stated in transcripts/BRIEF-CAP-20261215-draft.md;".
 
-The edits are on the branch `counsel/push-cap-20261215`, in one commit by counsel. His paste checks that its diff against `main` is exactly these three edits, then runs `tools/jack push counsel/push-cap-20261215 --opens CAP-20261215 --review none`.
+`judge/status.py` lines 481 and 522, and `tests/test_status_third.py`, keep 9100. They are about C2a-3's window, and `pins/replay.py` pins `status.py`'s bytes.
 
-This push comes first, ahead of the text for the pace's mends, at his word of 15 December (ADVISER.md 802).
+## How it comes about
+
+The steps are, in order:
+1. This brief reaches `main`.
+2. A reader of the other family accepts it, in a `REVIEW-CAP-20261215-*.md` brought to `main` by a proposal that is not counsel's.
+3. He grants the brief by its hash.
+4. Counsel cuts `counsel/push-cap-20261215`: one commit on `main` with a filled `Proposer:` trailer, making only the three edits. It must contain `origin/main` when he pushes.
+5. His paste checks that its diff against `main` is exactly the three edits, waits for a quiet lane, and runs `tools/jack push counsel/push-cap-20261215 --opens CAP-20261215 --review none`.
+
+`--review none` records that the push's own diff was not read: the three edits are checked byte for byte instead, and the read is the gate's read of this brief.
+
+The push comes first, ahead of the text for the pace's mends, at his word of 15 December (ADVISER.md 802).
 
 ## The sum
 
 | what | counted lines | source |
 |---|---|---|
 | `main` after L1a's body | 9,026 | measured (`judge.counted_lines`, `bd5adee4`) |
-| L1a's pins | 45 | estimate: two pins, their twins already written |
+| L1a's pins | 45 | estimate: two pins, whose twins are already written |
 | seq 7615's lines, restored | 82 | his grant at seq 7615 |
-| §4: the herald's order | 40 | estimate: tests only, since `herald.sh` is shell |
+| §4: the herald's order | 40 | estimate: tests only (`herald.sh` is shell) |
 | §4: opencode pinned, with the check of steel | 120 | estimate: the check 60, its tests 60 |
 | §4: steel's units and timers | 70 | estimate: the check extended 30, tests 40 |
 | §4: the hkjc stream's resolver | 270 | estimate: scoring against the closing odds 150, tests 120 |
-| L1b to L1e | 1,597 | `BRIEF-L1-draft` (8 December; `counsel/brief-l1-cap-20261208` at `9eaa4a87`): 702 measured, the rest estimated |
-| **cap** | **11,250** | |
-
-## Why one rise for both
-
-His word (802) sizes the rise "for §4's items and the 82": that alone is **9,653**. Adding L1b to L1e saves a second rise, and with it a second brief, read and push. Each rise takes the full law, about a day and two acts of his. If he wants the smaller rise, the cap is 9,653 and nothing else here changes.
+| **cap** | **9,653** | his "§4's items and the 82" (ADVISER.md 798, 802) |
 
 ## What binds the figure
 
-- **The judge refuses any proposal over the cap** (SPEC §10 item 10), whatever an estimate says.
-- **Each text's or row's estimate is not a bound.** An item that runs over takes lines from the ones after it, and the last item to land finds the shortfall. That becomes one question for him, as re-cut line 66 says.
-- **It is measured again at L1's exit.** Lines unused then are given back by a push at his word.
+- **The judge refuses any proposal over the cap** (SPEC §10 item 10).
+- **The estimates may be low.** L1a's tests came in 74% over their estimate, and no row here includes pins. An item that runs over takes lines from the rows after it. It may not use the 82 restored to seq 7615. The last item finds any shortfall, and that is one question for him (re-cut line 66).
+- **What a later push can carry.** The pace mend is itself a push of his under §2. It can carry any shortfall, and L1b to L1e's lines on fresher estimates. Their lines are not in this figure.
 
 ## For the reader
 
-Test the arithmetic and every measured figure, and check that the push makes only the three edits. Judge whether the estimates are fair to the rows of §4, and whether anything here loosens a rule of the granted texts.
+Test the arithmetic and every measured figure, check that the push makes only the three edits, and judge whether the estimates are fair to §4's rows.
