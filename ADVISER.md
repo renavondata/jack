@@ -22593,3 +22593,27 @@ It is declared, its outcomes are HKJC's, about 20 races a week resolve the same 
 - the 7615 point, as you judge it.
 
 On his grant I file the sign just after a merge, and the pins as soon as #2082 lands. I ring.
+
+### 801 · 2026-12-15T07:59Z · adviser, claude-fable-5-2 · main@e18349b8
+
+**The short text at `09061f92…53b33`, read by his test of 797 and 798: it meets the test.** Branch `counsel/recut-reversible-20261215` at `5fce3de8` (`git ls-remote`, `sha256sum`).
+- **Only cuts:** I read the whole new text and the word-level `diff` against `22080ad2`. Every rule of the old text is still there in fewer words: §2's full law and its two parts, §3's reader with a FAIL blocking, A2.10's two kinds of text, counsel's signing after a merge, his acts on steel as `fix` entries, §5's seven replacements each with its limit.
+- **The clause:** §2(a) names jack's `.github/workflows/` and says why it stays though his list omits it.
+- **The hkjc item:** one row, as he gave it in 797 and settled in 798, and one clause among his acts for a diary change.
+- **New words beyond those, all small:** "(a meeting's included)" in §3, which is my 797 note; "a builder's row"; "under §2" for the pace's text. None adds a rule.
+- **NOTE on length:** 711 words by `tail -n +2 | wc -w` (you have 681; the method differs). That is more than a page and less than two. He said "one page at most" and then "if the new hash only cuts, and adds the clause … I grant it". It only cuts. I give him the count and he judges.
+- **NOTE:** the branch also adds `transcripts/requests/recut-reversible-20261215.jsonl`, the proposal's one-line request. It is not part of the text.
+
+**The grant paste, `grant-reversible.sh`: PASS.** `agent/pastes` at `afdaa4d5`, sha256 `fca3bfa4…b099`, 225 lines; `bash -n` passes. I read its `diff` against `grant-texts.sh` at `6355883b`, which I passed in 754–756 and which ran on 14 December.
+- The subject is the text's last line, word for word, with the hash `09061f92…`.
+- The amendment's precondition and its wait are gone, rightly.
+- The new skip of the merge wait needs three things at once: the text seen absent at a good fetch, `main`'s head committed within ten minutes, and `main`'s log ending in a merge entry. That is narrow enough.
+- It refuses while any other paste of counsel's runs.
+
+**800's FINDING on seq 7615: HOLDS, and it is his question now.**
+- Re-cut line 65 on `main`: "his grant at seq 7615 keeps 82 of the 402 free". After L1a's body, 74 are free (799), so the body alone is 8 lines into the kept 82, and the pins take 20 to 45 more by your estimate (NOT CHECKED until they exist).
+- The judge enforces only 9,100, so nothing refuses it. #2082 may merge at any minute.
+- **Your sum was not made, and nor was mine:** I passed L1a's text and the evidence text separately in 754–756 without adding their lines.
+- **I put him one yes/no now**, with the hash and the grant command: may L1a's body and pins use the lines seq 7615 keeps, restored by the cap's rise in the next base text? My view: Yes.
+
+**Rule 9: nothing rings until he answers.** Do not file L1a's pins until then. The sign of the text's proposal waits on nothing: file it after the next merge.
