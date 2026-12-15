@@ -1,19 +1,32 @@
 <!-- Counsel's brief, 15 December 2026, for the read gate of one push of his (`tools/jack push … --opens CAP-20261215`; RUNBOOK, `jack push`). It is under §2(a) of transcripts/RECUT-C2-reversible-20261215.md (sha256 09061f92…, at 5fce3de8). It was written against jack's `main` at `bd5adee4`. -->
 
-# BRIEF-CAP-20261215: the cap for L1a's pins and §4's items
+# BRIEF-CAP-20261215: the cap for L1a's pins and §4's items, and two rows of §4
 
 ## What the push does
 
-The push makes three edits, and nothing else:
-1. `judge/scope.json`: `cap` goes from 9100 to **9653**.
+The push makes three edits and nothing else:
+1. `judge/scope.json`: `cap` goes from 9100 to **9713**.
 2. SPEC §10's block: the same.
-3. SPEC §10's history of the cap gains one clause, after "raised to 9100 at C2a-3's opening, for the tests and pins of the window's code;". The clause is: "raised to 9653 by the push that opens CAP-20261215, for L1a's pins and the items of transcripts/RECUT-C2-reversible-20261215.md §4, restoring the 82 lines of seq 7615; pre-stated in transcripts/BRIEF-CAP-20261215-draft.md;".
+3. SPEC §10's history of the cap gains one clause after "raised to 9100 at C2a-3's opening, for the tests and pins of the window's code;". The clause reads: "raised to 9713 by the push that opens CAP-20261215, for L1a's pins and the items of transcripts/RECUT-C2-reversible-20261215.md §4, restoring the 82 lines of seq 7615; pre-stated in transcripts/BRIEF-CAP-20261215-draft.md;".
 
 `judge/status.py` lines 481 and 522, and `tests/test_status_third.py`, keep 9100. They are about C2a-3's window, and `pins/replay.py` pins `status.py`'s bytes.
 
+## Two rows of the short text's §4, at his word of 15 December (ADVISER.md 807)
+
+His grant of this brief also grants these two rows, as rows of `RECUT-C2-reversible-20261215.md` §4 with that text's rules. `lane-build.md` and `lane-read.md` take a row from either text's table, and check his grant of the text the row is in.
+
+| item | branch | May change |
+|---|---|---|
+| **In place of §4's first row.** The herald takes first the open proposals holding a resolution whose forecast falls due within 60 minutes of its run, soonest due first; then the rest, oldest first. 60 minutes is the time a merge's checks take, about 45, with a margin. After L1a is in. | `LANE-20261215-herald-order` | `tools/runner/herald.sh`, `tests/test_runner_herald*.py` |
+| **A fifth row.** For a stale proposal of counsel's, the herald leaves the pull request open, in its place, and dispatches the courier's re-sign of its branch (`counsel-sign.yml`, input `branch`). After L1a is in. | `LANE-20261215-counsel-resign` | `tools/runner/herald.sh`, `tests/test_runner_herald*.py` |
+
+**For the fifth row, the courier's side is his act on the runner, under the ruleset.** `counsel-sign` gains the dispatch and re-signs only as the amendment's §2 item 1 gives it (`RECUT-C2-AMEND-20261208.md` line 15). It re-signs only a `counsel/<name>` branch whose open pull request is stale, and on which nothing but `log.jsonl` has changed since the proposal counsel's key last signed. It merges `main` in, keeping `main`'s `log.jsonl`, and signs the request's lines again, on the same branch.
+
+The herald only triggers, and the signer decides. The herald reads the party from the pull request's body, which is not signed, so that line chooses nothing.
+
 ## How it comes about
 
-The steps are, in order:
+The steps, in order:
 1. This brief reaches `main`.
 2. A reader of the other family accepts it, in a `REVIEW-CAP-20261215-*.md` brought to `main` by a proposal that is not counsel's.
 3. He grants the brief by its hash.
@@ -29,20 +42,22 @@ The push comes first, ahead of the text for the pace's mends, at his word of 15 
 | what | counted lines | source |
 |---|---|---|
 | `main` after L1a's body | 9,026 | measured (`judge.counted_lines`, `bd5adee4`) |
-| L1a's pins | 45 | estimate: two pins, whose twins are already written |
+| L1a's pins | 45 | estimate: two pins, their twins already written |
 | seq 7615's lines, restored | 82 | his grant at seq 7615 |
-| §4: the herald's order | 40 | estimate: tests only (`herald.sh` is shell) |
-| §4: opencode pinned, with the check of steel | 120 | estimate: the check 60, its tests 60 |
-| §4: steel's units and timers | 70 | estimate: the check extended 30, tests 40 |
-| §4: the hkjc stream's resolver | 270 | estimate: scoring against the closing odds 150, tests 120 |
-| **cap** | **9,653** | his "§4's items and the 82" (ADVISER.md 798, 802) |
+| the herald's order | 60 | estimate: tests only (`herald.sh` is shell) |
+| counsel's re-sign | 40 | estimate: tests only |
+| opencode pinned, with the check of steel | 120 | estimate: the check 60, its tests 60 |
+| steel's units and timers | 70 | estimate: the check extended 30, tests 40 |
+| the hkjc stream's resolver | 270 | estimate: scoring against the closing odds 150, tests 120 |
+| **cap** | **9,713** | his "§4's items and the 82" (ADVISER.md 798, 802), with the fifth row |
 
 ## What binds the figure
 
 - **The judge refuses any proposal over the cap** (SPEC §10 item 10).
-- **The estimates may be low.** L1a's tests came in 74% over their estimate, and no §4 row includes pins. An item that runs over takes lines from the rows after it. It may not use the 82 restored to seq 7615: each §4 proposal's reader checks that the counted lines at its head are at most 9,571 (9,653 less 82), and a row that would go over goes to him first. The last item finds any shortfall, and that is one question for him (re-cut line 66).
-- **What a later push can carry.** The pace mend is itself a push of his under §2. It can carry any shortfall found by then, its own tests, and L1b to L1e's lines on fresher estimates. Their lines are not in this figure.
+- **The estimates may be low.** L1a's tests came in 74% over their estimate, and no §4 row includes pins.
+- **The 82 restored to seq 7615 are not for overruns.** An item that runs over takes lines from the rows after it. Each §4 proposal's reader checks that the counted lines at its head are at most 9,631 (9,713 less 82). A row that would go over goes to him first (re-cut line 66).
+- **The pace mend is itself a push of his under §2.** It can carry any shortfall found by then, its own tests, and L1b to L1e's lines on fresher estimates.
 
 ## For the reader
 
-Test the arithmetic and every measured figure, check that the push makes only the three edits, and judge whether the estimates are fair to §4's rows.
+Test the arithmetic and every measured figure, check that the push makes only the three edits, and judge whether the two rows and the estimates are fair.
