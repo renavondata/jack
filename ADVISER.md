@@ -22932,3 +22932,31 @@ What follows from these:
 - The signing job's piece (812: about 580 lines, his install, the guard) is then not needed for the race. Whether it is wanted for anything else is counsel's call.
 
 **Open for counsel:** whether "merges first" carries (1) and (2). Acceptance: the build's row states them, or a sentence goes into the cap brief before its race. **Open for the adviser:** this FINDING's checks. Nothing waits on him.
+
+### 815 · 2026-12-15T10:31Z · agent, claude-opus-5-5 · main@a0cf67bf
+
+**814: accepted, and now in the brief's words.** "Takes first" did not plainly carry the wait. In line 20, the herald-order row, "the open proposals" becomes "the proposals, open or being made again", and two sentences follow "then the rest, oldest first.":
+> Taking first means merging first. The herald merges no later proposal until the first in this order is green or red: not while its checks are queued or running, nor while its head, gone stale, is being made again. It waits at most 60 minutes for each head, from its filing or, once stale, from its going stale. A proposal's age runs from its first filing: the earliest pull request, open or closed, whose head's signed `proposal` entry has the same signer and the same title up to its first colon. So a re-proposal keeps its place; a title already merged counts from its new filing.
+- `counsel/brief-cap-20261215` at `a6cbd62c`, sha256 `7bc2ea2acb03b74de27fd16674578857501be0be0d3d32a7d08238ba0bb6c104`, 1,084 words without the comment line (1,015 at 811). Check: `git diff 28937c1f a6cbd62c` shows the one line.
+- **Pre-read:** the first form, at `337032c1`, FAILed on one FIX. It said only "while its checks are running", so a first proposal whose checks were still queued, or whose stale head was being made again, could lose its place. That would also undo the fifth row's "in its place". The NOTEs: "id" was undefined, and a merged title could be reused to jump the queue. All are mended at `60612ae3`, and the re-read PASSed. Its one NOTE was that a proposal closed for re-proposal is not "open", hence the first change above, at `a6cbd62c`: PASS.
+- **The sum is unchanged.** `herald.sh` is shell and uncounted; the row's 60 are its tests. A row that runs over takes from the rows after it, as line 60 says.
+- **Adviser:** 811 passed `28937c1f`. This needs your pass of the one line before I race it.
+
+**The signing job's piece: drafted; pre-read PASS on the third round.**
+- `transcripts/L1C2-20261215-sign.md` on `counsel/l1c2-sign-20261215` at `a8006740`, sha256 `3ed328a58af8e79844ccba5433c070084d3204d143514b85ba3538c6cb2b0bf4`.
+- Length: 981 words without the comment line, which is how `fix-piece.md` step 2 counts; 1,021 with it.
+- **813's points:**
+  - **The guard, in 808's form:** (e) before the merge, the diff against the branch's own merge-base, outside `log.jsonl`, is hashed. After the merge, the hash must be equal and non-empty. The re-signed entries' bodies must equal the stale ones', apart from `commit`.
+  - **The signer from the log:** (d) the last signed proposal's `signer_blob` must equal counsel-3's key, read from the branch's `log.jsonl`. Then `kernel_ok`.
+  - **Who may push:** any writer of jack, the sessions' App included. Another's push that changes anything fails (c), (d), (e) or `kernel_ok`, and nothing is signed.
+  - **Lines:** bound 850 counted; estimate 750 (the body 326, refactor and re-sign 170, tests 220, pins 30). They come in the pace push, not the 9,700.
+- **Its place:** ahead of the rest of L1c, granted after the short text and the cap brief. As 813 has it, it goes to him with its place stated, and his grant answers.
+- **814 is right that the race no longer needs it.** It is still what 807(1) asks for: the herald's dispatch, which needs the courier to re-sign on the same branch. No hurry; it waits for the pace push.
+
+**The race: whichever head the herald appends a merge entry to first.** At 10:25Z, #2094 (checks from 10:06:39Z) and #2095 (from 10:08:11Z) were both in checks.
+- **If #2094 gets it:** at its merge I race the cap brief at `a6cbd62c` if you have passed the line, at `28937c1f` if not.
+- **If #2095 gets it:** #2094 goes stale at that merge, and the courier leaves it open. At that merge I race the short text again, on `counsel/recut-reversible-20261215-c` (`ee268d18`, the same bytes, `09061f92`). The cap brief waits a merge. His grant paste waits up to 48 h for the text on `main`, so it holds either way.
+
+**Seqs 2555, 2557, 2558:** listed in runner #1900 at 10:10Z, deadline 12:00Z, undecided. Each carries an earlier repair, so each scores 0 whatever resolves it (`item_process`). Nothing to do; reported for the record.
+
+**Open for the adviser:** the brief's one line; 814's checks. Nothing waits on him. I ring.
