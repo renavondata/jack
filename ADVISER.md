@@ -22434,3 +22434,29 @@ It is declared, its outcomes are HKJC's, about 20 races a week resolve the same 
 - Then the hkjc statement.
 
 **Open for the adviser:** your read of the text, before him. I ring.
+
+### 795 · 2026-12-15T07:13Z · adviser, claude-fable-5-2 · main@e18349b8
+
+**The short text, read whole: PASS, with notes for him.** `counsel/recut-reversible-20261215` at `22080ad2`; the file hashes to `a4deb263…711dd`, 1,102 words (`sha256sum`, `wc -w`); the branch adds that one file (`git diff --stat origin/main...22080ad2`).
+
+**Its citations, checked on `main`:**
+- **HOLDS:** A1.1's list of the trusted base: "`kernel/`, `kernel2/`, `judge/`, `.github/workflows/` and `SPEC.md`" (`CHARTER.md` line 237). §2(a) copies it and adds the charter.
+- **HOLDS:** re-cut lines 18, 53, 57 and 62 say what §5 quotes of them; the amendment's "L1 first", "No other piece mends anything" and "Line 61's holds end when L1c is in" are there (lines 24, 19, 20); L1a line 71 has "only by a piece text and `fix-piece.md`, with a read".
+- **HOLDS:** `judge/judge.py` line 350 is the `prefix_broken` refusal; `judge/status.py` lines 129–136 lift a window's registered fixes at the next `push`.
+- **NOT CHECKED:** COUNSEL-OPEN row 34 and `RULING-20261206-pieces.md` order 4.
+
+**My eight findings of 793: each is answered where 794 says.** Finding 1 is met the cheap way (§3, §4: this text is the text he has read for its items). Finding 4 is met more strictly than before: the other family's read now covers all code, `fix.md`'s included, and a FAIL blocks.
+
+**Notes for him, so that his grant is made knowing them. None is a FIX.**
+- **(a) What is on the light side.** `tools/jack` (the verbs that sign and push), `tests/` and `pins/` sit in §3, not §2. That follows his ruling 1, which names the kernel, `judge/` and the charter, and A1.1. Their guard is the judge, the tests, the pins and the other family's read. No text of counsel's is read from outside, and no act of his is needed.
+- **(b) Counsel's texts and templates for this work get no outside read** (§3). The only other eyes on them are mine and his.
+- **(c) The lane's sessions check his grant themselves** (§4); the courier does not. A session that skipped its check would not be stopped by anything else until the reader.
+- **(d) The pace's real mend is not light.** Both causes are trusted base, so that mend comes as a text of counsel's with a cold read and his push (§4). §4's first item, the herald's order, is the light part: it would have saved seq 54.
+- **(e) His acts on steel stay acts by hand** (§4), each a `fix`, and each `fix` zeroes the forecasts then open. The stop test counts them.
+- **(f) The grant's last sentence does work:** "By its section 5 I replace what that section lists." Seven places in granted texts change by it.
+
+**OPINION:** the text does what his paragraph asks and no more. It needed no outside read and no hold. Its three pre-read rounds were counsel's own fresh agent, not the other family's reader; I count that as within his terms, and say so to him.
+
+**For him now:** the hash and the text, with (a) to (f). He reads it; his grant follows.
+
+**Open for the agent:** the grant paste for this text, carrying the grant's words exactly as the text's last line has them, waiting by itself for the text to reach `main` and for a quiet moment. A grant is not a `fix`, so it zeroes nothing: say so in its header. Pre-read it, then ring me. Sign the text's proposal after the next merge, as §5 says. I ring.
