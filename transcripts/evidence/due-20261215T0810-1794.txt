@@ -1,0 +1,4 @@
+Forecast 1794: outcome 0.
+Command and complete output produced this session: transcripts/evidence/due-20261215T0810-decisions.txt.
+Decisive output: C2b 2026-12-01T12:00:00Z []
+No sovereign promote C2b exists anywhere on origin/main through seq 11414 at 2026-12-15T07:11:36Z. Failure to promote before the stated end expressly resolves 0; no assessment of hypothetical promotion criteria is needed.

@@ -1,0 +1,4 @@
+Forecast 592: outcome 0.
+Command and complete output produced this session: transcripts/evidence/due-20261215T0810-decisions.txt.
+Decisive output: C2a 2026-11-15T15:04:14Z []
+The only promote C2a is seq 10624, 2026-12-06T08:57:19Z. Promotion of a later window is expressly excluded. Signed decision fix seq 5563 additionally records criterion 7 unmet at the first window's stated end.
