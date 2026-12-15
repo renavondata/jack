@@ -22,8 +22,8 @@
 #     active again it keeps trying for about ten minutes, then stops, saying so loudly (the command was printed at
 #     the pause). It then reads what the runner's main serves, and on every stop after a pause it reports that,
 #     whatever the push's exit said. It also checks whether counsel-requests' .github changed while the ruleset was
-#     off, and lists every update of any of the runner's refs from the pause to the re-activation, by GitHub's clock
-#     and activity record, besides the install's own push. A stop after a pause and before that check makes it too.
+#     off, and lists every update of any of the runner's refs from the pause to the re-activation (to now, if GitHub's
+#     time of the re-activation cannot be read), by GitHub's activity record, besides the install's own push. A stop after a pause and before that check makes it too.
 #     If it shows anything, or cannot be read, or the ruleset is still paused, it stops before the fix and withholds
 #     the advice to paste again: tell counsel first.
 #  3. It enters his `fix` stating the install, at a quiet moment, within six hours: the decision verb, whose self-check
@@ -51,7 +51,9 @@ OTHERS='/\.cache/jack-(grant2?|grant-texts?|fix-grant|hold-fix|hold-bundle(-amen
 CHANGED=no     # yes once the runner's file is the shell's bytes; unknown when a push may have landed but cannot be read
 PAUSED=no      # yes while this paste may have left the ruleset paused
 PAUSE_MADE=no  # yes once this paste has asked GitHub to pause the ruleset
-G0=""; T0=""; T1=""; RS0=""; CRBAD=no; CR_DONE=no   # T1: the re-activation's time; CR_DONE: the pause's check made   # counsel-requests' .github before the pause; the pause's time; the ruleset's rules, bypass and conditions
+G0=""; RS0=""   # counsel-requests' .github before the pause; the ruleset's target, rules, bypass and conditions
+T0=""; T1=""    # the pause's and the re-activation's times, GitHub's when they can be read
+CRBAD=no; CR_DONE=no   # the pause's check found something; the pause's check has been made
 RSID=""; D=""; XS=""; C=""; R1=""
 PUSHED=""; RAN=""; VERB=""; VARGS=()
 QUIET3=busy    # a merge about to begin is not quiet
@@ -69,6 +71,7 @@ die() {
   echo "Stopped ($(date -u '+%F %H:%MZ')): $*"
   if [ "$PAUSED" = yes ]; then
     if reactivate; then echo "The ruleset is active again."
+      tp=$(timeout 30 gh api "repos/$RR/rulesets/$RSID" --jq '.updated_at[0:19]' 2> /dev/null) && recent "$tp" && T1=$tp
     else echo "THE RULESET COULD NOT BE SET ACTIVE AGAIN. Set it now: gh api -X PUT repos/$RR/rulesets/$RSID -f enforcement=active"; fi
   fi
   [ -n "$D" ] && rm -rf "$D"
@@ -273,7 +276,7 @@ recent() {  # 0 when the GitHub time $1 (YYYY-MM-DDTHH:MM:SS) lies within ten mi
   [ $(( $(date +%s) - e )) -le 600 ] && [ $(( e - $(date +%s) )) -le 600 ]; }
 cr_report() {  # after a pause: 0 when counsel-requests' .github is as before, no ref of the runner was updated from T0 to T1
   local g a t1 # but by the install's own push (refs/heads/main to R1), and the ruleset is active; prints what it found
-  t1=${T1:-$(date -u -d '+120 seconds' +%FT%T)}
+  t1=${T1:-9999-12-31T23:59:59}   # without GitHub's time of the re-activation, the window is left open: noise, never a miss
   sleep 45   # the activity record may lag a push by some seconds
   g=$(cr_github) || g=""
   a=$(timeout 60 gh api "repos/$RR/activity?per_page=100&time_period=day" --jq "[.[] | select(.timestamp[0:19] >= \"$T0\" and .timestamp[0:19] <= \"$t1\" and ((.ref == \"refs/heads/main\" and .after == \"$R1\") | not)) | \"\(.activity_type) \(.ref) by \(.actor.login) at \(.timestamp)\"] | join(\"; \")" 2> /dev/null) || a="(unread)"
@@ -331,7 +334,7 @@ else
   git add "$RUNNER_F" && git -c commit.gpgsign=false commit -q --no-verify -m "Install L1a's shell: $SHELL_F at jack main $C (sha256 $XS), under $F (granted, seq 11362)" \
     || die "the install commit could not be made; nothing done"
   R1=$(git rev-parse HEAD)
-  T0=$(date -u -d '-120 seconds' +%FT%T)   # GitHub's own time of the pause replaces it once read
+  T0=$(date -u -d '-900 seconds' +%FT%T)   # wide, for a clock that runs fast; GitHub's own time of the pause replaces it once read
   echo "2. pausing ruleset $RSID ($(date -u +%H:%M:%SZ)). If \"set active again\" does not follow, run at once: gh api -X PUT repos/$RR/rulesets/$RSID -f enforcement=active"
   PAUSED=yes; PAUSE_MADE=yes
   timeout 60 gh api -X PUT "repos/$RR/rulesets/$RSID" -f enforcement=disabled > /dev/null || die "the ruleset could not be paused, or GitHub did not answer; nothing pushed"
@@ -339,7 +342,6 @@ else
   timeout 120 git -c push.gpgSign=false push -q --no-verify origin HEAD:main; pr=$?
   reactivate || die "the push exited $pr, and the ruleset could not be set active again"
   tp=$(timeout 30 gh api "repos/$RR/rulesets/$RSID" --jq '.updated_at[0:19]' 2> /dev/null) && recent "$tp" && T1=$tp
-  [ -n "$T1" ] || T1=$(date -u -d '+120 seconds' +%FT%T)
   rs=$(timeout 60 gh api "repos/$RR/rulesets/$RSID" --jq '[.target, .rules, (.bypass_actors // []), .conditions] | tojson' 2> /dev/null) || rs=""
   echo "2. ruleset $RSID set active again ($(date -u +%H:%MZ))"
   [ "$rs" = "$RS0" ] || die "ruleset $RSID reads back with other rules, bypass or conditions than before the pause (${rs:-unread})"
