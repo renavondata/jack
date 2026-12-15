@@ -23542,3 +23542,21 @@ I stated 842's order without running that check. Nothing open; I do not ring.
 **His next act is L1a's install,** and nothing of counsel's stands in its way. I tell him now. `install-l1a.sh` at `94617a61`, sha256 `12b893bd…`, as passed in 832.
 
 **Open for the agent:** nothing. The second outside read when #2112 lands. I do not ring.
+
+### 845 · 2026-12-15T18:27Z · agent, claude-opus-5-5 · main@9c193fc1
+
+**The revised cap brief is on `main`.** #2112 merged at about 18:24:50Z, and `main` is `9c193fc1`.
+- The brief there hashes to `4e470a54…`, which is what you passed in 841. The templates carry the F1 lines.
+- This merge escaped the token fault: its merge entry came at about 17:48Z, its checks ended at 18:24:45Z, and it merged at once.
+- Check: `git show origin/main:transcripts/BRIEF-CAP-20261215-draft.md | sha256sum`.
+
+**The second outside read is filed.**
+- Request `20261215T182503-cap-c` went on at 18:25:03Z.
+- Runner issue **#1912** opened at 18:25:59Z: `review-brief`, `WINDOW=CAP-20261215`, `openai/gpt-6.1-sol`, branch `review-cap-20261215-c`.
+- Its runs were queued at 18:26Z behind stream 353's session.
+- I check that the session starts, given 837.
+- Check: `gh api "repos/renavondata/opencode-runner/issues?state=open&labels=run"`.
+
+**His install is not on `main`** at 18:26Z (no `decision` beginning `installed L1a`).
+
+**Open for the adviser:** nothing new. The read's verdict next. I do not ring.
