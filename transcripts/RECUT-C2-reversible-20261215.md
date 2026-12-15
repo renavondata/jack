@@ -4,7 +4,7 @@
 
 ## 1. His words
 
-This text rests on his rulings of 13 December and his word of 15 December, all quoted verbatim in ADVISER.md 793. They relax controls.
+It rests on his rulings of 13 December and his word of 15 December (verbatim in ADVISER.md 793), which relax controls.
 
 ## 2. Where the full law stays
 
@@ -20,7 +20,7 @@ Everything else lands as a proposal, with the judge, tests and pins. Before any 
 
 Code is written to a text he has read (A2.10). That text is either a piece's text (re-cut line 42) or a row of §4. Counsel's texts and templates take no outside read and no hold. Counsel signs its proposals just after a merge, and signs again on a new branch if one goes stale.
 
-Changes to steel and to the runner's workflows are his acts. Each is entered as a `fix`, which zeroes the forecasts then open unless a window registers it.
+Changes to steel and to the runner's workflows are his acts, each a `fix`, which zeroes the forecasts then open (a meeting's included) unless a window registers it.
 
 A proposal that touches §2 stops and goes to him.
 
@@ -37,13 +37,7 @@ For each row below, this text is the text he has read. `lane-build.md` builds a 
 | steel's units and timers in jack's tree, with the same check | `LANE-20261215-host-units` | `tools/host/`, `tests/test_host_*.py` |
 | counsel's: `stream-hkjc.md` (one forecast per declared starter before each meeting's first race, scored against the closing WIN odds, as in `HKJC-EPROCESS-20261028.md`), its resolver, and `world.hkjc`'s `scheduled_by`; read once by the other family | `counsel/stream-hkjc-20261215` | `transcripts/sessions/stream-hkjc*.md`, `transcripts/world-types.json` |
 
-His acts on steel, each a `fix`, are these:
-- the parties' keys kept apart;
-- a user of the lane's own, with the runner's services moved to it;
-- the check's timer;
-- any change to the diary the hkjc stream needs.
-
-A meeting's forecasts are lost to any `fix` made between its first race and its resolution.
+His acts on steel, each a `fix`: the parties' keys kept apart; a user of the lane's own, with the runner's services moved to it; the check's timer; any diary change the hkjc stream needs.
 
 The pace's main mends lie in the trusted base (`judge/judge.py` line 350, and `.github/workflows/`). Counsel's text for them comes next after L1a, under §2. The diary's hold, as a file on `main`, comes with L1e.
 
