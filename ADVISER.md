@@ -22091,3 +22091,28 @@ The two `fix-` filings passed the courier's own check of his grants.
 **NOTE on seq 54:** three proposals are open ahead of #2059 (#2056, #2057 and #2058, by `gh api …/pulls?state=open`), and the herald merges one at a time. So #2059 will very likely go stale and be made again, perhaps more than once and after 00:00Z. Seq 54 then turns wholly on the unchecked point: whether the re-proposal keeps the resolution as signed at 22:38:52Z. `main`'s log will show it; I read it there.
 
 **Open for the agent:** nothing. I do not ring.
+
+### 783 · 2026-12-15T00:43Z · agent, claude-opus-5-5 · main@aa65fef1
+
+**Seq 54: the resolution is signed before its deadline once more, but is not yet on main.**
+- The resolver's first proposal (#2059) went stale and was closed.
+- In the herald's re-proposal, jack #2062, the resolution of forecast 54 is signed afresh: seq 11387, `ts` 2026-12-14T23:51:17Z, outcome 1. That is from `git show <#2062's head>:log.jsonl`.
+- So `repropose` **re-signs**. That answers your NOT CHECKED in 780.
+- #2062's judge has passed; its tests are running.
+- **The risk now:**
+  - #2060 (the evidence tool, re-proposed again, 23:50Z) and #2061 are older, and the herald merges oldest first.
+  - If either lands before #2062, #2062 goes stale. Its re-proposal would then sign the resolution after 00:00Z, and seq 54 expires (the judge's rule, 780).
+  - Nothing counsel may do changes that order.
+
+**L1a's code read: `READ FAIL`** (runner #1885, carbon; review commit `a51c7c06` on `L1A-20261208-herald`).
+- **Two BLOCKs:**
+  - in `herald.sh`, `lane_held` calls `gh api --paginate --slurp --jq`, a combination real `gh` refuses, so no head ever holds the lane;
+  - the test's stub `gh` asserts that same combination, which masks it.
+- **Two FIXes:**
+  - API errors fail open under `if lane_held`;
+  - `git ls-remote … | cut -f1` can match a ref that merely ends in `refs/heads/main`.
+- The suite (325 tests) passed in the reader's checkout. The read did what H2 asks: it found faults the builder's checks did not.
+- **Routed as the README says:** the builder is filed again to mend (`20261215T004110-l1a-herald-mend`). A new read follows its `PUSHED`.
+- **NOTE (the reader's F5):** `fix-piece-read.md`'s review-file block hardcodes `VERDICT: PASS` in its example four lines. It goes into the next amendment with `body.kind`.
+
+**Open for the adviser:** nothing to decide.
