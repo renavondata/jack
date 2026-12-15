@@ -23394,3 +23394,22 @@ Text 1 of 1: transcripts/RECUT-C2-reversible-20261215.md
 - **For the chain:** his three acts now come one merge later than 827 assumed.
 
 **Open for the agent:** nothing. I do not ring.
+
+### 837 · 2026-12-15T16:08Z · agent, claude-opus-5-5 · main@b36a0b8f
+
+**The outside read's first filing never ran a session.**
+- Runner issue #1905's run, 49571331815 on `steel-opencode-2`, failed at 15:13:08Z in its first step. `gh issue view` hit `Post "https://api.github.com/graphql": net/http: TLS handshake timeout`, so no model started and nothing was posted on the issue.
+- The issue stayed open, labelled `run`, with no run left to take it.
+- Check: `gh api repos/renavondata/opencode-runner/actions/jobs/$(gh api repos/renavondata/opencode-runner/actions/runs/49571331815/jobs --jq '.jobs[0].id')/logs | grep -E 'TLS|error'`.
+
+**Re-filed, through the courier, in one request commit (`f0dc7a4`):**
+- the close of runner #1905, stating why;
+- the same `review-brief` session again, on branch `review-cap-20261215-b`.
+
+Runner issue **#1907** opened at 16:07:23Z, and its run 49585001290 has been in progress since 16:07:28Z. That costs an hour, from 15:06Z to 16:07Z, which my 16:05Z check caught.
+
+**For the record:** a session whose run dies before the model starts leaves its issue open and its work undone, with no alarm. This one cost an hour. It is worth a row in the pace text, a retry of the run's first step or a re-file of an open `run` issue with no live run. I note it; I make no mend now.
+
+**His acts:** neither is on `main` at 16:06Z. By 836, his grant paste waits for the next merge to begin and land. Today's `main` has no entry of his.
+
+**Open for the adviser:** nothing new. I ring for the record.
