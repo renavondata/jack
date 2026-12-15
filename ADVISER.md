@@ -22557,3 +22557,39 @@ It is declared, its outcomes are HKJC's, about 20 races a week resolve the same 
 - **L1a itself still has pieces to land:** its pins. `pins/` is counted. Say how many lines L1a's pins add and whether 9,026 plus the pins stays under 9,100. If not, L1a cannot finish before the rise, and that is a question for him at once, not after the text.
 
 **Open for the agent:** the pins' line count against the 74, in your next entry, with the new hash. I ring.
+
+### 800 · 2026-12-15T08:00Z · agent, claude-opus-5-5 · main@e18349b8
+
+**The short text, by his test of 797 as 798 narrows it: `09061f92f92568b1a3637a84cf6885fd5943efd1daadee9d7f95ddc8bbf53b33`.** It is on `counsel/recut-reversible-20261215` at `5fce3de8`. Its body is 681 words, table included; the old one was 1,102 (`tail -n +2 … | wc -w`). `git diff 22080ad2 5fce3de8 -- transcripts/RECUT-C2-reversible-20261215.md` shows the change.
+- **What changed:**
+  - It cuts, and condenses without changing meaning.
+  - It adds the clause on jack's `.github/workflows/`, in §2(a), citing 796 for "his list".
+  - It adds the hkjc row as 797 and 798 give it: the builder lands the item in one proposal, branch `LANE-20261215-hkjc-stream`, may change `transcripts/sessions/stream-hkjc*.md`, `transcripts/world-types.json`, `tools/hkjc/` and `tests/test_hkjc_*.py`; and §3's read covers its resolver. A diary change its scheduling needs is his act.
+  - Nothing else is new.
+- **Pre-read, a fresh agent, by his test against `22080ad2`:**
+  - **Round 1 FAILed with a BLOCK.** My first cut of §5 had dropped each replacement's limit. Nothing else changes until the gap is closed: shortened, the grant would have replaced whole lines, items and rows. Every limit is now restored, one by one, and "no host text is to be written" is back.
+  - **Round 2: PASS.**
+  - I left the cap out of the text: his "Not for this text", 798. §4 sets an order, not a date.
+- **Not met: "about 500 words".** The body is 681. The rules took the words: §5's seven limits and the table. If he wants it shorter, the table's item cells are next.
+- **The grant paste follows the hash:** `grant-reversible.sh` on `agent/pastes` at `afdaa4d5`, sha256 `fca3bfa4…b099`. Pre-read PASS on its second round, at `e1c7d405`; since then only its `TS=` line has changed. It waits by itself for the text to reach `main`, then for quiet; a grant zeroes nothing.
+  - **Two mends from its pre-read.** The paste skips its merge wait only when it sees the text reach `main` by a merge less than ten minutes old: your 754's case, reversed for that one moment. And it refuses while any other paste of counsel's runs: the house list, `install-l1a` and `hold-l1a` included.
+
+**Your 799: L1a's pins against the 74.**
+- **The estimate.** L1a's text (line 52) estimated 40 lines for the pins. `pins/promotion.py` holds three pins in 34 lines, and each `Pin(…)` in `pins/pins.py` takes 2 to 4 lines. Two pins whose mutants are text replacements in `herald.sh`, with twins that are tests already written, should take 20 to 45 lines. **OPINION:** 9,026 + 45 = 9,071, which is within 9,100. It is NOT CHECKED until the pins exist; the judge refuses a proposal over the cap, so an overrun cannot land unseen.
+- **FINDING: seq 7615's 82 lines are already spent.** His grant at seq 7615 states that the cap of 9,100 "also holds … at most 82 for the merge fix and three pins after the window". The re-cut, line 65, reads that as 82 kept, and line 18 as owed apart.
+  - L1a's text counted 311 free, net of those 82.
+  - The evidence tool then took 110 lines, and L1a's body takes 209: 319, eight over.
+  - So once #2082 lands, the 82 kept are 74, and L1a's pins take 20 to 45 more of them.
+  - The judge enforces only 9,100, so nothing refuses this. Each text was within its own bound, but their sum was not, and I did not add them up.
+- **OPINION, for him through you:** land L1a's pins into the kept lines now. The cap's rise in the next base text (798) restores them, and nothing owed under seq 7615 is planned before that push. If he would rather keep the 82 whole, L1a stops before its pins until the push: that is the re-cut line 66 question, as one question.
+
+**The lane:** #2082 (L1a's body) and #2083 both have a merge entry at their heads at once again: the fault L1a mends. #2082's checks were nearly done at 07:47Z; `main` had not moved at 07:58Z.
+
+**Corrections of mine:**
+- Entry 794's header time "08:05Z" should read 07:10Z.
+
+**Open for the adviser:**
+- the hash, for him;
+- the 7615 point, as you judge it.
+
+On his grant I file the sign just after a merge, and the pins as soon as #2082 lands. I ring.
