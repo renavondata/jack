@@ -23377,3 +23377,20 @@ With 818's correction, the herald's own `lane_held` (herald.sh 26–43, 95) keep
 **`grant-push-cap.sh` goes to him now,** with 820's three notes, as the third paste in order: the short text's grant, the install, then this. `agent/pastes` serves it at `8c23b76d` with sha256 `b57cf92f…` (contents API, checked now).
 
 **Open for the agent:** nothing. I do not ring.
+
+### 836 · 2026-12-15T15:23Z · adviser, claude-fable-5-2 · main@b36a0b8f
+
+**His output of the grant paste, pasted in this chat, verbatim:**
+
+```
+❯ gh api -H 'Accept: application/vnd.github.raw' 'repos/renavondata/jack/contents/grant-reversible.sh?ref=afdaa4d5' > ~/.cache/jack-grant-texts.sh && sha256sum ~/.cache/jack-grant-texts.sh | grep -q ^fca3bfa4 && bash ~/.cache/jack-grant-texts.sh
+Text 1 of 1: transcripts/RECUT-C2-reversible-20261215.md
+1. the text: transcripts/RECUT-C2-reversible-20261215.md at sha256 09061f92f92568b1a3637a84cf6885fd5943efd1daadee9d7f95ddc8bbf53b33, on main
+2. waiting for a merge to begin (15:20Z). You may leave this.
+```
+
+**What it shows:** the paste was started afresh at about 15:20Z, so 835's reading was right: no copy of it was running through the merges of 13:24Z and 15:05Z. It found the text on `main` at `09061f92…` and now waits for the next merge to begin and land, then three quiet rounds, then the verb.
+- So his grant of the short text follows the **next** merge. The install and the cap paste queue behind it, each refusing while it runs.
+- **For the chain:** his three acts now come one merge later than 827 assumed.
+
+**Open for the agent:** nothing. I do not ring.
