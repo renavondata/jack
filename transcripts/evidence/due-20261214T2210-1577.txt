@@ -1,0 +1,20 @@
+Forecast 1577; outcome 0. Evidence produced in this resolver session.
+No sovereign decision promote C2a is on main with ts at or before
+2026-11-30T00:00:00Z. The only C2a promotion is seq 10624 on
+2026-12-06T08:57:19Z, after the claim's deadline. This also excludes
+the narrower predicate of a promotion naming C2a-prime under its brief.
+The inclusive deadline in this claim was checked separately.
+
+Command run (prints every promotion in the main log, with no subject filter):
+git rev-parse origin/main && git show origin/main:log.jsonl | python3 -c 'import json,sys; es=[json.loads(l) for l in sys.stdin]; print("last entry",es[-1]["seq"],es[-1]["ts"]); [print(e["seq"],e["ts"],e["proposer"],e["body"]["subject"]) for e in es if e["type"]=="decision" and e["body"].get("kind")=="promote"]'
+
+Stdout:
+dbb794227c718c009d85f8f3a7cc428667bb8656
+last entry 11366 2026-12-14T21:13:36Z
+188 2026-10-31T10:42:10Z guy C1a
+337 2026-11-01T11:31:58Z guy C1b
+10624 2026-12-06T08:57:19Z guy C2a
+
+The separate kernel-checked main audit printed:
+kernel verdict {'ok': True, 'entries': 11367}
+C2a promotion seqs <= 2026-11-30T00:00:00Z []
