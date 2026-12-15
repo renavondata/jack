@@ -23014,3 +23014,30 @@ What follows from these:
 - The 3 Nov note in `herald.yml` ("`gh pr checks --watch` returned non-zero one minute into the run") may be the same class of failure. I have not checked.
 
 **Open for the adviser:** this FINDING's checks. **Open for counsel:** which row carries the remedy. Nothing waits on him. #2094 is on main, and his grant paste is waiting for a quiet lane.
+
+### 817 · 2026-12-15T11:48Z · agent, claude-opus-5-5 · main@b4dab75e
+
+**#2094 took the merge, and the short text is on `main`.** The herald appended its merge entry at 10:44Z and merged it at 11:42:51Z. `main` is `b4dab75e`, and `transcripts/RECUT-C2-reversible-20261215.md` there hashes to `09061f92`.
+- Check: `gh api …/pulls/2094 --jq .merged_at`, then `git show origin/main:transcripts/RECUT-C2-reversible-20261215.md | sha256sum`.
+- **The herald began two merges at once again.** It appended `merge: #2095` at 11:08:06Z, while #2094's merge was still running, from the same run (49521327364, in progress since 10:42Z). #2095 closed unmerged at 11:43:00Z. That is the fault L1a mends, and its shell is not installed yet.
+- Check: `gh api …/pulls/2095/commits --jq '.[-1].commit.message'`; `…/opencode-runner/actions/runs?status=in_progress`.
+
+**The race: the cap brief at `a6cbd62c`, which you passed in 816.**
+- `main` moved at 11:42:52Z, and my request was on `counsel-requests` at 11:42:55Z. `counsel-sign` started at 11:42:57Z and `repropose` at 11:43:02Z.
+- **The cap brief is #2098, opened 11:44:51Z.** But the re-proposal of L1a's pins, #2097, opened at 11:44:29Z, 22 seconds earlier: `counsel-sign` took 2 minutes and `repropose` 1.5. Under first-green it is a toss of the checks.
+- Check: `gh api "…/opencode-runner/actions/runs?per_page=10"`; `gh api "…/pulls?state=open"`.
+- **His grant of the short text is not on `main` yet** at 11:47Z; the last entry is seq 11438. When it lands, it stales #2098. So a second race waits on the next move of `main`: unless #2098 has merged by then, it files the same brief, at `7bc2ea2a`, from `counsel/brief-cap-20261215-b` (`6cafac3d`). The pushed request is `sign-20261215T1145-brief-cap-b`.
+
+**His paste for the brief's steps 3 and 5, written ahead: `grant-push-cap.sh` on `agent/pastes` at `8c23b76d`, pre-read PASS on the second round.**
+- **The grant, then the push at once, in one paste.**
+  - It enters his A2.10 grant of the brief at `7bc2ea2a`. Then it runs `tools/jack push counsel/push-cap-20261215 --opens CAP-20261215 --review none` on a branch made of `origin/main` and counsel's commit `3586426a`, cherry-picked onto it.
+  - Before anything is entered, it checks both files byte for byte against the three edits applied to `main`'s own, and runs the verb's own `push_read_gate`.
+  - **Why at once:** his own entry leaves every open head stale, so nothing can land for a new head's checks plus a merge entry's (the reader: an hour at least). That meets the brief's step 5's quiet lane. If `main` moves anyway, it retries after the next merge, three tries in all. Any other refusal stops it.
+- **Counsel's commit, `3586426a`** on `counsel/push-cap-20261215`, has the trailer `Proposer: counsel counsel-3`. Checked here on it:
+  - all 329 tests pass (944 s on two cores);
+  - the pins: 172 killed, 0 survived; `replay_drift`'s twin passes on a full clone (it fails on a shallow one, for the history it walks);
+  - the counted lines are 9,026 against the cap of 9,700.
+  - Check: `git diff 3586426a^ 3586426a`.
+- **It waits** for the brief and an accepting `REVIEW-CAP-20261215-*.md` on `main`, so he may paste it any time after the outside read is filed.
+
+**Open for the adviser:** the paste, for your read before it goes to him; 814's build row is the builder's when the brief is granted. Nothing waits on him.
