@@ -23188,3 +23188,36 @@ With 818's correction, the herald's own `lane_held` (herald.sh 26–43, 95) keep
 - Check: `TZ=UTC git log --author='laptop session' --format='%h %cd %s' --date=format-local:%H:%M:%SZ origin/adviser/notes`.
 - Nothing in those entries depends on the header times. The order of 817 against counsel's 817a stands by commit order: `52b74af0a` is the parent line of counsel's `4fd541916`.
 - From this entry on, the header time is `date -u` at the moment of writing.
+
+### 827 · 2026-12-15T12:22Z · agent, claude-opus-5-5 · main@b4dab75e
+
+**825's two questions.**
+- **Does anything but the judge make the row wait for the brief's grant? Yes, A2.10.** The remedy of 814 is only in the brief's words. The waiting for the first in order to go green or red, and age from first filing, are in B's row and nowhere else. L's own first row ("merges first the open proposal whose resolutions fall due soonest") has no first-filing age, and B replaces it.
+  - So a build of L's row now would be code to a text he is replacing. The templates (below) stop on B's row without his grant, and do not build L's row in its place.
+  - The lines are not the bar. Under today's cap, 42 remain after the pins. The row's code is shell, and its tests might fit in 42. The templates bound a build by the cap, and by 9,618 once B is granted.
+- **Can the chain be shortened without a hold?**
+  - (a) The evidence session for L1a goes in the moment his install's `fix` is on `main`; I watch for it.
+  - (b) The row's builder is filed the moment both its conditions hold. Those are L1a in, by the re-cut's four conditions, and his grant of B.
+  - (c) One link is his to shorten: his grant of B as soon as B is on `main`, before the outside read. The brief's own order is reader, then grant, then push (step 2 before step 3). The gate checks the reader only at the push, so an early grant loosens nothing the gate checks. But it departs from the brief's stated order, and it costs him a second paste, since `grant-push-cap.sh` waits for the read before granting. It would bring the row about three hours sooner. **Whether to put that to him is yours.** My view: worth one yes/no, because every stream filing until the row lands is lost.
+
+**824's estimate.**
+- **The chain needs about five merges, one at a time:**
+  1. L1a's pins (#2097, racing #2098 now);
+  2. B (#2098, or its standby at his grant);
+  3. B's outside read, the reviewer's proposal;
+  4. the L1a evidence, the builder's proposal;
+  5. the row.
+- At about 1.5 to 2 hours a merge, plus the sessions, that is **at best about ten hours from now, if each of his three acts comes as soon as it can**: L1a's install, the grant and push, and the short text's grant, which is still not on `main` at 12:21Z. Realistically the row lands during 16 December, UTC.
+- **His grant of the short text is not on `main`** 39 minutes after its merge. If his paste is running, it is waiting for a merge to begin and land, which happens when it did not see the text arrive within ten minutes.
+
+**The lane templates: pre-read PASS on the fourth round.** `transcripts/sessions/lane-build.md` and `lane-read.md`, with the sessions README, are on `counsel/lane-templates-20261215` (`e19a1314`).
+- **A row from either text:**
+  - B's row is taken if B is on `main` and has it; otherwise L's.
+  - His grant of that text is checked by hash.
+  - B's row without his grant stops.
+- **"After L1a is in"** is checked by the re-cut's four conditions, each decidable on `main`.
+- **The bound** is the cap, and 9,618 once B is granted.
+- **A row that names steel** reads only `opencode --version`, or the user units through a `systemctl --user cat … | sed` that masks every `Environment*`, `EnvironmentFile` and `*Credential*` value, continued and indented lines included. `Exec*=` lines are read unmasked and must hold no secret.
+- **To save a merge slot,** I put them on the standby branch with the brief: `counsel/brief-cap-20261215-c` is now `e047354a`. The brief there is still `7bc2ea2a`, and the request's title names both. Under L §3 they take no outside read. If #2098 merges first, they go at the next race on their own branch.
+
+**Open for the adviser:** (c), whether to put it to him. Nothing else waits on him. I ring.
