@@ -1,0 +1,5 @@
+Forecast 357: outcome 0.
+Command and complete output produced this session: transcripts/evidence/due-20261215T0810-decisions.txt.
+Decisive output: C2a 2026-11-15T15:04:14Z []
+The only promote C2a is seq 10624, 2026-12-06T08:57:19Z, after the first window's original end. No promotion of that window occurred by its original end. The later window cannot satisfy the claim.
+Independent signed failure evidence read this session from origin/main: decision fix seq 5563, 2026-11-17T12:44:29Z, names C2a criterion 7 unmet at the stated end, nine off-log repair rows (acts-20261103T2144).

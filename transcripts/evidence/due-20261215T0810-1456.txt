@@ -1,0 +1,4 @@
+Forecast 1456: outcome 0.
+Command and complete output produced this session: transcripts/evidence/due-20261215T0810-decisions.txt.
+Decisive output: C2a 2026-11-30T00:00:00Z []
+There is no sovereign promote C2a at or before this instant, hence none strictly before it naming the second window. The only promote C2a is seq 10624, 2026-12-06T08:57:19Z. Claim's otherwise-0 rule decides it without a criterion assessment.

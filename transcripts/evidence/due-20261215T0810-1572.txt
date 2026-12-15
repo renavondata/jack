@@ -1,0 +1,34 @@
+Forecast 1572: outcome 0.
+The conjunctive claim requires all reproduced D1-D3 fixes and witnesses to land on main by 2026-11-25. D1 remains unfixed throughout the period and now; this alone falsifies the conjunction, regardless of D2/D3.
+The full D1 definition was read from transcripts/REVIEW-audit-3-6-argon.md: NaN must be malformed_json rather than not_canonical; kernel/log.py needs a rejecting parse_constant (or equivalent). The identified line is still unchanged.
+
+Command executed:
+git log origin/main --format='%H %cI %s' -- kernel/log.py
+Output (git's original offsets retained):
+bcb19f706487d8dd044a5df6321f7556ba34609e 2026-10-25T14:17:55+02:00 C1a: counsel's rulings — score layout, data-driven vectors, kernel reason list
+eafb69caa65ea9692573bc5b5c63c0bac2e94efb 2026-10-25T13:10:32+02:00 kernel: forecast, resolution, ts_decreased, self_judged (SPEC C1a)
+2b6b8356ec5bfa3e96176d779da3b8cd7ed28cc0 2026-10-18T06:26:31+03:00 C1: opening entry types, law in force and judge grounds
+2d7e9a90b513ab189ec4a824c47fa52700de7846 2026-10-14T13:44:56+03:00 Round 2: every log has one verdict in both checkers (Gemini 1,4,5,6; Codex Q2,Q3; counsel's probes)
+0fecdf57344ae622a78717272a7480b7e3bf7b46 2026-10-14T12:55:51+03:00 Timestamps are real UTC instants in ASCII digits (Gemini finding 2; Codex Q1)
+5b46487403746b2826c8ac024da7e3bae214911e 2026-10-14T04:14:53+03:00 Kernel: C0 is the record only; the law language leaves the kernel
+98301279bb6d046d1bc3857e3d283776061bd634 2026-10-13T20:39:22+03:00 Deterministic parse order; simulator never runs out of titles; worker errors recorded
+99724a45b55d2bed08095408a48f3c5ac0d49f99 2026-10-13T20:10:55+03:00 Kernel: log format — canonical JSON, line hash, shape and body schemas, facts
+
+Command executed:
+git rev-parse origin/main:kernel/log.py bcb19f706487d8dd044a5df6321f7556ba34609e:kernel/log.py
+Output:
+2e39592a818ced304d5ca7d74e049f7dc8e182d1
+2e39592a818ced304d5ca7d74e049f7dc8e182d1
+
+Command executed:
+python3 - <<'EOF'
+from kernel.log import parse_line,Refuse
+try:
+    parse_line('{"a":NaN}')
+except Refuse as e:
+    print(type(e).__name__,vars(e))
+EOF
+Output:
+Refuse {'reason': 'not_canonical', 'detail': 'non-integer number'}
+
+No kernel/log.py change appears on origin/main after 2026-10-25T12:17:55Z, before both the reproduction and the deadline. The same D1 counterexample still returns its reproduced wrong reason. No ambiguity about the hour of 25 November affects this negative result.
