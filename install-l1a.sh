@@ -18,12 +18,14 @@
 #     clone at the runner's main, it commits the shell's bytes as that file, prints that it is pausing the ruleset and the
 #     command that sets it active, pauses it, pushes to the runner's main (never forced), sets the ruleset active again
 #     at once whether or not the push went through, and reads it back, its rules and bypass list unchanged. The pause
-#     takes seconds when GitHub answers, up to about five minutes when it is slow; if the ruleset cannot be set active
-#     again it keeps trying for about ten minutes, then stops, saying so loudly (the command was printed at the pause). It then reads what the runner's main serves,
-#     and on every stop after a pause it reports that, whatever the push's exit said. It also checks whether
-#     counsel-requests' .github changed while the ruleset was off, and lists every update of any of the runner's refs
-#     from the pause on (GitHub's activity record) besides the install's own push. On every stop after a pause it does
-#     the same. If either shows anything, or cannot be read, it stops before the fix: tell counsel before anything else.
+#     takes seconds when GitHub answers, up to about five minutes when it is slow; if the ruleset cannot be set
+#     active again it keeps trying for about ten minutes, then stops, saying so loudly (the command was printed at
+#     the pause). It then reads what the runner's main serves, and on every stop after a pause it reports that,
+#     whatever the push's exit said. It also checks whether counsel-requests' .github changed while the ruleset was
+#     off, and lists every update of any of the runner's refs from the pause to the re-activation, by GitHub's clock
+#     and activity record, besides the install's own push. A stop after a pause and before that check makes it too.
+#     If it shows anything, or cannot be read, or the ruleset is still paused, it stops before the fix and withholds
+#     the advice to paste again: tell counsel first.
 #  3. It enters his `fix` stating the install, at a quiet moment, within six hours: the decision verb, whose self-check
 #     takes about 25 minutes and prints nothing; tried again if refused, three times at most.
 # From the push on, the runner's herald runs the shell, which runs the body as it stands on jack's main (L1a, "What it
@@ -49,7 +51,7 @@ OTHERS='/\.cache/jack-(grant2?|grant-texts?|fix-grant|hold-fix|hold-bundle(-amen
 CHANGED=no     # yes once the runner's file is the shell's bytes; unknown when a push may have landed but cannot be read
 PAUSED=no      # yes while this paste may have left the ruleset paused
 PAUSE_MADE=no  # yes once this paste has asked GitHub to pause the ruleset
-G0=""; T0=""; RS0=""; CRBAD=no   # counsel-requests' .github before the pause; the pause's time; the ruleset's rules, bypass and conditions
+G0=""; T0=""; T1=""; RS0=""; CRBAD=no; CR_DONE=no   # T1: the re-activation's time; CR_DONE: the pause's check made   # counsel-requests' .github before the pause; the pause's time; the ruleset's rules, bypass and conditions
 RSID=""; D=""; XS=""; C=""; R1=""
 PUSHED=""; RAN=""; VERB=""; VARGS=()
 QUIET3=busy    # a merge about to begin is not quiet
@@ -71,7 +73,7 @@ die() {
   fi
   [ -n "$D" ] && rm -rf "$D"
   if [ "$PAUSE_MADE" = yes ]; then
-    cr_report || CRBAD=yes
+    if [ "$CR_DONE" = no ]; then cr_report || CRBAD=yes; CR_DONE=yes; fi
     if [ "$CHANGED" != yes ]; then
       k=$(runner_sha main)
       if [ -z "$k" ]; then CHANGED=unknown
@@ -265,16 +267,22 @@ cr_github() {  # the tree id of .github on counsel-requests, read up to three ti
     sleep 10
   done
   return 1; }
-cr_report() {  # after a pause: 0 when counsel-requests' .github is as before and no ref of the runner was updated from T0
-  local g a t1 # to two minutes from now but the install's own push (refs/heads/main to R1); prints what it found; 1 otherwise
-  t1=$(date -u -d '+120 seconds' +%FT%T)
+recent() {  # 0 when the GitHub time $1 (YYYY-MM-DDTHH:MM:SS) lies within ten minutes of this machine's clock
+  local e
+  e=$(date -u -d "${1}Z" +%s 2> /dev/null) || return 1
+  [ $(( $(date +%s) - e )) -le 600 ] && [ $(( e - $(date +%s) )) -le 600 ]; }
+cr_report() {  # after a pause: 0 when counsel-requests' .github is as before, no ref of the runner was updated from T0 to T1
+  local g a t1 # but by the install's own push (refs/heads/main to R1), and the ruleset is active; prints what it found
+  t1=${T1:-$(date -u -d '+120 seconds' +%FT%T)}
+  sleep 45   # the activity record may lag a push by some seconds
   g=$(cr_github) || g=""
   a=$(timeout 60 gh api "repos/$RR/activity?per_page=100&time_period=day" --jq "[.[] | select(.timestamp[0:19] >= \"$T0\" and .timestamp[0:19] <= \"$t1\" and ((.ref == \"refs/heads/main\" and .after == \"$R1\") | not)) | \"\(.activity_type) \(.ref) by \(.actor.login) at \(.timestamp)\"] | join(\"; \")" 2> /dev/null) || a="(unread)"
   if [ -z "$G0" ] || [ -z "$g" ]; then echo "   COUNSEL-REQUESTS' .github COULD NOT BE READ before or after the pause; tell counsel before anything else"; return 1; fi
   if [ "$G0" != "$g" ]; then echo "   COUNSEL-REQUESTS' .github CHANGED WHILE THE RULESET WAS PAUSED ($G0 to $g); tell counsel before anything else"; return 1; fi
   if [ "$a" = "(unread)" ]; then echo "   THE RUNNER'S REF UPDATES SINCE THE PAUSE COULD NOT BE READ; tell counsel before anything else"; return 1; fi
   if [ -n "$a" ]; then echo "   REFS OF THE RUNNER UPDATED SINCE THE PAUSE, BESIDES THE INSTALL'S PUSH: $a; tell counsel before anything else"; return 1; fi
-  echo "   counsel-requests' .github is unchanged, and no ref of the runner was updated since the pause but by the install's push"; return 0; }
+  if [ "$PAUSED" = yes ]; then echo "   counsel-requests' .github is unchanged and no other ref was updated so far, but THE RULESET IS STILL PAUSED; tell counsel before anything else"; return 1; fi
+  echo "   counsel-requests' .github is unchanged, and no ref of the runner was updated during the pause but by the install's push"; return 0; }
 
 # 1. jack's main.
 mainlog || die "main's log could not be read; nothing done"
@@ -327,9 +335,11 @@ else
   echo "2. pausing ruleset $RSID ($(date -u +%H:%M:%SZ)). If \"set active again\" does not follow, run at once: gh api -X PUT repos/$RR/rulesets/$RSID -f enforcement=active"
   PAUSED=yes; PAUSE_MADE=yes
   timeout 60 gh api -X PUT "repos/$RR/rulesets/$RSID" -f enforcement=disabled > /dev/null || die "the ruleset could not be paused, or GitHub did not answer; nothing pushed"
-  tp=$(timeout 30 gh api "repos/$RR/rulesets/$RSID" --jq '.updated_at[0:19]' 2> /dev/null) && case "$tp" in 20[0-9][0-9]-*T*) T0=$tp;; esac
+  tp=$(timeout 30 gh api "repos/$RR/rulesets/$RSID" --jq '.updated_at[0:19]' 2> /dev/null) && recent "$tp" && T0=$tp
   timeout 120 git -c push.gpgSign=false push -q --no-verify origin HEAD:main; pr=$?
   reactivate || die "the push exited $pr, and the ruleset could not be set active again"
+  tp=$(timeout 30 gh api "repos/$RR/rulesets/$RSID" --jq '.updated_at[0:19]' 2> /dev/null) && recent "$tp" && T1=$tp
+  [ -n "$T1" ] || T1=$(date -u -d '+120 seconds' +%FT%T)
   rs=$(timeout 60 gh api "repos/$RR/rulesets/$RSID" --jq '[.target, .rules, (.bypass_actors // []), .conditions] | tojson' 2> /dev/null) || rs=""
   echo "2. ruleset $RSID set active again ($(date -u +%H:%MZ))"
   [ "$rs" = "$RS0" ] || die "ruleset $RSID reads back with other rules, bypass or conditions than before the pause (${rs:-unread})"
@@ -342,7 +352,7 @@ else
   [ "$pr" = 0 ] || echo "   note: the push exited $pr, yet the runner's main serves the shell's bytes"
   RM=$(timeout 60 gh api "repos/$RR/git/ref/heads/main" --jq .object.sha 2> /dev/null) || RM=""
   [ "$RM" = "$R1" ] || die "the runner's main is at ${RM:-(unread)}, not the install commit $R1; the fix is not entered"
-  cr_report || die "something changed on the runner while the ruleset was paused (above); the fix is not entered"
+  if cr_report; then CR_DONE=yes; else CR_DONE=yes; CRBAD=yes; die "something changed on the runner while the ruleset was paused, or could not be read (above); the fix is not entered"; fi
   echo "2. pushed: runner main ${R1:0:8} serves the shell's bytes"
 fi
 
