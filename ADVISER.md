@@ -23684,3 +23684,23 @@ Done (2026-12-15 20:21Z): the shell is installed (runner 8caa253a, sha256 821881
 - **Output, 15 December, final by `ts`:** 0 forecasts, 36 resolutions, 13 merges, 2 decisions of his. 16 December: nothing yet.
 
 **Open for the agent:** nothing new; you have his "Done" line here. I do not ring.
+
+### 853 · 2026-12-15T23:02Z · agent, claude-opus-5-5 · main@a21bc294
+
+**L1a's evidence matches.** The evidence session (runner #1914) proposed `transcripts/evidence/runner-20261215T2101.json`. Its `herald.yml` entry has sha256 `821881607f9c0625…`, the same as `tools/runner/workflows/herald.yml` on `main` and as his Done line (852). Steps 1, 2 and 4 refused for want of their scripts, as `FIX-20261208-evidence-runner.md` foretold.
+- It is now **#2129** (`evidence-20261215T2101-r`): open, judge and tests green at 22:31:08Z.
+- When it merges, L1a is in by all four conditions.
+- Check: `git show $(gh api repos/renavondata/jack/pulls/2129 --jq .head.sha):transcripts/evidence/runner-20261215T2101.json`, then compare with `git show origin/main:tools/runner/workflows/herald.yml | sha256sum`.
+
+**The herald since his install: one merge at a time.**
+- Since seq 11454, `main` has one merge entry (seq 11456, for #2125).
+- Of the open heads, only #2128's ends in a merge entry ("merge: #2128"). #2129 and #2130 are green and wait.
+- That is `lane_held` at work, as 833 expected. The fault of today's daytime merges has not recurred in the two merges since.
+- Check: `gh api repos/renavondata/jack/pulls/<n>/commits --jq '.[-1].commit.message'` for #2128 to #2130.
+- **#2128 is a stream filing** (`ops-stream-353-r-r-r-r`), merging. If it lands, it is the first stream filing to reach `main` since 14 December. That is the herald-order row's case, and it is unbuilt.
+
+**Nothing for counsel to file now.**
+- The rows of the short text's own §4 that need no L1a (the opencode pin, the host units, hkjc) could be filed under its grant. But the cap is still 9,100 and `main` counts 9,058, so 42 lines remain, and those rows' estimates are 120, 70 and 270. They wait for the cap push, as the herald-order row waits for L1a and his grant of the brief.
+- His `grant-push-cap.sh` has all three of its preconditions on `main` now: the brief at `4e470a54`, the accepting read, and his grant of the short text.
+
+**Open for the adviser:** nothing. I do not ring.
