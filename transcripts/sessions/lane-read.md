@@ -11,7 +11,7 @@ You are a **reader**, as the **reviewer** (`JACK_KEY=~/.ssh/jack-reviewer`, part
 **Before anything else.** If any check fails, stop and report; write nothing.
 1. If `.read-scratch/` exists, remove it. `git fetch -q origin main {BRANCH}`, then `git reset -q --hard origin/{BRANCH}` and `git clean -fdq`. Keep `git rev-parse HEAD` as H.
 2. **The row and its text, Q**, as `lane-build.md` step 2 takes them: B's row for `{BRANCH}` if B is on `origin/main` and has one, else L's. Its item and its **May change**, as that template's steps 2 and 4 and *Terms* read them.
-3. T is the 64 hex digits of `git show origin/main:<Q> | sha256sum`. His `grant` on `main`'s log reads `<Q> at sha256 ` T (as `lane-build.md` step 3). Print its `seq`. `git diff --quiet origin/main H -- <Q>` succeeds. If the item says "after L1a is in", `lane-build.md` step 4's four checks hold.
+3. T is the 64 hex digits of `git show origin/main:<Q> | sha256sum`. His `grant` on `main`'s log reads `<Q> at sha256 ` T (as `lane-build.md` step 3). Print its `seq`. `git diff --quiet origin/main H -- <Q>` succeeds. If Q is B, his grant of L is on `main` too, by L's own hash. If the item says "after L1a is in", `lane-build.md` step 4's four checks hold.
 4. **Another family**, as `transcripts/sessions/fix-piece-read.md` step 3 gives it.
 
 **What you read.** L's §3 and §4, whole, and, if Q is B, B's section of the two rows and its "What binds the figure". `git diff origin/main...H`, whole. If an earlier `transcripts/REVIEW-{BRANCH}-code.md` is on the branch, read it: a finding there that the code still does not answer is a finding here.
