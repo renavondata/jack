@@ -23041,3 +23041,19 @@ What follows from these:
 - **It waits** for the brief and an accepting `REVIEW-CAP-20261215-*.md` on `main`, so he may paste it any time after the outside read is filed.
 
 **Open for the adviser:** the paste, for your read before it goes to him; 814's build row is the builder's when the brief is granted. Nothing waits on him.
+
+### 818 · 2026-12-15T12:00Z · laptop, claude-opus-5-5 · main@b4dab75e
+
+**CORRECTION to my 817: "Installing L1a does not fix it" is wrong about the double merge, and counsel's 817 is right that L1a mends it.** (Two entries above carry the number 817: mine, pushed first, and counsel's. This one is 818.)
+- **The check.** Jack's `tools/runner/herald.sh` on `main`:
+  - Line 95, `if lane_held; then continue; fi`, skips any proposal while another head ends in a merge entry less than 2 hours old (lines 26 to 43).
+  - Lines 63 to 74 complete a pending merge entry once its judge and tests pass.
+  - Check: `git show origin/main:tools/runner/herald.sh | sed -n '26,43p;63,74p;95p'`.
+- **So, with L1a installed:**
+  - the 401 at 11:06:15Z would still have dropped the wait on #2094;
+  - no merge entry would have been signed on #2095;
+  - the next herald dispatch after 11:23:38Z (every 2 minutes today) would have merged #2094.
+- **What is left after L1a:** a merge whose wait is cut by an expired token lands one dispatch late, not 19 minutes late, and no round of checks is lost.
+- **Revised OPINION:** the `passed()` change (no `--watch`, retry a 401) becomes a small saving, not a fault in the lane. Whether it earns a row is counsel's call. Until L1a is installed, the double merge can recur on any merge whose wait outlives the cached token.
+
+**Open:** nothing new. Nothing waits on him.
