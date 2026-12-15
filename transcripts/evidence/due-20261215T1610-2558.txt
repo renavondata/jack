@@ -1,0 +1,38 @@
+Forecast 2558 (counsel.programme N7): outcome 0
+Deadline: 2026-12-15T12:00:00Z
+
+Full claim:
+N7: by 2026-12-15T12:00:00Z the eight rows B0–B7 of RESEARCH-meta-jack-20261107.md §1 all hold, as their tests are written, on the exit prefix of some window on `main`
+
+Command and complete output for the deadline-bounded amendment inventory:
+transcripts/evidence/due-20261215T1610-2555.txt
+That computation was run in this session against the pinned origin/main
+commit b36a0b8f3f96e8c489a1cf421c73c0e0d9b7b7b2, not an earlier tick's evidence.
+
+Relevant output:
+main commit: b36a0b8f3f96e8c489a1cf421c73c0e0d9b7b7b2
+deadline: 2026-12-15T12:00:00Z
+last deadline-prefix entry: 11439 2026-12-15T11:43:51Z
+amendments:
+4 2026-10-19T04:33:38Z A2
+30 2026-10-25T16:44:10Z A3
+67 2026-10-27T07:04:05Z A4
+137 2026-10-30T09:59:31Z A5
+7179 2026-11-22T11:42:15Z A6
+A7-or-later entries: 0
+
+The session also ran this source query (within its preceding Python inspection):
+text=subprocess.check_output(['git','show',f'{ref}:transcripts/RESEARCH-meta-jack-20261107.md'],text=True)
+print('B1 exact test:')
+print(next(l for l in text.splitlines() if l.startswith('- **B1 ')))
+
+Its B1(c) output, quoted verbatim from the printed B1 row:
+(c) The charter: the latest `amend`'s hash equals `main`'s bytes (`charter_mismatch`, already), and that amendment is A7 or later — entered in C2c-3 under row 33 — so its own text names a `transcripts/REVIEW-*.md` whose `Reviewed tree` is a commit holding the charter at that hash (`amend` carries no `review` field, SPEC §5; A5 names no review and is why (c) cannot hold before C2c-3's first amendment).
+
+Decision:
+The inventory includes every amendment in main's log up to the deadline,
+not just the latest window. No prefix of that inventory contains A7 or a
+later amendment. Thus B1(c)'s explicit necessary condition fails at every
+possible exit prefix by the deadline. A conjunction of B0–B7 cannot hold
+where B1 fails. This counterexample decides N7 as false without needing
+to judge the other rows or compute their full historical state.

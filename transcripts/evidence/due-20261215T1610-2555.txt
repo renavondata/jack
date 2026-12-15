@@ -1,0 +1,43 @@
+Forecast 2555 (counsel.programme N4): outcome 0
+Deadline: 2026-12-15T12:00:00Z
+
+Full claim:
+N4: by 2026-12-15T12:00:00Z at least one entry of type `wish` whose proposer is the sovereign is on `main`'s log (rulings and directions as entries, transcripts/SPEC-PATCH-c2c-2-draft.md)
+
+Command run in this session (also supplies the amendment inventory for 2558):
+python3 - <<'PY'
+import json, subprocess
+ref='b36a0b8f3f96e8c489a1cf421c73c0e0d9b7b7b2'
+end='2026-12-15T12:00:00Z'
+es=[json.loads(l) for l in subprocess.check_output(['git','show',f'{ref}:log.jsonl'],text=True).splitlines()]
+p=[e for e in es if e['ts']<=end]
+print('main commit:',ref)
+print('deadline:',end)
+print('last deadline-prefix entry:',p[-1]['seq'],p[-1]['ts'])
+print('wish entries, any proposer:',sum(e['type']=='wish' for e in p))
+print('decision kind wish, any proposer:',sum(e['type']=='decision' and e['body'].get('kind')=='wish' for e in p))
+print('amendments:')
+for e in p:
+ if e['type']=='amend': print(e['seq'],e['ts'],e['body']['id'])
+print('A7-or-later entries:',sum(e['type']=='amend' and e['body']['id'].startswith('A') and e['body']['id'][1:].isdigit() and int(e['body']['id'][1:])>=7 for e in p))
+PY
+
+Output:
+main commit: b36a0b8f3f96e8c489a1cf421c73c0e0d9b7b7b2
+deadline: 2026-12-15T12:00:00Z
+last deadline-prefix entry: 11439 2026-12-15T11:43:51Z
+wish entries, any proposer: 0
+decision kind wish, any proposer: 0
+amendments:
+4 2026-10-19T04:33:38Z A2
+30 2026-10-25T16:44:10Z A3
+67 2026-10-27T07:04:05Z A4
+137 2026-10-30T09:59:31Z A5
+7179 2026-11-22T11:42:15Z A6
+A7-or-later entries: 0
+
+Decision:
+The pinned commit was origin/main when inspected after git fetch -q origin.
+No entry of type wish exists by the deadline under any proposer, so none
+can have the sovereign as proposer. Even the distinct representation
+decision(kind=wish) has no witness. The deadline has passed; N4 is false.

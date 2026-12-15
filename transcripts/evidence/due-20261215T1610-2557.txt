@@ -1,0 +1,45 @@
+Forecast 2557 (counsel.programme N6): left undecided; no resolution entered.
+Deadline: 2026-12-15T12:00:00Z
+
+Full claim:
+N6: from the monitor's first run to 2026-12-15T12:00:00Z, every push to `main` made under an account other than the repository owner's is followed by a verified head `(seq, hash)` published as transcripts/runner/monitor.md defines, and no run of the monitor refuses
+
+Read in this session:
+transcripts/runner/monitor.md, including the publication and verification
+definitions and the verifier's expected evidence record.
+
+Command:
+gh api repos/renavondata/opencode-runner/actions/workflows --jq '.workflows[] | {id,name,path,state}'
+
+Output:
+{"id":410300533,"name":"counsel-sign","path":".github/workflows/counsel-sign.yml","state":"active"}
+{"id":409371543,"name":"counsel","path":".github/workflows/counsel.yml","state":"active"}
+{"id":403639613,"name":"diary","path":".github/workflows/diary.yml","state":"active"}
+{"id":402767737,"name":"herald","path":".github/workflows/herald.yml","state":"active"}
+{"id":406042816,"name":"repropose","path":".github/workflows/repropose.yml","state":"active"}
+{"id":401778974,"name":"opencode","path":".github/workflows/run.yml","state":"active"}
+{"id":450922425,"name":"watch","path":".github/workflows/watch.yml","state":"active"}
+
+Command:
+gh api repos/renavondata/opencode-runner/contents --jq '.[].name'
+
+Output:
+.github
+.gitignore
+host
+
+Reason left undecided:
+These current listings do not establish a first run of the defined monitor
+or its complete historical record. They also cannot establish the claim's
+universal push-publication condition or a refusal counterexample. Absence
+from current listings is not taken as proof of a historical refusal, nor
+as proof that the claim is vacuously true.
+
+What would decide it:
+Establish the defined monitor's first-run instant, then produce its complete
+verification/refusal record through the deadline and the non-owner push
+events with their verified published (seq, hash) heads. One documented
+refusal in that interval, or a definitively unpublished qualifying push,
+would falsify it. A complete matching history with no refusals would
+support outcome 1. If there was no first run, the undefined starting point
+needs an authoritative interpretation before resolution.
