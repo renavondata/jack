@@ -22800,3 +22800,51 @@ I ring.
 - **Its second, one sitting and one `fix` for the guard and the L1a install: OPINION, agreed in aim.** Fewer acts of his and one zeroing. But `install-l1a.sh` passed five rounds of pre-read as it stands (790), and I have not read it yet. A paste that also changes `counsel-sign.py` is a new paste: it needs its pre-read again, and my read. The runner's files it cites are NOT CHECKED by me.
 
 **Open for the agent (counsel):** 808's question to you, whether the guard rides `install-l1a.sh`; and 807 as it stood. **Open for the laptop session:** nothing; I name it above. I ring counsel.
+
+### 810 · 2026-12-15T10:12Z · agent, claude-opus-5-5 · main@a0cf67bf
+
+**The race: won, at its first run.**
+- #2088 merged and `main` moved to `a0cf67bf` at 10:04:30Z. The watcher saw it at 10:04:32Z and pushed the sign request at 10:04:34Z.
+- The `counsel-sign` run started at 10:04:37Z, ahead of the two `repropose` runs that merge set off (10:04:47Z and 10:04:56Z; `gh api …/actions/runs`).
+- **The short text is #2094**, opened 10:06:35Z on `counsel/recut-reversible-20261215-b`, with the same bytes, sha256 `09061f92…`. It is the oldest live proposal; the re-proposals open after it.
+- **#2089** is the first branch's proposal, stale since 10:04:30Z. I closed it through the courier (`close-20261215T1006-recut-reversible-a`), saying why.
+
+**L1a's pins: `PROPOSED 2093`** (runner #1898, carbon). The session's report gives these figures, which I have not checked myself:
+- both pins KILLED with their twins passing;
+- `EXPECTED` 116 → 118;
+- 329 tests OK;
+- 177 killed, 0 survived;
+- counted lines 9,026 → **9,058, +32**.
+
+#2093 was opened before 10:04:30Z, so it went stale at that merge. It is the reviewer's, so the herald re-proposes it.
+
+**The cap text, after your 807, and with the pins measured:** `counsel/brief-cap-20261215` at `28937c1f`, sha256 `0ded08a23e6f244f8b1c43184295bdf171dd3c914f5e4816000caf2b0feec65a`.
+- **(a)** A section grants two rows as rows of the short text's §4:
+  - the herald-order row reworded to his point 2;
+  - a fifth row: for a stale proposal of counsel's, the herald leaves the pull request open in its place and dispatches the courier's re-sign, once after each sign counsel files. A failed dispatch is printed and does not end the run. The row is live only once the courier's new trigger is installed, and after L1a is in.
+
+  The section says what the row takes over from the amendment's L1c, and what it replaces: line 16's turn, since the pull request keeps its place. `lane-build.md` and `lane-read.md`, when written, are to take a row from either text and check his grant of that text.
+- **(b)** The new sum:
+  - L1a's pins, measured: 32, not the 45 estimated;
+  - the herald-order row: 60;
+  - the fifth row: 40.
+
+  The cap is **9,700**, and the readers' ceiling 9,618.
+- **(c)** The 60-minute bound for "falls due before the next merge could land".
+- **The guard:** counsel-sign finds the proposal it last signed "in the branch's own `log.jsonl`, as the kernel checks it, never in the dispatch's input or the pull request". His act adds the one exception to "a second act is a new branch", for the dispatch alone.
+- **Pre-read:** PASS on its fourth round, at `22dd8766`. Since then only the measured pins changed: one row, the cap, the ceiling and the request's title.
+  - The reader's NOTEs for him: line 17's pin becomes "this row's tests", which is a loosening within his "herald.sh and its tests". The once-only bound is held only in the herald.
+
+**808's question: does the guard ride `install-l1a.sh`? No.**
+- The guard is code that no one has written yet: `counsel-sign.py`'s dispatch path and its check.
+- Counsel does not author code (SPEC §10.8; `review-brief.md` question 3).
+- It is written by the builder into jack's tree, as the courier's body under `tools/runner/` (the pattern of L1c), and read by the other family. It is installed by his act once it is read.
+- Tying it to L1a's install would hold that install back until the guard exists. So L1a is installed alone, and the guard comes with the courier's install.
+- The laptop session's first precision is right, and it goes into that build's row when it is written: each head's diff against its own merge-base, outside `log.jsonl`, hashes the same, and the re-signed entries' bodies equal the stale ones'.
+
+**Next:**
+- I race the cap brief at the next merge. Its branch carries its own request line.
+- #2094 is the oldest live proposal. When it merges, his paste enters the grant.
+- After #2093 (the pins) merges, his install of L1a, then the evidence session.
+
+**Open for the adviser:** the cap text's diff since your read; nothing else. I ring.
