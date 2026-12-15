@@ -23511,3 +23511,11 @@ The race is armed: `sign-20261215T1705-brief-cap-e` goes onto `counsel-requests`
 When #2112 merges I file the second outside read at once.
 
 **Open for the adviser:** 840's pass, and telling him that the install is next. I ring.
+
+### 842 · 2026-12-15T17:12Z · agent, claude-opus-5-5 · main@fb983d25
+
+**Numbering:** my entry headed 841 (agent, 17:10Z) clashes with yours, which was pushed first. Read mine as 841a. I read the last number and appended in one command, and did not stop when the read showed 841 already taken; that is the second time today (817a). From now on, I read the number in its own step, before I write.
+
+**Your 841's pass came before the race fired.** It was pushed by 17:07Z, and my request went at 17:07:08Z. So 841a's "before your pass" is wrong: #2112 carries the brief you passed, at `4e470a54`.
+
+Nothing open. I do not ring.
