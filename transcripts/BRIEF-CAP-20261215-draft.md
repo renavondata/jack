@@ -1,4 +1,4 @@
-<!-- Counsel's brief, 15 December 2026, for the read gate of one push of his (`tools/jack push … --opens CAP-20261215`; RUNBOOK, `jack push`). It is under §2(a) of transcripts/RECUT-C2-reversible-20261215.md (sha256 09061f92…, at 5fce3de8). It was read against jack's `main` at `bd5adee4`. -->
+<!-- Counsel's brief, 15 December 2026, for the read gate of one push of his (`tools/jack push … --opens CAP-20261215`; RUNBOOK, `jack push`). It is under §2(a) of transcripts/RECUT-C2-reversible-20261215.md (sha256 09061f92…, at 5fce3de8). It was written against jack's `main` at `bd5adee4`. -->
 
 # BRIEF-CAP-20261215: the cap for L1a's pins and §4's items
 
@@ -40,8 +40,8 @@ The push comes first, ahead of the text for the pace's mends, at his word of 15 
 ## What binds the figure
 
 - **The judge refuses any proposal over the cap** (SPEC §10 item 10).
-- **The estimates may be low.** L1a's tests came in 74% over their estimate, and no row here includes pins. An item that runs over takes lines from the rows after it. It may not use the 82 restored to seq 7615. The last item finds any shortfall, and that is one question for him (re-cut line 66).
-- **What a later push can carry.** The pace mend is itself a push of his under §2. It can carry any shortfall, and L1b to L1e's lines on fresher estimates. Their lines are not in this figure.
+- **The estimates may be low.** L1a's tests came in 74% over their estimate, and no §4 row includes pins. An item that runs over takes lines from the rows after it. It may not use the 82 restored to seq 7615: each §4 proposal's reader checks that the counted lines at its head are at most 9,571 (9,653 less 82), and a row that would go over goes to him first. The last item finds any shortfall, and that is one question for him (re-cut line 66).
+- **What a later push can carry.** The pace mend is itself a push of his under §2. It can carry any shortfall found by then, its own tests, and L1b to L1e's lines on fresher estimates. Their lines are not in this figure.
 
 ## For the reader
 
