@@ -686,7 +686,7 @@ BUILDER_LIST = '"builder": ["sim/", "harness/", "tests/", "tools/", "transcripts
 REVIEWER_LIST = '\n             "reviewer": ["pins/", "spec/vectors/", "transcripts/", "log.jsonl"],'
 COUNSEL_LIST = (',\n             "counsel": ["REPORT.md", "BRIEF-C1.md", "LAW.md", "README.md", "RUNBOOK.md",'
                 '\n                         "transcripts/", "sim/runs/", "log.jsonl"]')
-EXPECTED = 116
+EXPECTED = 118
 PINS = [
     Pin("pins_worker_lost", t_pins_worker_lost, [
         Mutant("broken_pool_unreported", "pins/run.py", "raise WorkerLost(message) from broken", "raise broken"),
@@ -1244,3 +1244,7 @@ PINS += [Pin("replay_drift", replay.replay_drift, [
     Mutant("marked_walk_regressed", "judge/status.py", replay.FIRST_PARENT.decode(), replay.WALK.decode()),
     Mutant("other_source_bytes", "judge/status.py", 'def parser(description):', 'def parser(description):  # same output, other bytes'),
 ])]
+
+from pins import lane
+
+PINS += lane.lane_pins(Pin, Mutant)
