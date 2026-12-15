@@ -9,8 +9,8 @@
 # He pastes it once, whenever he is free, and may leave it. Keep the machine awake. Start no other paste of counsel's
 # while it runs: this one refuses to start while another runs, but grant-reversible.sh (saved as jack-grant-texts.sh)
 # and install-l1a.sh do not know this one's name, and two verbs at once in ~/git/jack-guy can undo each other.
-#   1. It waits, for at most 48 hours, until main holds the brief at T and a REVIEW-CAP-20261215-*.md whose first line
-#      accepts (the brief's step 2).
+#   1. It waits, for at most 48 hours, until main holds the brief at T, a REVIEW-CAP-20261215-*.md whose first line
+#      accepts (the brief's step 2), and his grant of the short text at TL (the brief's step 3).
 #   2. It checks counsel's commit C: one parent, the Proposer: trailer `counsel counsel-3`, and exactly the three edits;
 #      builds the push branch; and runs the push's own read gate (tools/jack's push_read_gate) before entering anything.
 #   3. Unless his grant is already on main, it waits for a merge to begin and then land, and then for three quiet
@@ -28,7 +28,9 @@
 set -u
 R=renavondata/jack; RR=renavondata/opencode-runner
 F=transcripts/BRIEF-CAP-20261215-draft.md
-T=7bc2ea2acb03b74de27fd16674578857501be0be0d3d32a7d08238ba0bb6c104
+T=4e470a54a922e79b69bbdcbc39a22f6336e3eaed88a6a8acff787efc6545f6d2
+L=transcripts/RECUT-C2-reversible-20261215.md
+TL=09061f92f92568b1a3637a84cf6885fd5943efd1daadee9d7f95ddc8bbf53b33   # the short text, whose grant must come first (the brief, "Two rows" and step 3)
 LAYER=CAP-20261215
 B=counsel/push-cap-20261215
 C=3586426a1727686c32b90f5d67c05efb7c9e9616   # counsel's commit: the three edits, Proposer: counsel counsel-3
@@ -234,15 +236,18 @@ while :; do
     for v in $rv; do
       case "$(git show "origin/main:$v" | head -n 1)" in "VERDICT: ACCEPT"|"VERDICT: ACCEPT WITH OBLIGATIONS") ok=yes;; esac
     done
-    [ "$ok" = yes ] && break
+    if [ "$ok" = yes ] && mainlog && W="read $L at sha256 $TL" python3 -c '
+import json, os, sys
+es = [json.loads(l) for l in open(sys.argv[1])]
+sys.exit(0 if any(e["type"] == "decision" and e["proposer"] == "guy" and e["body"].get("kind") == "grant" and os.environ["W"] in str(e["body"].get("subject", "")) for e in es) else 1)' "$X/main.jsonl"; then break; fi
   fi
-  [ $(( $(date +%s) - S1 )) -ge 172800 ] && die "the brief and an accepting read of it were not both on main within 48 hours; nothing entered"
-  [ $((i % 5)) = 0 ] && echo "1. waiting for $F and an accepting REVIEW-$LAYER-*.md on main ($(date -u +%H:%MZ)). You may leave this."
+  [ $(( $(date +%s) - S1 )) -ge 172800 ] && die "the brief, an accepting read of it and his grant of the short text were not all on main within 48 hours; nothing entered"
+  [ $((i % 5)) = 0 ] && echo "1. waiting for $F, an accepting REVIEW-$LAYER-*.md and his grant of the short text on main ($(date -u +%H:%MZ)). You may leave this."
   i=$((i+1)); sleep 60
 done
 git pull -q --ff-only || die "main does not fast-forward; nothing entered"
 [ "$(git show "origin/main:$F" | sha256sum | cut -c1-64)" = "$T" ] || die "$F on main is not the brief this paste names; nothing entered"
-echo "1. on main: $F at sha256 $T, and an accepting read ($rv)"
+echo "1. on main: $F at sha256 $T, an accepting read ($rv), and his grant of the short text"
 
 # 2. Counsel's commit.
 git fetch -q origin "$B" || die "cannot fetch $B; nothing entered"
