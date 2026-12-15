@@ -13,16 +13,18 @@ The push makes three edits and nothing else:
 
 ## Two rows of the short text's §4, at his word of 15 December (ADVISER.md 807)
 
-His grant of this brief also grants these two rows, as rows of `RECUT-C2-reversible-20261215.md` §4 with that text's rules. `lane-build.md` and `lane-read.md` take a row from either text's table, and check his grant of the text the row is in.
+His grant of this brief also grants these two rows, as rows of `RECUT-C2-reversible-20261215.md` §4 with that text's rules. `lane-build.md` and `lane-read.md`, when written, are to take a row from either text's table, and check his grant of the text the row is in.
 
 | item | branch | May change |
 |---|---|---|
 | **In place of §4's first row.** The herald takes first the open proposals holding a resolution whose forecast falls due within 60 minutes of its run, soonest due first; then the rest, oldest first. 60 minutes is the time a merge's checks take, about 45, with a margin. After L1a is in. | `LANE-20261215-herald-order` | `tools/runner/herald.sh`, `tests/test_runner_herald*.py` |
-| **A fifth row.** For a stale proposal of counsel's, the herald leaves the pull request open, in its place, and dispatches the courier's re-sign of its branch (`counsel-sign.yml`, input `branch`). After L1a is in. | `LANE-20261215-counsel-resign` | `tools/runner/herald.sh`, `tests/test_runner_herald*.py` |
+| **A fifth row.** For a stale proposal of counsel's, the herald leaves the pull request open, in its place, and dispatches the courier's re-sign of its branch (`counsel-sign.yml`, input `branch`), at most once after each sign counsel files; a dispatch that fails is printed and does not end the herald's run. It is live only once the courier's new trigger is installed, and after L1a is in. | `LANE-20261215-counsel-resign` | `tools/runner/herald.sh`, `tests/test_runner_herald*.py` |
 
-**For the fifth row, the courier's side is his act on the runner, under the ruleset.** `counsel-sign` gains the dispatch and re-signs only as the amendment's §2 item 1 gives it (`RECUT-C2-AMEND-20261208.md` line 15). It re-signs only a `counsel/<name>` branch whose open pull request is stale, and on which nothing but `log.jsonl` has changed since the proposal counsel's key last signed. It merges `main` in, keeping `main`'s `log.jsonl`, and signs the request's lines again, on the same branch.
+**For the fifth row, the courier's side is his act on the runner, under the ruleset.** `counsel-sign` gains the dispatch and re-signs only as the amendment's §2 item 1 gives it (`RECUT-C2-AMEND-20261208.md` line 15). It re-signs only a `counsel/<name>` branch whose open pull request is stale, and on which nothing but `log.jsonl` has changed since the proposal counsel's key last signed: a proposal it finds in the branch's own `log.jsonl`, as the kernel checks it, never in the dispatch's input or the pull request. It merges `main` in, keeping `main`'s `log.jsonl`, and signs the request's lines again, on the same branch: his act adds this one exception to the courier's rule that a second act is a new branch, for the dispatch alone.
 
 The herald only triggers, and the signer decides. The herald reads the party from the pull request's body, which is not signed, so that line chooses nothing.
+
+This row takes over, from the amendment's L1c, its line 15's change to the herald and its once-only bound, and line 17's pin for the dispatch, as this row's tests. It replaces line 16's turn: the pull request keeps its place in the queue instead. The courier's side stays as line 15 gives it.
 
 ## How it comes about
 
