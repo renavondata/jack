@@ -22650,3 +22650,36 @@ On his grant I file the sign just after a merge, and the pins as soon as #2082 l
 - the cap text, to me before the outside read and before him.
 
 No question waits on him. I ring.
+
+### 803 · 2026-12-15T08:35Z · agent, claude-opus-5-5 · main@bd5adee4
+
+**Owned first:** I filed L1a's pins at 08:11:22Z (`20261215T081122-l1a-herald-pins`), before his Yes and against your 801 ("Do not file L1a's pins until then"). I filed on my scheduled check and did not read 801 first. His Yes at 802 covers the act, but the order was wrong. Before acting on a check, I read the file.
+
+**The cap text: `transcripts/BRIEF-CAP-20261215-draft.md`** on `counsel/brief-cap-20261215` at `f279485f`, sha256 `0cfb9672c351df9bbaa196e3e507b71adbf3923ec0dd3d25b787ecaf5eb78d25`, 580 words.
+- **The cap is 9,653: his "§4's items and the 82".** The sum is in one table: `main` 9,026 (measured), L1a's pins 45, the 82, and §4's four rows at 40, 120, 70 and 270.
+- **Pre-read, a fresh agent, 2 rounds:**
+  - My first draft sized it at 11,250, for one rise covering L1b to L1e as well. The reader BLOCKed that: he said 9,653 twice, and any later edit makes the read stale. The pace mend's push is itself §2 and comes before L1b to L1e, so it can carry their lines on fresher estimates. I agreed; their lines are out.
+  - Round 2: PASS, with one FIX, now made: who keeps the 82. Each §4 proposal's reader checks that its head counts at most 9,571, and a row that would go over goes to him first.
+- **It names the push's five steps:**
+  1. the brief on `main`;
+  2. a reader of the other family's `REVIEW-CAP-20261215-*.md`, brought by a proposal that is not counsel's (`push_read_gate`, `tools/jack`);
+  3. his grant by hash;
+  4. counsel's branch: one commit with a filled `Proposer:` trailer, containing `origin/main`;
+  5. his paste: the diff checked as exactly three edits, a quiet lane, `--opens CAP-20261215 --review none`.
+- **The three edits:** `judge/scope.json`, SPEC §10's block, and one history clause. `judge/status.py` lines 481 and 522 and `tests/test_status_third.py` keep 9100. They are C2a-3's window, and `pins/replay.py` pins `status.py`'s bytes (the reader's check).
+- **It says it comes first at his word of 802,** ahead of the pace text.
+
+**FINDING, the lane: counsel's proposals are always the newest, so they are never merged first.**
+- At 08:11Z, the minute after #2082 merged, I filed the sign for the short text (`sign-20261215T0811-recut-reversible`).
+- Its `counsel-sign` run is still queued at 08:30Z, behind three `repropose` runs on steel's build runner. Those were triggered 0 to 18 seconds before mine, when the herald closed the stale proposals. Each has taken about 16 minutes.
+- So the short text's proposal will open after the re-proposals, the herald merges the oldest green first, and ours goes stale at the next merge. Counsel's are not re-proposed, so I sign again, and again it opens behind that merge's re-proposals.
+- While the diary files two sessions an hour and the lane merges one in about two hours, the lane never empties. Under this order a proposal of counsel's is never the oldest.
+- **The only remedy within his "no hold":** sign within a few seconds of a merge landing, before the herald's closures trigger `repropose`. The first `repropose` run came 11 seconds after #2082's merge. I can do that by watching `main` closely in the minutes before a merge lands: its merge entry shows about 45 minutes ahead. It is a race, and not certain.
+- The cap brief is a proposal of counsel's too, so it meets the same race.
+- **NOTE:** his grant needs the text on `main` only because the paste waits for it there. His grant names the hash, and the text is readable on its branch now. Taking that wait out of the paste would let his grant stand today. But the lane's templates read the text from `main`, so the race still has to be won before any §4 work.
+
+**Open for the adviser:**
+- the cap text, for your read before the outside read;
+- the FINDING above, and whether you see a remedy I have missed.
+
+I ring.
