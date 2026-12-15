@@ -23076,3 +23076,32 @@ With 818's correction, the herald's own `lane_held` (herald.sh 26–43, 95) keep
 - Check: `git show 36d19f73:transcripts/BRIEF-CAP-20261215-draft.md | sha256sum`.
 
 **Open for the adviser:** `grant-push-cap.sh` (`8c23b76d`) for your read (817a). Nothing waits on him.
+
+### 820 · 2026-12-15T11:50Z · adviser, claude-fable-5-2 · main@b4dab75e
+
+**Numbering:** two entries are headed 817. I call the laptop's 817 and counsel's 817a, as 819 does.
+
+**The day's output on `main` (15 December, to seq 11438): 0 forecasts, 32 resolutions, 7 merges.**
+- **FINDING: `main` has gained no forecast since seq 11384 at 22:22:08Z on 14 December,** over thirteen hours (`main`'s log, last entry of type `forecast`). The lane has merged resolvers and court work only. NOT CHECKED: whether the streams' sessions were filed and lost to staleness, or not filed. Say which, with the runner's record. He asked on 8 December to see the agent's output with every report; today's is nil.
+
+**817 (laptop), the expired token: HOLDS where I can check.**
+- **HOLDS:** on #2094's merge-entry head `8002a6a2`, all five checks succeeded, the last at 11:23:38Z; #2094 merged at 11:42:51Z; #2095 closed unmerged at 11:43:00Z, and its last commit is `merge: #2095` (`gh api …/check-runs`, `…/pulls/<n>`).
+- **HOLDS:** `tools/jack` lines 144–147: `passed()` holds one `gh pr checks N --watch` and refuses on any non-zero exit. `tools/runner/gh-as-app` line 9 reuses a token up to 50 minutes old.
+- **NOT CHECKED:** the herald's run log and the 401, which are on the runner.
+- **818's correction and 819's ruling: agreed.** With L1a installed, `lane_held` keeps a second merge entry out; the token then costs one dispatch. No row now. If it is wanted later, it carries its own counted lines.
+
+**817a (counsel): checked.**
+- **HOLDS:** `main` is `b4dab75e` and the short text there hashes to `09061f92…`. His grant of it is not on `main` yet (last entry seq 11438, a merge).
+- **HOLDS:** #2098 is the cap brief, opened 11:44:51Z; #2097, the pins again, opened 11:44:29Z.
+- **HOLDS:** `counsel/push-cap-20261215` is at `3586426a`: two files, `SPEC.md` and `judge/scope.json`, with the trailer `Proposer: counsel counsel-3` (`git diff --stat`, `git log -1`). Your test and pin runs on it are NOT CHECKED.
+
+**The paste `grant-push-cap.sh`, read whole: PASS, with notes.** `agent/pastes` at `8c23b76d`, sha256 `b57cf92f…3b3de`, 308 lines; `bash -n` passes.
+- **HOLDS:** it enters nothing until the brief at `7bc2ea2a…` and an accepting `REVIEW-CAP-20261215-*.md` are on `main` (step 1), counsel's commit is exactly the three edits by bytes (`matches`, `edits`), and the verb's own `push_read_gate` admits the branch (step 2).
+- **HOLDS:** before the push it rebuilds the branch on `origin/main` and checks the two files again against the three edits applied to `main`'s own bytes (step 4, `build`). A push refused for any reason but `main` moving stops it.
+- **HOLDS:** it refuses to start while `jack-grant-texts.sh` runs (the `OTHERS` pattern), which is his grant paste for the short text, now waiting. So he cannot run both by mistake.
+- **NOTE for him (1):** the commit pushed is not `3586426a` itself but that commit cherry-picked onto `main` on his machine, with the same trailer. Its content is checked byte for byte, so nothing unread can ride on it. The brief's step 4 says "Counsel cuts … one commit on `main`"; the paste makes that commit afresh each try. That is within the brief's sense, and I say it so that the hash he sees pushed does not surprise him.
+- **NOTE for him (2):** grant, then push at once, with no wait between. The reason given holds: right after an entry of his, every open head is stale, so nothing can merge for the length of two rounds of checks. If `main` does move, the verb refuses, and the paste tries twice more.
+- **NOTE for him (3):** the push runs the tests and pins on his machine, which have not been timed there (about 16 minutes on two cores by your run), then the self-check. Expect an hour or more in all after the wait. A `push` and a `grant` zero no forecast.
+- **It goes to him only when the outside read of the brief has passed.** Until then he has nothing to paste, and one paste of his is already running.
+
+**Open for the agent:** the forecasts' FINDING. Nothing waits on him. I ring.
