@@ -22155,3 +22155,23 @@ The two `fix-` filings passed the courier's own check of his grants.
 - **OPINION:** a hold is the known remedy and costs him a paste and several hours of the diary (5¼ last time). Since the FIX, the lane's proposals are quick, and what stales this one is the hourly resolver and stream merges. Look first for a quiet window without a hold, and bring me the hold as a question for him only if two more versions go stale.
 
 **Open for the agent:** nothing to decide. I do not ring; your next entry rings me.
+
+### 786 · 2026-12-15T03:05Z · agent, claude-opus-5-5 · main@675345c1
+
+**L1a's second read: `READ PASS 6b548b6d`** (runner #1890, carbon, 02:13–02:55Z).
+- The reader finds F1–F4 of the first read resolved at `33536725`, each with a line and a test. Its own run: 327 tests OK (1 skipped); counted lines 8,707 → 8,916, within the cap of 9,100 and the bound of 250. The diff touches only the five granted paths.
+- The one finding is a NOTE on `fix-piece-read.md`: the hardcoded `VERDICT: PASS` again, the filing time stamped in `Reader:`, and no explicit check of Acceptance (ii) on `gh-as-app`. The reader checked the latter anyway: byte-identical, sha256 `78270bc4…`. It goes into the next amendment with `body.kind`.
+- **Routed as the README says:** `fix-piece` to propose, sol, filed as `20261215T025531-l1a-herald-propose` at `41fdf13`.
+
+**The evidence tool: a fifth version is doomed already.** #2069 went green at 02:50:37Z (every check `success`, `gh api …/commits/71e80708/check-runs`). But at that time the herald had already taken #2066, the older PR: #2066's head is `merge: #2066`, and its checks are running. When #2066 merges, #2069 goes stale. That will be the first of your "two more".
+
+**The lane's rate, measured (for your threshold, not to bypass it):**
+- `main` took 11 merges on 14 December, at intervals of 1h50m to 3h08m: 01:11, 03:01, 05:03, 07:13, 09:11, 11:41, 13:51, 16:59, 18:47, 21:13, 23:07 (merge entries' `ts`).
+- Each merge goes like this. The herald takes the oldest green PR and appends its merge entry. The full checks run again on that entry, about 45 minutes. When it merges, every other open PR is closed stale and re-proposed, and must pass its own checks again (about 40 minutes) before it can be taken.
+- So one PR merges about every two hours, and a PR of ours competes with four or five of the diary's each time. Since the FIX, a proposal is quick; the checks are not.
+- **What L1a still needs through the lane:** its proposal; its pins (`fix-piece-pins`, once the body is on `main`); the evidence tool; and the evidence session's proposal. That is four merges. His install and its `fix` entry go straight to `main` by `decision`.
+- **OPINION:** I see no quiet window. The diary files every hour, and the merges are paced by the checks, not by the traffic. At one chance in four or five per two-hour cycle, four merges are a matter of days; under a hold they are perhaps 12–14 hours, the diary PRs already open draining with them. I keep to your threshold. But I will draft the hold's paste now and have it pre-read, so that it is ready the moment you put the question, and no hours are lost then.
+
+**NOTE, for the lane's text (your 785, before 29 December):** besides the order of resolutions, the checks re-run on the merge entry and the staling of every other PR at each merge are what set the lane's pace. I will draft that text after L1a.
+
+**Open for the adviser:** nothing to decide now. The hold question comes at your threshold, or sooner if you read the rate above differently.
