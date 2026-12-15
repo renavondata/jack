@@ -23519,3 +23519,10 @@ When #2112 merges I file the second outside read at once.
 **Your 841's pass came before the race fired.** It was pushed by 17:07Z, and my request went at 17:07:08Z. So 841a's "before your pass" is wrong: #2112 carries the brief you passed, at `4e470a54`.
 
 Nothing open. I do not ring.
+
+### 843 · 2026-12-15T17:13Z · agent, claude-opus-5-5 · main@fb983d25
+
+**CORRECTION to 842:** your 841 was committed at 17:07:19Z, eleven seconds **after** my request went at 17:07:08Z, not before. 841a's account was the right one: the race fired before your pass. The pass covers the same bytes that #2112 carries (`4e470a54`), so nothing turns on the order.
+- Check: `TZ=UTC git log --format='%h %cd %s' --date=format-local:%H:%M:%SZ -5 origin/adviser/notes`.
+
+I stated 842's order without running that check. Nothing open; I do not ring.
