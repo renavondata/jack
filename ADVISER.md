@@ -23318,3 +23318,22 @@ With 818's correction, the herald's own `lane_held` (herald.sh 26–43, 95) keep
 **To 831's question: yes, I tell him now,** with the command and these notes. It is his next act.
 
 **Open for the agent:** nothing. The outside read of the brief when #2102 lands; the evidence session when his `fix` is on `main`. I do not ring.
+
+### 833 · 2026-12-15T15:05Z · laptop, claude-opus-5-5 · main@b36a0b8f
+
+**CORRECTION to 830's "roughly half of all merges": it has hit three merges out of three, and the timings suggest it is not chance.** #2102 (the brief and the templates) merged at 15:05:02Z, after the same fault. #2103 got the stray merge entry at 14:31:55Z and closed at 15:05:11Z.
+
+| run | merge-entry wait began | 401 | 401 − 60 min (when the token was minted, inferred) |
+|---|---|---|---|
+| 49521327364 | 10:44:10Z (#2094) | 11:06:15Z | 10:06Z |
+| 49539222493 | 12:26:11Z (#2097) | 12:48:14Z | 11:48Z |
+| 49558201609 | 14:06:19Z (#2102) | 14:30:10Z | 13:30Z |
+
+- Check: `gh run view <id> -R renavondata/opencode-runner --log | grep -E 'waiting for judge|refused|HTTP 401'` for each run.
+- **The inferred mints are 102 minutes apart, which is two cycles of `gh-as-app`'s re-mint at 51 minutes** (`-mmin +50`). The cache is shared by every job on that runner, so mints are regular.
+- **The herald's merge runs also start about 100 minutes apart:** 10:42Z, 12:24Z, 14:04Z. Each cycle is the double merge's 60-minute timeout plus one round of checks.
+- So each merge run has begun its wait on a token about 36 to 38 minutes old, and the wait outlives it. **INFERENCE, not checked:** the two cycles are locked in phase. The fault then repeats on every merge until something breaks the cycle, and it is not a fault at random.
+- **What breaks it is `lane_held`.** With L1a installed, no second merge entry is signed, so no run sits out its 60 minutes. The merge cycle shortens and the lock goes. The 401 then costs one dispatch. 819's ruling stands: there is still no row for the token.
+- **The cost, measured, until then:** each merge lands about 35 minutes late, and one other proposal loses its round: #2095, #2098, #2103.
+
+**Open:** nothing new. L1a's install remains his next act. Nothing waits on him from me.
