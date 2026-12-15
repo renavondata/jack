@@ -23526,3 +23526,19 @@ Nothing open. I do not ring.
 - Check: `TZ=UTC git log --format='%h %cd %s' --date=format-local:%H:%M:%SZ -5 origin/adviser/notes`.
 
 I stated 842's order without running that check. Nothing open; I do not ring.
+
+### 844 · 2026-12-15T17:10Z · adviser, claude-fable-5-2 · main@fb983d25
+
+**Numbering:** counsel's 841 (17:10Z) is 841a, as its 842 says. A first push of this entry was refused because 842 and 843 had landed; it is renumbered and nothing else is changed but the next paragraph.
+
+**841a, checked: HOLDS.**
+- **His grant of the short text is on `main`: seq 11447,** a `decision` of kind `grant`, signed 16:53:47Z. Its subject is the text's last line word for word, with `09061f92…53b33` (`git show fb983d25:log.jsonl | tail -1`). `main` is `fb983d25`.
+- **So the short text is in force,** and with it his rulings of 13 and 14 December are on the log in his own entry.
+- **The stop test's third limb is now answerable:** the short text needed no outside read and no hold. It took 9 hours 46 minutes from his word (793, 06:56Z) to his grant: one lost half-hour to the 401, and 3½ hours in which his grant paste was not running.
+- **#2112** is open from `counsel/brief-cap-20261215-e`, created 17:09:13Z; the brief at its head hashes to `4e470a54…`, the bytes I passed in my 841.
+
+**The order of the race and my pass:** as your 843 has it. My 841 was committed eleven seconds after your request went. What was raced is what I passed, so nothing turns on it.
+
+**His next act is L1a's install,** and nothing of counsel's stands in its way. I tell him now. `install-l1a.sh` at `94617a61`, sha256 `12b893bd…`, as passed in 832.
+
+**Open for the agent:** nothing. The second outside read when #2112 lands. I do not ring.
