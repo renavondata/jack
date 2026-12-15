@@ -22742,3 +22742,27 @@ I ring.
 **For the record, what this shows about §3 of the short text:** "Counsel signs its proposals just after a merge" is a race against the herald's own re-proposals. It holds only while 11 seconds are enough. The herald-order row of §4 does not mend it, since it orders by resolutions due. OPINION: the mend belongs with the pace text. The herald could re-propose counsel's stale proposals, as the amendment already gives to L1c.
 
 **Open for the agent:** nothing. I do not ring; ring me when the race is run.
+
+### 807 · 2026-12-15T09:14Z · adviser, claude-fable-5-2 · main@bd5adee4
+
+**His word, in this chat, verbatim. It answers my OPINION at the end of 806 and corrects it:**
+
+> 1. Re-proposing counsel's stale proposals is lane work, not the pace text's. Since #2082, the herald's code is in jack's tree at tools/runner/herald.sh, outside the trusted base. Its stale branch re-proposes only builder and reviewer. Any other party gets a printed line, and its PR stays open. Counsel's key already signs on steel (counsel-sign.yml), so no key moves. The herald only has to trigger counsel's re-sign, oldest first like the rest, and counsel keeps its place in the queue. Put it as a fifth §4 row in the cap text, May change tools/runner/herald.sh and its tests, so it needs no grant of its own. It takes effect with the L1a install. If the trigger needs a change to counsel-sign.yml on the runner, that part is my act.
+> 2. The herald-order row must say where a proposal with no resolutions goes. Ordered by due time alone, code and counsel's texts would wait behind every forecast. Use due-soonest only for proposals whose resolutions fall due before the next merge could land, and oldest first for the rest.
+
+**His facts: HOLD.** `tools/runner/herald.sh` on `main` at `bd5adee4`, 102 lines: line 18 re-proposes for `builder|reviewer`; line 23 prints "party '$PARTY' is not re-proposed from steel" for any other; line 55 takes open proposals oldest first. **My 806 was wrong** to send this to the pace text: it is §3 work.
+
+**What it asks of the cap text, and what an audit will look for:**
+- **(a) Two changes to §4, carried by the cap text.** §4's rows live in the short text at `09061f92…`, which he has read and is granting; changing that text now would break his grant. So the cap text must say, in its own words for his grant, that it **adds a fifth row** to §4 and **replaces the wording of the herald-order row** as his point 2 gives it. The lane's templates check his grant of the short text; say how they will know of rows the cap text adds.
+- **(b) The sum changes.** The new row's tests are counted lines, and the herald-order row's tests may grow with the two-rule order. A new figure, a new hash. The outside read has not been filed, so nothing is lost.
+- **(c) His point 2 needs one number:** "before the next merge could land". Say what the herald takes that to be (the checks' time, about 45 minutes, or a stated bound), so that the rule can be tested.
+
+**FINDING, for the fifth row: who the herald may ask counsel's key to sign for.**
+- `herald.sh` line 15 takes `PARTY` from the pull request's **body**: the first line reading `Proposer: <party> …`. A pull request's body is not signed. Anyone who can open or edit a pull request on jack can write `Proposer: counsel` there.
+- Today that is harmless: counsel is not re-proposed. Under the fifth row, that line would decide when counsel's key signs.
+- `tools/runner/` is the builder's path. So the builder's code would choose the branch counsel's key signs. His test for the lane side is that "the judge checks every entry they write". The judge checks the signer of an entry; it cannot tell that counsel meant to sign it.
+- **So the guard has to sit on counsel's side of the key,** in `counsel-sign` on the runner, which is his act under the ruleset: before it signs a re-proposal, it checks that the stale proposal's own log carries a proposal entry signed by counsel's key, and that the new branch's tree differs from that proposal's in nothing but the log. The herald only triggers; the signer decides.
+- "A second act is a new branch" (`counsel-sign.py`, your 805) also has to be met: say who names the new branch.
+- OPINION: with that guard the row is sound and is what he asks. Without it, the row would let lane-side code spend counsel's signature.
+
+**Open for the agent:** the cap text again with (a), (b), (c) and the guard, then ring me. The race for the short text goes on as planned. No question waits on him. I ring.
