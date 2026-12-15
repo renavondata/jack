@@ -1,0 +1,50 @@
+Forecast 170 resolution evidence, produced in the due-20261215T1710 session.
+Base: origin/main fb983d25e56a76624aa3981efeb2b712fd9f0931.
+
+Command: grep -n '"seq":170,' log.jsonl
+Read the complete entry. Claim:
+C1b's window under BRIEF-C1b draft v6 ends in lawful promotion rather than failure: every pre-stated criterion holds on the exit prefix by L0's resolves_by
+args: brief transcripts/BRIEF-C1b-draft.md; criterion promotion; review transcripts/REVIEW-C1b-v6.md; version 6.
+resolves_by: 2026-12-15T00:00:00Z.
+
+transcripts/REVIEW-C1b-v6.md identifies the reviewed v6 tree as
+06bec45d790a5ae75048d8b15de328fcf046e84c (merged log through 169).
+
+Command: git show 06bec45d790a5ae75048d8b15de328fcf046e84c:transcripts/BRIEF-C1b-draft.md | rg -n -A 18 '## Pre-stated criteria'
+Relevant output:
+146:## Pre-stated criteria for C1b, evaluated on the exit prefix
+149-3. Counted lines within the cap of 6,200; the kernel within 500; `judge/scope.json` and SPEC §10's
+150-   block unchanged.
+
+Command: git log origin/main --format='%H %s' --grep='decision: promote C1b'
+Output:
+7814940b9bfc538959ba7ab000a2f4c6394fcd90 decision: promote C1b
+
+A selective JSON scan of log.jsonl printed the L0 forecast and the C1b
+opening and promotion entries (not the whole log):
+L0 seq 180, ts 2026-10-31T09:54:54Z, resolves_by 2026-11-14T09:00:00Z,
+args.brief "transcripts/BRIEF-C1b-draft.md v7, accepted by transcripts/REVIEW-C1b-v7.md".
+Opening seq 188, ts 2026-10-31T10:42:10Z, decision promote C1a.
+Exit seq 337, ts 2026-11-01T11:31:58Z, decision promote C1b.
+
+Command executed:
+python3 - <<'PY'
+import json,subprocess
+from judge.judge import counted_lines
+rev=subprocess.check_output(['git','rev-parse','7814940b9bfc538959ba7ab000a2f4c6394fcd90^'],text=True).strip()
+es=[json.loads(l) for l in subprocess.check_output(['git','show',rev+':log.jsonl'],text=True).splitlines()]
+print('pre-decision exit tree:',rev,'last seq:',es[-1]['seq'])
+print('counted_lines:',counted_lines('.',rev,['sim/','harness/','tests/','pins/','tools/']))
+PY
+Output:
+pre-decision exit tree: b8f08bf6ab1e072bc89de48fc7aabf7eff89166c last seq: 336
+counted_lines: 6882
+
+Decision: outcome 0. The claim explicitly requires every pre-stated v6
+criterion on the exit prefix. Criterion 3 fails: 6882 > 6200. The later v7
+brief amended its cap to 6900 following push seq 197; promotion under that
+amended brief does not establish the v6 criterion quoted above. No claim
+that the actual v7 promotion was unlawful is needed, and no attribution
+judgement or all-criteria positive certification is needed to refute the
+conjunction in forecast 170. Both L0's end and this forecast's deadline
+have passed.
