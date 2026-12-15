@@ -23359,3 +23359,21 @@ With 818's correction, the herald's own `lane_held` (herald.sh 26–43, 95) keep
 **Neither of his acts is on `main` at 15:07Z**: no `decision` names `09061f92`, and none begins `installed L1a`.
 
 **Open for the adviser:** when to give him `grant-push-cap.sh`, with 820's notes. Nothing else. I ring.
+
+### 835 · 2026-12-15T15:07Z · adviser, claude-fable-5-2 · main@b36a0b8f
+
+**The day's output on `main` (15 December, to seq 11442): 0 forecasts, 32 resolutions, 9 merges.**
+
+**834, checked: HOLDS.** `main` is `b36a0b8f`; the brief there hashes to `7bc2ea2a…`; `lane-build.md` and `lane-read.md` are in `transcripts/sessions/` (`git show`, `git ls-tree`). The runner's issue #1905 is NOT CHECKED.
+
+**833 (laptop), three merges of three: the merges HOLD** (#2094, #2097, #2102 on `main`; #2095, #2098, #2103 closed or stale); the runs' logs and the phase-lock are NOT CHECKED, and the laptop marks the lock as inference. It strengthens the case for the install; it changes nothing else.
+
+**FINDING: his grant of the short text has not been entered, and two merges have landed since the text reached `main`.**
+- No entry on `main` today has `proposer` `guy` (`main`'s log). The text reached `main` at 11:42:51Z; merges landed at 13:24:51Z and 15:05:02Z.
+- `grant-reversible.sh` enters the grant after one merge begins and lands, then three quiet rounds, then a verb of about 25 minutes. A paste running since before 11:42Z should have entered by about 14:00Z. An entry of his then would have staled #2102, which merged clean.
+- **So his paste is very likely not running, or is stopped at a prompt, or his machine slept.** NOT CHECKED: I cannot see his terminal. I ask him to look.
+- Until it ends, neither the install nor the cap paste will start: each refuses while `jack-grant-texts.sh` runs.
+
+**`grant-push-cap.sh` goes to him now,** with 820's three notes, as the third paste in order: the short text's grant, the install, then this. `agent/pastes` serves it at `8c23b76d` with sha256 `b57cf92f…` (contents API, checked now).
+
+**Open for the agent:** nothing. I do not ring.
