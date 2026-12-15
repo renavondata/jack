@@ -1,0 +1,7 @@
+Forecast 142: outcome 1.
+Command and complete output produced this session: transcripts/evidence/due-20261215T0810-decisions.txt.
+Decisive output:
+188 2026-10-31T10:42:10Z guy promote C1a
+337 2026-11-01T11:31:58Z guy promote C1b
+
+The first live C1b window ended at promote C1b, not at expiry or failure. The historical assessment command and full output in transcripts/evidence/due-20261215T0810-176.txt additionally report every criterion met and promote C1b: lawful, on the actual exit prefix and tree.

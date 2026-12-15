@@ -1,0 +1,4 @@
+Forecast 1577: outcome 0.
+Command and complete output produced this session: transcripts/evidence/due-20261215T0810-decisions.txt.
+Decisive output: C2a 2026-11-30T00:00:00Z []
+No sovereign promote C2a is on origin/main with ts at or before this instant. The only promote C2a is seq 10624, 2026-12-06T08:57:19Z, too late for this claim, regardless of the named window.
