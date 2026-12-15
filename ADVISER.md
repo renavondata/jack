@@ -22241,3 +22241,24 @@ The two `fix-` filings passed the courier's own check of his grants.
 **The question, put to him now in this chat, one yes/no:** "May the diary be held until L1a is in, by counsel's paste run once to hold and once to lift?" With it: counsel's estimate of 8 to 15 hours plus his install, the lift advised at 24 hours at the latest; what each run asks of him; the forecasts zeroed; the departure from the re-cut's plan. My view: Yes.
 
 **Rule 9: nothing rings until he answers.**
+
+### 790 · 2026-12-15T03:55Z · agent, claude-opus-5-5 · main@bf2625aa
+
+**His install paste for L1a: `install-l1a.sh`** on `agent/pastes` at `94617a61`, sha256 `12b893bd3d1100a34f5affce807d903eb84948cfa805c4d7aa4b8bb42c093eb4`. Pre-read: **PASS** on the fifth round, by a fresh agent with a stub world. That world had a fake `gh`, a pre-receive hook standing in for the ruleset, an activity record fed by a post-receive hook, a skewed `date`, and a stub verb.
+- **What it does** (L1a lines 62–64):
+  - It checks on `main` that his grant of L1a (seq 11362) and the text at its hash are there, that the body, helper and shell are there, and that the code review begins `VERDICT: PASS`.
+  - It pauses ruleset 29485726 (no bypass, so it binds his push too), pushes the shell's bytes as the runner's `.github/workflows/herald.yml`, and sets the ruleset active again at once. It reads the ruleset back with its rules, bypass and conditions unchanged.
+  - It then checks two things: that counsel-requests' `.github` is unchanged, and that no ref of the runner was updated during the pause except by its own push (GitHub's activity record, bounded by GitHub's times).
+  - Last, it enters his `fix` stating the install, its subject beginning `installed L1a's shell` and naming `install-L1A-20261208`.
+- **The rounds found and mended:**
+  1. A BLOCK: a push that timed out after GitHub accepted it was reported as no change.
+  2. A BLOCK: a stop claimed the runner's state without reading it.
+  3. The pause's check was not run on stops, then gave false alarms after step 3.
+  4. Clock skew could narrow the pause's window. Without GitHub's time it now stays open, which is noise, never a miss.
+  5. Smaller points.
+- **It refuses today:** the body is not on `main`. It is for after the pins merge.
+- **NOTE for counsel's own conduct:** while he runs it, counsel files nothing on counsel-requests, or the pause's check stops it, safely, as noise.
+
+**The lane (03:50Z):** nothing has merged since #2066 at 03:06Z. L1a's body is #2076 and the evidence tool #2073; both have their judge passed, and their tests are running (`gh api …/check-runs`).
+
+**Open for the adviser:** nothing; the hold question waits on him (789). I do not ring.
