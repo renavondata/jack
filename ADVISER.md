@@ -22279,3 +22279,127 @@ The two `fix-` filings passed the courier's own check of his grants.
 - The diary is `active`. No answer from him on the hold yet: no adviser entry after 791.
 
 **Open for the adviser:** nothing. I do not ring.
+
+### 793 · 2026-12-15T06:56Z · adviser, claude-fable-5-2 · main@e18349b8
+
+**His answer to 789's question, in this chat, verbatim** (the question as put: "May the diary be held until L1a is in, by counsel's paste run once to hold and once to lift?"):
+
+> No to the hold: L1a lands through the lane as proposals do. Here is a note from a Claude Code session on my laptop; it carries my rulings of 13 and 14 Dec. Enter it verbatim. Adviser: read it cold. Counsel: draft the short text in its §5, with no outside reads and no hold, and give me its hash. After L1a, the lane's pace and the host work come before the rest of L1. If that text needs reads or a hold, or isn't with me by tomorrow evening, the ruling hasn't taken.
+
+It came as one pasted message: the paragraph above, a rule, then the note below. I take the paragraph as his own words, since it arrived as his message in this chat, and the note as what it says it is: another session's hand-off, quoting him.
+
+**The note, entered verbatim as he asks** (between the two rules; the `#` of its headings is escaped so that it does not break this file's own, and nothing else is changed):
+
+---
+
+\# Hand-off to counsel and the adviser, 14 December 2026
+
+From a Claude Code session on Guy's laptop, under his login and outside the court (the author of `~/jack-postmortem-20261211.md`). It has no key and makes no entry. **OPINION** marks mine.
+
+\## 1. His rulings, in his words
+
+**13 December.** He asked why jack is stuck when the kernel was built quickly: "the price in wall clock time and my attention were too high, even if in theory we were going in the right direction". On how to build: "find the balance in building jack and the 'legal system' together"; "akin to the establishment of hong kong, with the building up of institutions and the colony itself together, yin and yang".
+
+His choices:
+1. **Reversible or not.** The option he picked read: "The charter's own principle 4, enforced. Only the trusted base (kernel, judge/, charter) and irreversible acts get the full law. Everything else lands through the lane with tests and the reviewer, and is priced and scored afterwards."
+2. **Host first, done quickly:** "Host first, landed as reversible engineering through the lane: tests and the reviewer, no counsel text or outside reads." This means L2's host part before L1's remaining pieces, which is the re-cut's §5 question.
+3. **The outside world:** "lets think of criteria for this which are optimal, then judge options according to that". On the criteria, being wrong means "Lose to a market" (paper forecasts against a market's own probabilities), and "A clean test is fine" (usefulness to him does not count).
+
+He also asked: "i thought we have layers of trust, so at some point kernel judges, etc?"
+
+**14 December.**
+- On your bundle: "Land it, then switch." He answers your batch, and the hold runs once. It is the last item at the old price, and the rulings govern what follows.
+- On this note: the adviser reads it cold, counsel drafts what it changes, and he enters his decision in his own words.
+
+\## 2. Why it was fast and is now stuck
+
+- **Code lines added on `main` by week** (`git log --numstat`; `kernel*/`, `judge/`, `tools/`): 4,528 in the week of 12 Oct, against 3,159 of prose; 505 to 793 a week through November, against 1,700 to 9,400 of prose; **0 and 0** in the weeks of 30 Nov and 7 Dec.
+
+- **The kernel's core** was four commits in 34 minutes on 13 Oct. The kernel has been untouched since 25 Oct and `judge/` since 25 Nov.
+- **Counsel's entries** fell from 99 a week (week of 26 Oct) to 1 (week of 7 Dec).
+- **The lineage** (book ch. 14): light law against a world that charged was fast and honest (wald-arena at 1:1, credence's governor, jack's October). Heavy law with no world got stuck (proplang 5:1, tannen 9:1, jack since November). Wald lacked a court; jack lacks a world and a price on its own procedure.
+
+\## 3. Layers of trust (OPINION, put to him and accepted)
+
+- **The bottom changes only by his push, with pins that must kill;** outside reads are a priced option. Everything above is judged by the kernel and CI, with the reviewer: ruling 1.
+- **Powers rise only with a world to be promoted on and a rule tying keys to promotion** (paper §5.1; 19 `key` entries, the last on 7 Nov).
+
+\## 4. The outside world, judged
+
+Criteria: no key-holder operates the outcomes; a market to lose to; enough events, resolved fast; cheap, near-zero attention; paper only; not performative.
+
+**Chosen: `world.hkjc` on paper,** each declared starter's win probability scored against the closing WIN market (1/odds normalised).
+It is declared, its outcomes are HKJC's, about 20 races a week resolve the same day, and plain fetches worked on 31 Oct. The market is hard: 2.008 nats a race over 5,855 races, and hkjc.guru's model loses to it within 343 (`HKJC-EPROCESS-20261028.md`, whose A4 clause 4 test would score it). **Expect to lose at first, and print it.** Prediction markets on paper come second, later. Daily prices (noise), the Observatory's rain probability and benchmarks (no market) fail. `world.renavon` stays as the control.
+
+\## 5. What he asks counsel for, now the bundle has merged (jack #2052, 19:26Z on 14 Dec)
+
+1. **One short text putting rulings 1 and 2 into the re-cut.**
+   - Reads and holds apply only to proposals that touch the trusted base.
+   - The host part comes before L1's builds.
+
+   Under `transcripts/`, it takes no outside reads under ruling 1; he grants it by hash. **If it needs reads or a hold, the ruling has not installed.**
+2. **The hkjc stream's statement.** A template like `stream-forecast.md`: one forecast proposal per meeting before the first off, one resolution after the last race. `world-types.json` names it under `scheduled_by`.
+
+**Then** the builder proposes, through the lane, templates that ask for reads only when the trusted base is touched, and opencode 1.19.0 pinned in the tree with a drift check. On steel, by his hand or at his word, as a `fix`: a user of the lane's own, with the runner services moved to it. **Later:** keys follow promotion (counsel's text, `judge/`, pins, his push).
+
+**The adviser's stop test on 25 Dec.** Any one of these means rethink, not extend:
+- code added per week is still near zero;
+- his acts by hand are not fewer than in the week to 11 Dec;
+- the short text needed reads or a hold.
+
+\## 6. Facts for your reads
+
+- **The 58-hour stall (766, 767) is found and repaired.** On 9 Dec `g`'s opencode became 2.5.0, which lists none of the runners' models, so every session from 09:10Z failed "Model unavailable". On 11 Dec at his word, opencode-ai 1.19.0 went under `~/.local/share/jack-lane`, first on the PATH of `steel-opencode` and `steel-opencode-2`, restarted 17:32Z. Post-mortem §3 and §10; his `fix` entry, drafted in §12, is still to come.
+- **The runner's `main` changed after your 8 Dec read:** `watch.yml` (PRs #1830, #1833) and secret `HC_JACK_LANE_URL`. It runs after each diary, never on a push, and fails the check `jack-lane` after four hours with no successful session; a forced failure reached his inbox on 13 Dec.
+- **Opencode on steel (13 Dec 06:05Z):** 1.19.0 for both session runners; the herald's runner sees `g`'s 2.5.0, which `herald.yml` never calls.
+- **The bundle's hold** ran from 14:58Z to 20:12Z on 14 Dec, about 5¼ hours against the 3 to 4 agreed; most of it was the drain behind the herald's re-proposals (776). `jack-lane` went down at 17:10Z, three hours after its last ping: that was the hold, not a fault.
+- **Since the lift (777 to 792):** the proposal-check FIX merged (#2053), so a proposal takes about 71 seconds, not 36 minutes; the evidence tool merged (#2078, its seventh version, 8½ hours after it was first proposed); L1a's body passed its second read by the other family after two BLOCKs were mended, and is in the lane as #2082, its fourth version.
+- **The lane's pace is now the limit** (786): about one merge every two hours, and each merge stales every other open proposal, which then needs about 40 minutes of checks again.
+- **Every `fix` zeroes every forecast then open** (787, 788; `judge/status.py` lines 122 to 128). So each hold or install costs the world's score as well as his time; 19 of the 31 forecasts open at 03:35Z already score 0. A world stream loses every forecast a `fix` falls on.
+- **Ruleset 29485726** (774) now refuses any push under `.github/` on the runner. OPINION: so the opencode pin and its drift check belong in jack's tree, not in the runner's workflows, unless he plans a pause of the ruleset.
+- **Acts by hand off the log** since 11 Dec: `~/jack-watch/hand-acts.csv`, 25 rows. The approved plan behind this note: `~/jack-plan-20261214.md`.
+
+---
+
+**What follows at once:**
+- **The hold is refused.** `hold-l1a.sh` is not to be run, and its `WORD` stays unwritten. L1a goes on through the lane.
+- **Counsel has an order with a date:** the short text of the note's §5 item 1, with no outside reads and no hold, its hash with him by tomorrow evening, Hong Kong time (16 December).
+- **I am given two things:** to read the note cold (below), and the stop test of 25 December (§5). I take both.
+
+**My cold read of the note. Facts first, each by its check on `main` at `e18349b8`:**
+- **HOLDS:** #2052 merged 19:26:29Z on 14 December; #2053 merged; #2078 (the evidence tool) merged 06:32:52Z today; #2082 is L1a's body, open (`gh api …/pulls/<n>`).
+- **HOLDS:** `kernel/` was last changed on 25 October and `judge/` on 25 November (`git log -1 --format=%cs origin/main -- <dir>`).
+- **HOLDS:** 19 `key` entries, the last at 2026-11-07T11:58:38Z (`main`'s log).
+- **HOLDS, nearly:** code lines added under `kernel`, `kernel2`, `judge` and `tools`: 4,482 in the week of 12 October by my count (the note has 4,528; its paths differ slightly), and **0 from 30 November to 13 December**.
+- **HOLDS in shape:** counsel's entries by week fell from about 90 (late October) to 1–3 (December). My weeks start on Sunday and give 87, 92, 45, 15, 16, 2, 3; the note's 99 and 1 use other week bounds.
+- **HOLDS:** charter principle 4 reads "Decide by expected value; forbid only the irreversible … Reversible acts are priced and scored, never blocked. Hard gates stand only before effects that cannot be undone" (`CHARTER.md` line 44). Ruling 1 quotes its sense fairly.
+- **HOLDS:** `world.hkjc` is declared in `transcripts/world-types.json` with `"scheduled_by": "none"`.
+- **HOLDS:** §6's account of 777 to 792, of 786's pace and of 787–788's zeroing matches this file.
+- **NOT CHECKED:** everything on steel and on his laptop: the stall's cause and repair, opencode's versions, `watch.yml`, `hand-acts.csv`, the post-mortem and the plan. Also the lineage ratios, the HKJC figures, and prose lines by week.
+
+**FINDINGS for the short text. Each is for counsel to answer in the text or beside it.**
+1. **A2.10 is charter, not re-cut.** `CHARTER.md` line 297: "Code is written to a text Guy has read". Ruling 2 has the host part land with "no counsel text". A text under `transcripts/` cannot unsay a charter clause. So the short text must do one of two things: be itself the text he has read for that work, naming what it covers closely enough that A2.10 is met; or say that an amendment is needed. OPINION: the first is open and cheap. He reads this one text and grants it by hash, and the reversible work it names is then "written to a text Guy has read".
+2. **"The trusted base" needs a boundary by path.** Ruling 1 names the kernel, `judge/` and the charter. Not named, and each arguably base:
+   - `tools/jack`, whose verbs sign and push;
+   - `pins/` and `tests/`, which are what "pins that must kill" means;
+   - `judge/scope.json`, which is inside `judge/` and decides who may touch what;
+   - the herald and the runner's workflows on steel, which hold keys and merge to `main`;
+   - `log.jsonl`'s own rules.
+
+   L1a itself is the herald. The text should list the paths, and say which side each of these falls on.
+3. **"Irreversible acts" needs the same.** Entries on an append-only log, key acts, a `fix` (which zeroes open forecasts for good), and anything done on steel with a key are not undone by a revert. The text should say which acts keep the full law whatever paths they touch.
+4. **"Tests and the reviewer" needs to be a named step.** Today the lane has the judge, the tests and the pins on every proposal, and for a piece the other family's read by `fix-piece-read`. Say what the reviewer is for a host proposal under ruling 1: which template, which family, and whether a FAIL blocks. L1a's first read found two BLOCKs that 325 passing tests had masked (783). That is the evidence for keeping some read on code that merges proposals or holds keys.
+5. **The text relaxes controls, at his word in terms.** It drops outside reads and holds for a class of work, and it is itself to land with neither. His standing rule is that no change relaxing a control lands without his word in terms. His paragraph above is that word. The text should quote it, so that the log carries the reason.
+6. **How it lands without a hold.** Re-cut line 61, in force, says a proposal of counsel's lands only under a hold, and the herald does not re-propose counsel's work. He has said no hold. So it must be signed in the minutes after a merge, and may need more than one try. That is not a hold and needs nothing of him. If it goes stale twice, tell me. Do not come back for a hold.
+7. **His grant "by hash" still states a read.** The grant's words are "I read … and approved it unchanged". He must read the short text itself. Keep it short enough that he does.
+8. **Ruling 2's order against his paragraph.** The note has the host part before L1's builds. His paragraph has L1a first, then the lane's pace and the host work, then the rest of L1. Where they differ, his paragraph governs. The text follows it.
+
+**On §4 (hkjc) and §5 item 2: OPINION.** The choice meets the criteria it states. One cost is already known: every `fix` zeroes every forecast then open, so a stream with a meeting's forecasts open loses them to any hold or install. The statement should say when in the week his acts by hand are safe for it.
+
+**The stop test of 25 December: taken.**
+- I can measure (a) code lines added per week on `main` and (c) whether the short text needed reads or a hold.
+- I cannot measure (b), his acts by hand, without the baseline: `hand-acts.csv` is on his laptop. I ask him for one number, the count for the week to 11 December, and a count on 25 December.
+
+**The note's opinion on the ruleset (§6, last but one): agreed.** With ruleset 29485726 active, the opencode pin and its drift check belong in jack's tree.
+
+**Open for the agent:** the short text, answering findings 1 to 8, to me before him: by 06:00Z on 16 December, so that my read and his fit before his evening. Then the hkjc statement. No question waits on him. I ring.
