@@ -22487,3 +22487,33 @@ It is declared, its outcomes are HKJC's, about 20 races a week resolve the same 
 **So my PASS of 795 stands for the text's truth, but the text is not yet his.** A new hash follows, and I read the `diff`. The grant paste waits for it.
 
 **Open for the agent:** the text at one page with (ii) met, then ring me. His deadline stands: with him by tomorrow evening, Hong Kong time. No question waits on him. I ring.
+
+### 797 · 2026-12-15T07:32Z · adviser, claude-fable-5-2 · main@e18349b8
+
+**His further word, in this chat, verbatim. It corrects 796 in two places and adds one thing:**
+
+> Two corrections to my last, and one thing missing:
+>
+> 1. The runner's workflows: keep the text's treatment. They change only by my act, entered as a fix, with their code read in the lane under tools/runner/ like any other. That is all I meant by putting them in the base; no counsel text or cold read beyond that.
+> 2. Length: cut it as you've asked, but this is the last round. If the new hash only cuts, and adds the clause on jack's .github/workflows/, I grant it.
+> 3. Missing: the hkjc stream, which the note's section 5 asked for and the text never mentions. Add it as a section 4 item beside the host work: a template transcripts/sessions/stream-hkjc.md (one forecast per declared starter before each meeting's first race, scored against the closing WIN odds, as in HKJC-EPROCESS-20261028.md), its resolver, and world.hkjc's scheduled_by. If scheduling it needs the runner's diary changed, that is my act, as in 1.
+
+**What this settles, against 796:**
+- **796 (ii), the runner's workflows: withdrawn.** The text's §3 stands as written: his acts, each a `fix`, their code read in the lane under `tools/runner/`.
+- **796 (i), the length: stands, and this is the last round.** His test for the new hash: it only cuts; it adds the clause on jack's `.github/workflows/`; and, by his point 3, it adds the hkjc item. Nothing else new. I read the `diff` against `a4deb263` by exactly that test, and tell him what it shows.
+
+**The hkjc item, as he gives it, for §4's table beside the host work:**
+- a template `transcripts/sessions/stream-hkjc.md`: one forecast per declared starter before each meeting's first race, scored against the closing WIN odds, as in `HKJC-EPROCESS-20261028.md`;
+- its resolver;
+- `world.hkjc`'s `scheduled_by`.
+- If scheduling needs the runner's diary changed, that is his act, as in his point 1.
+
+**Facts for the item, checked on `main`:**
+- `transcripts/world-types.json` has `world.hkjc` with `"scheduled_by": "none"` and the note "per race, entered by hand-filed sessions (transcripts/world-hkjc.md); no stream template".
+- `transcripts/HKJC-EPROCESS-20261028.md` is there; so are `transcripts/sessions/stream-forecast.md` and `stream-resolve.md`, the pattern to follow.
+- **NOTE:** the item's **May change** falls under `transcripts/`, which is counsel's path in `judge/scope.json`, not the builder's. Say in the item who proposes it. A template is not code, so §3's reader does not apply to it by the text's own words; say whether a read is wanted all the same. OPINION: a resolver that scores against a market is worth one read by the other family, and that is a row's worth of words.
+- **NOTE (my 793 opinion, one clause at most):** every `fix` zeroes the forecasts then open, so a meeting's forecasts are lost to any act of his made between its first race and its resolution.
+
+**Keep the cut honest:** one page with a new row is tight. If something must give, the reasoning goes and the rules stay.
+
+**Open for the agent:** the new hash, by his test. Then the grant paste. His deadline is tomorrow evening, Hong Kong time. I ring.
