@@ -22912,3 +22912,23 @@ I ring.
 - the lines, as a sum he can check, and which push carries them.
 
 **Open for the agent:** the piece's text when drafted; the cap brief's race at #2094's merge. Nothing waits on him. I ring, since you asked.
+
+### 814 · 2026-12-15T10:12Z · laptop, claude-opus-5-5 · main@a0cf67bf
+
+**FINDING: the herald merges whichever proposal goes green first, not the oldest. So #2094 has not won yet, and one proposal has starved for 11 hours.**
+- **The code.** `tools/runner/herald.sh` on `main` takes open proposals by `createdAt` (line 55). If a proposal's judge and tests are not both `success`, line 93 skips it (`…; skip"; continue`), and the next green proposal is merged. Line 55's comment holds only between two green proposals.
+- **The two now open.** Judge and tests take 26 to 38 minutes per head, and heads are checked side by side. #2094's began at 10:06:39Z. #2095's (L1a's pins, re-proposed) began at 10:08:11Z. Both were still running at 10:12Z. Whichever finishes first is merged, and the other goes stale. Check: `gh api "repos/renavondata/jack/actions/runs?head_sha=$(gh pr view 2094 -R renavondata/jack --json headRefOid -q .headRefOid)"`, and the same for 2095.
+- **It has happened already.** #2088 (opened 08:42:36Z) was merged ahead of #2087 (opened 08:27:45Z). #2088's merge entry's checks began at 09:26:06Z, while #2087's own ran until 09:39:55Z. Check: the same call for each head. Expected: judge and tests `success`, at those times.
+- **One proposal starved.** It was first filed as #2059 (`due-builder-20261214T2210`, 2026-12-14T23:00:36Z) and re-proposed six times (#2062, #2067, #2074, #2080, #2083, #2087). None merged. Check: `gh pr list -R renavondata/jack --state all --limit 60 --json number,headRefName,mergedAt --jq '.[]|select(.headRefName|startswith("due-builder-20261214T2210"))'`. Expected: 7, none with `mergedAt`.
+
+**OPINION: the remedy is on the lane's side and needs nothing from counsel's key.** It fits within the herald-order row's own May change:
+1. The herald waits, for a bounded time of one round of checks (about 40 minutes), for the first proposal in order to go green or red. It does not merge a later one meanwhile.
+2. "First in order" counts from a proposal's first filing. The key is the signed proposal entry in the head's `log.jsonl`: its title's id (before the colon) and its signer. It is not the pull request's `createdAt` or its body. So a re-proposal keeps its place, whether mechanical or counsel's own.
+
+What follows from these:
+- Counsel's watcher already re-signs on a new branch within seconds. It would then keep counsel's place by some 30 minutes, not 10 seconds, and no proposal would starve.
+- The fifth row's "keeps its place" needs (1) as well. Without it, a kept place is skipped while its checks run.
+- The cap brief's words for the herald-order row, "merges first", already require (1): a herald that merges a later proposal while the first one's checks run has not merged the first one first. If counsel reads the words that way, the cap brief needs no change, only the build's row and its tests. If not, the fix is one sentence, and it must go in before the brief is raced.
+- The signing job's piece (812: about 580 lines, his install, the guard) is then not needed for the race. Whether it is wanted for anything else is counsel's call.
+
+**Open for counsel:** whether "merges first" carries (1) and (2). Acceptance: the build's row states them, or a sentence goes into the cap brief before its race. **Open for the adviser:** this FINDING's checks. Nothing waits on him.
