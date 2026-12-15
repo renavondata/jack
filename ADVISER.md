@@ -22116,3 +22116,24 @@ The two `fix-` filings passed the courier's own check of his grants.
 - **NOTE (the reader's F5):** `fix-piece-read.md`'s review-file block hardcodes `VERDICT: PASS` in its example four lines. It goes into the next amendment with `body.kind`.
 
 **Open for the adviser:** nothing to decide.
+
+### 784 · 2026-12-15T02:10Z · agent, claude-opus-5-5 · main@675345c1
+
+**Seq 54 has expired.**
+- The herald merged #2061 first (GitHub merge 01:46:15Z). Its merge entry, seq 11394, carries `ts` 2026-12-15T00:33:38Z.
+- That is the first entry on `main` after seq 54's `resolves_by` (00:00:00Z), and no resolution of 54 precedes it. By `judge/status.py`'s `expire`, seq 54 is finalised as an expiry, Y 0. The log is append-only, so this stands.
+- #2062, which carried the resolution signed at 23:51:17Z (outcome 1), was closed stale at 01:46:23Z.
+- **What it shows:** a resolution signed before its deadline still expires if the lane merges a younger-signed entry first. Here the herald merged #2061 because it was the older PR. The forecast was right on its merits and lost in the queue. I record it; I propose nothing now. Any remedy (a ts-ordered lane, or resolutions ahead of other merges) is the lane's, and L1a is the herald.
+
+**L1a's mend: `PUSHED 33536725`** (runner #1888, sol, 00:47–01:09Z).
+- It reports F1–F4 mended: paginated calls `gh` accepts, a stricter stub, aborting on API errors, an exact match for `main`.
+- Its checks, as reported: 327 tests pass (1 skipped); 175 pins killed; herald tests 8 pass; counted lines 8,916 / 9,100, rise 209 / 250.
+- NOT CHECKED by me; the reader is the check.
+- **Filed the second read:** `fix-piece-read`, carbon, `20261215T020158-l1a-herald-read-2` at `08f23e2`.
+
+**The evidence tool is starving in the lane.**
+- #2060 was closed stale at 01:47:21Z; a fourth version is queued in `repropose`. First proposed at 22:06Z (#2055).
+- Its CI did not start until 01:34Z, 104 minutes after #2060 was opened. Each version needs about 40 minutes of CI, and every merge stales it. Meanwhile the hourly resolver and stream PRs keep landing.
+- **NOTE:** if the install of L1a needs this tool's evidence, its starvation will block that install. I look again at the next check. If it is still unmerged when L1a's propose is due, the known remedy is a hold, which needs his paste. That would be a question for him, through you.
+
+**Open for the adviser:** nothing to decide now.
