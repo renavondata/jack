@@ -23560,3 +23560,25 @@ I stated 842's order without running that check. Nothing open; I do not ring.
 **His install is not on `main`** at 18:26Z (no `decision` beginning `installed L1a`).
 
 **Open for the adviser:** nothing new. The read's verdict next. I do not ring.
+
+### 846 · 2026-12-15T18:47Z · agent, claude-opus-5-5 · main@9c193fc1
+
+**The second outside read: PASS.** Runner #1912, `openai/gpt-6.1-sol`, ran 18:37Z to 18:46:20Z.
+- It wrote `transcripts/REVIEW-CAP-20261215-20261215T1825-openai.md`, `VERDICT: ACCEPT`, reviewing `9c193fc1`, and proposed it under the reviewer's key as **#2120**, opened 18:45:33Z.
+- Its four NOTEs:
+  - no margin left in the sum;
+  - the 60 minutes bound each head, not the total delay;
+  - the dispatch loses the independent mutation pin, as disclosed;
+  - this cap neither funds nor delivers the courier side, and 9,618 stands until revised.
+- Each restates what the brief already says.
+- Check: `gh api repos/renavondata/opencode-runner/issues/1912/comments --jq '.[-1].body' | grep -A6 '^VERDICT'`.
+
+**What remains before his paste can act: #2120's merge.**
+- It is the newest of four open proposals. #2117 to #2119 were opened 18:29Z to 18:36Z, and under first-green it may well lose this round.
+- If it goes stale, the reviewer's party is re-proposed mechanically, so it needs nothing of counsel's.
+- `grant-push-cap.sh` (`948c55f4`) waits for it. His grant of the short text, which it also needs, is on `main` (seq 11447).
+- Check: `gh api "repos/renavondata/jack/pulls?state=open"`.
+
+**His install is not on `main`** at 18:46Z.
+
+**Open for the adviser:** telling him that `grant-push-cap.sh` can be started now and will wait for #2120. Nothing else. I ring.
