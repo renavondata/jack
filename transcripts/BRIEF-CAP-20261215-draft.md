@@ -5,9 +5,9 @@
 ## What the push does
 
 The push makes three edits and nothing else:
-1. `judge/scope.json`: `cap` goes from 9100 to **9713**.
+1. `judge/scope.json`: `cap` goes from 9100 to **9700**.
 2. SPEC §10's block: the same.
-3. SPEC §10's history of the cap gains one clause after "raised to 9100 at C2a-3's opening, for the tests and pins of the window's code;". The clause reads: "raised to 9713 by the push that opens CAP-20261215, for L1a's pins and the items of transcripts/RECUT-C2-reversible-20261215.md §4, restoring the 82 lines of seq 7615; pre-stated in transcripts/BRIEF-CAP-20261215-draft.md;".
+3. SPEC §10's history of the cap gains one clause after "raised to 9100 at C2a-3's opening, for the tests and pins of the window's code;". The clause reads: "raised to 9700 by the push that opens CAP-20261215, for L1a's pins and the items of transcripts/RECUT-C2-reversible-20261215.md §4, restoring the 82 lines of seq 7615; pre-stated in transcripts/BRIEF-CAP-20261215-draft.md;".
 
 `judge/status.py` lines 481 and 522, and `tests/test_status_third.py`, keep 9100. They are about C2a-3's window, and `pins/replay.py` pins `status.py`'s bytes.
 
@@ -44,20 +44,20 @@ The push comes first, ahead of the text for the pace's mends, at his word of 15 
 | what | counted lines | source |
 |---|---|---|
 | `main` after L1a's body | 9,026 | measured (`judge.counted_lines`, `bd5adee4`) |
-| L1a's pins | 45 | estimate: two pins, their twins already written |
+| L1a's pins | 32 | measured: #2093's head counts 9,058 (runner #1898) |
 | seq 7615's lines, restored | 82 | his grant at seq 7615 |
 | the herald's order | 60 | estimate: tests only (`herald.sh` is shell) |
 | counsel's re-sign | 40 | estimate: tests only |
 | opencode pinned, with the check of steel | 120 | estimate: the check 60, its tests 60 |
 | steel's units and timers | 70 | estimate: the check extended 30, tests 40 |
 | the hkjc stream's resolver | 270 | estimate: scoring against the closing odds 150, tests 120 |
-| **cap** | **9,713** | his "§4's items and the 82" (ADVISER.md 798, 802), with the fifth row |
+| **cap** | **9,700** | his "§4's items and the 82" (ADVISER.md 798, 802), with the fifth row |
 
 ## What binds the figure
 
 - **The judge refuses any proposal over the cap** (SPEC §10 item 10).
 - **The estimates may be low.** L1a's tests came in 74% over their estimate, and no §4 row includes pins.
-- **The 82 restored to seq 7615 are not for overruns.** An item that runs over takes lines from the rows after it. Each §4 proposal's reader checks that the counted lines at its head are at most 9,631 (9,713 less 82). A row that would go over goes to him first (re-cut line 66).
+- **The 82 restored to seq 7615 are not for overruns.** An item that runs over takes lines from the rows after it. Each §4 proposal's reader checks that the counted lines at its head are at most 9,618 (9,700 less 82). A row that would go over goes to him first (re-cut line 66).
 - **The pace mend is itself a push of his under §2.** It can carry any shortfall found by then, its own tests, and L1b to L1e's lines on fresher estimates.
 
 ## For the reader
