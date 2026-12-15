@@ -13,12 +13,15 @@ GH = '''import json, os, pathlib, sys
 p = pathlib.Path(os.environ['FIXTURE'])
 s = json.loads(p.read_text())
 a = sys.argv[1:]
+if '--slurp' in a and any(f in a for f in ('--jq', '-q', '--template', '-t')):
+    raise SystemExit('invalid gh api flags')
 with p.with_suffix('.calls').open('a') as f:
     f.write(json.dumps(a) + '\\n')
 if a[:2] == ['pr', 'list']:
     print('\\n'.join(map(str, s['order'])))
 elif a[0] == 'api' and '/pulls?' in a[1]:
     assert '--paginate' in a
+    if s.get('api_error') == 'pulls': raise SystemExit('pulls unavailable')
     for n, h in s['heads'].items():
         if h.get('state', 'OPEN') == 'OPEN':
             print(n, h['sha'], str(h.get('draft', False)).lower())
@@ -30,10 +33,14 @@ elif a[:2] == ['pr', 'view']:
            'headRefName': 'piece-' + n, 'title': 'Piece ' + n}[field])
 elif a[0] == 'api':
     sha = a[1].split('head_sha=')[1].split('&')[0]
-    checks = next(h['checks'] for h in s['heads'].values() if h['sha'] == sha)
-    if 'any(' in a[-1]:
-        assert '--paginate' in a and '--slurp' in a
-        print(str(any(c in ('failure', 'cancelled', 'timed_out', 'startup_failure') for c in checks)).lower())
+    h = next(h for h in s['heads'].values() if h['sha'] == sha)
+    checks = h['checks']
+    if '--paginate' in a:
+        if s.get('api_error') == 'runs': raise SystemExit('runs unavailable')
+        assert not any(f in a for f in ('--jq', '-q', '--template', '-t'))
+        for page in h.get('pages', [checks]):
+            print(json.dumps({'workflow_runs': [{'name': 'judge' if i % 2 == 0 else 'tests',
+                                                'conclusion': c} for i, c in enumerate(page)]}))
     else:
         print(','.join(sorted(c for c in checks if c is not None)))
 elif a[:2] in (['pr', 'comment'], ['pr', 'close'], ['pr', 'merge'], ['workflow', 'run']):
@@ -53,7 +60,7 @@ if s.get('move'):
 
 
 class HeraldTests(unittest.TestCase):
-    def run_case(self, heads, order=None, move=False):
+    def run_case(self, heads, order=None, move=False, api_error=None):
         with tempfile.TemporaryDirectory() as tmp:
             home = Path(tmp)
             repo, origin, bin_dir = home / 'git/jack', home / 'origin', home / 'bin'
@@ -77,7 +84,7 @@ class HeraldTests(unittest.TestCase):
             git('checkout', '-q', 'main')
             git('remote', 'add', 'origin', str(origin))
             git('push', '-qu', 'origin', 'main')
-            state = {'heads': {}, 'order': order if order is not None else list(heads)}
+            state = {'heads': {}, 'order': order if order is not None else list(heads), 'api_error': api_error}
             def commit_head(n, info):
                 ts = datetime.datetime.now(datetime.timezone.utc) - datetime.timedelta(minutes=info.get('age', 0))
                 entry = {'type': info.get('kind', 'proposal'), 'ts': ts.isoformat(), 'n': n}
@@ -103,7 +110,11 @@ class HeraldTests(unittest.TestCase):
                        PATH=str(bin_dir) + os.pathsep + os.environ['PATH'])
             result = subprocess.run(['bash', '-e', str(ROOT / 'tools/runner/herald.sh')],
                                     env=env, text=True, capture_output=True, timeout=40)
-            self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+            if api_error:
+                self.assertNotEqual(result.returncode, 0, result.stdout + result.stderr)
+                self.assertIn(api_error + ' unavailable', result.stderr)
+            else:
+                self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
             merges = fixture.with_suffix('.merges')
             calls = fixture.with_suffix('.calls')
             return (merges.read_text().splitlines() if merges.exists() else [],
@@ -132,6 +143,34 @@ class HeraldTests(unittest.TestCase):
                                           3: {'checks': []}}, order=[1, 2], move=True)
         self.assertEqual(merges, ['1'])
         self.assertIn('#2: lane held by #3', output)
+
+    def test_t2_check_run_pages_and_api_errors(self):
+        for pages in ([['success'], [None]], [[], ['failure']], [['cancelled'], []]):
+            with self.subTest(pages=pages):
+                merges, _, _ = self.run_case({1: {'checks': ['success', 'success']},
+                                             2: {'kind': 'merge', 'checks': [], 'pages': pages}}, order=[1])
+                self.assertEqual(merges, [] if pages == [['success'], [None]] else ['1'])
+        for api_error in ('pulls', 'runs'):
+            with self.subTest(api_error=api_error):
+                merges, _, _ = self.run_case({1: {'checks': ['success', 'success']},
+                                             2: {'kind': 'merge', 'checks': []}}, order=[1], api_error=api_error)
+                self.assertEqual(merges, [])
+
+    def test_shell_resolves_only_one_exact_main_commit(self):
+        shell = (ROOT / 'tools/runner/workflows/herald.yml').read_text().split('run: |\n', 1)[1]
+        resolve = '\n'.join(line[10:] for line in shell.splitlines()[:3])
+        sha = 'a' * 40
+        for refs, succeeds in ((sha + '\trefs/heads/main\n', True),
+                               (sha + '\trefs/heads/other/refs/heads/main\n', False),
+                               (sha + '\trefs/tags/refs/heads/main\n', False),
+                               ('bad\trefs/heads/main\n', False), ('', False),
+                               ((sha + '\trefs/heads/main\n') * 2, False)):
+            with self.subTest(refs=refs):
+                result = subprocess.run(['bash', '-c', 'git() { printf %s "$REFS"; };\n' + resolve],
+                                        env=dict(os.environ, REFS=refs), text=True, capture_output=True)
+                self.assertEqual(result.returncode == 0, succeeds, result.stdout + result.stderr)
+                if succeeds:
+                    self.assertIn('jack main: ' + sha, result.stdout)
 
     def test_t3_non_holders(self):
         exceptions = [{'stale': True}, {'draft': True}, {'age': 121}, {'kind': 'proposal'},

@@ -17,8 +17,7 @@ jobs:
       - name: Merge what GitHub has admitted
         run: |
           set -euo pipefail
-          C=$(git ls-remote https://github.com/renavondata/jack.git refs/heads/main | cut -f1)
-          test -n "$C"
+          C=$(git ls-remote --heads https://github.com/renavondata/jack.git refs/heads/main | python3 -c 'import re, sys; refs = [r.split() for r in sys.stdin]; refs = [r[0] for r in refs if len(r) == 2 and r[1] == "refs/heads/main"]; assert len(refs) == 1 and re.fullmatch("[0-9a-f]{40}", refs[0]); print(refs[0])')
           echo "jack main: $C"
           for file in herald.sh gh-as-app; do
             curl -fsSL "https://raw.githubusercontent.com/renavondata/jack/$C/tools/runner/$file" -o "$RUNNER_TEMP/$file"

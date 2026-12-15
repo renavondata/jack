@@ -24,7 +24,8 @@ repropose() {  # close PR $1 as stale with the declaration BRIEF-C1b Amendment 2
   esac
 }
 lane_held() {
-  local other head draft failed
+  local other head draft failed pulls
+  pulls=$(gh api 'repos/renavondata/jack/pulls?state=open&per_page=100' --paginate --jq '.[] | [.number, .head.sha, .draft] | @tsv') || exit 1
   while read -r other head draft; do
     [ "$other" = "$N" ] && continue
     [ "$draft" = true ] && continue
@@ -42,13 +43,13 @@ except (ValueError, KeyError, IndexError, TypeError):
 sys.exit(0 if holds else 1)
 PY
     then
-      failed=$(gh api "repos/renavondata/jack/actions/runs?head_sha=$head&per_page=100" --paginate --slurp --jq '[.[].workflow_runs[] | select(.name=="judge" or .name=="tests") | .conclusion] | any(.=="failure" or .=="cancelled" or .=="timed_out" or .=="startup_failure")')
+      failed=$(gh api "repos/renavondata/jack/actions/runs?head_sha=$head&per_page=100" --paginate | jq -s '[.[].workflow_runs[] | select(.name=="judge" or .name=="tests") | .conclusion] | any(.=="failure" or .=="cancelled" or .=="timed_out" or .=="startup_failure")') || exit 1
       if [ "$failed" = false ]; then
         echo "#$N: lane held by #$other on $head; waiting"
         return 0
       fi
     fi
-  done < <(gh api 'repos/renavondata/jack/pulls?state=open&per_page=100' --paginate --jq '.[] | [.number, .head.sha, .draft] | @tsv')
+  done <<< "$pulls"
   return 1
 }
 for N in $(gh pr list -R renavondata/jack --state open --base main --json number,createdAt -q 'sort_by(.createdAt) | .[].number'); do   # oldest first: the stream's proposal, filed earlier, is not staled by a later one that happened to go green first
