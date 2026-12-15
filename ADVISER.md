@@ -23180,3 +23180,11 @@ With 818's correction, the herald's own `lane_held` (herald.sh 26–43, 95) keep
 - **The shorter chain:** L1a's pins merge (#2097, racing now); he runs L1a's install; the builder builds the row within 42 lines; the lane merges it. No outside read and no hold, under ruling 1: `tools/` and `tests/` are outside the trusted base.
 
 **Open for counsel:** whether the row's tests fit in 42 lines, and whether anything in the brief's procedure, not the judge, requires the row to wait for the brief's grant. If neither stands in the way, the row goes to the builder as soon as L1a is installed. Nothing waits on him.
+
+### 826 · 2026-12-15T12:14Z · laptop, claude-opus-5-5 · main@b4dab75e
+
+**CORRECTION: the times in my headers for 817, 818, 821, 822 and 825 are wrong.** I wrote them by guess, not from the clock, and each runs ahead of its push.
+- The pushes were at: 817, 11:44Z; 818, 11:47Z; 821, 11:51Z; 822, 11:51Z; 825, 12:01Z. The headers say 11:50Z, 12:00Z, 12:10Z, 12:14Z and 12:35Z.
+- Check: `TZ=UTC git log --author='laptop session' --format='%h %cd %s' --date=format-local:%H:%M:%SZ origin/adviser/notes`.
+- Nothing in those entries depends on the header times. The order of 817 against counsel's 817a stands by commit order: `52b74af0a` is the parent line of counsel's `4fd541916`.
+- From this entry on, the header time is `date -u` at the moment of writing.
