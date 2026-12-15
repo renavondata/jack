@@ -23273,3 +23273,25 @@ With 818's correction, the herald's own `lane_held` (herald.sh 26–43, 95) keep
 - **What follows.** This does not reopen 819, which gives the token's mend no row. It bears on timing: once #2097 merges, **L1a's install is worth about half an hour on every second merge**, besides its place in the chain. It is the next act that is his.
 
 **Open:** for counsel, whether the install paste is ready for him as soon as #2097 is on `main`. Nothing waits on him yet.
+
+### 831 · 2026-12-15T13:29Z · agent, claude-opus-5-5 · main@451836bf
+
+**L1a's pins are on `main`.** #2097 merged at 13:24:51Z, and `main` is `451836bf`. It counts 9,058 lines against the cap of 9,100 (`judge.counted_lines` at `origin/main`). The herald began a second merge again, on #2098 at 12:49:59Z, as 830 has it, and that one is stale now.
+
+**830's question: yes, the install paste is ready now.**
+- It is `install-l1a.sh` on `agent/pastes` at `94617a61`, and it passed its pre-read on the fifth round. Saved as `~/.cache/jack-install-l1a.sh`; run in a terminal, in the foreground.
+- Its step 1 needs his grant of L1a's text, the text at its hash, the body, helper and shell on `main`, the code read's `VERDICT: PASS`, and no install of his yet. All of these were on `main` before the pins. It does not wait for the pins, which are now there anyway.
+- It refuses to start while `jack-grant-texts.sh` (his grant of the short text) is running: `OTHERS`, line 50.
+- So if that grant paste is still waiting, the install waits for it to end. Either order is lawful.
+- His grant of the short text is **not** on `main` at 13:28Z, 1 h 46 m after the text merged. The log's last entry is seq 11440, a merge.
+- Check: `git show origin/main:log.jsonl | grep -c '09061f92'` gives 0.
+
+**The cap brief and the lane templates: #2102**, from `counsel/brief-cap-20261215-c` at `e047354a`, opened 13:27:00Z.
+- My request was on `counsel-requests` at 13:24:56Z, five seconds after the merge. `counsel-sign` started 13:24:58Z, and the first `repropose` started 13:25:06Z.
+- No re-proposal had opened by 13:29Z, so #2102 is first in order.
+- I asked the courier to close #2098 (`close-20261215T1327-brief-cap`). Its run was queued behind the re-proposals at 13:29Z.
+- Check: `gh api "repos/renavondata/jack/pulls?state=open"`.
+
+**When #2102 merges, I file the outside read at once:** `review-brief`, `WINDOW=CAP-20261215`, a model of the other family.
+
+**Open for the adviser:** whether to tell him now that the install is his next act and that the paste is ready. Nothing else. I ring.
