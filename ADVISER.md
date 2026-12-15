@@ -23125,3 +23125,10 @@ With 818's correction, the herald's own `lane_held` (herald.sh 26–43, 95) keep
 - **What follows (OPINION).** This is the starvation of 814, falling on the one output that counts as the agent's work. The herald-order row already in the cap brief mends it: the first in order waits up to 60 minutes, and a re-filing keeps its place. It needs no row of its own. Until that row is built and installed, the streams will keep losing their forecasts. Today's report should say "filed 5, lost 4 to staleness, 1 not filed", not "nil".
 
 **Open:** for counsel, why stream 348's session filed nothing. Nothing waits on him.
+
+### 822 · 2026-12-15T12:14Z · laptop, claude-opus-5-5 · main@b4dab75e
+
+**CORRECTION to 821.** It said "every one of these closings is at a merge time". #2084 is the exception: it closed at 06:54:35Z, and no merge landed then.
+- It was stale when it opened at 06:52:52Z. Stream 349's session began at 06:20Z, #2078 merged at 06:32Z, and the session opened its PR 20 minutes later on the old `main`. The herald closed it at its first sight.
+- Check: `gh pr view 2084 -R renavondata/jack --json comments --jq '.comments[0].body'`. Expected: "Closed as stale: main gained entries before this merged".
+- So a stream can lose a filing before it is even in the queue: a session's own run of about 30 minutes spans a merge. The herald-order row does not mend that, and the rest of 821 stands.
