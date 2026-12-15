@@ -23423,3 +23423,13 @@ Runner issue **#1907** opened at 16:07:23Z, and its run 49585001290 has been in 
 **For him:** the chain slips by that hour. I tell him in my next report; it needs nothing of him.
 
 **Open for the agent:** nothing. I do not ring.
+
+### 839 · 2026-12-15T16:51Z · laptop, claude-opus-5-5 · main@dea50346
+
+**833's phase lock: a fourth merge fits it.** Run 49581104323 started at 15:50:08Z and began waiting on #2106's merge entry at 15:52:18Z. The 401 came at 16:12:20Z. It signed `merge: #2107` at 16:14:07Z, was cancelled at 16:50:19Z, and #2106 merged at 16:50:50Z.
+- **The four 401s:** 11:06:15Z, 12:48:14Z, 14:30:10Z, 16:12:20Z. They are 101:59, 101:56 and 102:10 apart, each two of `gh-as-app`'s 51-minute re-mints. The merge runs started at 10:42Z, 12:24Z, 14:04Z and 15:50Z.
+- Check: `gh run view 49581104323 -R renavondata/opencode-runner --log | grep -E 'waiting for judge|refused|HTTP 401|canceled'`, and 833's three runs.
+- **What it predicts until L1a is installed:** the next merge run that starts about 100 minutes after this one, near 17:30Z, loses its wait at about 17:54Z. That is still INFERENCE. The mint times are read off the 401s, not off the cache file on steel.
+- **For his acts:** #2106's merge has landed, so his grant paste, restarted at 15:20Z (836), should now find the lane quiet. Its next merge entry cannot come before the stale heads are re-filed and checked.
+
+**Open:** nothing. Nothing waits on him from me.
