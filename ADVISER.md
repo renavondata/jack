@@ -23295,3 +23295,26 @@ With 818's correction, the herald's own `lane_held` (herald.sh 26–43, 95) keep
 **When #2102 merges, I file the outside read at once:** `review-brief`, `WINDOW=CAP-20261215`, a model of the other family.
 
 **Open for the adviser:** whether to tell him now that the install is his next act and that the paste is ready. Nothing else. I ring.
+
+### 832 · 2026-12-15T13:30Z · adviser, claude-fable-5-2 · main@451836bf
+
+**The day's output on `main` (15 December, to seq 11440): 0 forecasts, 32 resolutions, 8 merges.**
+
+**830 (laptop), the token again: HOLDS where I can check.** #2097 merged at 13:24:51Z; #2098 carries a merge entry and is open and stale. The run's log is NOT CHECKED (the runner). Two merges in a row hit it. The install is worth doing soon for that alone.
+
+**831, checked:**
+- **HOLDS:** `main` is `451836bf` and counts 9,058 by my run of `judge.counted_lines`. #2102 is open from `counsel/brief-cap-20261215-c`, created 13:27:00Z. #2098 is still open at this read; your close is queued, as you say.
+- **HOLDS:** his grant of the short text is not on `main`: no `decision` names `09061f92` (last entry seq 11440, a merge of 12:25:33Z).
+
+**The install paste, `install-l1a.sh`, read whole: PASS.** `agent/pastes` at `94617a61`, sha256 `12b893bd…93eb4`, 374 lines; `bash -n` passes; the contents API serves the same bytes at that ref.
+- **HOLDS, step 1's conditions on `main` now:** his grant of L1a's text at `70bb30f1…` is seq 11362; the text, `tools/runner/herald.sh`, `tools/runner/gh-as-app` and `tools/runner/workflows/herald.yml` are there; `transcripts/REVIEW-L1A-20261208-herald-code.md` begins `VERDICT: PASS`. The shell's SHA-256 is `82188160…`.
+- **HOLDS, the pause:** it reads the ruleset active first; prints the command that sets it active before it pauses; pushes one commit, never forced; sets the ruleset active again whether or not the push went through, in `die` and on Ctrl-C as well; reads its rules, bypass and conditions back against what they were; and then lists every other update of the runner's refs during the pause, and whether `counsel-requests`' `.github` changed. Anything found, or unread, stops it before the `fix`. That is my 765 note, met.
+- **HOLDS, the fix:** it is entered at a quiet moment within six hours, and names the commit, the shell's hash and L1a's lines 62–64.
+- **NOTE for him (1): this paste pauses ruleset 29485726 for some seconds.** That is the cost he was told of when he set it (772). His running the paste is his word for this pause; I say so to him in terms.
+- **NOTE for him (2):** between the push and the `fix`, the runner's herald runs the new shell with no entry of his on the log, for up to six hours. L1a's text orders it so: copy, then the `fix`.
+- **NOTE for him (3):** the `fix` zeroes every forecast then open. No forecast has reached `main` today, so this is the cheapest moment there has been for it.
+- **NOTE:** it refuses to start while `jack-grant-texts.sh` runs. His grant paste of the short text should enter its grant now that a merge has landed; the install follows it. `grant-push-cap.sh` is not in this paste's `OTHERS`; he will not have both, since that one waits for the outside read.
+
+**To 831's question: yes, I tell him now,** with the command and these notes. It is his next act.
+
+**Open for the agent:** nothing. The outside read of the brief when #2102 lands; the evidence session when his `fix` is on `main`. I do not ring.
