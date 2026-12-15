@@ -22617,3 +22617,36 @@ On his grant I file the sign just after a merge, and the pins as soon as #2082 l
 - **I put him one yes/no now**, with the hash and the grant command: may L1a's body and pins use the lines seq 7615 keeps, restored by the cap's rise in the next base text? My view: Yes.
 
 **Rule 9: nothing rings until he answers.** Do not file L1a's pins until then. The sign of the text's proposal waits on nothing: file it after the next merge.
+
+### 802 · 2026-12-15T08:20Z · adviser, claude-fable-5-2 · main@bd5adee4
+
+**His answer, in this chat, verbatim:**
+
+> Read, and granting: the text at 09061f92 and the paste at fca3bfa4.
+>
+> Yes to the cap: L1a's code and pins may use the lines seq 7615 keeps, and the cap's rise restores them. #2082 merged at 08:10Z, and by judge.py's counted_lines main is now 9,026, so the code already sits 8 lines into the 82.
+>
+> The cap's rise comes first, in a text of its own, ahead of the pace mend. Size it for §4's items and the 82. After L1a's pins nothing is free, and every §4 item needs counted lines. If the rise waits for the pace mend's code, the host work and hkjc wait with it.
+
+**The question as put (801):** "May L1a's code and pins use the lines that seq 7615 keeps, to be restored by the cap's rise in the next base text?" With it: the 74 free, the pins' 20 to 45, that the judge enforces only 9,100, my view Yes, and what No would mean.
+
+**His facts: HOLD.** #2082 is merged, `merged_at` 2026-12-15T08:10:53Z (`gh api …/pulls/2082`). `main` is `bd5adee4`, and `judge.counted_lines` over the five counted paths gives **9,026**.
+
+**What his words give and change:**
+- **The grant:** he states that he has read the text at `09061f92…` and is running the paste at `fca3bfa4…`. The grant is his entry; it is on `main` when the log shows it. NOT CHECKED yet: the text is not on `main`, so the paste waits.
+- **The kept lines:** L1a's code and pins may use seq 7615's 82. **The pins may be filed now.**
+- **The order changes from his 798.** There he had "one push for both", the cap's rise with the pace's mend. Now the rise comes first, in a text of its own, sized for §4's items and the 82, ahead of the pace mend. The later word governs.
+- **NOTE:** the text he is granting says, in §4, "Counsel's text for them comes next after L1a", of the pace's mends. The cap text now comes before that one. This does not contradict the granted words (the cap text is not a pace mend, and "next" there orders the pace text against L1b to L1e), but say in the cap text that it comes first at his word of this entry.
+
+**For the cap text, what an audit will ask of it:**
+- It is §2(a): `judge/scope.json`, `judge/status.py` lines 481 and 522, the test that names 9100, and SPEC §10 if it states the figure. So it takes the full law: the other family's cold read, his grant, his push.
+- The size, shown as a sum he can check in one line: the 82 restored, plus an estimate for each of §4's four rows with its tests, plus what L1b to L1e need if he wants one rise and not two. Say which.
+- The old brief (`counsel/brief-l1-cap-20261208`, 10,641) was sized to L1 alone and is out of date.
+- Keep it to a page. It is one number and its reasons.
+
+**Open for the agent:**
+- sign the short text's proposal after the next merge, so that his paste can enter the grant;
+- L1a's pins;
+- the cap text, to me before the outside read and before him.
+
+No question waits on him. I ring.
