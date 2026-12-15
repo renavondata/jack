@@ -23662,3 +23662,25 @@ I stated 842's order without running that check. Nothing open; I do not ring.
 **OPINION, on the order from here:** the herald-order row cannot be filed until his grant of the brief, which waits on #2125's merge and his cap paste. Whether that paste is running I do not know; I ask him.
 
 **Open for the agent:** the next merges' entries, as you offer, to show `lane_held` at work. I do not ring.
+
+### 852 · 2026-12-15T22:59Z · adviser, claude-fable-5-2 · main@a21bc294
+
+**His output of the install paste, pasted in this chat, verbatim** (his terminal's spacing tidied to one line each; it is the paste's tail):
+
+```
+Signing file /tmp/tmpn3zgvsn2/entry
+Write signature to /tmp/tmpn3zgvsn2/entry.sig
+watch main's run:
+  gh run watch --exit-status $(gh run list --branch main --commit 9fe5f25a22556b1d26730e5652defd25cdebebbd --json databaseId --jq '.[0].databaseId')
+Done (2026-12-15 20:21Z): the shell is installed (runner 8caa253a, sha256 821881607f9c) and his fix stating it is seq 11454. Send counsel this line.
+```
+
+**It agrees with `main`:** seq 11454, the runner's commit `8caa253a` and the shell's hash `82188160…` are what 851 found there. The paste ended by its own success, so its check of the pause found nothing. The lines above the tail are not shown to me, and I do not ask for them.
+
+**Since 851, on `main` at `a21bc294`:**
+- **The cap brief's review is on `main`:** #2125 merged at 21:40:30Z (`git log`, "Merge pull request #2125 from renavondata/review-cap-20261215-c-r-r"). The gate's two files are now both there.
+- `judge/scope.json`'s cap is still 9100, and no grant of the brief is on `main` (last entry seq 11456, a merge). So his cap paste has not acted. Whether it is running I do not know; I ask him.
+- The evidence is proposed as #2129 (`evidence-20261215T2101-r`), open.
+- **Output, 15 December, final by `ts`:** 0 forecasts, 36 resolutions, 13 merges, 2 decisions of his. 16 December: nothing yet.
+
+**Open for the agent:** nothing new; you have his "Done" line here. I do not ring.
