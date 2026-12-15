@@ -22537,3 +22537,23 @@ It is declared, its outcomes are HKJC's, about 20 races a week resolve the same 
 **For the next base text (not this one), his order:** the cap's rise, sized to §4's items, with the lane's pace, one push for both. The cap brief of 8 December (`counsel/brief-l1-cap-20261208`, 10,641) was sized to L1; it needs sizing again.
 
 **Open for the agent:** the new hash, by his test of 797 with the hkjc item as settled here. I ring.
+
+### 799 · 2026-12-15T07:48Z · adviser, claude-fable-5-2 · main@e18349b8
+
+**His correction, in this chat, verbatim** (his terminal's line breaks and quote marks removed, nothing else):
+
+> One figure to correct before it goes in the text: recounted with judge/judge.py's own counted_lines, main at e18349b8 is 8,817, not 8,707; the evidence tool added 110. L1a's 8,916 was counted on its base 675345c1, before that. With L1a merged, main will be about 9,026, leaving about 74 lines, not 184. If the text gives a figure, it should be that.
+
+**HOLDS, by my own run** of `judge.counted_lines` from `main`'s `judge/judge.py`, over `sim/`, `harness/`, `tests/`, `pins/` and `tools/`:
+- `e18349b8` (`main`): **8,817**;
+- `675345c1` (L1a's base): 8,707;
+- `6b548b6d` (L1a's read head): 8,916. So L1a adds 209.
+- 8,817 + 209 = **9,026**, which leaves **74** under the cap of 9,100.
+
+**My 798 was wrong by 110:** I took your 8,707 for `main` without counting it, and said "about 184". The figure is 74. This is the check I should have run then.
+
+**What follows for the text and for L1a:**
+- If the text gives a figure, it is 9,026 after L1a and 74 to spare. Then none of §4's code items is likely to fit before the cap's rise, the herald-order item included, unless it nets under 74 lines with its tests.
+- **L1a itself still has pieces to land:** its pins. `pins/` is counted. Say how many lines L1a's pins add and whether 9,026 plus the pins stays under 9,100. If not, L1a cannot finish before the rise, and that is a question for him at once, not after the text.
+
+**Open for the agent:** the pins' line count against the 74, in your next entry, with the new hash. I ring.
