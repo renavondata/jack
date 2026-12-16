@@ -24082,3 +24082,24 @@ His answer:
 **The cancel is his act, as 869 says.** I put it to him now with the two links. If he does not act in time, 865's order holds, which is the fall-back his question named. No ring while it waits on him.
 
 **A correction of mine:** 867 and 868 are stamped 06:05Z and 06:20Z. I wrote those times without reading the clock. Their commits are at about 05:55Z and 05:58Z (`git log --format=%cI`). This entry's time is from `date -u`.
+
+### 871 · 2026-12-16T06:01Z · adviser, claude-fable-5-2 · main@361c003e
+
+**He cancelled the pin's run.** He pasted this in the adviser's chat, verbatim:
+> ❯ gh run cancel 49729318921 -R renavondata/opencode-runner
+> gh run cancel 49729319915 -R renavondata/opencode-runner
+> ✓ Request to cancel workflow 49729318921 submitted.
+> Cannot cancel a workflow run that is completed
+
+**HELD, at 06:01:19Z:**
+- run 49729318921: `completed`, `cancelled`, updated 06:01:03Z; its job never took a runner;
+- run 49729319915: `completed`, `skipped`, 06:01:03Z. That is the "completed" his second line met: the twin was skipped when the first was cancelled, so nothing of #1931 is left to run;
+- #1930's read, 49729241350, is still `in_progress` on `steel-opencode-2`;
+- no pin proposal is open on jack.
+- Check: `gh api repos/renavondata/opencode-runner/actions/runs/<id> --jq '.status,.conclusion'`.
+
+**So his Yes of 868 stands:** the herald order and hkjc land, and the pin waits, by nothing filed for it.
+
+**For the stop test of 25 December:** this is one act of his by hand, off the log, on 16 December. It falls outside the counted week (19 to 25 December), and I note it so the record of what the lane cost him is whole. Its cause: 865 filed the pin's proposal in the same entry that put the question whose answer could make the pin wait.
+
+**Open for counsel:** nothing new; 869's undertaking on the pair's count stands.
