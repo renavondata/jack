@@ -8,8 +8,10 @@
 #
 # He pastes it once, whenever he is free, and may leave it. Keep the machine awake. Start no other paste of counsel's
 # while it runs: this one refuses to start while another runs.
-#   1. It waits, for at most 48 hours, until main holds the text at T and a REVIEW-PACE-20261216-*.md whose first line
-#      accepts (the text's §5 step 2).
+#   1. It waits, for at most 48 hours, until main holds the text at T and a REVIEW-PACE-20261216-*.md that accepts,
+#      whose Reviewed tree holds the text at T, which a party other than counsel proposed, and which names counsel's
+#      commit C in full (the text's §2 and §5 step 2): push_read_gate's checks for a layer, run here since this push
+#      opens none, and one more.
 #   2. It checks counsel's commit C: one parent, the Proposer: trailer `counsel counsel-3`, the two files alone, from
 #      the bytes main has (BJ, BW) to the text's (PJ, PW); builds the push branch; and runs the push verb's read gate.
 #   3. Unless his grant is already on main, it waits for a merge to begin and then land, and then for three quiet
@@ -24,7 +26,7 @@
 set -u
 R=renavondata/jack; RR=renavondata/opencode-runner
 F=transcripts/BRIEF-PACE-20261216-draft.md
-T=b727b626166848d6bf2528c5048014dbcd1cad1c234c44a2e536e5f9ebdb9723
+T=394db416e51c6b73dede64434c62b0138086c2ea8dd41f153f54868055f64552
 LAYER=PACE-20261216   # names the outside read's file only: judge/scope.json does not change, so the push opens no layer
 B=counsel/push-pace-20261216-b
 C=b0244cc7a424e2473a3af459cb774d27c3cca1b0   # counsel's commit: judge/judge.py and .github/workflows/tests.yml, Proposer: counsel counsel-3
@@ -213,22 +215,69 @@ except m.Refused as x:
 PY
 }
 
+# The outside read, as tools/jack's push_read_gate checks one for a layer, and more: an accepting
+# REVIEW-$LAYER-*.md on main whose Reviewed tree is a commit on main with the text at T, added by a signed proposal of a
+# party other than counsel and merged with the same blob, and whose text names counsel's commit C in full (the text,
+# §2: the read covers the code). Prints the first such review's path; prints nothing if none.
+review_gate() {
+  python3 - "$LAYER" "$F" "$C" <<'PY'
+import importlib.machinery, importlib.util, json, re, sys
+l = importlib.machinery.SourceFileLoader('jackcli', 'tools/jack')
+s = importlib.util.spec_from_loader('jackcli', l); m = importlib.util.module_from_spec(s); l.exec_module(m)
+layer, brief, C = sys.argv[1:4]
+g = lambda *a, **k: m.git(*a, cwd=m.ROOT, **k)
+ancestor = lambda x, y: not m.fails("git", "merge-base", "--is-ancestor", x, y, cwd=m.ROOT)
+current = m.tree_bytes(m.ROOT, "origin/main", brief)
+if current is None:
+    sys.exit(0)
+reviews = [p for p in g("ls-tree", "-r", "--name-only", "origin/main", "--", "transcripts/").splitlines()
+           if re.fullmatch(rf"transcripts/REVIEW-{re.escape(layer)}-.*\.md", p)]
+lines = m.check.read_lines(m.tree_bytes(m.ROOT, "origin/main", "log.jsonl") or b"")
+if not reviews or not lines or not m.check.check(lines)["ok"]:
+    sys.exit(0)
+entries = list(map(json.loads, lines))
+proposals = [e for i, e in enumerate(entries) if e["type"] == "proposal" and
+             m.principal_at(entries, i, m.signer_blob(e)) not in (None, "counsel")]
+for review in reviews:
+    raw = m.tree_bytes(m.ROOT, "origin/main", review).decode("utf-8", "replace")
+    text = raw.split("\n")
+    if text[0] not in ("VERDICT: ACCEPT", "VERDICT: ACCEPT WITH OBLIGATIONS") or C not in raw:
+        continue
+    header = next((x for x in text if x.startswith("Reviewed tree:")), "")
+    tokens = re.findall(r"\b[0-9a-fA-F]{40}\b", header) or re.findall(r"\b[0-9a-fA-F]{12}\b", header)
+    commit = g("rev-parse", "--verify", tokens[0] + "^{commit}", ok=False) if tokens else ""
+    if not commit or not ancestor(commit, "origin/main") or m.tree_bytes(m.ROOT, commit, brief) != current:
+        continue
+    additions = g("log", "--diff-filter=A", "--format=%H", "origin/main", "--", review).splitlines()
+    merged = g("log", "--first-parent", "-1", "--format=%H", "origin/main", "--", review)
+    at_merge = m.check.read_lines(m.tree_bytes(m.ROOT, merged, "log.jsonl") or b"")
+    blob = g("rev-parse", "origin/main:" + review)
+    for proposal in proposals:
+        if m.log.canonical(proposal) not in at_merge:
+            continue
+        head = proposal["body"]["commit"]
+        if any(x == head or ancestor(x, head) and not ancestor(x, merged + "^1") for x in additions):
+            if g("rev-parse", "--verify", head + ":" + review, ok=False) == blob:
+                print(review)
+                sys.exit(0)
+PY
+}
+
 # 1. The text and its read on main. 48 hours at most; a line every five minutes; a failed fetch is tried again.
 S1=$(date +%s); i=0; RV=""
 while :; do
   if timeout 120 git fetch -q origin main 2> /dev/null && git cat-file -e "origin/main:$F" 2> /dev/null; then
-    for v in $(git ls-tree -r --name-only origin/main -- transcripts/ | grep -E "^transcripts/REVIEW-$LAYER-.*\.md$"); do
-      case "$(git show "origin/main:$v" | head -n 1)" in "VERDICT: ACCEPT"|"VERDICT: ACCEPT WITH OBLIGATIONS") RV=$v;; esac
-    done
+    git merge -q --ff-only origin/main 2> /dev/null   # review_gate loads tools/jack from the checkout
+    RV=$(review_gate 2> /dev/null)
     [ -n "$RV" ] && break
   fi
   [ $(( $(date +%s) - S1 )) -ge 172800 ] && die "the text and an accepting read of it were not both on main within 48 hours; nothing entered"
-  [ $((i % 5)) = 0 ] && echo "1. waiting for $F and an accepting REVIEW-$LAYER-*.md on main ($(date -u +%H:%MZ)). You may leave this."
+  [ $((i % 5)) = 0 ] && echo "1. waiting for $F and an accepting REVIEW-$LAYER-*.md on main that read counsel's commit, by a party not counsel ($(date -u +%H:%MZ)). You may leave this."
   i=$((i+1)); sleep 60
 done
 git pull -q --ff-only || die "main does not fast-forward; nothing entered"
 [ "$(git show "origin/main:$F" | sha256sum | cut -c1-64)" = "$T" ] || die "$F on main is not the text this paste names; nothing entered"
-echo "1. on main: $F at sha256 $T, and an accepting read ($RV)"
+echo "1. on main: $F at sha256 $T, and an accepting read of it and of counsel's commit ($RV)"
 
 # 2. Counsel's commit.
 git fetch -q origin "$B" || die "cannot fetch $B; nothing entered"
