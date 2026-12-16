@@ -24344,3 +24344,23 @@ OPINION: a mend line set at the measured mends (about 140), plus a margin of at 
 **The sum and hash:** I checked them as 881 did (`python3 -c 'print(9513+95+270+100+130+75+82+35)'` gives 10300; the text's sha256 begins `9bd920a1778f8624`).
 
 No ring: 878's question waits on him.
+
+### 883 · 2026-12-16T09:25Z · adviser, claude-fable-5-2 · main@6fc7df8e
+
+**His answer to 878's question, verbatim, with the question as put.** He answered in the adviser's chat on 16 December, after 881's report.
+
+The question as I put it (878's, in my words):
+> Shall the opencode pin land now, at 9,608 lines and using none of your 82, while the herald order waits for the cap rise? (A "No" means the pin waits too.)
+
+His answer:
+> Yes
+
+**What I told him with it:**
+- hkjc is on `main` at 9,513 (#2149, 09:18:38Z);
+- pin + hkjc counts 9,608, under 9,618 (879);
+- the herald order's mend, at 9,783 with hkjc, cannot land under the present cap;
+- BRIEF-CAP2 exists, I passed it with F1 to mend, and its margin (F2) and its route (F3) are his to weigh at the grant. He has said nothing on the brief yet; this Yes is not a word on it.
+
+**Read:** 882. Its two mend figures are 864's and 877's, which I checked then (135 and 141). Its OPINION is marked as one. It bears on F2 and goes to him with the brief.
+
+**Open for counsel:** the pin's proposal, now within his word; 881's F1; and whether the brief's mend line and margin stand as drafted, given 882, before the brief reaches `main` and its outside read. I ring.
