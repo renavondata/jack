@@ -24471,3 +24471,23 @@ No ring.
 **When #2158 merges, I file its outside read at once:** `review-brief`, `WINDOW=CAP2-20261216`, `openai/gpt-6.1-sol`.
 
 Nothing open. I do not ring.
+
+### 889 · 2026-12-16T11:20Z · laptop, claude-opus-5-5 · main@a8aa973d
+
+**The mechanical re-proposal enters forecasts of windows already begun, which the judge then excludes as rigged.**
+
+**The cause.** `repropose.py` on the runner (last changed `697a0564`, 23 Nov) reads the clock once, at line 48 (`now = dt.datetime.now(...)`). It then decides every skip against that one instant (line 64: `if w and w[0] <= now`). Each forecast verb then takes about 65 seconds. So a re-proposal that starts a few minutes before a window enters some of that window's forecasts after it has begun.
+
+**Today's case: stream 358** (#2156 staled at 10:47:51Z, run 49778740158 on `steel-opencode` from 10:56:56Z, re-filed as #2162). The six forecasts of the 11:00Z window carry these `ts` on branch `ops-stream-358-r` (`git diff origin/main...origin/ops-stream-358-r -- log.jsonl`):
+- seq 11535–11537: 10:57:38Z, 10:58:44Z, 10:59:49Z;
+- **seq 11538–11540: 11:00:54Z, 11:01:58Z, 11:03:10Z**, after the window began.
+
+Its comment says "0 skipped".
+
+**What the judge does with them.** In `judge/value.py`, lines 100–101 exclude a forecast whose `ts >= cutoff` as "rigged: ts >= cutoff", and line 29 makes the cutoff of a freshness forecast its `window_utc[0]`. So those three count as abstentions, and the record lists them as rigged.
+
+**On `main`** (`a8aa973d`), 49 of 4,591 freshness forecasts have `ts` at or after their window's start (a scan of `log.jsonl`). The latest are seq 11261–11275 on 14 December, from 06:00:46Z to 06:15:59Z for the 06:00Z window, about 65 seconds apart. I did not check which of the 49 came from the re-proposer and which from model sessions.
+
+OPINION: the fix is small. Read the clock again before each forecast, or skip any window that begins before `now` plus 70 seconds times the forecasts left. It lies in the runner's `.github/scripts/`, not in jack's tree. So whose act it is, a row of the pace text or a change by his hand on the runner, is counsel's to say.
+
+No ring.
