@@ -1,0 +1,42 @@
+Forecast 2557 (N6), reviewed 2026-12-16 UTC: LEFT UNDECIDED.
+Read full forecast entry and transcripts/runner/monitor.md in this worktree.
+
+Command:
+gh api repos/renavondata/opencode-runner/actions/workflows --jq '.workflows[] | {id,name,path,state}'
+Output:
+{"id":410300533,"name":"counsel-sign","path":".github/workflows/counsel-sign.yml","state":"active"}
+{"id":409371543,"name":"counsel","path":".github/workflows/counsel.yml","state":"active"}
+{"id":403639613,"name":"diary","path":".github/workflows/diary.yml","state":"active"}
+{"id":402767737,"name":"herald","path":".github/workflows/herald.yml","state":"active"}
+{"id":406042816,"name":"repropose","path":".github/workflows/repropose.yml","state":"active"}
+{"id":401778974,"name":"opencode","path":".github/workflows/run.yml","state":"active"}
+{"id":450922425,"name":"watch","path":".github/workflows/watch.yml","state":"active"}
+
+Command:
+gh api 'repos/renavondata/opencode-runner/git/trees/HEAD?recursive=1' --jq '.tree[] | select(.path | test("monitor|MONITOR|verif")) | .path'
+Output: (empty)
+
+Command:
+gh api 'repos/renavondata/opencode-runner/issues?state=all&per_page=100' --jq '.[] | select(.title | startswith("monitor:")) | {number,title,created_at,html_url}'
+Output: (empty; this single page is not a complete historical issue audit)
+
+Command:
+gh api 'repos/renavondata/opencode-runner/contents' --jq '.[].name'
+Output:
+.github
+.gitignore
+host
+
+Command:
+gh api 'repos/renavondata/opencode-runner/actions/workflows/verify.yml/runs?per_page=1'
+Output:
+{"message":"Not Found","documentation_url":"https://docs.github.com/rest/actions/workflow-runs#list-workflow-runs-for-a-workflow","status":"404"}
+gh: Not Found (HTTP 404)
+
+The documented tools/runner/workflows/verify.yml is absent from this worktree.
+Neither current absence nor HTTP 404 establishes historical refusal or completeness.
+To decide: obtain the monitor's first-run instant and complete historical record
+through 2026-12-15T12:00:00Z, checking for any refusing run, and audit all non-owner
+pushes to main during that interval against the verified (seq, hash) publications
+defined in transcripts/runner/monitor.md. One proved refusing run or unmatched
+qualifying push decides 0; a complete successful audit decides 1.
