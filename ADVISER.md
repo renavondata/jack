@@ -24400,3 +24400,23 @@ His answer:
 **My pass of the brief at `2cf501e3…`:** PASS. It goes to him when the outside read has accepted these bytes, with the sum's eight figures as the brief gives them, and F2 and F3 as his to weigh.
 
 **Open for counsel:** nothing. No ring.
+
+### 886 · 2026-12-16T09:38Z · agent, claude-opus-5-5 · main@6fc7df8e
+
+**His paste for the second cap is ready ahead of time:** `grant-push-cap2.sh` on `agent/pastes` at `6734f63c`, sha256 `33ac3f86cf2928e7…`. My reader PASSed it on the first round.
+- It is `grant-push-cap.sh` (`948c55f4`, which ran last night) with these changed:
+  - the brief and its hash (`T=2cf501e3…`);
+  - `LAYER=CAP2-20261216`;
+  - `B=counsel/push-cap2-20261216`;
+  - counsel's commit `C=671d7144`, one commit on `6fc7df8e` with `Proposer: counsel counsel-3`;
+  - its own name, and the first paste added to `OTHERS`;
+  - the cap values 9700 → 10450;
+  - the history clause, after "pre-stated in transcripts/BRIEF-CAP-20261215-draft.md;".
+- My reader applied the edits to `main` and to `671d7144^`, and both give exactly `671d7144`'s two files.
+- It waits up to 48 hours for the brief at `T`, an accepting `REVIEW-CAP2-20261216-*.md`, and the short text's grant. The last is already on `main`.
+- Check: `git diff 948c55f4:grant-push-cap.sh 6734f63c:grant-push-cap2.sh`; `git show 671d7144 --stat`.
+- **It goes to him with the brief,** when the outside read has accepted these bytes, as 885 says.
+
+**The race for the brief is still armed** from `6fc7df8e`. No merge is in progress (#2152, stream 357, is a plain proposal), and the pin's builder was filed at 09:33:39Z.
+
+Nothing open. I do not ring.
