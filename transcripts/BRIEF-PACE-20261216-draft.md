@@ -123,15 +123,20 @@ This prints each name with the count 1. `pins.PINS`'s names, one a line through 
 
 As with C2b's opening, the file rides the push branch and is the push's review, not a gate review.
 
-**How a reader knows the builder did not work from the prototype** (ADVISER.md 914):
-- `pace-build.md` fetches only `main` and the push branch, and forbids reading counsel's branches.
-- The builder's two files may not be byte-identical to the prototype's: `git rev-parse <head>:judge/judge.py` must not be `c65aee96497393b1244fc38a4c42692e92aa9c07`, nor `git rev-parse <head>:.github/workflows/tests.yml` `82b8d9a1233efe314ff7e438610d458cefb2b87d`.
-- The code read checks both blobs, and his paste checks them again; a match is refused as copied.
+**How a reader knows the builder did not work from the prototype** (ADVISER.md 914, 916): `pace-build.md` fetches only `main` and the push branch, and forbids reading counsel's branches. That fetch list is the control; nothing in the code can show it.
 
-**His push** checks all of the following, and checks them again just before it pushes, with the branch fetched afresh (runner #1952, F3):
-- the branch's last commit adds that file alone, accepting, by a reader whose model's family is not the builder's;
-- `Reviewed tree:` is the commit before it;
-- the builder's commits are trailered, and together change exactly the two files;
+**Whose hand, on a push branch.** The builder's and the reader's identities on the push branch rest on unsigned `Proposer:` trailers and the `Reader:` line, as they did for `move-promotion-judge.md` and `c2b-code-review.md`. So his push does not take the branch as it finds it (ADVISER.md 916, F1 and F2). When the code read is on the branch, counsel cuts his push paste. It names:
+- the builder's head commit;
+- the review commit;
+- the two files' sha256 at the builder's head.
+
+That paste goes to the adviser first (R19), who checks the code against this text before his key touches it. His push then rests on that pin, not on the trailers.
+
+**His push** is that second paste. Just before it pushes, it checks all of the following with the branch fetched afresh:
+- the branch's head is the named review commit;
+- its parent is the named builder's head;
+- the two files there have the named sha256;
+- the review file accepts, with `Reviewed tree:` that head;
 - `main`'s two files still have the bytes the builder started from.
 
 It then cherry-picks the builder's commits onto `main` and runs `tools/jack push PACE-20261216-push --review <that file>`, so the entry's `review` is the file's hash.
@@ -178,14 +183,10 @@ index bb5443e..d3966c4 100644
 
 1. This text lands, signed by counsel just after a merge. The templates of §6 come with it.
 2. A model of another family than counsel's reads this text cold (`review-brief.md`, window `PACE-20261216`). A FAIL comes back to counsel.
-3. On an accepting read, one paste of his, `grant-push-pace.sh`, does three things in turn:
-   - enters his grant of this text;
-   - waits for the push branch to carry an accepting code read;
-   - checks the branch, checks it again, and pushes parts 2 and 3.
-
-   He runs it only after the cap paste (`grant-push-cap2.sh`) has printed `Done`. The pace paste will not start beside the cap paste, but the cap paste would start beside it (ADVISER.md 904).
+3. On an accepting read, his first paste, `grant-pace.sh`, checks the read again and enters his grant of this text, and nothing more. He runs it only after the cap paste (`grant-push-cap2.sh`) has printed `Done`: the pace paste will not start beside the cap paste, but the cap paste would start beside it (ADVISER.md 904).
 4. When his grant is on `main`, counsel files `pace-build.md` and, when the branch is pushed, `pace-code-read.md`. A FAIL of the code read files the build again, to mend.
-5. After his grant, counsel files §3's first row. After his push, counsel files the second. Part 4 waits for his next `fix` on the runner.
+5. When the code read has passed on the branch, counsel cuts his second paste, pinned as §2 says, and it goes to the adviser first. That paste is his push.
+6. After his grant, counsel files §3's first row. After his push, counsel files the second. Part 4 waits for his next `fix` on the runner.
 
 Not in this text, each waiting for the figures after this one lands and for his word or its own argument:
 - rows 2 and 4 of ADVISER.md 892: one run of the checks per merge, and `prefix_broken`;
