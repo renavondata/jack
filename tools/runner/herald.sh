@@ -112,10 +112,11 @@ if len(sys.argv) > 1:
 now = datetime.datetime.now(datetime.timezone.utc).timestamp()
 base_lines = pathlib.Path('log.jsonl').read_bytes().splitlines()
 base = [json.loads(line) for line in base_lines]
+landed_proposals = {e['sig'] for e in base if e['type'] == 'proposal'}
 resolved = {e['body']['forecast'] for e in base if e['type'] == 'resolution'}
 # Closed PRs give the age, including the first filing years ago. Cache only
 # immutable signed-head facts in git's private metadata, never in the tree.
-cache = pathlib.Path(git('rev-parse', '--git-path', 'herald-order-v2').decode().strip())
+cache = pathlib.Path(git('rev-parse', '--git-path', 'herald-order-v3').decode().strip())
 cache.mkdir(exist_ok=True)
 
 def facts(sha, number):
@@ -143,6 +144,8 @@ def facts(sha, number):
         proposal = entries[-2]
     else:
         proposal = entries[-1]
+    git('merge-base', 'main', sha)
+    git('merge-base', '--is-ancestor', proposal['body']['commit'], sha)
     # Trust only the common bytes of main. Check every divergent entry with
     # the kernel, including key changes, forecasts and resolutions, in order.
     common = 0
@@ -168,7 +171,7 @@ def facts(sha, number):
     fs = {e['seq']: e for e in entries if e['type'] == 'forecast'}
     resolutions = [(e['body']['forecast'], instant(fs[e['body']['forecast']]['body']['resolves_by'])) for e in entries
                    if e['type'] == 'resolution']
-    result = [identity, resolutions]
+    result = [identity, resolutions, proposal['sig']]
     scratch = path.with_suffix('.' + str(os.getpid()))
     scratch.write_text(json.dumps(result))
     scratch.replace(path)
@@ -189,7 +192,9 @@ for pr in pages('repos/renavondata/jack/pulls?state=all&base=main&per_page=100')
         fact = facts(pr['head']['sha'], pr['number'])
         if fact is None:
             continue
-        identity, resolutions = fact
+        identity, resolutions, proposal_signature = fact
+        if pr['state'] == 'open' and proposal_signature in landed_proposals:
+            continue
         due = [t for forecast, t in resolutions if forecast not in resolved]
         due = min((t for t in due if now <= t <= now + 3600), default=float('inf'))
         records.append((tuple(identity), pr, due))

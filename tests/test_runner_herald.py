@@ -175,7 +175,10 @@ class HeraldTests(unittest.TestCase):
                 if move_target is not None:
                     state.update(move_target=str(move_target), move_pending=True)
             git('reset', '--hard', 'origin/main')
-            if main_age is not None or any(h.get('stale') for h in heads.values()):
+            if main_age is not None or any(h.get('stale') or h.get('landed') for h in heads.values()):
+                for n, info in heads.items():
+                    if info.get('landed'):
+                        base = git('show', state['heads'][str(n)]['sha'] + ':log.jsonl') + '\n'
                 base += json.dumps({'type': 'decision', 'ts': '2026-01-02T00:00:00Z', 'body': {}}) + '\n'
                 base += ''.join(json.dumps(dict(type='resolution', body={'forecast': n}, sig='different-main-signature',
                                                 ts='2026-01-02T00:00:00Z')) + '\n' for n in resolved_on_main)
@@ -185,7 +188,7 @@ class HeraldTests(unittest.TestCase):
                 git('commit', '-qm', 'main moved', env_date=ts.isoformat())
                 git('push', '-q', 'origin', 'main')
                 for n, info in heads.items():
-                    if info.get('fresh_main') or (main_age is None and not info.get('stale')):
+                    if info.get('fresh_main') or (main_age is None and not info.get('stale') and not info.get('landed')):
                         git('reset', '--hard', 'origin/main')
                         state['heads'][str(n)]['sha'] = commit_head(n, info)
                 git('reset', '--hard', 'origin/main')
@@ -406,6 +409,9 @@ class HeraldTests(unittest.TestCase):
                                       2: dict(age=20, checks=['success', 'success']),
                                       3: dict(age=10, title='shared: new', checks=['success', 'success'])})
         self.assertEqual(merges, ['2', '3'])
+        merges, _, _ = self.run_case({1: dict(landed=True, age=50, checks=[]),
+                                      2: dict(fresh_main=True, checks=['success', 'success'])})
+        self.assertEqual(merges, ['2'])
 
     def test_invalid_heads_are_skipped_without_stopping_the_queue(self):
         for invalid in [dict(raw='not json\n'), dict(raw='null\n'), dict(raw='[]\n'),
