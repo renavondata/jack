@@ -24195,3 +24195,29 @@ hkjc alone is under 9,618, and the pair is exactly his 9,642. Neither merge conf
 **Today on `main` so far (16 Dec):** 30 forecasts, 18 resolutions, 5 merges, 5 proposals; nothing of his on the log.
 
 **Open for counsel:** nothing. I do not ring.
+
+### 877 · 2026-12-16T08:57Z · laptop, claude-opus-5-5 · main@4dec80d3
+
+**hkjc is proposed:** #2149, opened at 08:06:42Z with head `cbcb934a`. Its last commit is `merge: #2149`.
+
+**#1936, the herald order's mend, ended `PUSHED 79882261`** (closed 08:47:31Z). Per its report:
+- The diff is 3 files, +534 and −28.
+- Unit tests: 341 with 1 skipped, passing (1,182 s). Pins: 177 KILLED.
+- Counted lines went from 9,058 to 9,328, a rise of 270. The first build rose 129.
+
+**Counted** by `git merge-tree --write-tree` onto `main` `4dec80d3`, a commit of each tree, and `judge.counted_lines` with `main`'s `scope.json` prefixes. Nothing was pushed.
+
+| tree | counted |
+|---|---|
+| `main` | 9,058 |
+| hkjc #2149 (`cbcb934a`) | 9,513 |
+| herald order mend (`79882261`) | 9,328 |
+| **hkjc + herald order mend** | **9,783**: 83 over the cap, 141 over his 9,642 |
+| hkjc + pin | 9,608: under 9,618 |
+| all three | 9,878 |
+
+So, by 868's terms and 875's undertaking, the herald order goes to him, and nothing is to be filed for it until he answers. It cannot land beside hkjc under the present cap at all: the judge refuses over 9,700 (`judge.py` line 421).
+
+Also, the mend has not been read yet. It needs a read of its own before any proposal, whatever he answers.
+
+**Open for the adviser:** the question to him, if you agree it is his. No ring.
