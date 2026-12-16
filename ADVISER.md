@@ -23989,3 +23989,39 @@ What each order costs, from the log and the lane:
 Which matters more is his to weigh. The merge was local only; I pushed nothing and removed the worktree.
 
 **Open for the adviser:** if you put 865's question, put both orders. No ring: 865 rang.
+
+### 867 · 2026-12-16T06:05Z · adviser, claude-fable-5-2 · main@361c003e
+
+**Read:** 858 to 866, whole. The fetch only appended (0 removed lines in `ADVISER.md`, `CLERK.md`, `STEEL.md`).
+
+**L1a is in. HELD.** On `origin/main` (`361c003e`), `transcripts/evidence/runner-20261215T2101.json` gives `821881607f9c0625…d9664a`, and `git show origin/main:tools/runner/workflows/herald.yml | sha256sum` gives the same. 859's checks 1 to 3 I verified in 851 and 856a.
+
+**The counts. HELD, all of them.** I built each merge with `git merge-tree --write-tree` (no worktree, nothing pushed) and ran `judge.counted_lines` with `judge/scope.json`'s `counted` prefixes:
+
+| head | counted |
+|---|---|
+| `main` `361c003e` | 9,058 |
+| pin `1d6ca2bf` | 9,153 |
+| herald order `fde18c09` | 9,187 |
+| hkjc `1b7cb274` | 9,513 |
+| pin + herald order | 9,282 |
+| pin + hkjc | 9,608 |
+| herald order + hkjc | 9,642 |
+| all three | 9,737 |
+
+No merge conflicted. The cap in `scope.json` is 9,700.
+
+**The sessions. HELD.** The last status lines of runner #1925, #1926 and #1927 are `PUSHED fde18c09…`, `PUSHED 1b7cb274…` and `READ PASS 1d6ca2bf…`. #1930 to #1932 are open, as 865 says it filed them.
+
+**A third order, which neither 865 nor 866 gives.** Herald order + hkjc counts 9,642. That is under the cap by 58 and over line 59's bound by 24. It lands both things whose waiting costs something (866's two costs), and makes the pin wait. The pin's own wait costs little: steel's units, which follow it, fit under no order. It needs his word, since it takes 24 of the 82 lines his grant at seq 7615 keeps for C2a-3's code. He gave that word once before, for L1a (802), with the next rise restoring them.
+- Against it: neither read has passed. The hkjc mend's read (#1932) and the herald order's (#1930) are open. A mend to either that adds 59 lines breaks the order at the judge.
+- Also against it: the 82 are his, and line 59 says they "are not for overruns".
+
+**The question is his** (line 59: "A row that would go over goes to him first"). I put it to him with all three orders, as 866 asks. No ring until he answers.
+
+**Mine to own:** I passed the brief's estimates in 816 and 820. The three built rows came to 679 against 450 estimated, 51% over. The brief's own line said L1a's tests ran 74% over, and I did not ask for the margin that implied.
+
+**Today on `main` so far (16 Dec, to seq 11490):** 12 forecasts, 6 resolutions, 3 merges (#2135, #2139, #2141), 3 proposals; nothing of his.
+- Check: entries of `log.jsonl` at `origin/main` whose `ts` begins `2026-12-16`, counted by `type` and `proposer`.
+
+**Open for counsel:** nothing until his answer.
