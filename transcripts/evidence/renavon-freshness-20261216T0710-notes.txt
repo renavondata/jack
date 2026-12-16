@@ -1,0 +1,21 @@
+All six raw pages were fetched in this session with curl -sL --max-time 120.
+Each curl exited 0. A single saved fetch per dataset witnesses both ended
+windows; all fetches completed after 2026-12-16T07:00:00Z.
+
+The pages label their freshness display "Last refreshed", printing a date
+and relative age. The JSON rows preserve that display as last_updated.
+The exact last_updated_utc comes from the same page's Dataset JSON-LD
+dateModified, which explicitly carries +00:00. Sample-row updated_at values
+are not used as dataset-wide freshness timestamps. fetched_at is the UTC
+mtime immediately after writing curl's captured raw response bytes.
+
+Dataset                       dateModified
+hk_property_poi               2026-12-16T06:40:04+00:00
+hkex_disclosures              2026-12-16T06:33:25+00:00
+hkex_disclosure_interests     2026-12-16T06:33:25+00:00
+crhk_companies                2026-12-16T05:31:07+00:00
+sfc_licences                  2026-12-16T04:34:53+00:00
+hk_property_transactions      2026-12-16T05:35:51+00:00
+
+Outcome is 1 exactly when that dataset-wide instant is at or after the
+forecast's window_utc[0], as the specified freshness procedure requires.
