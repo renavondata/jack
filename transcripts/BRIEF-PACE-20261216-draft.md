@@ -1,4 +1,4 @@
-<!-- Counsel's text, 16 December 2026. It binds nothing until his `decision grant` names its SHA-256 (A2.10). Read against jack's `main` at `d7a3c422`. -->
+<!-- Counsel's text, 16 December 2026. It binds nothing until his `decision grant` names its SHA-256 (A2.10). Read against jack's `main` at `c2fe0c59`. Re-cut after its first outside read FAILED (runner #1952). -->
 
 # The lane's pace, first part: the checks back to their size before 5 December
 
@@ -28,58 +28,120 @@ Three causes, each measured (ADVISER.md 894 and 895):
 
 ## 2. Parts 2 and 3, in the trusted base
 
+Both are code in the trusted base (`judge/`, `.github/workflows/`). So they take the full law of the short text's §2:
+- this text;
+- a cold read of it by the other family;
+- his grant by hash;
+- a builder's code written to it after that grant (CHARTER A2 clause 10; SPEC §10.8: "code enters from a builder, written to a text Guy has read");
+- a cold read of that code by another family than the builder's;
+- his push.
+
+`transcripts/sessions/move-promotion-judge.md` and his grant at seq 6851 did the same for the promotion evaluator. A prototype of counsel's, written ahead of his read and withdrawn on this text's first outside read (runner #1952, F1 and F2), measured the design. Its figures are §1's and the checks below. Its code is not used, and the builder does not read `counsel/push-pace-20261216` or `counsel/push-pace-20261216-b`.
+
 ### Part 2: the scan
 
-**What changes.** `promotion_checks` asks `holds()` only of a few commits: those whose log, diffed against at least one parent, adds the promote line as a whole line, and the roots. It finds those commits in one pass of git's own diff over the commits that change the log (`git log --full-history --diff-merges=separate --text -U0 … -- log.jsonl`, the new function `adders`). It passes `-c log.showSignature=false -c log.showRoot=true -c log.follow=false`, so that no user's or system's config changes what that pass prints (ADVISER.md 899, F2). Everything after `carrying` is unchanged, including the replay of the assessment.
+**What changes in `judge/judge.py`, and only this.**
 
-**Why the verdicts are the same.** A commit carries a line when its log holds the line and no parent's log does.
-- For each parent, the diff from that parent's log to the commit's must then show the line as added. A line of the new file that the diff does not show as added is paired with an equal line of the old file, and the old file has none.
-- With `--full-history` and `--diff-merges=separate`, git walks every parent of every merge and shows each changed commit's diff against each parent. `--text`, `--no-textconv`, `--no-ext-diff` and `--no-renames` keep attributes, binary detection and drivers out of it.
-- So the carrying commits are a subset of those `adders` names, plus the roots, which have no parent to diff against.
-- `holds()` then decides on those exactly as before.
-- A commit where `log.jsonl` is a tree, which `git show` lists as names, is passed to `holds()` whatever its diff says.
-- The order of `carrying`, and so of `attested`, is the order of `git rev-list --parents`, as before.
+1. **A new function, `adders(repo, heads, wanted)`.**
+   - **What it returns.** `wanted` is a set of lines, as bytes without their newline. It returns, for each line in `wanted`, the set of commits, as 40-hex strings, reachable from any of `heads` whose `log.jsonl`, diffed against at least one of the commit's parents, shows that line added whole.
+   - **How it finds them.** It reads one pass of the module's own `git()` helper with `binary=True`, running:
+     `-c log.showSignature=false -c log.showRoot=true -c log.follow=false log --full-history --diff-merges=separate --no-renames --text --no-textconv --no-ext-diff --no-color -U0 --format=commit %H <heads…> -- log.jsonl`
+   - **How it reads them.** It splits that output on `\n`:
+     - a line beginning `commit ` sets the current commit to the rest of that line;
+     - a line equal to `+` followed by a wanted line adds the current commit to that line's set;
+     - a line beginning `diff --git ` that contains `log.jsonl/` adds the current commit to every line's set. That is a tree at the log's path, which `git show` lists as names.
+   - Why these options and clauses: so that no config, attribute, driver, binary detection or rename changes what the pass prints (ADVISER.md 899, 900).
+2. **`promotion_checks` asks `holds()` only of the candidates.**
+   - **Reading the head's lines.** After the shallow check, it reads the head's log lines once. It collects the wanted lines, those at each promotion's `seq` in the head's log. An index that raises `IndexError` or `TypeError` is skipped while collecting, so that the loop meets the same error at the same promotion, as before.
+   - **The candidates.** It calls `adders(repo, [head], wanted)` once. For each promotion, the candidates are that line's set together with the roots, the commits of `rev-list --parents` that have no parent.
+   - **Who carries the line.** `carrying` keeps, in the order of `git rev-list --parents <head>`, exactly the commits that are candidates, whose log holds the line, and none of whose parents' logs does, using `holds()` unchanged.
+   - Everything after `carrying` stays as it is, the replay of the assessment included.
 
-One verdict could differ: if `git log` itself fails, the judge now refuses (`promote_unmet`) where it used to scan. That is fail-closed.
+**Why the verdicts are the same.** A commit carries a line when its log holds the line and no parent's log does. Then, for each parent, the diff from that parent's log to the commit's must show the line as added. A line of the new file that the diff does not show as added is paired with an equal line of the old file, and the old file has none.
 
-**Its memory.** `adders` holds the whole of that pass's output: 67 MB on `main`'s history now, for 12,908 commits that change the log (ADVISER.md 895, 900), about 5 KB each. At today's pace that grows by about 1 MB a day. Reading it as a stream would bound it by one line; that is a later mend, not this one.
+With `--full-history` and `--diff-merges=separate`, git walks every parent of every merge and shows each changed commit's diff against each parent. So the carrying commits are among those `adders` names, plus the roots, which have no parent to diff against, and `holds()` then decides as before. The one verdict that can differ: if `git log` itself fails, the judge refuses (`promote_unmet`) where it used to scan. That is fail-closed.
 
-**The checks.**
-- `tests/test_promotion_judge.py` passes unchanged: 15 tests, including the side branch, the two-parent entry commit and the line anywhere in an ancestor's log.
-- `transcripts/PACE-20261216-scan-check.py` puts the old rule and the new to every commit of the union of `main` (`d7a3c422`) and the heads of pull requests #2100 to #2166, for every promote line in their logs, reading each distinct log blob once. 68 heads, 15,091 commits, 12,179 distinct blobs, three promote lines (seq 188, 337, 10624): equal. With `--built`, a fresh repository of the cases no real history has yet (a root holding the line; the line moved, removed and added again; two promote lines; the line entering by two parents at once; the line added by a merge itself; `log.jsonl` as a tree with a file named as the line; a symbolic link; a carriage return; a NUL byte in the log): equal. Five mutants of `adders` each make `--built` unequal: no `--diff-merges=separate`; `--first-parent` for `--full-history`; no tree clause; no `--text`; no line collected. A sixth, `found` left empty at the call site, fails 3 of `tests/test_promotion_judge.py`'s 15 tests.
-- The check over 68 heads above, and the end-to-end run below, ran on the first cut, `10777496`, which differs from `b0244cc7a424e2473a3af459cb774d27c3cca1b0`'s `judge/judge.py` only by `-c log.follow=false`. On `b0244cc7a424e2473a3af459cb774d27c3cca1b0`, the promotion tests and `--built` were run again and pass. With `log.follow=true` set in git's environment, `--built` stays equal on both cuts, so the pin is hygiene, not a mend.
-- **The whole suite and every pin on `b0244cc7a424e2473a3af459cb774d27c3cca1b0`** (ADVISER.md 903, F3), in a checkout of it here:
-  - `python3 -m unittest discover -s tests -t .` ran 345 tests, OK, in 974 s.
-  - `pins/run.py`, all 118 pins unsharded, with two workers, gave KILLED 174 and SURVIVED 0, but one TWIN FAILED: `checker_drift`, `IndexError`, while the disk here was nearly full. Run alone with `--only checker_drift`, its twin passes and its mutant is KILLED. `checker_drift` compares `kernel.check` with `kernel2/check`, neither of which this commit touches.
-- End to end on #2159 with full history, the new judge prints the same report as the old one, byte for byte. Both reports hash to `44dfcc10eeda0a639775bf7f949ab684842fc9b0d7093da95a0006efd49d3503`; the old judge took 23m00s here, the new 14m03s, on two cores with the runs overlapping.
+**Its memory.** `adders` holds the whole of the pass's output: 67 MB on `main`'s history now, for 12,908 commits that change the log (ADVISER.md 895, 900), about 5 KB each. At today's pace that grows by about 1 MB a day. Reading it as a stream would bound it by one line; that is a later mend.
+
+**Acceptance: the builder runs each check and reports it, and the code read runs them again.**
+- `python3 -m unittest tests.test_promotion_judge` passes unchanged, all 15 tests.
+- `python3 -I transcripts/PACE-20261216-scan-check.py --built` prints `"equal": true`. It builds a fresh repository of the cases no real history has yet:
+  - a root holding the line;
+  - the line moved, removed and added again;
+  - two promote lines;
+  - the line entering by two parents at once;
+  - the line added by a merge itself;
+  - `log.jsonl` as a tree with a file named as the line;
+  - a symbolic link;
+  - a carriage return;
+  - a NUL byte in the log.
+- **Each of five mutants, applied in turn to a scratch copy of the tree, makes `--built` print `"equal": false`:**
+  - (1) without `--diff-merges=separate`;
+  - (2) `--first-parent` in place of `--full-history`;
+  - (3) without the tree clause;
+  - (4) without `--text`;
+  - (5) no line ever added to a set.
+- `python3 -I transcripts/PACE-20261216-scan-check.py . origin/main` prints `"equal": true`: the old rule and the new on every commit of `main`'s history, for every promote line in its log.
+- `python3 -m unittest discover -s tests -t .` passes, and `python3 pins/run.py` gives every mutant KILLED, with no twin failed and none surviving.
+
+Counsel's prototype passed each of these (ADVISER.md 898, 905). It gave a report byte-identical to the old judge's on #2159, with full history (sha256 `44dfcc10eeda0a639775bf7f949ab684842fc9b0d7093da95a0006efd49d3503`). The new judge took 14 minutes there against 23 for the old.
 
 ### Part 3: the pins in four shards
 
-`.github/workflows/tests.yml`'s `pins` job becomes four by matrix. Shard k runs `pins/run.py --only` on the pins whose index in `pins.PINS` is k mod 4. Every pin's name falls in exactly one shard, by its index. `run.py` drops an unknown name without a word and runs every pin when given none (line 166), so the guard is the workflow's own: the job stops on an empty shard, on a name that is not letters, digits and `_`, or on a name given twice (ADVISER.md 900). **The property, as a reader tests it:** the four shards' names, taken together, are exactly `pins.PINS`'s names, each once. In a checkout of `b0244cc7a424e2473a3af459cb774d27c3cca1b0`, run the workflow's own selector for k = 0 to 3 and compare: `for k in 0 1 2 3; do python3 -c '<the selector in tests.yml>' $k; done | tr ' ' '\n' | LC_ALL=C sort | uniq -c` prints 118 names, each with the count 1, and `pins.PINS`'s names, one a line through the same `LC_ALL=C sort`, are the same list. Without `LC_ALL=C`, a locale's order of `_` can make two equal lists look different (ADVISER.md 904). On `main` it holds.
-- Every mutant still runs and must be killed, and every twin must pass, as before.
+**What changes in `.github/workflows/tests.yml`, and only this.**
+- The `pins` job keeps its name, and gains a matrix `shard: [0, 1, 2, 3]` with `fail-fast: false`.
+- Its run step takes, from `pins.PINS` in the checked-out tree, the names of the pins whose index is k mod 4, for k the shard.
+- It stops the job:
+  - if any name is not letters, digits and `_`;
+  - if a name appears twice in `pins.PINS`;
+  - if the shard is empty.
+- Then it runs `python3 pins/run.py --only <those names>`.
+- The step's name says the shard.
 - `tests` still needs `pins`, and a matrix job is green only when all four shards are.
-- The herald reads only `judge` and `tests`. `main`'s branch protection requires the contexts `judge` and `tests` (`gh api repos/renavondata/jack/branches/main/protection`, ADVISER.md 900), and no ruleset requires a check. The gate job keeps its name `tests`: a layout that renamed it would leave `main` unmergeable.
-- Split by index, the shards have 30, 30, 29 and 29 pins of 118 on `main`.
-- It changes no check; it only spreads one job over four runners.
+- Nothing else in the file changes.
+
+Why the workflow guards itself: `run.py` drops an unknown name without a word, and runs every pin when given none (line 166). So every pin's running, and running once, rests on the workflow's own guard (ADVISER.md 900).
+
+**The property, as a reader tests it:** the four shards' names, taken together, are exactly `pins.PINS`'s names, each once. Run the step's selector for k = 0 to 3 and compare:
+
+`for k in 0 1 2 3; do <the selector> $k; done | tr ' ' '\n' | LC_ALL=C sort | uniq -c`
+
+This prints each name with the count 1. `pins.PINS`'s names, one a line through the same `LC_ALL=C sort`, are the same list. Without `LC_ALL=C`, a locale's order of `_` can make two equal lists look different (ADVISER.md 904).
+
+`main`'s branch protection requires the contexts `judge` and `tests` (`gh api repos/renavondata/jack/branches/main/protection`), and the herald reads only those two. So `tests` must keep its name.
 
 ### The code, and his push
 
-One commit, `b0244cc7a424e2473a3af459cb774d27c3cca1b0`, on `counsel/push-pace-20261216-b`, whose parent is `d7a3c422`. The first cut, `10777496` on `counsel/push-pace-20261216` (part 2 alone, without the `log.follow` pin), is superseded and is not pushed to `main`. It changes `judge/judge.py` (part 2) and `.github/workflows/tests.yml` (part 3), and nothing else.
-- It takes `judge/judge.py` from blob `e5259ba23d248484c4f9a5f61b3f8690cc0f635b` to blob `c65aee96497393b1244fc38a4c42692e92aa9c07` (sha256 of the file `9591277c79b9ffb18e189248bc22e71a4947ed428aabecd7e6c337ef13eeaa4f`).
-- It takes `.github/workflows/tests.yml` from blob `0c57e31df521451d68ff723502a01fb329ce1876` to blob `82b8d9a1233efe314ff7e438610d458cefb2b87d` (sha256 of the file `ed704b619964de7ea3064dbe642bbc00e7cfc1491f2827d47d5254403a0c2d1f`).
-- `git diff --full-index b0244cc7a424e2473a3af459cb774d27c3cca1b0~1 b0244cc7a424e2473a3af459cb774d27c3cca1b0 | sha256sum` gives `3cc692180bba0652988f712958d26509ba6e4aa5abbac8c21b2af5eb03a66a95`. Without `--full-index`, the `index` lines follow the clone's abbreviation (ADVISER.md 899, F1).
-- Counsel wrote it before his grant, by his Yes in ADVISER.md 897 (part 2) and 901 (part 3), so the outside read is by a model of another family. It reads this text and that diff together. **An accepting read names `b0244cc7a424e2473a3af459cb774d27c3cca1b0` in full, and says that it read `git diff --full-index b0244cc7a424e2473a3af459cb774d27c3cca1b0~1 b0244cc7a424e2473a3af459cb774d27c3cca1b0` whole and ran the checks above that it can.** A read that does not is not an accepting read of this text.
-- `transcripts/PACE-20261216-scan-check.py` lands with this text. It is run in a checkout of `b0244cc7a424e2473a3af459cb774d27c3cca1b0`, with the script copied into it.
+**The build.** After his grant of this text is on `main`, a builder writes parts 2 and 3 on the push branch `PACE-20261216-push`, by `transcripts/sessions/pace-build.md`:
+- in one or more commits, each with `Proposer: builder <model> runner-issue-<n>`;
+- changing `judge/judge.py` and `.github/workflows/tests.yml` and nothing else;
+- with no `tools/jack` verb and no pull request.
 
-**The read, enforced.** `tools/jack`'s `push_read_gate` checks no read for this push, because `judge/scope.json` does not change (its lines 190–192). His paste checks the read instead (ADVISER.md 903, F1). The review must:
-- accept;
-- have a `Reviewed tree:` that is a commit on `main` with this text at its hash;
-- have been proposed by a signed party other than counsel, and merged with the same blob, as `push_read_gate` checks for a layer;
-- name `b0244cc7a424e2473a3af459cb774d27c3cca1b0` in full.
+**The code read.** A reader of another family than the builder's then reads the branch cold, by `transcripts/sessions/pace-code-read.md`, and runs the acceptance checks again.
+- On PASS it adds one commit to the branch, holding only `transcripts/REVIEW-PACE-20261216-code.md`. That file begins `VERDICT: ACCEPT` (or `… WITH OBLIGATIONS`), then `Reviewed tree: <the builder's head, in full>`, then `Reader: reviewer; model <model>; <time>`.
+- On FAIL it writes nothing. The builder's template is filed again to mend, and the read after it.
 
-A review that fails any of these does not count, and without one the paste enters nothing.
+As with C2b's opening, the file rides the push branch and is the push's review, not a gate review.
 
-His push is `tools/jack push counsel/push-pace-20261216-b --review transcripts/<that REVIEW-PACE-20261216-*.md>`. It is built afresh as `origin/main` with `b0244cc7a424e2473a3af459cb774d27c3cca1b0` cherry-picked onto it, and its diff against `main` must be exactly the commit's. `judge/scope.json` does not change, so the push opens no layer, and it adds no counted line.
+**How a reader knows the builder did not work from the prototype** (ADVISER.md 914, 916): `pace-build.md` fetches only `main` and the push branch, and forbids reading counsel's branches. That fetch list is the control; nothing in the code can show it.
+
+**Whose hand, on a push branch.** The builder's and the reader's identities on the push branch rest on unsigned `Proposer:` trailers and the `Reader:` line, as they did for `move-promotion-judge.md` and `c2b-code-review.md`. So his push does not take the branch as it finds it (ADVISER.md 916, F1 and F2). When the code read is on the branch, counsel cuts his push paste. It names:
+- the builder's head commit;
+- the review commit;
+- the two files' sha256 at the builder's head.
+
+The law's steps here are the code read by another family and his own push. The pin is what makes his push an act on known bytes, not on the trailers. The paste is also shown to the adviser before it reaches him, as everything put to him is (R19). That is an audit, not a step of the law (ADVISER.md 918).
+
+**His push** is that second paste. Just before it pushes, it checks all of the following with the branch fetched afresh:
+- the branch's head is the named review commit;
+- its parent is the named builder's head;
+- the two files there have the named sha256;
+- the review file accepts, with `Reviewed tree:` that head;
+- `main`'s two files still have the bytes the builder started from.
+
+It then cherry-picks the builder's commits onto `main` and runs `tools/jack push PACE-20261216-push --review <that file>`, so the entry's `review` is the file's hash.
+
+`judge/scope.json` does not change, so the push opens no layer, and it adds no counted line.
 
 ## 3. Rows of the pace text
 
@@ -119,10 +181,12 @@ index bb5443e..d3966c4 100644
 
 ## 5. The order
 
-1. This text lands, signed by counsel just after a merge. The templates' change in §6 and the script of part 2 come with it.
-2. A model of another family than counsel's reads this text and the code of parts 2 and 3 cold (`review-brief.md`, window `PACE-20261216`), and names the commit it read, as §2 says. A FAIL comes back to counsel.
-3. On an accepting read, one paste of his enters his grant of this text and pushes parts 2 and 3 (`grant-push-pace.sh`). He runs it only after the cap paste (`grant-push-cap2.sh`) has printed `Done`: the pace paste will not start beside the cap paste, but the cap paste would start beside it (ADVISER.md 904).
-4. After his grant, the first row of §3 is filed through the courier. After his push, the second is. Part 4 waits for his next `fix` on the runner.
+1. This text lands, signed by counsel just after a merge. The templates of §6 come with it.
+2. A model of another family than counsel's reads this text cold (`review-brief.md`, window `PACE-20261216`). A FAIL comes back to counsel.
+3. On an accepting read, his first paste, `grant-pace.sh`, checks the read again and enters his grant of this text, and nothing more. He runs it only after the cap paste (`grant-push-cap2.sh`) has printed `Done`: the pace paste will not start beside the cap paste, but the cap paste would start beside it (ADVISER.md 904).
+4. When his grant is on `main`, counsel files `pace-build.md` and, when the branch is pushed, `pace-code-read.md`. A FAIL of the code read files the build again, to mend.
+5. When the code read has passed on the branch, counsel cuts his second paste, pinned as §2 says. It is shown to the adviser before it reaches him. That paste is his push.
+6. After his grant, counsel files §3's first row. After his push, counsel files the second. Part 4 waits for his next `fix` on the runner.
 
 Not in this text, each waiting for the figures after this one lands and for his word or its own argument:
 - rows 2 and 4 of ADVISER.md 892: one run of the checks per merge, and `prefix_broken`;
@@ -139,10 +203,23 @@ So a merge takes about 52 minutes, against 94.
 
 ## 6. The templates
 
-`lane-build.md` and `lane-read.md` take a row from this text's §3 table when its branch cell names `{BRANCH}`, before they look in B and L. They check his grant of this text by its hash, as they check B's: none, and the row waits. Their titles, the law's paragraph, step 2, step 3 (`lane-build.md`) and *What you read* (`lane-read.md`) now name this text as P. Nothing else in them changes.
+- **`lane-build.md` and `lane-read.md`** take a row from this text's §3 table when its branch cell names `{BRANCH}`, before they look in B and L.
+  - They check his grant of this text by its hash, as they check B's: none, and the row waits.
+  - Their titles, the law's paragraph, step 2, step 3 (`lane-build.md`) and *What you read* (`lane-read.md`) now name this text as P.
+  - Nothing else in them changes.
+- **`pace-build.md`** (new) is the builder's for parts 2 and 3, on the push branch, in the pattern of `move-promotion-judge.md`. It builds only once his grant of this text is on `main`.
+- **`pace-code-read.md`** (new) is the code read's, by a model of another family than the builder's, in the pattern of `c2b-code-review.md`.
 
 ## 7. What it replaces
 
 His grant replaces nothing in the short text. It fills, in part, that text's §4 last paragraph: "Counsel's text for them comes next after L1a, under §2." Of the mends that paragraph names, `judge/judge.py` line 350 (`prefix_broken`) is not in this one, and of `.github/workflows/` only the pins' shards are.
+
+**L1c-2's lines do not come in this push (runner #1952, F4).**
+- `transcripts/BRIEF-CAP-20261215-draft.md` line 23 says L1c-2's lines, "about 750 counted", "come in the pace push".
+- `transcripts/BRIEF-CAP2-20261216-draft.md` line 43 says "its lines come in the pace push, as its text says".
+- This push carries no counted line.
+- His grant of this text replaces "the pace push" in those two sentences with "the push of L1c-2's own text", which raises the cap for them in that push.
+
+His two rulings of 16 December (ADVISER.md 897 and 901), which let counsel write parts 2 and 3 before his read, are not used. The code is written after his grant, by a builder, as the charter and SPEC say.
 
 **His grant, to type:** "A2.10 for transcripts/BRIEF-PACE-20261216-draft.md: before entering this I read transcripts/BRIEF-PACE-20261216-draft.md at sha256 <hash> and approved it unchanged."

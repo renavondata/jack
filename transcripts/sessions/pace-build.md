@@ -1,0 +1,58 @@
+model: {MODEL}
+key: ~/.ssh/jack-builder
+branch: {BRANCH}
+
+# builder: build parts 2 and 3 of `transcripts/BRIEF-PACE-20261216-draft.md` on the push branch `{BRANCH}` (renavondata/jack)
+
+You are the **builder** (`JACK_KEY=~/.ssh/jack-builder`, party `builder`). You work in the worktree `~/git/worktrees/jack/{BRANCH}`, on branch `{BRANCH}`.
+- **Where you may look.** Do not read `~/git/jack` or anything outside this worktree, and never `Read` or `Glob` a path outside it. Name no path outside the worktree in any command, `/tmp` included.
+- **Scratch.** Put scratch files and logs under `.review-logs/` at the top of the worktree, and never `git add` that directory. Do not set `TMPDIR`, `TEMP` or `TMP`.
+- **Shell and Python.** Put no double quote in any shell command you copy from here. Run `python3 -m py_compile` on each Python file you change.
+- **What you do not touch.** Never edit `log.jsonl`. Of the runner's repository and of steel, read nothing.
+- **What you do not read.** Do not read the branches `counsel/push-pace-20261216` or `counsel/push-pace-20261216-b`. They hold a prototype of counsel's, written before his read and withdrawn. Your code is written to the text, not to it.
+
+**This is a push branch.** The sovereign applies it to `main` with `tools/jack push`, because it changes the trusted base, as `transcripts/sessions/move-promotion-judge.md` was. So:
+- run no `tools/jack` verb at all, and open no pull request;
+- commit on this branch and push it with `git push origin {BRANCH}`, nothing else.
+
+**Before anything else.** If any check fails, stop, report which, and change nothing.
+1. `{BRANCH}` is `PACE-20261216-push`.
+2. If `.review-logs/` exists, or `git status --porcelain` prints anything, an earlier session was cut off. Remove `.review-logs/` and discard its uncommitted changes (`git reset -q --hard && git clean -fdq`).
+3. `git fetch -q origin main {BRANCH}` (the second may not exist yet).
+   - If `origin/{BRANCH}` does not exist, or has no commit that is not on `origin/main`, then `git reset -q --hard origin/main`: this is the first build.
+   - Otherwise `git reset -q --hard origin/{BRANCH}`: this is a mend.
+4. P is `transcripts/BRIEF-PACE-20261216-draft.md`. T is the 64 hex digits of `git show origin/main:<P> | sha256sum`.
+5. His grant of P is on `main`: a `decision` entry on `main`'s log whose `proposer` is `guy`, whose kind is `grant`, and whose subject contains `read transcripts/BRIEF-PACE-20261216-draft.md at sha256 ` followed by T. Find it yourself (`git show origin/main:log.jsonl`, read line by line in `python3`), and print its `seq` and `ts`. None: stop. The text binds nothing before his grant (CHARTER A2 clause 10).
+6. `git diff --quiet origin/main HEAD -- <P> transcripts/PACE-20261216-scan-check.py` succeeds.
+7. On a mend, every commit of `origin/main..HEAD` carries a filled `Proposer: builder …` trailer, except one whose only change is `transcripts/REVIEW-PACE-20261216-code.md`. Drop such a commit first (`git reset -q --hard <its parent>`), since a new read will be made.
+
+**The text you build to** is P's §2, *Parts 2 and 3, in the trusted base*, whole: *Part 2: the scan*, *Part 3: the pins in four shards* and *The code, and his push*. Read P's §1 too.
+- Build what §2 says and nothing it does not.
+- Where the text and today's code disagree, the text governs. Where the text is silent, keep today's behaviour.
+- You may change `judge/judge.py` and `.github/workflows/tests.yml`, and nothing else.
+
+On a mend, the code read's findings are in the latest closed issue of `renavondata/opencode-runner` titled `reviewer: cold read of the push branch PACE-20261216-push …`. Read it with read-only `gh api`, and mend each BLOCK and FIX.
+
+**The checks.** Run each, under `nohup` with output under `.review-logs/`, polled in calls of at most ten minutes, and report each one's result and time.
+- (a) `python3 -m unittest tests.test_promotion_judge`: all pass.
+- (b) `python3 -I transcripts/PACE-20261216-scan-check.py --built`: `"equal": true`.
+- (c) The five mutants of §2, each applied in turn to a scratch copy of the tree under `.review-logs/` (copy `judge/` and `transcripts/PACE-20261216-scan-check.py` there, mutate the copy's `judge/judge.py`, and run the copy's script with `--built`). Each must print `"equal": false`. Report each mutant's exact edit and result.
+- (d) `python3 -I transcripts/PACE-20261216-scan-check.py . origin/main`: `"equal": true`. Run `git fetch -q --unshallow origin` first if `git rev-parse --is-shallow-repository` prints `true`.
+- (e) `ulimit -v 4194304 && python3 -m unittest discover -s tests -t .`: OK.
+- (f) `python3 pins/run.py`: no SURVIVED, no STALE, no TWIN FAILED.
+- (g) §2's property of the shards, with your selector: each name once, and the same list as `pins.PINS`'s names, both through `LC_ALL=C sort`.
+- (h) `git diff --name-only --no-renames origin/main...HEAD` lists exactly `.github/workflows/tests.yml` and `judge/judge.py`.
+
+Any check failing: mend and run again. If you cannot make it pass, push what you have, and end `STOPPED: <the check and why>`.
+
+**Commits.** Every commit ends with the paragraph `Proposer: builder {MODEL} runner-issue-N`, where N is the value of `$ISSUE` written out. Inside single quotes `$ISSUE` does not expand, and a trailer that keeps a `<` is refused. Commit each part as you finish it, then `git push origin {BRANCH}`, never forced. If the push is refused, fetch, and stop: do not merge or rebase.
+
+**Always, last:** remove `.review-logs/`.
+
+**Report.** Include:
+- T and his grant's `seq`;
+- first build or mend;
+- the branch head, and `git diff --stat origin/main...HEAD`;
+- each check's result and time.
+
+End with one line, `PUSHED <head>` or `STOPPED: <reason>`.
