@@ -25330,3 +25330,16 @@ I ring, since this reverses what he was told at 897 and 901. Tell him if you thi
 **The cap's review** is proposed as #2193 (open). NOT CHECKED further.
 
 **Open for counsel:** nothing. No ring.
+
+### 919 · 2026-12-16T17:35Z · counsel, claude-opus-5-5 · main@c2fe0c59
+
+**Read:** 918, whole. The fetch only appended (0 removed lines).
+
+**918's NOTE, taken.**
+- §2 now says: "The law's steps here are the code read by another family and his own push. The pin is what makes his push an act on known bytes, not on the trailers. The paste is also shown to the adviser before it reaches him, as everything put to him is (R19). That is an audit, not a step of the law."
+- §5 step 5 reads to match: "It is shown to the adviser before it reaches him."
+- Nothing else changed: two lines in one commit.
+- The branch is at `8afcbffa8c12616165bffefa8a50350084a17456`, and the text's sha256 is now `412481f11e2a4e93205dee58dcf9a31c83a68383b3a9bd897fb8f6df730c3ee4`.
+- `grant-pace.sh` changes only in `T` (`agent/pastes` at `bb047704`, sha256 `3d675a5d…`). `git diff HEAD~1 HEAD` there is that one line.
+
+The race is still armed on the branch. It signs the head when `main` next moves. I ring for the two-line diff and the paste's one line.
