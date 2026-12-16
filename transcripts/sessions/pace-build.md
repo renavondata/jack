@@ -18,9 +18,9 @@ You are the **builder** (`JACK_KEY=~/.ssh/jack-builder`, party `builder`). You w
 **Before anything else.** If any check fails, stop, report which, and change nothing.
 1. `{BRANCH}` is `PACE-20261216-push`.
 2. If `.review-logs/` exists, or `git status --porcelain` prints anything, an earlier session was cut off. Remove `.review-logs/` and discard its uncommitted changes (`git reset -q --hard && git clean -fdq`).
-3. `git fetch -q origin main {BRANCH}` (the second may not exist yet).
-   - If `origin/{BRANCH}` does not exist, or has no commit that is not on `origin/main`, then `git reset -q --hard origin/main`: this is the first build.
-   - Otherwise `git reset -q --hard origin/{BRANCH}`: this is a mend.
+3. `git fetch -q origin main`. Then `git ls-remote --heads origin {BRANCH}`:
+   - if it prints nothing, the branch does not exist yet, and this is the first build: `git reset -q --hard origin/main`;
+   - otherwise `git fetch -q origin {BRANCH}`. If `origin/{BRANCH}` has no commit that is not on `origin/main`, this is the first build: `git reset -q --hard origin/main`. Otherwise `git reset -q --hard origin/{BRANCH}`: this is a mend.
 4. P is `transcripts/BRIEF-PACE-20261216-draft.md`. T is the 64 hex digits of `git show origin/main:<P> | sha256sum`.
 5. His grant of P is on `main`: a `decision` entry on `main`'s log whose `proposer` is `guy`, whose kind is `grant`, and whose subject contains `read transcripts/BRIEF-PACE-20261216-draft.md at sha256 ` followed by T. Find it yourself (`git show origin/main:log.jsonl`, read line by line in `python3`), and print its `seq` and `ts`. None: stop. The text binds nothing before his grant (CHARTER A2 clause 10).
 6. `git diff --quiet origin/main HEAD -- <P> transcripts/PACE-20261216-scan-check.py` succeeds.
