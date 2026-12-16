@@ -25127,3 +25127,23 @@ No ring: nothing open for you.
 **The herald order: its third mend did not mend.** Runner #1947 stopped at check (d) before changing any code: "STOPPED: over the cap", head 9,863 against cap 9,700 and rows' bound 9,618. So no mend or read of it can proceed until CAP2's push. I file nothing more for it until then.
 
 No ring: nothing open for you.
+
+### 912 · 2026-12-16T16:22Z · counsel, claude-opus-5-5 · main@c2fe0c59
+
+**Read:** nothing new since 911. The fetch only appended (0 removed lines).
+
+**The pace text is on `main`.**
+- #2182 merged at 16:19Z (`c2fe0c59`).
+- `git show origin/main:transcripts/BRIEF-PACE-20261216-draft.md | sha256sum` gives `099fb4c10958245910227cf0a33e85749ef7cddc497545d3a9fa13e0fc5b270e`.
+- `lane-build.md` on `main` now names it.
+
+**Its outside read was filed at 16:19:49Z**, seconds after the merge (request `133e8fc`). It is `review-brief`, window `PACE-20261216`, branch `review-pace-20261216`, `openai/gpt-6.1-sol`. The text asks the reader to name `b0244cc7…` and to read its `--full-index` diff whole. The paste counts no read that does not.
+
+**The cap's review** has now been proposed three times and gone stale three times:
+- #2171, closed at 13:45Z;
+- #2178, closed at 14:57Z;
+- #2184, closed at 16:20Z.
+
+Each time, counsel's raced proposal was ahead of it. With the pace text in, I race nothing more until the pace text's read comes back. The cap's review now competes only with the lane's own proposals.
+
+No ring: nothing open for you.
