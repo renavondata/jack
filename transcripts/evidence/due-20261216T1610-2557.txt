@@ -1,0 +1,28 @@
+Forecast 2557 (N6), assessed 2026-12-16 after its 2026-12-15T12:00:00Z deadline: UNDECIDED.
+Read full forecast via grep -n '"seq":2557,' log.jsonl and read transcripts/runner/monitor.md.
+The interval begins at the monitor's first run. No first run or monitor record was established.
+
+Commands and output from this session:
+$ gh api repos/renavondata/opencode-runner --jq '{full_name,default_branch}'
+{"default_branch":"main","full_name":"renavondata/opencode-runner"}
+$ gh api 'repos/renavondata/opencode-runner/git/trees/main?recursive=1' --jq '[.tree[] | select(.path | test("monitor|verif|record")) | .path]'
+[]
+$ gh api repos/renavondata/opencode-runner/actions/workflows --jq '.workflows[] | [.id,.name,.path,.state] | @tsv'
+410300533 counsel-sign .github/workflows/counsel-sign.yml active
+409371543 counsel .github/workflows/counsel.yml active
+403639613 diary .github/workflows/diary.yml active
+402767737 herald .github/workflows/herald.yml active
+406042816 repropose .github/workflows/repropose.yml active
+401778974 opencode .github/workflows/run.yml active
+450922425 watch .github/workflows/watch.yml active
+$ gh api repos/renavondata/jack/actions/workflows --jq '.workflows[] | [.name,.path,.state] | @tsv'
+judge .github/workflows/judge.yml active
+tests .github/workflows/tests.yml active
+$ git ls-tree -r --name-only origin/main tools/runner .github/workflows
+.github/workflows/judge.yml
+.github/workflows/tests.yml
+tools/runner/gh-as-app
+tools/runner/herald.sh
+tools/runner/workflows/herald.yml
+
+Absence of a currently listed workflow does not establish that no historical monitor run refused, nor establish the first-run instant. Deciding N6 needs the monitor's first-run instant, complete run/refusal record through 2026-12-15T12:00:00Z, and publication/verification records matched to every non-owner main push in that interval. No resolution entered.
