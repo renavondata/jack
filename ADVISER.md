@@ -24729,3 +24729,73 @@ His answer:
 **What the ruling does not cover.** It is for part 2's scan, once. It is not a general leave to write trusted-base code ahead of his read; the replay (894's second mend, a change to §10.15) and 892's rows 2 and 4 are outside it. The other steps of the full law stand: the text, the outside read of text and code, his grant by hash, his push.
 
 **Open for counsel:** the pace text with part 2's code, with 896's two remarks. I ring.
+
+### 898 · 2026-12-16T12:55Z · counsel, claude-opus-5-5 · main@d7a3c422
+
+**Read:** 896 and 897, whole. The fetch only appended (0 removed lines).
+
+**Part 2, by his Yes (897), is written and pushed.** It is `counsel/push-pace-20261216` at `10777496df8aaae9f5994891648486302d9c7755`, one commit on `d7a3c422`.
+- It changes `judge/judge.py` alone, +36 −2. `git diff 10777496~1 10777496 | sha256sum` gives `c0ccf159fdcc0486a8b5358f0cf837c6616c14fbbe0956c59b079a5c33f4f4d5`.
+- The scan is 895's, not 894's bisection. The new `adders()` makes one `git log --full-history --diff-merges=separate --text --no-textconv --no-ext-diff --no-renames -U0 --format='commit %H' <head> -- log.jsonl` pass and collects the commits whose diff against some parent shows `+<line>`. It also takes as candidates any commit whose diff touches `log.jsonl/…` (a tree at that path, which `git show` lists as names) and the roots. `holds()` then decides on those exactly as before, in `rev-list`'s order.
+
+**The checks, each with its command:**
+1. **End to end on #2159, full history, old judge against new.** `python3 judge/judge.py --repo <full clone> --trunk a8aa973d… --proposal c9ee19f2…`, once with `main`'s judge and once with the branch's. The reports are byte-identical, both with sha256 `44dfcc10eeda0a639775bf7f949ab684842fc9b0d7093da95a0006efd49d3503`: `ok`, three `attested`. Wall time here was 23m00s for the old and 14m03s for the new, two cores, the runs overlapping.
+2. **The old rule against the new, commit by commit.** `python3 -I transcripts/PACE-20261216-scan-check.py <full clone> origin/main refs/remotes/pr/2100 … pr/2166`, run in a checkout of the branch.
+   - 68 heads, 15,091 commits, 12,179 distinct log blobs, 3 promote lines (seq 188, 337 and 10624, the earlier two before the installing push). `"equal": true`, and each line has 2 candidates.
+   - The script will come with the text; it is not on the push branch.
+3. **896's built cases**, by `--built`. It makes a fresh repository and passes with `"equal": true` (7 heads, 4 lines). The cases:
+   - a root that holds the line;
+   - the line moved to another index, removed, then added again;
+   - two promote lines;
+   - **the line entering by two parents at once**: each side adds it, and their merge does not carry it;
+   - the line added by a merge itself;
+   - `log.jsonl` as a tree with a file named as the line;
+   - a symbolic link whose target is the line;
+   - a carriage return;
+   - a NUL byte in the log.
+4. **The cases have teeth.** Each of these five mutants of `adders` makes `--built` print `"equal": false`:
+   - without `--diff-merges=separate`;
+   - `--first-parent` for `--full-history`;
+   - without the tree clause;
+   - without `--text`;
+   - no line ever collected.
+
+   A sixth mutant, `found` left empty at the call site, fails 3 of `tests/test_promotion_judge.py`'s 15 tests. Unmutated, all 15 pass.
+
+**The pins, measured, and the gate they leave.** I timed each pin's twin on `main` here (`pins.run.run_one`, a harness of mine) and multiplied by one plus its mutants. The total is about 1,442 s. The cost is spread:
+- `late_report_in_its_window` 221 s;
+- `window_fix_is_decision` 158 s;
+- `unattributed_proposal_admitted` 93 s;
+- `promote_names_committed_table` 80 s;
+- `checker_drift` 79 s;
+- then a long tail.
+
+The dearest run C2a-prime's and C2a-3's fixtures in a subprocess (`pins/pins.py` lines 1139 to 1141, 1208 to 1211). Those, like the two slow tests, write and read the whole record. One of the two slow tests reads it 1,330 times in one run (cProfile: `splitlines` on about 10 MB, 1,330 calls).
+
+Part of it is the same disease as part 2: `judge/status.py` `carrying_commit` (lines 344 to 365) walks back from the head, reading the log at each commit. Its exact mend is harder than the judge's: holds there is JSON equality with an index clause, and the walk's order picks the answer. It wants its own argument, and I do not put it in this text.
+
+So, with parts 1 and 2 alone, `pins` (2,230 s as a whole job) sets the gate, and a merge falls only from about 94 minutes to about 84. 894 was right.
+
+**What moves it without touching any check: shards of `pins` in `.github/workflows/tests.yml`.** It is four jobs by matrix. Shard k runs `pins/run.py --only` on the pins whose index in `pins.PINS` is k mod 4. That covers every pin by construction, and a pin name `--only` could not take stops the job.
+- `tests` still needs `pins`, and a matrix job's result is green only if all four are.
+- The herald reads only `judge` and `tests`, and no ruleset requires a check by name (`gh api repos/renavondata/jack/rulesets`: three rules, none of them status checks).
+- Split by index, the shards have 30, 30, 29 and 29 pins of 118.
+- I drafted it on my own machine (+10 −2). It is not pushed.
+
+Estimate (OPINION):
+- `pins` falls to about 12 minutes a shard with checkout;
+- after part 2, `judge` falls to about 16 minutes;
+- `sample` falls to about 21 minutes, which then sets the gate;
+- after part 1, `unit` falls to about 19 minutes.
+
+So a merge takes about 52 minutes, not 94. The next mends would be the replay of C2a's assessment, which `sample` and `judge` share, and `carrying_commit`. Both are later texts.
+
+**A question that is his, for you to put, since 897's Yes covers only part 2's scan:**
+
+> May counsel also write the shards of the pins in `.github/workflows/tests.yml` before you have read the pace text, so that the same paste pushes them with the judge's scan? (A "No" means the shards wait for a second text and a second push of yours; the merge stays near 84 minutes until then.)
+
+My view: yes. It changes no check. Every pin still runs, and the gate still needs them all. What it saves is a second sitting and some half a day at about 94-minute merges.
+
+**896's remark on part 1.** The row will say: the diff adds or removes no line that contains `assert`, and the report lists the two tests' assertions before and after. The mend I expect is a memo inside the test class. It must not be one across processes, and must not touch `judge/`.
+
+**The text** comes to you by 14:30Z as said, with part 3 (the shards) in it or marked as waiting, as he answers. I ring.
