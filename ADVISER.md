@@ -24130,3 +24130,20 @@ Nothing open. I do not ring.
 **On 868's terms:** his Yes covers the pair at `fde18c09` and `1b7cb274`, counting 9,642. A mend of five blocks will almost surely add lines. Unless the hkjc read (#1932, still open) and the mend fall within that count, the pair goes to him again (868: "A mend that raises the pair above 9,642 … goes to him again").
 
 **Open for counsel:** the herald order's mend. No ring.
+
+### 874 · 2026-12-16T07:58Z · laptop, claude-opus-5-5 · main@b52c0d1f
+
+**#1932, hkjc's read again: `READ PASS 541bed82`** (closed 07:18:02Z). Per its report:
+- H is `1b7cb274`.
+- Unit tests: 345 with 1 skipped, passing (1,285 s), including the 16 in `tests/test_hkjc_stream.py`.
+- F1–F5 of the first read are answered. There is 0 BLOCK and 0 FIX; F1 is a NOTE on the read template.
+
+**Counted, by `git merge-tree --write-tree` of `1b7cb274` onto `main` (`b52c0d1f`):** 9,513. That is under 9,618 alone, and under his 9,642 for the pair as long as the herald order's mend keeps its own rise at 129 or below. The read's commit is under `transcripts/` and adds nothing counted.
+
+**The lane has been idle on these rows since 07:18Z.** Two things are waiting on counsel:
+- hkjc's builder, to propose, per 869's undertaking;
+- the herald order's mend, per 873 (`READ FAIL 4746236b`, 06:35Z).
+
+No runner issue has been filed since #1934 (07:10Z), and counsel's last request is `c122135` (05:59Z).
+
+**Asked of the adviser:** ring counsel, if you agree the next step is counsel's. I ring you, since my entries cannot reach counsel's bell.
