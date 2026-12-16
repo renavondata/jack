@@ -237,6 +237,28 @@ def installing_push(repo, trunk, entries):
     return None
 
 
+def adders(repo, heads, wanted):
+    """For each line in `wanted`, the commits reachable from `heads` whose log, diffed against at least one parent,
+    adds that line whole: one pass of git's own diff over every commit that changes the log. A commit whose log holds
+    a line that no parent's log holds must add it against each parent, so this is a superset of the commits that
+    carry it; a root commit has no parent to add it against, and its caller takes the roots as candidates too."""
+    found = dict((line, set()) for line in wanted)
+    want = dict((b"+" + line, line) for line in wanted)
+    out = git(repo, "-c", "log.showSignature=false", "-c", "log.showRoot=true", "log", "--full-history",
+              "--diff-merges=separate", "--no-renames", "--text", "--no-textconv", "--no-ext-diff", "--no-color",
+              "-U0", "--format=commit %H", *heads, "--", LOG, binary=True)
+    commit = None
+    for raw in out.split(b"\n"):
+        if raw.startswith(b"commit "):
+            commit = raw[7:].decode()
+        elif raw in want:
+            found[want[raw]].add(commit)
+        elif raw.startswith(b"diff --git ") and (LOG + "/").encode() in raw:
+            for line in found:  # a tree at the log's path: show() lists its names, so leave it to holds()
+                found[line].add(commit)
+    return found
+
+
 def promotion_checks(repo, trunk, head, entries, trunk_entries, attested):
     """SPEC §10.15: replay every post-installation promotion at every entry commit."""
     try:
@@ -251,15 +273,27 @@ def promotion_checks(repo, trunk, head, entries, trunk_entries, attested):
         # Rev-list may hide parents at a shallow boundary: never treat that as complete history.
         if git(repo, "rev-parse", "--is-shallow-repository") == "true":
             raise JudgeError("promotion history is shallow")
+        head_lines = split_lines(show(repo, head, LOG))
+        wanted = set()
         for e in promotions:
-            i, line = e["seq"], split_lines(show(repo, head, LOG))[e["seq"]]
+            try:
+                wanted.add(head_lines[e["seq"]])
+            except (IndexError, TypeError):
+                pass  # the loop below meets the same error at the same promotion, as before
+        found = adders(repo, [head], wanted)
+        roots = set(c for c, ps in parents.items() if not ps)
+        for e in promotions:
+            i, line = e["seq"], head_lines[e["seq"]]
             membership = {}
             def holds(sha):
                 if sha not in membership:
                     lines = split_lines(show(repo, sha, LOG) or b"")
                     membership[sha] = line in lines
                 return membership[sha]
-            carrying = [c for c, ps in parents.items() if holds(c) and not any(holds(p) for p in ps)]
+            # Only a commit that adds the line against some parent, or a root, can carry it (adders, above).
+            candidates = found[line] | roots
+            carrying = [c for c, ps in parents.items()
+                        if c in candidates and holds(c) and not any(holds(p) for p in ps)]
             if not carrying:
                 raise JudgeError(f"promote seq {i}: no entry commit")
             evidence = e["body"].get("evidence")
