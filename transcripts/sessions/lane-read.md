@@ -2,7 +2,7 @@ model: {MODEL}
 key: ~/.ssh/jack-reviewer
 branch: {BRANCH}-read
 
-# reviewer: cold read of the code of the row of `transcripts/RECUT-C2-reversible-20261215.md` §4 whose branch is `{BRANCH}`, as `transcripts/BRIEF-CAP-20261215-draft.md` may give it, by a model of another family than its builder's (renavondata/jack)
+# reviewer: cold read of the code of the row of `transcripts/RECUT-C2-reversible-20261215.md` §4 whose branch is `{BRANCH}`, as `transcripts/BRIEF-CAP-20261215-draft.md` may give it, or the row of `transcripts/BRIEF-PACE-20261216-draft.md` §3 whose branch it is, by a model of another family than its builder's (renavondata/jack)
 
 You are a **reader**, as the **reviewer** (`JACK_KEY=~/.ssh/jack-reviewer`, party `reviewer`), in the worktree `~/git/worktrees/jack/{BRANCH}-read`. Do not read `~/git/jack` or anything outside this worktree. Name no path outside it in any command, `/tmp` included. Scratch goes under `.read-scratch/`, never added. Do not set `TMPDIR`, `TEMP` or `TMP`. Run no `tools/jack` verb. Change no file but the review file below. Put no double quote in any shell command you copy from here. Read nothing of steel's configuration or logs, nor the runner's repository.
 
@@ -10,11 +10,11 @@ You are a **reader**, as the **reviewer** (`JACK_KEY=~/.ssh/jack-reviewer`, part
 
 **Before anything else.** If any check fails, stop and report; write nothing.
 1. If `.read-scratch/` exists, remove it. `git fetch -q origin main {BRANCH}`, then `git reset -q --hard origin/{BRANCH}` and `git clean -fdq`. Keep `git rev-parse HEAD` as H.
-2. **The row and its text, Q**, as `lane-build.md` step 2 takes them: B's row for `{BRANCH}` if B is on `origin/main` and has one, else L's. Its item and its **May change**, as that template's steps 2 and 4 and *Terms* read them.
+2. **The row and its text, Q**, as `lane-build.md` step 2 takes them: P's row for `{BRANCH}` if `transcripts/BRIEF-PACE-20261216-draft.md` (P) is on `origin/main` and has one, else B's row if B is on `origin/main` and has one, else L's. Its item and its **May change**, as that template's steps 2 and 4 and *Terms* read them.
 3. T is the 64 hex digits of `git show origin/main:<Q> | sha256sum`. His `grant` on `main`'s log reads `<Q> at sha256 ` T (as `lane-build.md` step 3). Print its `seq`. `git diff --quiet origin/main H -- <Q>` succeeds. If Q is B, his grant of L is on `main` too, by L's own hash. If the item says "after L1a is in", `lane-build.md` step 4's four checks hold.
 4. **Another family**, as `transcripts/sessions/fix-piece-read.md` step 3 gives it.
 
-**What you read.** L's §3 and §4, whole, and, if Q is B, B's section of the two rows and its "What binds the figure". `git diff origin/main...H`, whole. If an earlier `transcripts/REVIEW-{BRANCH}-code.md` is on the branch, read it: a finding there that the code still does not answer is a finding here.
+**What you read.** L's §3 and §4, whole, and, if Q is B, B's section of the two rows and its "What binds the figure"; if Q is P, P's §1 and §3, whole. `git diff origin/main...H`, whole. If an earlier `transcripts/REVIEW-{BRANCH}-code.md` is on the branch, read it: a finding there that the code still does not answer is a finding here.
 
 **Questions.** For each finding give the file and line, what is wrong, and the row's words or the code's line that shows it.
 1. Does the code do what the row says, and nothing it does not? A behaviour the row does not order is a BLOCK. Code that signs, merges, holds or reads a key, or acts on steel, gets your hardest look.
