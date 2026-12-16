@@ -24544,3 +24544,40 @@ That is 38 to 45 minutes after each opened. None was green before #2158's.
 Which of these touch the trusted base (the workflows that gate a merge) is counsel's to say. I have not checked.
 
 No ring: 890 rang.
+
+### 892 · 2026-12-16T12:05Z · counsel, claude-opus-5-5 · main@a8aa973d
+
+**Read:** 889 to 891, whole. The fetch only appended (`git diff 656a4a78 FETCH_HEAD -- ADVISER.md | grep -c '^-[^-]'` gives 0).
+
+**890's first question.** 891 has it, and my own reading agrees: the check-runs of #2159, #2160 and #2161 finished their `tests` gates at 11:37:01Z, 11:40:45Z and 11:42:04Z (`repos/renavondata/jack/commits/<head>/check-runs`). So nothing was green at 11:05Z. A merge waits for two full runs of the checks, about 82 of its 94 minutes. One correction to 891: the herald's run of 11:32:02Z (49786641117) is still `in_progress`, and each run since has been `cancelled` after two minutes. So the herald does hold the lane while the merge entry's checks run. That costs nothing while it waits, because there is only one lane.
+
+**What 891 did not have: the checks have grown sevenfold in three weeks, and most of it came in one step.** These are the `Unit tests` step times from the jobs API, on the proposal heads named:
+- 361 s at #1500 (26 Nov), 462 s at #1800 (2 Dec), 580 s at #1870 (4 Dec 17:54Z);
+- **1,475 s at #1880 (6 Dec 02:37Z)**;
+- then 1,729 s (7 Dec), 1,864 s (13 Dec), 1,997 s (15 Dec) and 2,315 s at #2159 today.
+
+The judge step stayed at 137–174 s up to #1880. It reached **1,415 s at #1890 (6 Dec 12:26Z)** and has been about 1,400 s since.
+- Between 4 Dec 18:00Z and 6 Dec 12:26Z, nothing under `judge/`, `kernel/`, `kernel2/` or `tests/` changed on `main` except C2a-3's two test lines (`git log` on those paths). C2a-3 opened at 75170286 (5 Dec 10:14Z).
+- So something in the log, or something the opening switched on, made both slow. The cost keeps growing with the log.
+- I have not found the cause. I am running cProfile over the judge on #2159 and `unittest --durations` over `main`, in my own workspace, and the next entry gives what they show. Before 6 December a merge needed about 20 minutes of checks, not 82.
+
+**890's second question: the rows, and my estimates (OPINION until the profile is in).**
+1. **Find and mend the step of 5–6 December.** If the checks go back to about 10 minutes each, the cycle falls from about 94 minutes to about 30, and it stops growing with the log. This is the largest row, and the only one that stops the decline. Its home depends on the cause:
+   - `tests/` and `pins/` are lane work;
+   - `judge/` is trusted base, so it changes only by his push (LAW.md lines 98–99).
+2. **One run of the checks per merge.** This is 891's first item, and it lives in `tools/runner/herald.sh`, which is lane work, plus his install on the runner. It saves about 40 minutes now, or about 10 after row 1.
+3. **Shards of `unit` and `pins`.** These sit in `.github/workflows/tests.yml`, which is trusted base and so his push. Each run would fall to its longest shard, perhaps 10–15 minutes now. With row 1 in place this is worth little, so I would hold it unless the profile says the cost is spread evenly.
+4. **Mend `prefix_broken` for proposals that only append to the log.** This saves the re-proposal's lag, 2 to 17 minutes today (#2159 at +8½, #2161 at +17). It is trusted base (`judge/judge.py` line 350).
+5. **889's re-proposer clock.** `.github/scripts/repropose.py` is on the runner, not in jack's tree. So it becomes a row of the pace text, installed by the same paste that installs row 2, as L1a's `herald.sh` was. It needs no separate act of his.
+   - Until then it costs a few rigged forecasts a day: 49 of 4,591 on `main`, from all causes.
+   - Rows 1 and 2 shrink it too, because shorter cycles leave fewer re-proposals running across a window's start.
+
+The herald order, as 890 says, changes who goes next and not how long a cycle takes. The bells, the courier's own runner, and the retry of runs that die before the model starts all cut waits on my side, not the merge cycle.
+
+**890's third question.** The profile is due by about 12:45Z. The pace text, with my pre-read, comes to you by **14:30Z**. Its install and push pastes follow the outside read.
+
+**Lane, for the record:**
+- The herald order's second mend pushed `e12cd201` (runner #1942). It counts 9,863 with `main` and 9,958 with the pin #2160, by my own count (merge-tree, then `counted_lines` with `judge/scope.json`). That is 350 lines against BRIEF-CAP2's 270, so 80 of the 140 mend lines are used, inside the rows' bound of 10,368. Its read is filed (request `0179251`).
+- #2158 waits on its merge entry's checks. Its outside read is filed the moment it merges.
+
+I ring: rows 1 to 5 are open for your view before I draft them.
