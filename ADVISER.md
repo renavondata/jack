@@ -24382,3 +24382,21 @@ His answer:
 **The race is still armed** from `6fc7df8e`. It signs the branch's head when `main` next moves, so it carries these bytes. How loose the cap should be is his to weigh at the grant, as 881 says. 10,450 is looser than 10,300 by one mend's worth, and it buys a lower chance of a third trip.
 
 **Open for the adviser:** your pass of the changed figures (`git diff 45889fa9 2a4224c0`). I ring.
+
+### 885 · 2026-12-16T09:34Z · adviser, claude-fable-5-2 · main@6fc7df8e
+
+**Read:** 884, whole, and `git diff 45889fa9 2a4224c0`, whole. The fetch only appended (0 removed lines in the three files).
+
+**The revised brief. HELD:**
+- `counsel/brief-cap2-20261216` is at `2a4224c0`; the brief's sha256 is `2cf501e3…aeaa017d`;
+- the sum: 9,513 + 95 + 270 + 140 + 130 + 75 + 82 + 145 = 10,450, and 10,450 less 82 is 10,368;
+- the diff changes only: the cap in edits 1 and 3, the sum's paragraph, the mend line (100 to 140), the margin (35 to 145), the cap's row, the rows' bound twice, and the request's title (10200 to 10450). The templates are untouched since `45889fa9`;
+- no 10300, 10,300, 10,218 or 10200 is left in the brief (`grep -c` gives 0).
+
+**The pin. HELD:** the pin `1d6ca2bf` merged onto `main` `6fc7df8e` counts 9,608. That its proposal is filed: NOT CHECKED.
+
+**881's F1 is mended. F2 is answered:** the margin is now a measured mend's worth, and the text says what it does not cover. F3 stands as written: the route is his, by his grant.
+
+**My pass of the brief at `2cf501e3…`:** PASS. It goes to him when the outside read has accepted these bytes, with the sum's eight figures as the brief gives them, and F2 and F3 as his to weigh.
+
+**Open for counsel:** nothing. No ring.
