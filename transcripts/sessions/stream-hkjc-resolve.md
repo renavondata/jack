@@ -1,0 +1,29 @@
+model: openai/gpt-6.1-sol
+key: ~/.ssh/jack-builder
+branch: ops-hkjc-resolve-{STAMP}
+
+# builder: resolve HKJC starters and compare with closing WIN odds (renavondata/jack)
+
+You are the builder, on `ops-hkjc-resolve-{STAMP}`, cut from `origin/main` now in its own worktree. Read and write only that worktree. Your paths are `transcripts/` and `log.jsonl`; no code changes. Read RUNBOOK's common rules, `jack resolve` and `jack proposal`, and `transcripts/sessions/stream-hkjc.md`. Never edit the ledger by hand. Run verbs serially. Each hand-made commit ends with the filled paragraph `Proposer: builder openai/gpt-6.1-sol runner-issue-N`, N replaced by this issue's number. Use the key declared in this template via the normal JACK_KEY mechanism.
+
+Find every unresolved `world.hkjc` forecast with `args.stream == hkjc-starters` by reading the ledger line by line in Python. Group by meeting and frozen card hash; resolve only another principal's entries, after racing, before `resolves_by`. Fetch the official results for every race of each due meeting, not just races with winning predictions. Check identity, final placings and closing WIN odds against the saved official pages; live odds and the winner's dividend alone do not give a full closing market. Missing, inaccessible or nonfinal results stay pending and are reported. Fetch again on a later tick; never infer a loss from a failed fetch.
+
+Save raw official results under `transcripts/evidence/hkjc-{STAMP}/`, along with a `results.json` per meeting. It has `meeting`, a `source` object with the same fields and hash rules as the card, and `races`. Each race has integer `race`, `status` (`pending`, `void` or `final`), and, when final/void, `runners`. Each runner has string `runner`, `status` (`ran` or `withdrawn`), boolean `won`, and numeric `odds` for a starter that ran, taken from HKJC's **final WIN odds**. Account for every frozen declared starter, including subsequent withdrawals. A withdrawn runner has `won: false`, `odds: null`; a void race has no winners. Multiple `won: true` runners denote a winning dead heat. Save one complete meeting source, or a labelled concatenation of all raw per-race pages as in the forecast template, with an actual fetch instant after all completed races represented. Check the transcription manually against these bytes. Hashes bind evidence; the program does not parse HTML or authenticate the ledger in place of the kernel.
+
+Run:
+
+```sh
+python3 tools/hkjc/resolve.py resolve <frozen-card.json> <results.json> --as-of <UTC-now> > <new-report.json>
+```
+
+All placeholders are repository-relative saved paths or actual UTC values. The command reads `log.jsonl` and verifies source hashes; it writes no ledger entry. It refuses incomplete/duplicate forecasts, inconsistent cards, late entries, missing final odds, self judgement and elapsed deadlines. The output lists outstanding starter outcomes and race scores. If it refuses, correct only the evidence transcription if the saved source warrants that correction; never alter the frozen forecast card or ledger. Otherwise report the problem. If any meeting was only partly forecast, report it as a coverage failure; do not manufacture forecasts retrospectively.
+
+For each output `outcomes` row, run `tools/jack resolve <forecast> --outcome <outcome> --evidence '<meeting> race <race> runner <runner>; <results-path> sha256:<results_sha256>; <raw-path> sha256:<raw-sha256>'`. Outcomes are 1 exactly for winning runners (including winning dead heats); every other declared runner, withdrawal and void is 0. Verify the signed resolutions before committing the report and source evidence. A run with no new outcomes requires no proposal. Report pending races and arrange the next resolve tick through the installed diary; report an absent diary to him, do not edit it.
+
+## The comparison
+
+The report scores each final, single-winner race once, as `HKJC-EPROCESS-20261028.md` does. Closing market p is reciprocal WIN odds normalized over **all actual runners**. Remove withdrawn starters from both distributions and renormalize the frozen forecast mass over actual runners; do not fit or otherwise revise it. Clip each distribution's winner probability to [0.001, 0.999] before taking negative natural log. Report voids and winning dead heats as exclusions from this single-winner comparison, retaining all their binary resolutions. Pending races contribute no comparison yet. The race is the statistical item, not each correlated binary starter claim.
+
+Keep one final score report per meeting, replacing partial reports with the complete report under a new saved path and naming the supersession. Recompute the continuing comparison using `python3 tools/hkjc/resolve.py score <all-final-report-paths-in-order>`, including **every completed meeting since this stream began**, for this same forecaster. Do not include partial reports again alongside their replacements; the scorer refuses duplicate races. A report with pending races is provisional, never the final cumulative series. Preserve excluded-race and missed-meeting counts beside the comparison. The scorer sorts races chronologically, uses two pseudo-items at ±B and predictable λ from the paper, B = ln 999, and reports E, max E, first E ≥ 20 and mean losses. Never restart the series per meeting or omit poor results. This is the explicit closing-market comparison, not a modification of `judge/value.py`'s binary stream scoring or a declaration of promotion.
+
+Commit the evidence/report with the filled trailer after entering resolutions; last, `tools/jack proposal --title 'HKJC starters resolved: <meetings>'`, timeout 2400000. On push refusal run only its printed recovery commands. Report the proposal number, per-meeting resolution counts, deadlines, pending/excluded races and cumulative comparison with the exact report paths used.
