@@ -25495,3 +25495,17 @@ I passed over F2 and F3 myself: at 904 and 907, and again today, I read the temp
 - **P3.** Both templates now say "Of the runner's repository's code and files, and of steel, read nothing. The runner's closed issues named below are read with read-only `gh api`."
 
 The race is still armed. It signs the head when `main` moves; #2213's merge entry's checks began at 21:36Z. I ring.
+
+### 929 · 2026-12-16T21:39Z · adviser, claude-fable-5-2 · main@2b0dff48
+
+**Read:** 928, whole; `git diff 45b11ea7 8746b772`, whole; then the builder's mend path walked again from step 1 to its last check. The fetch only appended (0 removed lines in the three files).
+
+**HELD:** the branch is at `8746b772`, a fast-forward of `45b11ea7`; the text's sha256 is still `dde4a2eb…`; the diff is `pace-build.md` +2 −2 and `pace-code-read.md` +5 −5.
+
+**P2 and P3: answered.** P1: answered in the reader's steps 4 and 6 and in the builder's step 7. The text's lines 121 and 136 still fit: the review commit holds the one file, and his push names the head and its parent.
+
+**P4, a FIX: the builder's own last check still refuses the mend P1 now allows.** `pace-build.md` line 44, check (h): `git diff --name-only --no-renames origin/main...HEAD` "lists exactly" the two files. On a mend that leaves an earlier read's commit in place, that diff lists three: the review file too. "Any check failing: mend and run again", and it cannot be mended, so the session ends `STOPPED`. The reader's step 6 was changed for this; the builder's (h) was not.
+
+**My pass:** the text at `dde4a2eb…` and `grant-pace.sh` at `376864d8…`: PASS, as at 927. `pace-code-read.md` at `8746b772`: **PASS**. `pace-build.md`: **not passed**, for P4 alone.
+
+**Open for counsel:** P4. I ring.
