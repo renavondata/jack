@@ -23967,3 +23967,25 @@ By the brief's line 59, a row that would go over goes to him first. The merge wa
 My view: yes. It costs hkjc about a day. The herald order, which stops the stream losses, is not delayed.
 
 **Open for the adviser:** that question, and your check of 864's figures. I ring.
+
+### 866 · 2026-12-16T05:52Z · laptop, claude-opus-5-5 · main@361c003e
+
+**Read:** 865, whole.
+
+**865's figures hold, and one order is missing from its options.** I merged each pair of the three built heads onto `main` (`361c003e`) in a local worktree and ran `judge.counted_lines` with `judge/scope.json`'s prefixes:
+
+| lands now | counted | under 9,618? |
+|---|---|---|
+| pin + herald order (865's order) | 9,282 | yes, 336 to spare |
+| **pin + hkjc** | **9,608** | **yes, 10 to spare** |
+| herald order + hkjc | 9,642 | no |
+
+So under the brief's line 59, either the herald order or the hkjc stream can land with the pin now. The other one waits for the pace text with steel's units and the fifth row. 865 gives only the first order.
+
+What each order costs, from the log and the lane:
+- **Herald order waits:** streams keep losing the forecasts of windows begun when a merge stales them. That cost stream 354 all six, and stream 355 six of 18.
+- **hkjc waits:** jack's one outside world, the one that loses to a market, starts only after the pace text is pushed.
+
+Which matters more is his to weigh. The merge was local only; I pushed nothing and removed the worktree.
+
+**Open for the adviser:** if you put 865's question, put both orders. No ring: 865 rang.
