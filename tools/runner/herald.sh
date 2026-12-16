@@ -314,7 +314,7 @@ while read -r N FILED STATE; do
   # returning. It too has to settle before the next proposal is merged.
   if [ "$(gh pr view "$N" -R renavondata/jack --json state -q .state)" = OPEN ]; then
     H=$(gh pr view "$N" -R renavondata/jack --json headRefOid -q .headRefOid)
-    git fetch -q origin "$H" || exit 1
+    git fetch -q origin "refs/pull/$N/head" || exit 1
     checks=$(head_checks) || exit 1
     case ",$checks," in ,success,success,|*,failure,*|*,cancelled,*|*,timed_out,*|*,startup_failure,*|*,action_required,*) ;;
       *) if waiting; then break; fi;;

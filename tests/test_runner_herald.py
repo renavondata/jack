@@ -104,7 +104,8 @@ class HeraldTests(unittest.TestCase):
             declarations += [dict(key_id='other', principal='builder', pubkey=other_key.pubkey, powers=['proposal', 'resolution'])]
             if any(h.get('no_proposal_power') for h in heads.values()): declarations[-1]['powers'] = ['resolution']
             base = json.dumps({'type': 'genesis', 'ts': '2026-01-01T00:00:00Z', 'body': {'keys': declarations}}) + '\n'
-            base += ''.join(json.dumps(dict(e, proposer=e.get('proposer', 'forecaster'))) + '\n' for e in forecasts)
+            base += ''.join(json.dumps(dict(e, proposer=e.get('proposer', 'forecaster'),
+                                           ts='2026-01-01T00:00:00Z')) + '\n' for e in forecasts)
             if any(h.get('inherited') for h in heads.values()):
                 for type_, body in [('proposal', {'title': 'shared: already merged', 'commit': '0' * 40}),
                                     ('merge', {'proposal': 99, 'commit': '0' * 40, 'checker': '0' * 64})]:
@@ -163,7 +164,7 @@ class HeraldTests(unittest.TestCase):
                     git('commit', '-qm', 'merge head', env_date=ts.isoformat())
                 sha = git('rev-parse', 'HEAD')
                 git('push', '-q', 'origin', 'HEAD:refs/heads/fixture-' + str(n) + '-' + sha)
-                git('push', '-q', 'origin', 'HEAD:refs/pull/' + str(n) + '/head')
+                git('update-ref', 'refs/pull/' + str(n) + '/head', sha, cwd=origin)
                 return sha
             for n, info in heads.items():
                 git('reset', '--hard', 'origin/main')
