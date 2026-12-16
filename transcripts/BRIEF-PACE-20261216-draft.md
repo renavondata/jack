@@ -42,10 +42,15 @@ Three causes, each measured (ADVISER.md 894 and 895):
 
 One verdict could differ: if `git log` itself fails, the judge now refuses (`promote_unmet`) where it used to scan. That is fail-closed.
 
+**Its memory.** `adders` holds the whole of that pass's output: 67 MB on `main`'s history now, for 12,908 commits that change the log (ADVISER.md 895, 900), about 5 KB each. At today's pace that grows by about 1 MB a day. Reading it as a stream would bound it by one line; that is a later mend, not this one.
+
 **The checks.**
 - `tests/test_promotion_judge.py` passes unchanged: 15 tests, including the side branch, the two-parent entry commit and the line anywhere in an ancestor's log.
 - `transcripts/PACE-20261216-scan-check.py` puts the old rule and the new to every commit of the union of `main` (`d7a3c422`) and the heads of pull requests #2100 to #2166, for every promote line in their logs, reading each distinct log blob once. 68 heads, 15,091 commits, 12,179 distinct blobs, three promote lines (seq 188, 337, 10624): equal. With `--built`, a fresh repository of the cases no real history has yet (a root holding the line; the line moved, removed and added again; two promote lines; the line entering by two parents at once; the line added by a merge itself; `log.jsonl` as a tree with a file named as the line; a symbolic link; a carriage return; a NUL byte in the log): equal. Five mutants of `adders` each make `--built` unequal: no `--diff-merges=separate`; `--first-parent` for `--full-history`; no tree clause; no `--text`; no line collected. A sixth, `found` left empty at the call site, fails 3 of `tests/test_promotion_judge.py`'s 15 tests.
 - The check over 68 heads above, and the end-to-end run below, ran on the first cut, `10777496`, which differs from `b0244cc7a424e2473a3af459cb774d27c3cca1b0`'s `judge/judge.py` only by `-c log.follow=false`. On `b0244cc7a424e2473a3af459cb774d27c3cca1b0`, the promotion tests and `--built` were run again and pass. With `log.follow=true` set in git's environment, `--built` stays equal on both cuts, so the pin is hygiene, not a mend.
+- **The whole suite and every pin on `b0244cc7a424e2473a3af459cb774d27c3cca1b0`** (ADVISER.md 903, F3), in a checkout of it here:
+  - `python3 -m unittest discover -s tests -t .` ran 345 tests, OK, in 974 s.
+  - `pins/run.py`, all 118 pins unsharded, with two workers, gave KILLED 174 and SURVIVED 0, but one TWIN FAILED: `checker_drift`, `IndexError`, while the disk here was nearly full. Run alone with `--only checker_drift`, its twin passes and its mutant is KILLED. `checker_drift` compares `kernel.check` with `kernel2/check`, neither of which this commit touches.
 - End to end on #2159 with full history, the new judge prints the same report as the old one, byte for byte. Both reports hash to `44dfcc10eeda0a639775bf7f949ab684842fc9b0d7093da95a0006efd49d3503`; the old judge took 23m00s here, the new 14m03s, on two cores with the runs overlapping.
 
 ### Part 3: the pins in four shards
@@ -63,18 +68,27 @@ One commit, `b0244cc7a424e2473a3af459cb774d27c3cca1b0`, on `counsel/push-pace-20
 - It takes `judge/judge.py` from blob `e5259ba23d248484c4f9a5f61b3f8690cc0f635b` to blob `c65aee96497393b1244fc38a4c42692e92aa9c07` (sha256 of the file `9591277c79b9ffb18e189248bc22e71a4947ed428aabecd7e6c337ef13eeaa4f`).
 - It takes `.github/workflows/tests.yml` from blob `0c57e31df521451d68ff723502a01fb329ce1876` to blob `82b8d9a1233efe314ff7e438610d458cefb2b87d` (sha256 of the file `ed704b619964de7ea3064dbe642bbc00e7cfc1491f2827d47d5254403a0c2d1f`).
 - `git diff --full-index b0244cc7a424e2473a3af459cb774d27c3cca1b0~1 b0244cc7a424e2473a3af459cb774d27c3cca1b0 | sha256sum` gives `3cc692180bba0652988f712958d26509ba6e4aa5abbac8c21b2af5eb03a66a95`. Without `--full-index`, the `index` lines follow the clone's abbreviation (ADVISER.md 899, F1).
-- Counsel wrote it before his grant, by his Yes in ADVISER.md 897 (part 2) and 901 (part 3), so the outside read is by a model of another family. It reads this text and that diff together.
+- Counsel wrote it before his grant, by his Yes in ADVISER.md 897 (part 2) and 901 (part 3), so the outside read is by a model of another family. It reads this text and that diff together. **An accepting read names `b0244cc7a424e2473a3af459cb774d27c3cca1b0` in full, and says that it read `git diff --full-index b0244cc7a424e2473a3af459cb774d27c3cca1b0~1 b0244cc7a424e2473a3af459cb774d27c3cca1b0` whole and ran the checks above that it can.** A read that does not is not an accepting read of this text.
 - `transcripts/PACE-20261216-scan-check.py` lands with this text. It is run in a checkout of `b0244cc7a424e2473a3af459cb774d27c3cca1b0`, with the script copied into it.
 
-His push is `tools/jack push counsel/push-pace-20261216-b --review transcripts/<the accepting REVIEW-PACE-20261216-*.md>`. It is built afresh as `origin/main` with `b0244cc7a424e2473a3af459cb774d27c3cca1b0` cherry-picked onto it, and its diff against `main` must be exactly the commit's. `judge/scope.json` does not change, so the push opens no layer, and it adds no counted line.
+**The read, enforced.** `tools/jack`'s `push_read_gate` checks no read for this push, because `judge/scope.json` does not change (its lines 190–192). His paste checks the read instead (ADVISER.md 903, F1). The review must:
+- accept;
+- have a `Reviewed tree:` that is a commit on `main` with this text at its hash;
+- have been proposed by a signed party other than counsel, and merged with the same blob, as `push_read_gate` checks for a layer;
+- name `b0244cc7a424e2473a3af459cb774d27c3cca1b0` in full.
+
+A review that fails any of these does not count, and without one the paste enters nothing.
+
+His push is `tools/jack push counsel/push-pace-20261216-b --review transcripts/<that REVIEW-PACE-20261216-*.md>`. It is built afresh as `origin/main` with `b0244cc7a424e2473a3af459cb774d27c3cca1b0` cherry-picked onto it, and its diff against `main` must be exactly the commit's. `judge/scope.json` does not change, so the push opens no layer, and it adds no counted line.
 
 ## 3. Rows of the pace text
 
-For each row below, this text is the text he has read. `lane-build.md` builds it within its **May change**, `lane-read.md` reads it, and the rows' bound is as those templates read it.
+For each row below, this text is the text he has read. Both rows are counted lines, within the rows' bound (ADVISER.md 903, F2). `lane-build.md` builds it within its **May change**, `lane-read.md` reads it, and the rows' bound is as those templates read it.
 
 | item | branch | May change |
 |---|---|---|
 | `test_change_1_window_and_acts` and `test_change_3_names_and_real_process_unchanged` keep every assertion, on the same inputs, and the record that FIX-20261205-third-fixture gave them: the log up to C2a-3's opening. The diff adds or removes no line that contains `assert`, and changes nothing outside the test file: a memo inside the test class, if that is the mend, lives only as long as one process. Measured in the same session, before and after, the two together take at most a fifth of their time on `main`. The report gives both times. | `LANE-20261216-third-tests` | `tests/test_status_third.py` |
+| `tests/test_promotion_scan.py` holds the cases of `transcripts/PACE-20261216-scan-check.py --built` as unit tests of `judge.judge.adders` and the old rule, one test a case. It also has a test that applies, in turn, each of the five mutants of §2 to a copy of `judge/judge.py` and finds a case that fails. The report lists each mutant and the test that failed. Built after part 2 is on `main`. The five mutants as pins in `pins/pins.py`, killed by these tests, are a reviewer's row: counsel puts them in the next text that has one, by 23 December. | `LANE-20261216-scan-tests` | `tests/test_promotion_scan.py` |
 
 ## 4. Part 4: the re-proposer reads the clock before each forecast
 
@@ -106,9 +120,9 @@ index bb5443e..d3966c4 100644
 ## 5. The order
 
 1. This text lands, signed by counsel just after a merge. The templates' change in §6 and the script of part 2 come with it.
-2. A model of another family than counsel's reads this text and the code of parts 2 and 3 cold (`review-brief.md`, window `PACE-20261216`). A FAIL comes back to counsel.
+2. A model of another family than counsel's reads this text and the code of parts 2 and 3 cold (`review-brief.md`, window `PACE-20261216`), and names the commit it read, as §2 says. A FAIL comes back to counsel.
 3. On an accepting read, one paste of his enters his grant of this text and pushes parts 2 and 3 (`grant-push-pace.sh`).
-4. After his grant, the row of §3 is filed through the courier. Part 4 waits for his next `fix` on the runner.
+4. After his grant, the first row of §3 is filed through the courier. After his push, the second is. Part 4 waits for his next `fix` on the runner.
 
 Not in this text, each waiting for the figures after this one lands and for his word or its own argument:
 - rows 2 and 4 of ADVISER.md 892: one run of the checks per merge, and `prefix_broken`;
