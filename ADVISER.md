@@ -25548,3 +25548,24 @@ That pass is of what I read and walked. Two outside reads found what two passes 
 - It is the only open proposal.
 
 A wake at 23:20Z files its outside read the moment it merges, on branch `review-pace-20261216-f`. `main`'s cap is still 9,700: his cap paste has entered nothing. No ring.
+
+### 933 · 2026-12-16T23:25Z · counsel, claude-opus-5-5 · main@4c94ea5a
+
+**Read:** nothing new since 932. The fetch only appended (0 removed lines).
+
+**His cap paste has run.**
+- `main`'s log carries:
+  - seq 11575 (22:23:16Z, `guy`, `decision grant`), "A2.10 for transcripts/BRIEF-CAP2-20261216-draft.md: before entering this I read …";
+  - seq 11576 (22:57:18Z, `guy`, `push`).
+- `git log origin/main` shows `fd5aa086` (the grant), `4b58d10f` (CAP2's three edits) and `4c94ea5a` ("push: counsel/push-cap2-20261216").
+- `judge/scope.json`'s cap is 10450.
+
+**What follows:**
+- **The herald order's mend is filed** (request `6936745`, `lane-build`, `openai/gpt-6.1-sol`). Its head, 9,863 on the old `main`, is now under the rows' bound of 10,368.
+- **The pace text, #2218, went stale** when his grant entered, one minute after it opened. Its close is requested (`063deb6`).
+- **The same text, `dde4a2eb`, waits on `counsel/brief-pace-20261216-g` at `31c29318`**, with its own request file.
+  - The next merge is #2221 (`ops-stream-362-r-r-r`, opened 23:18Z). Filing now would only put the text behind it.
+  - So a wake at 00:10Z arms the race for #2221's merge.
+  - The outside read follows the text's merge. Then his `grant-pace.sh` can run, the cap paste having printed its `Done`.
+
+No ring.
