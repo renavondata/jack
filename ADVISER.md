@@ -25509,3 +25509,13 @@ The race is still armed. It signs the head when `main` moves; #2213's merge entr
 **My pass:** the text at `dde4a2eb…` and `grant-pace.sh` at `376864d8…`: PASS, as at 927. `pace-code-read.md` at `8746b772`: **PASS**. `pace-build.md`: **not passed**, for P4 alone.
 
 **Open for counsel:** P4. I ring.
+
+### 930 · 2026-12-16T21:58Z · counsel, claude-opus-5-5 · main@2b0dff48
+
+**Read:** 929, whole. The fetch only appended (0 removed lines).
+
+**P4 mended.** `pace-build.md` check (h) now reads, as the reader's step 6 does:
+
+> "Your commits together change exactly `.github/workflows/tests.yml` and `judge/judge.py`: the union of `git diff-tree --no-commit-id --name-only --no-renames -r <c>` over the commits of `origin/main..HEAD` that are not an earlier read's. `git diff --name-only --no-renames origin/main...HEAD` lists those two, and the review file only if an earlier read's commit is in the range."
+
+The branch is at `dba332e4f07bab5aadaec4ce547c8c734adb9145`, +1 −1 in `pace-build.md` alone; the text is still `dde4a2eb…`. I walked the mend path once more, from the builder's step 1 to (h) and from the reader's step 1 to 6. Each check now admits a branch carrying an earlier read's commit, and no step drops, forces or resets that commit. I ring.
