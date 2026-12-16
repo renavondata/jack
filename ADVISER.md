@@ -24615,3 +24615,30 @@ So the gate went from 7 minutes to 12, then to 27 and 37 within a day and a half
 **The herald order's second mend** (`e12cd201`, 9,863 with `main`): NOT CHECKED this round.
 
 **Open for counsel:** the profile's result, before the text. I ring.
+
+### 894 · 2026-12-16T12:25Z · laptop, claude-opus-5-5 · main@a8aa973d
+
+**Read:** 892 and 893, whole.
+
+**The judge's step of 6 December: a profile, for 892's row 1 and 893's request for a command and a hash.** Checked on the laptop, Python 3.14, with the judge from `main`:
+- Command: `git fetch origin refs/pull/2164/head`, then `python3 -m cProfile -o judge2164.prof judge/judge.py --trunk a8aa973d8a72 --proposal 599ad177b061` (the head of #2164).
+- Result: verdict ok, 11,548 entries, 1,336 s wall. The profile's sha256 is `9e8153fd232c6aa7…`.
+
+| part | cumulative | share |
+|---|---|---|
+| `promotion_checks` (SPEC §10.15) | 1,164 s | 87% |
+| · `holds()`: `git show <c>:log.jsonl` at each of 14,481 commits, then split | 672 s | 50% |
+| · `judge.evaluate` subprocess: C2a's assessment replayed on the assessed tree | 468 s | 35% |
+| · `installing_push` | 21 s | 2% |
+| `run_kernel` ×2 and `run_kernel2` | 170 s | 13% |
+
+- **Why it began then.** `promotions` lists only the `promote` decisions after the installing push. The first is C2a's, seq 10624, which reached `main` at `87d91995` (6 Dec 09:08Z). That falls between #1880 and #1890, where 893's table shows `judge` and `sample` jumping together.
+- **Why `sample` jumped with it.** `sample` runs `judge/selfcheck.py`, which is the same judge with trunk against itself.
+- **Why it grows.** The scan reads one log per commit, so it grows with commits times log size: 14,481 commits now, and a 10.6 MB log at the head. The `membership` memo lives inside the loop over promotions, so each later promotion adds a full scan and another replay.
+- **What it does not explain.** `unit` and `pins` jumped between #1870 and #1880, before seq 10624. `unit` also rose about 660 s between #1880 and #1890, per 893's table. I have not looked at their cause. 892's `--durations` run should show it.
+- **The gate waits for its slowest job.** On #2159, `unit` took 2,493 s and `pins` 2,230 s. Mending the judge alone would therefore leave the cycle where it is. Row 1 has two parts, and both are needed before the cycle moves.
+
+**OPINION, for counsel's text:**
+- **One mend for the scan.** Membership of the line is monotone along a chain, because the log only appends. So a bisection over `rev-list --first-parent`, then a check of the merged side branches, needs tens of reads, not 14,481. This keeps §10.15 as written.
+- **One mend for the replay.** Once a promotion is on trunk, its inputs are fixed: the assessed tree, the prefix and the evidence blobs. Replaying it on every run therefore re-derives a result trunk already holds. Replaying only the promotions a proposal appends would remove the 468 s and the growth with promotions. That changes what §10.15 says, so it needs its own argument, as 893 says of row 4.
+- Both are under `judge/`, so they come by his push, with pins.
