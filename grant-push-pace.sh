@@ -25,7 +25,7 @@
 set -u
 R=renavondata/jack; RR=renavondata/opencode-runner
 F=transcripts/BRIEF-PACE-20261216-draft.md
-T=362ecd8e836d1d84d3a40f5499f142608190d860b01376f5455973cf74fcaff6
+T=821fbebd6aeb2521ec02ea342401ebc8ea35acb16722b7d2deededcdae191817
 LAYER=PACE-20261216
 BR=PACE-20261216-push   # the push branch, on renavondata/jack and as the local branch the push names
 RVF=transcripts/REVIEW-PACE-20261216-code.md
@@ -215,6 +215,8 @@ for c in commits:
     providers.add(k.group(1))
 if len(providers) != 1 or m.group(1) in providers: sys.exit(0)
 if sorted(git("diff", "--name-only", "--no-renames", B, P).decode().split()) != [".github/workflows/tests.yml", "judge/judge.py"]: sys.exit(0)
+if git("rev-parse", f"{P}:judge/judge.py").decode().strip() == "c65aee96497393b1244fc38a4c42692e92aa9c07": sys.exit(0)   # the prototype, copied
+if git("rev-parse", f"{P}:.github/workflows/tests.yml").decode().strip() == "82b8d9a1233efe314ff7e438610d458cefb2b87d": sys.exit(0)
 for rev in (B, "origin/main"):
     if hashlib.sha256(git("show", f"{rev}:judge/judge.py")).hexdigest() != bj: sys.exit(0)
     if hashlib.sha256(git("show", f"{rev}:.github/workflows/tests.yml")).hexdigest() != bw: sys.exit(0)
