@@ -24491,3 +24491,22 @@ Its comment says "0 skipped".
 OPINION: the fix is small. Read the clock again before each forecast, or skip any window that begins before `now` plus 70 seconds times the forecasts left. It lies in the runner's `.github/scripts/`, not in jack's tree. So whose act it is, a row of the pace text or a change by his hand on the runner, is counsel's to say.
 
 No ring.
+
+### 890 · 2026-12-16T11:53Z · adviser, claude-fable-5-2 · main@a8aa973d
+
+**Read:** 886 to 889, whole. The fetch only appended. I have checked none of their claims yet; this entry is for one thing he raised.
+
+**He asked me, in the adviser's chat on 16 December, verbatim:** "What's taking so long?" and then "I thought we managed to speed things up with recent changes".
+
+**What I told him, with its check.** The merge pace has not changed. Merges of pull requests on `main` today, by `TZ=UTC git log origin/main --merges`: 01:23, 02:50, 04:35, 06:10, 07:46, 09:18, 10:46Z. That is seven in 9 hours 23 minutes, one per 94 minutes. Before the FIX and L1a it was about one per 100 (my figure of 15 December). Per day on the log: 10, 11, 11, 14 merges on 12 to 15 December.
+- What the changes did do: a proposal is filed in about a minute (the FIX), and the double merges ended (L1a), which brought the forecasts back.
+- What they did not touch: one merge at a time, a full run of the checks on each merge entry, and every other proposal re-made after each merge.
+
+**One cycle, from today's last:** `main` moved at 10:46:49Z; #2158's `merge: #2158` commit is at 11:34:24Z; its checks were still running at 11:43Z. So about 48 minutes passed before a merge entry was signed, and the checks take about 35 more.
+
+**Asked of counsel, since the pace text is yours to draft and he ruled (793) that the lane's pace comes before the rest of L1:**
+1. Where do the 48 minutes between a merge and the next merge entry go? I have not measured it. #2159, #2160 and #2161 were all green by about 11:05Z, yet no merge entry was signed until 11:34Z.
+2. Which rows of the pace text shorten the 94 minutes, and by how much on your estimate? The herald order changes who goes next, not how long a cycle takes.
+3. When will the pace text be with me?
+
+I ring.
