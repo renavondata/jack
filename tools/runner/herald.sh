@@ -37,7 +37,7 @@ head = subprocess.run(['git', 'show', sys.argv[1] + ':log.jsonl'], capture_outpu
 try:
     entry = json.loads(head.splitlines()[-1])
     age = (datetime.datetime.now(datetime.timezone.utc) - datetime.datetime.fromisoformat(entry['ts'].replace('Z', '+00:00'))).total_seconds()
-    holds = len(head) > len(base) and head.startswith(base) and entry['type'] == 'merge' and age <= 7200
+    holds = len(head) > len(base) and head.startswith(base) and entry['type'] == 'merge' and age < 3600
 except (ValueError, KeyError, IndexError, TypeError):
     holds = False
 sys.exit(0 if holds else 1)
@@ -52,14 +52,158 @@ PY
   done <<< "$pulls"
   return 1
 }
-for N in $(gh pr list -R renavondata/jack --state open --base main --json number,createdAt -q 'sort_by(.createdAt) | .[].number'); do   # oldest first: the stream's proposal, filed earlier, is not staled by a later one that happened to go green first
+order() {
+  python3 - "$@" <<'PY'
+import datetime, json, os, pathlib, re, subprocess, sys
+from kernel.log import canonical
+from kernel.sig import parse_sshsig, verify
+
+def git(*args):
+    return subprocess.check_output(['git', *args], stderr=subprocess.DEVNULL)
+
+def instant(text):
+    return datetime.datetime.fromisoformat(text.replace('Z', '+00:00')).timestamp()
+
+def pages(endpoint):
+    raw = subprocess.check_output(['gh', 'api', endpoint, '--paginate']).decode()
+    decoder = json.JSONDecoder()
+    while raw.strip():
+        page, end = decoder.raw_decode(raw.lstrip())
+        yield from page
+        raw = raw.lstrip()[end:]
+
+def head_log(sha):
+    if subprocess.run(['git', 'cat-file', '-e', sha + ':log.jsonl'], stderr=subprocess.DEVNULL).returncode:
+        subprocess.run(['git', 'fetch', '-q', 'origin', sha], check=True, stderr=subprocess.DEVNULL)
+    return git('show', sha + ':log.jsonl')
+
+if len(sys.argv) > 1:
+    # A head gets its own hour. Staleness starts at the first main commit
+    # that broke its prefix, not when this periodic herald happens to notice.
+    sha, filed = sys.argv[1:]
+    head = git('show', sha + ':log.jsonl')
+    start = max(instant(filed), instant(json.loads(head.splitlines()[-1])['ts']),
+                int(git('show', '-s', '--format=%ct', sha)))
+    if not head.startswith(pathlib.Path('log.jsonl').read_bytes()):
+        common = git('merge-base', 'main', sha).decode().strip()
+        commits = git('rev-list', '--first-parent', '--reverse', common + '..main', '--', 'log.jsonl').decode().splitlines()
+        lo, hi = 0, len(commits)
+        while lo < hi:
+            mid = (lo + hi) // 2
+            if head.startswith(git('show', commits[mid] + ':log.jsonl')):
+                lo = mid + 1
+            else:
+                hi = mid
+        if lo < len(commits):
+            start = max(start, int(git('show', '-s', '--format=%ct', commits[lo])))
+    print(int(start + 3600))
+    sys.exit()
+
+now = datetime.datetime.now(datetime.timezone.utc).timestamp()
+base = [json.loads(line) for line in pathlib.Path('log.jsonl').read_bytes().splitlines()]
+known = {e.get('sig') for e in base}
+forecasts = {e['seq']: e for e in base if e['type'] == 'forecast'}
+# Closed PRs give the age, including the first filing years ago. Cache only
+# immutable signed-head facts in git's private metadata, never in the tree.
+cache = pathlib.Path(git('rev-parse', '--git-path', 'herald-order-v1').decode().strip())
+cache.mkdir(exist_ok=True)
+
+def facts(sha):
+    if not re.fullmatch('[0-9a-f]{40}', sha):
+        raise ValueError('invalid head SHA')
+    path = cache / sha
+    if path.exists():
+        return json.loads(path.read_text())
+    entries = [json.loads(line) for line in head_log(sha).splitlines()]
+    if entries[-1]['type'] not in ('proposal', 'merge'):
+        return None
+    proposal = next(e for e in reversed(entries) if e['type'] == 'proposal')
+    blob, signature = parse_sshsig(proposal['sig'])
+    message = canonical({k: v for k, v in proposal.items() if k != 'sig'}).encode()
+    if not verify(message, blob, signature):
+        return None
+    # The displayed PR title/body never supplies a signer's identity or title.
+    identity = [blob.hex(), proposal['proposer'], proposal['body']['title'].split(':', 1)[0]]
+    fs = {**forecasts, **{e['seq']: e for e in entries if e['type'] == 'forecast'}}
+    # Main's log only grows; already-landed resolutions never need caching.
+    resolutions = [(e.get('sig'), instant(fs[e['body']['forecast']]['body']['resolves_by'])) for e in entries
+                   if e['type'] == 'resolution' and e.get('sig') not in known and e['body']['forecast'] in fs]
+    result = [identity, resolutions]
+    scratch = path.with_suffix('.' + str(os.getpid()))
+    scratch.write_text(json.dumps(result))
+    scratch.replace(path)
+    return result
+
+records = []
+for pr in pages('repos/renavondata/jack/pulls?state=all&base=main&per_page=100'):
+    try:
+        fact = facts(pr['head']['sha'])
+        if fact is None:
+            continue
+        identity, resolutions = fact
+        due = [t for signature, t in resolutions if signature not in known]
+        due = min((t for t in due if now <= t <= now + 3600), default=float('inf'))
+        records.append((tuple(identity), pr, due))
+    except (ValueError, KeyError, IndexError, StopIteration, subprocess.CalledProcessError):
+        # An unavailable/invalid historical head cannot lend an age to another.
+        # An open head must not silently disappear from the merge order.
+        if pr['state'] == 'open':
+            raise
+
+queue = []
+for identity in {r[0] for r in records}:
+    group = [(pr, due) for key, pr, due in records if key == identity]
+    merged = max((pr['merged_at'] for pr, _ in group if pr['merged_at']), default='')
+    cycle = [(pr, due) for pr, due in group if pr['created_at'] > merged or pr['state'] == 'open']
+    if not cycle:
+        continue
+    age = min(pr['created_at'] for pr, _ in cycle)
+    active = [(pr, due) for pr, due in cycle if pr['state'] == 'open' and not pr['draft']]
+    if not active:
+        pr, due = max(cycle, key=lambda r: (r[0]['created_at'], r[0]['number']))
+        comments = pages('repos/renavondata/jack/issues/' + str(pr['number']) + '/comments?per_page=100') if pr['state'] == 'closed' else ()
+        if not pr['draft'] and any(c['body'].startswith('Closed as stale:') for c in comments):
+            active = [(pr, due)]
+    for pr, due in active:
+        queue.append((due, age, pr['number'], pr['created_at'], pr['state']))
+for _, _, n, filed, state in sorted(queue):
+    print(n, filed, state)
+PY
+}
+head_checks() {
+  gh api "repos/renavondata/jack/actions/runs?head_sha=$H&per_page=100" --paginate |
+    jq -sr '[.[].workflow_runs[] | select(.name=="judge" or .name=="tests")] | group_by(.name) | map(max_by([.run_number // .id // 0, .run_attempt // 0])) | map(if .status == "completed" or .status == null then .conclusion // "pending" else "pending" end) | sort | join(",")'
+}
+waiting() {
+  local until
+  until=$(order "$H" "$FILED") || exit 1
+  if [ "$(date +%s)" -lt "$until" ]; then
+    echo "#$N: waiting in order on $H until $until"
+    return 0
+  fi
+  echo "#$N: head's 60 minutes passed; going on in order"
+  return 1
+}
+queue=$(order) || exit 1
+while read -r N FILED STATE; do
+  [ -n "$N" ] || continue
   # the list above was read once, and a merge below can wait half an hour: a pull request closed meanwhile is
   # left alone (23 Nov: #1356, closed by the sovereign at 06:24Z, was re-proposed from the list of 06:14Z)
-  [ "$(gh pr view "$N" -R renavondata/jack --json state -q .state)" = OPEN ] || { echo "#$N: no longer open; skip"; continue; }
+  live=$(gh pr view "$N" -R renavondata/jack --json state -q .state)
+  if [ "$live" = OPEN ]; then
+    STATE=open
+  elif [ "$live" != CLOSED ] || [ "$STATE" != closed ]; then
+    echo "#$N: no longer open; skip"; continue
+  fi
   H=$(gh pr view "$N" -R renavondata/jack --json headRefOid -q .headRefOid)
   git fetch -q origin "$H" 2>/dev/null || true
   last=$(git show "$H:log.jsonl" 2>/dev/null | tail -1 | python3 -c 'import json,sys; print(json.load(sys.stdin)["type"])' 2>/dev/null || echo none)
   [ "$(gh pr view "$N" -R renavondata/jack --json isDraft -q .isDraft)" = true ] && { echo "#$N: draft; skip"; continue; }
+  if [ "$STATE" = closed ]; then
+    # Closed as stale, but its replacement has not been filed yet.
+    if waiting; then break; fi
+    continue
+  fi
   if [ "$last" = merge ]; then
     # The merge verb signed and pushed the merge entry, then gave up before GitHub merged (13:27Z on 3 Nov:
     # `gh pr checks --watch` returned non-zero one minute into the run; #229 and #231 then sat green for
@@ -67,9 +211,11 @@ for N in $(gh pr list -R renavondata/jack --state open --base main --json number
     # by herald-2 on the head; what is left is GitHub's merge of exactly that head, or a re-proposal if
     # main has moved under it.
     if ! cmp -s <(git show "$H:log.jsonl" | head -c "$(stat -c %s log.jsonl)") log.jsonl; then
-      repropose "$N" "main gained entries before its merge entry landed (its log is no longer a prefix)"; continue
+      repropose "$N" "main gained entries before its merge entry landed (its log is no longer a prefix)"
+      if waiting; then break; fi
+      continue
     fi
-    checks=$(gh api "repos/renavondata/jack/actions/runs?head_sha=$H&per_page=10" --jq '[.workflow_runs[] | select(.name=="judge" or .name=="tests") | .conclusion] | sort | join(",")')
+    checks=$(head_checks) || exit 1
     if [ "$checks" = "success,success" ]; then
       echo "#$N: merge entry on $H admitted; completing the merge"
       gh pr merge "$N" -R renavondata/jack --merge --match-head-commit "$H" || true
@@ -77,6 +223,9 @@ for N in $(gh pr list -R renavondata/jack --state open --base main --json number
     else
       # no re-run: it would act on jack under the owner's login, typed a repair (BRIEF-C2a Amendment 4)
       echo "#$N: merge entry on $H; checks ${checks:-none}; waiting"
+      case ",$checks," in *,failure,*|*,cancelled,*|*,timed_out,*|*,startup_failure,*|*,action_required,*) ;;
+        *) if waiting; then break; fi;;
+      esac
     fi
     continue
   fi
@@ -84,19 +233,36 @@ for N in $(gh pr list -R renavondata/jack --state open --base main --json number
   # Stale is decided here, from the bytes, the moment main has moved — not after a red judge
   # (prefix_broken) or a refused merge: main's log must be a byte-prefix of the proposal's.
   if ! cmp -s <(git show "$H:log.jsonl" | head -c "$(stat -c %s log.jsonl)") log.jsonl; then
-    repropose "$N" "main gained entries before this merged (its log is no longer a prefix of the proposal's)"; continue
+    repropose "$N" "main gained entries before this merged (its log is no longer a prefix of the proposal's)"
+    if waiting; then break; fi
+    continue
   fi
-  checks=$(gh api "repos/renavondata/jack/actions/runs?head_sha=$H&per_page=10" --jq '[.workflow_runs[] | select(.name=="judge" or .name=="tests") | .conclusion] | sort | join(",")')
+  checks=$(head_checks) || exit 1
   if [ "$checks" != "success,success" ]; then
     # No re-run (BRIEF-C2a Amendment 4): a run re-started here acts on jack under the owner's login and is
     # typed a repair. A red first attempt waits for main to move; the proposal then goes stale and is re-proposed.
-    echo "#$N: checks on $H: ${checks:-none}; skip"; continue
+    echo "#$N: checks on $H: ${checks:-none}"
+    case ",$checks," in *,failure,*|*,cancelled,*|*,timed_out,*|*,startup_failure,*|*,action_required,*) ;;
+      *) if waiting; then break; fi;;
+    esac
+    continue
   fi
   if lane_held; then continue; fi
   echo "#$N: head $H admitted; merging as herald-2"
   if ! JACK_KEY="$KEY" python3 tools/jack merge "$N" 2>&1 | tee "$RUNNER_TEMP/merge-$N.txt"; then :; fi
   if grep -q "CONFLICTING" "$RUNNER_TEMP/merge-$N.txt"; then
     repropose "$N" "the merge verb refused it (CONFLICTING)"
+    if waiting; then break; fi
   fi
   git checkout -q main && git pull -q --ff-only
-done
+  # The merge verb may have pushed a new, still-running merge head before
+  # returning. It too has to settle before the next proposal is merged.
+  if [ "$(gh pr view "$N" -R renavondata/jack --json state -q .state)" = OPEN ]; then
+    H=$(gh pr view "$N" -R renavondata/jack --json headRefOid -q .headRefOid)
+    git fetch -q origin "$H" || exit 1
+    checks=$(head_checks) || exit 1
+    case ",$checks," in ,success,success,|*,failure,*|*,cancelled,*|*,timed_out,*|*,startup_failure,*|*,action_required,*) ;;
+      *) if waiting; then break; fi;;
+    esac
+  fi
+done <<< "$queue"
