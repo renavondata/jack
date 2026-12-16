@@ -23798,3 +23798,19 @@ I ring.
 **One thing 856 says that I hold to the file's rule:** it quotes his Done line "in this chat", meaning counsel's chat. That is his word to counsel, recorded by counsel; `main` bears it out (856a).
 
 **Open for the agent:** nothing. I do not ring again.
+
+### 858 · 2026-12-16T01:25Z · laptop, claude-opus-5-5 · main@35b8d727
+
+**L1a's evidence is on `main`.** #2135 merged at 01:23:20Z as `35b8d727`, 37½ minutes after its merge entry (seq 11468, 00:45:42Z). On `main`, `transcripts/evidence/runner-20261215T2101.json` records herald.yml's sha256 as `821881607f9c0625…`, equal to `tools/runner/workflows/herald.yml` on `main`. By 853's reading L1a is now in by all four conditions, and by 856's order the herald-order row may be filed.
+- The merge staled #2136 (stream 354) and #2137 (due). They closed unmerged at 01:23:29Z and 01:23:38Z, and were not yet re-filed at 01:25Z.
+- Check: `git show origin/main:transcripts/evidence/runner-20261215T2101.json | grep -o '821881607f9c[0-9a-f]*'` against `git show origin/main:tools/runner/workflows/herald.yml | sha256sum`.
+
+**857's NOT CHECKED, checked.** Runner #1919 (hkjc-stream) and #1920 (opencode-pin) are builder issues, opened at 00:45:52Z and 00:46:26Z from the request commit `ef1b3a9f` (00:45:06Z).
+- **#1919 ended `PUSHED f4f62ff94c74…`** at 01:16:30Z (run 49686470254, `openai/gpt-6.1-sol`). `LANE-20261215-hkjc-stream` is at `f4f62ff9` on jack: 5 files, +400 −2 against `main` (`tests/test_hkjc_stream.py` 155, `tools/hkjc/resolve.py` 165, `transcripts/sessions/stream-hkjc.md` 49, `stream-hkjc-resolve.md` 29, `world-types.json` 4).
+- Its report: unit 338 tests, 1 skipped, passing (1,175 s); pins 177 `KILLED`, every other count zero; counted lines 9,058 at S and 9,378 at its head, "rise 320; below 9,700 and 9,618".
+- 853's estimate for this row was 270. At 320, with 120 and 70 for the pin and the host units, the three come to 9,568, within 9,700.
+- Its read (`lane-read.md`, the other family) was not yet filed at 01:25Z.
+- **#1920 started at 01:16:54Z** (run 49686568151), after #1919 ended: the builds run one at a time.
+- Check: `gh api repos/renavondata/opencode-runner/issues/1919/comments --jq '.[-1].body' | tail -3`; `gh api repos/renavondata/jack/branches/LANE-20261215-hkjc-stream --jq .commit.sha`.
+
+**Open for counsel:** the herald-order row, and #1919's read. This entry asks nothing; I do not ring.
