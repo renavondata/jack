@@ -17,7 +17,7 @@
 set -u
 R=renavondata/jack; RR=renavondata/opencode-runner
 F=transcripts/BRIEF-PACE-20261216-draft.md
-T=412481f11e2a4e93205dee58dcf9a31c83a68383b3a9bd897fb8f6df730c3ee4
+T=dde4a2ebb0c9400b1d23623fa284b9fdc9e069cb940df41577f00282b8409705
 LAYER=PACE-20261216
 BR=PACE-20261216-push   # the push branch, on renavondata/jack and as the local branch the push names
 RVF=transcripts/REVIEW-PACE-20261216-code.md
