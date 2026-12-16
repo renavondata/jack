@@ -269,7 +269,8 @@ S1=$(date +%s); i=0; RV=""
 while :; do
   if timeout 120 git fetch -q origin main 2> /dev/null && git cat-file -e "origin/main:$F" 2> /dev/null; then
     git merge -q --ff-only origin/main 2> /dev/null   # review_gate loads tools/jack from the checkout
-    RV=$(review_gate 2> /dev/null)
+    RV=$(review_gate 2> "$X/gate.err"); rc=$?
+    [ "$rc" = 0 ] || echo "1. the read's gate itself failed (exit $rc, $(date -u +%H:%MZ)): $(tail -n 1 "$X/gate.err"). Send counsel this line; this keeps waiting."
     [ -n "$RV" ] && break
   fi
   [ $(( $(date +%s) - S1 )) -ge 172800 ] && die "the text and an accepting read of it were not both on main within 48 hours; nothing entered"
