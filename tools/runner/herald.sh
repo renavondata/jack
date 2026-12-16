@@ -25,7 +25,7 @@ repropose() {  # close PR $1 as stale with the declaration BRIEF-C1b Amendment 2
 }
 lane_held() {
   local other head draft failed pulls
-  pulls=$(gh api 'repos/renavondata/jack/pulls?state=open&per_page=100' --paginate --jq '.[] | [.number, .head.sha, .draft] | @tsv') || exit 1
+  pulls=$(gh api 'repos/renavondata/jack/pulls?state=open&per_page=100' --paginate --jq '.[] | select(.head.repo.full_name == "renavondata/jack") | [.number, .head.sha, .draft] | @tsv') || exit 1
   while read -r other head draft; do
     [ "$other" = "$N" ] && continue
     [ "$draft" = true ] && continue
@@ -78,10 +78,9 @@ def head_log(sha, number):
         git('fetch', '-q', 'origin', 'refs/pull/' + str(number) + '/head')
     return git('show', sha + ':log.jsonl')
 
-if len(sys.argv) > 1:
+def deadline(sha, filed):
     # A head gets its own hour. Staleness starts at the first main commit
     # that broke its prefix, not when this periodic herald happens to notice.
-    sha, filed = sys.argv[1:]
     head = git('show', sha + ':log.jsonl')
     # PR filing is GitHub's clock; entry/commit dates are author-controlled.
     # Remember when each head was first seen so a future date cannot keep
@@ -106,7 +105,10 @@ if len(sys.argv) > 1:
                 hi = mid
         if lo < len(commits):
             start = max(start, min(first_seen(sha + '-' + commits[lo]), int(git('show', '-s', '--format=%ct', commits[lo]))))
-    print(int(start + 3600))
+    return int(start + 3600)
+
+if len(sys.argv) > 1:
+    print(deadline(*sys.argv[1:]))
     sys.exit()
 
 now = datetime.datetime.now(datetime.timezone.utc).timestamp()
@@ -180,20 +182,47 @@ def facts(sha, number):
 records = []
 comments = {}
 def stale(pr):
-    if pr['state'] != 'closed' or pr['merged_at']:
+    if (pr['state'] != 'closed' or pr['merged_at'] or pr['draft'] or
+            instant(pr['closed_at']) + 3600 <= now):
+        return False
+    # Old, replaced and completed cycles need no comment request. In
+    # particular an unreplaced closure cannot reserve a place forever.
+    if deadline(pr['head']['sha'], filed[pr['head']['sha']]) <= now:
         return False
     if pr['number'] not in comments:
-        comments[pr['number']] = any(c['body'].startswith('Closed as stale:') for c in
-            pages('repos/renavondata/jack/issues/' + str(pr['number']) + '/comments?per_page=100'))
+        path = cache / ('stale-' + str(pr['number']))
+        stamp = [pr['head']['sha'], pr['closed_at']]
+        if path.exists() and json.loads(path.read_text()) == stamp:
+            comments[pr['number']] = True
+        else:
+            comments[pr['number']] = any(c['body'].startswith('Closed as stale:') and
+                (c.get('user', {}).get('login'), c.get('user', {}).get('type')) in
+                {('renavondata-jack-court[bot]', 'Bot'), ('gfrmin', 'User')} for c in
+                pages('repos/renavondata/jack/issues/' + str(pr['number']) + '/comments?per_page=100'))
+            if comments[pr['number']]:
+                path.write_text(json.dumps(stamp))
     return comments[pr['number']]
 
-for pr in pages('repos/renavondata/jack/pulls?state=all&base=main&per_page=100'):
+pulls = [pr for pr in pages('repos/renavondata/jack/pulls?state=all&base=main&per_page=100')
+         if (pr['head'].get('repo') or {}).get('full_name') == 'renavondata/jack']
+filed = {}
+for pr in pulls:
+    sha = pr['head']['sha']
+    if not re.fullmatch('[0-9a-f]{40}', sha):
+        continue
+    # Filing another PR with this exact head does not buy it another hour.
+    # Retain the earliest filing even if the original PR later changes head.
+    path = cache / ('filed-' + sha)
+    filed[sha] = min(pr['created_at'], filed.get(sha, pr['created_at']),
+                     path.read_text() if path.exists() else pr['created_at'])
+    path.write_text(filed[sha])
+for pr in pulls:
     try:
         fact = facts(pr['head']['sha'], pr['number'])
         if fact is None:
             continue
         identity, resolutions, proposal_signature = fact
-        if pr['state'] == 'open' and proposal_signature in landed_proposals:
+        if not pr['merged_at'] and proposal_signature in landed_proposals:
             continue
         due = [t for forecast, t in resolutions if forecast not in resolved]
         due = min((t for t in due if now <= t <= now + 3600), default=float('inf'))
@@ -209,23 +238,25 @@ for identity in {r[0] for r in records}:
     # predecessor stay in that cycle until a replacement is actually filed.
     def replaced(pr):
         return any(p['created_at'] >= pr['closed_at'] for p, _ in group if p['number'] != pr['number'])
-    survivors = [pr['created_at'] for pr, _ in group if pr['state'] == 'open' or (stale(pr) and not replaced(pr))]
+    def pending_replacement(pr):
+        return (pr['state'] == 'closed' and not pr['merged_at'] and
+                pr['closed_at'] > merged and not replaced(pr) and stale(pr))
+    survivors = [pr['created_at'] for pr, _ in group if pr['state'] == 'open' or pending_replacement(pr)]
     boundary = min(survivors, default=merged)
     cycle = [(pr, due) for pr, due in group if pr['created_at'] > merged or
              (not pr['merged_at'] and (pr['created_at'] >= boundary or
-              (stale(pr) and pr['closed_at'] > merged)))]
+               pending_replacement(pr)))]
     if not cycle:
         continue
     age = min(pr['created_at'] for pr, _ in cycle)
     active = [(pr, due) for pr, due in cycle if pr['state'] == 'open' and not pr['draft']]
     for pr, due in cycle:
-        if not pr['draft'] and stale(pr):
+        if not pr['draft'] and pending_replacement(pr):
             # A later filing replaces a closed predecessor. An older live
             # sibling (or another closure) is not that replacement.
-            if not replaced(pr):
-                active.append((pr, due))
+            active.append((pr, due))
     for pr, due in active:
-        queue.append((due, age, pr['number'], pr['created_at'], pr['state']))
+        queue.append((due, age, pr['number'], filed[pr['head']['sha']], pr['state']))
 for _, _, n, filed, state in sorted(queue):
     print(n, filed, state)
 PY
@@ -242,6 +273,18 @@ waiting() {
     return 0
   fi
   echo "#$N: head's 60 minutes passed; going on in order"
+  return 1
+}
+wait_if_open() {
+  if [ "$(gh pr view "$N" -R renavondata/jack --json state -q .state)" = OPEN ]; then
+    H=$(gh pr view "$N" -R renavondata/jack --json headRefOid -q .headRefOid)
+    git fetch -q origin "refs/pull/$N/head" || exit 1
+    checks=$(head_checks) || exit 1
+    # Green checks authorize an attempt, not an overtake after a refusal.
+    case ",$checks," in *,failure,*|*,cancelled,*|*,timed_out,*|*,startup_failure,*|*,action_required,*) ;;
+      *) if waiting; then return 0; fi;;
+    esac
+  fi
   return 1
 }
 queue=$(order) || exit 1
@@ -280,6 +323,7 @@ while read -r N FILED STATE; do
       echo "#$N: merge entry on $H admitted; completing the merge"
       gh pr merge "$N" -R renavondata/jack --merge --match-head-commit "$H" || true
       git checkout -q main && git pull -q --ff-only
+      if wait_if_open; then break; fi
     else
       # no re-run: it would act on jack under the owner's login, typed a repair (BRIEF-C2a Amendment 4)
       echo "#$N: merge entry on $H; checks ${checks:-none}; waiting"
@@ -317,12 +361,5 @@ while read -r N FILED STATE; do
   git checkout -q main && git pull -q --ff-only
   # The merge verb may have pushed a new, still-running merge head before
   # returning. It too has to settle before the next proposal is merged.
-  if [ "$(gh pr view "$N" -R renavondata/jack --json state -q .state)" = OPEN ]; then
-    H=$(gh pr view "$N" -R renavondata/jack --json headRefOid -q .headRefOid)
-    git fetch -q origin "refs/pull/$N/head" || exit 1
-    checks=$(head_checks) || exit 1
-    case ",$checks," in ,success,success,|*,failure,*|*,cancelled,*|*,timed_out,*|*,startup_failure,*|*,action_required,*) ;;
-      *) if waiting; then break; fi;;
-    esac
-  fi
+  if wait_if_open; then break; fi
 done <<< "$queue"

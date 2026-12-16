@@ -12,7 +12,7 @@ from harness.keys import make_key, sign
 from kernel.log import canonical, line_hash
 
 ROOT = Path(__file__).resolve().parents[1]
-GH = '''import json, os, pathlib, sys
+GH = '''import datetime, json, os, pathlib, sys
 p = pathlib.Path(os.environ['FIXTURE'])
 s = json.loads(p.read_text())
 a = sys.argv[1:]
@@ -26,19 +26,25 @@ elif a[0] == 'api' and '/pulls?' in a[1]:
     assert '--paginate' in a
     if s.get('api_error') == 'pulls': raise SystemExit('pulls unavailable')
     if 'state=all' in a[1]:
-        print(json.dumps([dict(number=int(n), head={'sha': s['heads'][str(n)]['sha']},
-                               state=s['heads'][str(n)].get('state', 'OPEN').lower(),
+        print(json.dumps([dict(number=int(n), head={'sha': s['heads'][str(n)]['sha'],
+                               'repo': {'full_name': s['heads'][str(n)].get('repo', 'renavondata/jack')}},
+                               state='open' if s['heads'][str(n)].get('state', 'OPEN') == 'OPEN' else 'closed',
                                draft=s['heads'][str(n)].get('draft', False),
                                created_at=s['heads'][str(n)]['filed'],
                                merged_at=s['heads'][str(n)].get('merged_at'),
-                               closed_at=s['heads'][str(n)].get('closed_at', s['heads'][str(n)]['filed'])) for n in s['order']]))
+                               closed_at=s['heads'][str(n)].get('closed_at', s['heads'][str(n)]['filed'])
+                               if s['heads'][str(n)].get('state') in ('CLOSED', 'MERGED') else None) for n in s['order']]))
     else:
         for n, h in s['heads'].items():
-            if h.get('state', 'OPEN') == 'OPEN':
+            if h.get('state', 'OPEN') == 'OPEN' and ('select(.head.repo.full_name' not in a[-1]
+                                                  or h.get('repo', 'renavondata/jack') == 'renavondata/jack'):
                 print(n, h['sha'], str(h.get('draft', False)).lower())
 elif a[0] == 'api' and '/comments?' in a[1]:
     n = a[1].split('/issues/')[1].split('/')[0]
-    print(json.dumps([{'body': 'Closed as stale: fixture'}] if s['heads'][n].get('stale') else []))
+    h = s['heads'][n]
+    if h.get('comments_error'): raise SystemExit('comments unavailable')
+    print(json.dumps([{'body': 'Closed as stale: fixture', 'user': h.get('comment_user',
+                      {'login': 'renavondata-jack-court[bot]', 'type': 'Bot'})}] if h.get('stale') else []))
 elif a[:2] == ['pr', 'view']:
     n = a[2]; h = s['heads'][n]; field = a[a.index('--json') + 1]
     print({'state': h.get('state', 'OPEN'), 'headRefOid': h['sha'],
@@ -60,21 +66,30 @@ elif a[0] == 'api':
                                                     'conclusion': c} for i, c in enumerate(page)]}))
     else:
         print(','.join(sorted(c for c in checks if c is not None)))
-elif a[:2] in (['pr', 'comment'], ['pr', 'close'], ['pr', 'merge'], ['workflow', 'run']):
+elif a[:2] == ['pr', 'merge']:
+    h = s['heads'][a[2]]
+    if h.get('merge_refusal'): raise SystemExit('merge refused')
+    h.update(state='MERGED', merged_at=datetime.datetime.now(datetime.timezone.utc).isoformat())
+    p.write_text(json.dumps(s))
+elif a[:2] in (['pr', 'comment'], ['pr', 'close'], ['workflow', 'run']):
     pass
 else:
     raise SystemExit('unexpected gh call: ' + repr(a))
 '''
-JACK = '''import json, os, pathlib, sys
+JACK = '''import datetime, json, os, pathlib, sys
 p = pathlib.Path(os.environ['FIXTURE'])
 with p.with_suffix('.merges').open('a') as f:
     f.write(sys.argv[-1] + '\\n')
 s = json.loads(p.read_text())
+if s['heads'][sys.argv[-1]].get('merge_refusal'): raise SystemExit('merge refused')
+target = None
 if s.get('move'):
     target = s.get('move_target', '3')
     s['heads'][target]['sha'] = s.pop('move')
     if s.get('move_pending'): s['heads'][target]['checks'] = []
-    p.write_text(json.dumps(s))
+if target != sys.argv[-1]:
+    s['heads'][sys.argv[-1]].update(state='MERGED', merged_at=datetime.datetime.now(datetime.timezone.utc).isoformat())
+p.write_text(json.dumps(s))
 '''
 
 
@@ -170,6 +185,11 @@ class HeraldTests(unittest.TestCase):
                 git('reset', '--hard', 'origin/main')
                 filed = datetime.datetime.now(datetime.timezone.utc) - datetime.timedelta(minutes=info.get('filed_age', info.get('age', 0)))
                 state['heads'][str(n)] = dict(info, sha=commit_head(n, info), filed=filed.isoformat())
+                if info.get('stale'):
+                    state['heads'][str(n)].setdefault('closed_at', datetime.datetime.now(datetime.timezone.utc).isoformat())
+                if 'same_head_as' in info:
+                    state['heads'][str(n)]['sha'] = state['heads'][str(info['same_head_as'])]['sha']
+                    git('update-ref', 'refs/pull/' + str(n) + '/head', state['heads'][str(n)]['sha'], cwd=origin)
             if move:
                 state['move'] = commit_head(30, {'kind': 'merge'})
                 if move_target is not None:
@@ -188,7 +208,7 @@ class HeraldTests(unittest.TestCase):
                 git('commit', '-qm', 'main moved', env_date=ts.isoformat())
                 git('push', '-q', 'origin', 'main')
                 for n, info in heads.items():
-                    if info.get('fresh_main') or (main_age is None and not info.get('stale') and not info.get('landed')):
+                    if 'same_head_as' not in info and (info.get('fresh_main') or (main_age is None and not info.get('stale') and not info.get('landed'))):
                         git('reset', '--hard', 'origin/main')
                         state['heads'][str(n)]['sha'] = commit_head(n, info)
                 git('reset', '--hard', 'origin/main')
@@ -293,7 +313,7 @@ class HeraldTests(unittest.TestCase):
     def test_existing_merge_can_complete_while_holding_lane(self):
         merges, calls, _ = self.run_case({1: {'kind': 'merge', 'checks': ['success', 'success']},
                                           2: {'checks': ['success', 'success']}}, order=[2, 1])
-        self.assertEqual(merges, [])
+        self.assertEqual(merges, ['2'])
         completions = [c for c in calls if c[:2] == ['pr', 'merge']]
         self.assertEqual(len(completions), 1)
         self.assertEqual(completions[0][2], '1')
@@ -327,7 +347,7 @@ class HeraldTests(unittest.TestCase):
                  4: dict(age=30, checks=['success', 'success'], resolutions=resolution(12)),
                  5: dict(age=35, checks=['success', 'success'], resolutions=resolution(13))}
         merges, _, _ = self.run_case(heads, order=[4, 2, 1, 5, 3], forecasts=forecasts, repeat=2)
-        self.assertEqual(merges, ['3', '2', '1', '5', '4'] * 2)
+        self.assertEqual(merges, ['3', '2', '1', '5', '4'])
 
     def test_order_uses_signed_title_and_signer_and_resets_after_merge(self):
         now = datetime.datetime.now(datetime.timezone.utc)
@@ -373,7 +393,8 @@ class HeraldTests(unittest.TestCase):
                              2: dict(checks=['success', 'success'], fresh_main=True)}
                     merges, _, output = self.run_case(heads, main_age=main_age)
                     self.assertEqual(merges, [] if main_age == 1 else ['2'])
-                    self.assertIn('waiting in order' if main_age == 1 else '60 minutes passed', output)
+                    if state == 'OPEN' or main_age == 1:
+                        self.assertIn('waiting in order' if main_age == 1 else '60 minutes passed', output)
         # A live replacement carries the closed predecessor's age, but a new hour.
         merges, _, _ = self.run_case({1: dict(age=120, state='CLOSED', stale=True, title='same: old', checks=[]),
                                        2: dict(age=30, checks=['success', 'success']),
@@ -438,7 +459,7 @@ class HeraldTests(unittest.TestCase):
                                                      checks=[], resolutions=resolution(10)),
                                               2: dict(checks=['success', 'success'], fresh_main=True, resolutions=resolution(11))},
                                              forecasts=forecasts, main_age=1, resolved_on_main=[10], repeat=2)
-                self.assertEqual(merges, ['2'] * 2)
+                self.assertEqual(merges, ['2'])
 
     def test_terminal_action_required_releases_the_queue(self):
         runs = [[dict(name=name, run_number=1, status='action_required', conclusion=None)
@@ -477,3 +498,62 @@ class HeraldTests(unittest.TestCase):
                                                    3: dict(age=20, fresh_main=True, checks=['success', 'success'])}, main_age=1)
                 self.assertEqual(merges, [])
                 self.assertIn('#1: waiting in order', output)
+
+    def test_forks_neither_hold_dispatch_nor_lend_age(self):
+        for kind in ('proposal', 'merge'):
+            with self.subTest(kind=kind):
+                merges, calls, _ = self.run_case({1: dict(age=50, repo='outsider/jack', title='same: fork',
+                                                         kind=kind, checks=[]),
+                                                  2: dict(age=20, checks=['success', 'success']),
+                                                  3: dict(age=10, title='same: local', checks=['success', 'success'])})
+                self.assertEqual(merges, ['2', '3'])
+                self.assertFalse(any(c[:2] == ['workflow', 'run'] for c in calls))
+        merges, calls, _ = self.run_case({1: dict(repo='outsider/jack', stale=True, checks=[]),
+                                          2: dict(fresh_main=True, checks=['success', 'success'])})
+        self.assertEqual(merges, ['2'])
+        self.assertFalse(any(c[:2] == ['workflow', 'run'] for c in calls))
+
+    def test_closed_landed_signatures_and_forged_stale_comments_do_not_hold(self):
+        for extra in (dict(landed=True), dict(comment_user={'login': 'outsider', 'type': 'User'}),
+                      dict(comment_user={'login': 'renavondata-jack-court[bot]', 'type': 'User'})):
+            with self.subTest(extra=extra):
+                merges, _, _ = self.run_case({1: dict(age=90, state='CLOSED', stale=True, checks=[], **extra),
+                                               2: dict(fresh_main=True, checks=['success', 'success'])}, main_age=1)
+                self.assertEqual(merges, ['2'])
+
+    def test_duplicate_head_keeps_its_earliest_filing_deadline(self):
+        merges, _, output = self.run_case({1: dict(age=90, state='CLOSED', checks=[]),
+                                            2: dict(same_head_as=1, checks=[], age=1),
+                                            3: dict(checks=['success', 'success'])})
+        self.assertEqual(merges, ['3'])
+        self.assertIn('#2: head\'s 60 minutes passed', output)
+
+    def test_stale_comments_are_cached_and_irrelevant_history_needs_none(self):
+        now = datetime.datetime.now(datetime.timezone.utc)
+        stamp = lambda m: (now - datetime.timedelta(minutes=m)).isoformat()
+        merges, calls, _ = self.run_case({1: dict(age=90, state='CLOSED', stale=True, checks=[],
+                                                 comment_user={'login': 'gfrmin', 'type': 'User'}),
+                                          2: dict(checks=['success', 'success'], fresh_main=True)},
+                                         main_age=1, repeat=3)
+        self.assertEqual(merges, [])
+        self.assertEqual(sum('/issues/1/comments?' in c[1] for c in calls if c[0] == 'api'), 1)
+        heads = {n: dict(age=120, state='CLOSED', stale=True, checks=[], comments_error=True,
+                         closed_at=stamp(61), title='history-' + str(n)) for n in range(1, 21)}
+        heads.update({21: dict(age=120, state='CLOSED', stale=True, checks=[], comments_error=True, title='replaced'),
+                      22: dict(checks=['success', 'success'], title='replaced', fresh_main=True),
+                      23: dict(age=90, state='CLOSED', stale=True, checks=[], comments_error=True,
+                               closed_at=stamp(3), title='completed'),
+                      24: dict(age=100, state='CLOSED', checks=[], merged_at=stamp(1), title='completed')})
+        merges, calls, _ = self.run_case(heads, main_age=61, repeat=2)
+        self.assertEqual(merges, ['22'])
+        self.assertFalse(any('/comments?' in c[1] for c in calls if c[0] == 'api'))
+
+    def test_refused_green_merges_hold_until_the_head_deadline(self):
+        for kind in ('proposal', 'merge'):
+            for age in (1, 61):
+                with self.subTest(kind=kind, age=age):
+                    merges, calls, output = self.run_case({1: dict(age=age, kind=kind, merge_refusal=True,
+                                                                   checks=['success', 'success']),
+                                                           2: dict(checks=['success', 'success'])})
+                    self.assertEqual(merges, (['1'] if kind == 'proposal' else []) + (['2'] if age == 61 else []))
+                    self.assertIn('waiting in order' if age == 1 else '60 minutes passed', output)
