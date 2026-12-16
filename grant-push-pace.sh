@@ -1,40 +1,36 @@
 #!/bin/bash
-# The sovereign's grant of counsel's pace text, transcripts/BRIEF-PACE-20261216-draft.md (A2.10), and then, at once,
-# his push of its parts 2 and 3: the text's §5 step 3 in one paste. The grant is one `decision grant` under his key, whose
-# subject is the A2.10 sentence naming the text's hash. A grant is not a `fix`: it zeroes no forecast. The push is
-# `tools/jack push counsel/push-pace-20261216-b --review <the accepting REVIEW-PACE-20261216-*.md on main>`, and its
-# diff against main is exactly counsel's commit, which changes judge/judge.py and .github/workflows/tests.yml alone,
-# checked byte for byte first.
+# The sovereign's grant of counsel's pace text, transcripts/BRIEF-PACE-20261216-draft.md (A2.10), and then, once a builder
+# has written its parts 2 and 3 on the push branch PACE-20261216-push and a reader of another family has accepted that
+# code there, his push of them: the text's §5 step 3 in one paste. The grant is one `decision grant` under his key, whose
+# subject is the A2.10 sentence naming the text's hash; a grant is not a `fix`: it zeroes no forecast. The push is
+# `tools/jack push PACE-20261216-push --review <the branch's transcripts/REVIEW-PACE-20261216-code.md>`, built as main
+# with the builder's commits cherry-picked onto it, checked, and checked again just before it runs.
 #
-# He pastes it once, whenever he is free, and may leave it. Keep the machine awake. Start no other paste of counsel's
-# while it runs: this one refuses to start while another runs. Run it only after grant-push-cap2.sh has printed Done:
-# this one will not start beside that one, but that one does not know this one's name and would start beside it.
-#   1. It waits, for at most 48 hours, until main holds the text at T and a REVIEW-PACE-20261216-*.md that accepts,
-#      whose Reviewed tree holds the text at T, which a party other than counsel proposed, and which names counsel's
-#      commit C in full (the text's §2 and §5 step 2): push_read_gate's checks for a layer, run here since this push
-#      opens none, and one more.
-#   2. It checks counsel's commit C: one parent, the Proposer: trailer `counsel counsel-3`, the two files alone, from
-#      the bytes main has (BJ, BW) to the text's (PJ, PW); builds the push branch; and runs the push verb's read gate.
-#   3. Unless his grant is already on main, it waits for a merge to begin and then land, and then for three quiet
-#      rounds, and enters the grant. The verb signs, then runs the judge's self-check, which prints nothing while it
-#      runs (about 25 minutes today: the scan this push removes is in it).
-#   4. Then, at once, it builds the push branch afresh, as origin/main with C on it, checks it again, and pushes. If
-#      main moves under it, the verb refuses and undoes itself; the paste waits for the next merge to land and tries
-#      again, three tries in all. Any other refusal stops it.
-# It is saved as ~/.cache/jack-grant-push-pace.sh. It is grant-push-cap2.sh of 16 December with the names and hashes
-# changed, the cap's checks replaced by judge/judge.py's, no layer opened, and the accepting read passed as --review.
+# He pastes it once, whenever he is free, and may leave it: it waits for hours by design. Keep the machine awake.
+# Run it only after grant-push-cap2.sh has printed Done: this one will not start beside that one, but that one does not
+# know this one's name and would start beside it. Start no other paste of counsel's while it runs.
+#   1. It waits, for at most 48 hours, until main holds the text at T and an accepting REVIEW-PACE-20261216-*.md of the
+#      text (not the code's), whose Reviewed tree holds the text at T, proposed by a party other than counsel and merged
+#      with the same blob: push_read_gate's checks for a layer, run here since this push opens none.
+#   2. Unless his grant is already on main, it waits for a merge to land and three quiet rounds, and enters the grant.
+#   3. It waits, for at most 48 hours, until the branch's last commit adds transcripts/REVIEW-PACE-20261216-code.md alone,
+#      accepting, with Reviewed tree the commit before it, by a reader whose model's provider is not the builder's; the
+#      builder's commits trailered, changing exactly judge/judge.py and .github/workflows/tests.yml from main's bytes.
+#      Counsel files the build and the read through the courier once the grant is on main (the text, §5 step 4).
+#   4. After the next merge lands and three quiet rounds, it checks the branch again, fetched afresh, builds the push as
+#      main with the builder's commits on it, and pushes; on main moving under it, again after the next merge, three
+#      tries in all.
+# It is saved as ~/.cache/jack-grant-push-pace.sh.
 { # bash reads to the closing brace before it runs anything
 set -u
 R=renavondata/jack; RR=renavondata/opencode-runner
 F=transcripts/BRIEF-PACE-20261216-draft.md
-T=099fb4c10958245910227cf0a33e85749ef7cddc497545d3a9fa13e0fc5b270e
-LAYER=PACE-20261216   # names the outside read's file only: judge/scope.json does not change, so the push opens no layer
-B=counsel/push-pace-20261216-b
-C=b0244cc7a424e2473a3af459cb774d27c3cca1b0   # counsel's commit: judge/judge.py and .github/workflows/tests.yml, Proposer: counsel counsel-3
+T=362ecd8e836d1d84d3a40f5499f142608190d860b01376f5455973cf74fcaff6
+LAYER=PACE-20261216
+BR=PACE-20261216-push   # the push branch, on renavondata/jack and as the local branch the push names
+RVF=transcripts/REVIEW-PACE-20261216-code.md
 BJ=b311a9de3d4dbbcf40cdcdc075ccc2647f105821acd16c8ed0ffe5eb61295f9e   # judge/judge.py on main before the push
-PJ=9591277c79b9ffb18e189248bc22e71a4947ed428aabecd7e6c337ef13eeaa4f   # judge/judge.py after it
 BW=edae388d9affbbedbde0963ebbe265b79f23f7a1d992424e7f5f8aff2c1d8c47   # .github/workflows/tests.yml before
-PW=ed704b619964de7ea3064dbe642bbc00e7cfc1491f2827d47d5254403a0c2d1f   # .github/workflows/tests.yml after
 TRIES=3
 X=~/.cache/jack-grant-push-pace
 SUBJ="A2.10 for $F: before entering this I read $F at sha256 $T and approved it unchanged."
@@ -57,38 +53,28 @@ git pull -q --ff-only || die "main does not fast-forward"
 [ -z "$(git status --porcelain)" ] || die "the tree is not clean"
 mkdir -p "$X" || die "cannot make $X"
 
+
 mainlog() { git show origin/main:log.jsonl > "$X/main.jsonl" 2> /dev/null && [ -s "$X/main.jsonl" ] && \
   python3 -c 'import json, sys; [json.loads(l) for l in open(sys.argv[1])]' "$X/main.jsonl" 2> /dev/null; }
-# What main says: prints pushed (main's judge/judge.py is PJ), granted, none, or unread; jjudge<hash> if it is neither.
+# What main says: pushed (the code's review is on main), granted, none, unread; moved if main's two files are not BJ, BW.
 state() { git fetch -q origin main && mainlog || { echo unread; return; }
-  local j; j=$(git show origin/main:judge/judge.py | sha256sum | cut -c1-64) || { echo unread; return; }
-  [ "$j" = "$PJ" ] && { echo pushed; return; }
-  [ "$j" = "$BJ" ] || { echo "judge$j"; return; }
+  git cat-file -e "origin/main:$RVF" 2> /dev/null && { echo pushed; return; }
+  local j w; j=$(git show origin/main:judge/judge.py | sha256sum | cut -c1-64) || { echo unread; return; }
+  w=$(git show origin/main:.github/workflows/tests.yml | sha256sum | cut -c1-64) || { echo unread; return; }
+  [ "$j" = "$BJ" ] && [ "$w" = "$BW" ] || { echo moved; return; }
   W="read $F at sha256 $T" python3 -c '
 import json, os, sys
 es = [json.loads(l) for l in open(sys.argv[1])]
 g = [e for e in es if e["type"] == "decision" and e["proposer"] == "guy" and e["body"].get("kind") == "grant" and os.environ["W"] in str(e["body"].get("subject", ""))]
 print("granted" if g else "none")' "$X/main.jsonl"; }
-state_ok() {  # state, read again on a failed read; fails on a judge/judge.py that is neither BJ nor PJ
+state_ok() {  # state, read again on a failed read; fails on moved
   local k s
   for k in 1 2 3 4 5 6 7 8 9 10; do
     s=$(state)
-    case "$s" in pushed|granted|none) echo "$s"; return 0;; judge*) echo "$s"; return 1;; esac
+    case "$s" in pushed|granted|none) echo "$s"; return 0;; moved) echo "$s"; return 1;; esac
     sleep 30
   done
   echo unread; return 1
-}
-# A commit against a base: 0 if only judge/judge.py and .github/workflows/tests.yml differ, from BJ and BW in the base
-# to PJ and PW in the commit.
-matches() {  # $1 the base, $2 the commit
-  local d
-  d=$(git diff --no-renames --name-only "$1" "$2") || return 1
-  [ "$d" = "$(printf '.github/workflows/tests.yml\njudge/judge.py')" ] || return 1
-  [ "$(git show "$1:judge/judge.py" | sha256sum | cut -c1-64)" = "$BJ" ] || return 1
-  [ "$(git show "$2:judge/judge.py" | sha256sum | cut -c1-64)" = "$PJ" ] || return 1
-  [ "$(git show "$1:.github/workflows/tests.yml" | sha256sum | cut -c1-64)" = "$BW" ] || return 1
-  [ "$(git show "$2:.github/workflows/tests.yml" | sha256sum | cut -c1-64)" = "$PW" ] || return 1
-  [ -z "$(git diff --summary "$1" "$2")" ]
 }
 quiet_round() {
   local n h s c t=0 prs
@@ -193,46 +179,74 @@ fresh() {
 }
 
 # The push branch, built afresh: origin/main with C cherry-picked on it, checked; sets H and the local branch B.
-build() {  # $1: what stands, for a stop
-  rm -rf "$X/wt"; git worktree prune
-  git worktree add -q --detach "$X/wt" origin/main || die "cannot make the push's worktree; $1"
-  git -C "$X/wt" cherry-pick "$C" > /dev/null 2>&1 || { git -C "$X/wt" cherry-pick --abort 2> /dev/null; git worktree remove --force "$X/wt"; die "counsel's commit does not apply to main; $1"; }
-  H=$(git -C "$X/wt" rev-parse HEAD)
-  git worktree remove --force "$X/wt"
-  [ "$(git rev-parse "$H^")" = "$(git rev-parse origin/main)" ] || die "the branch is not one commit on main; $1"
-  matches origin/main "$H" || die "the branch is not exactly counsel's change to judge/judge.py and the workflow on main; $1"
-  [ "$(git log -1 --format='%(trailers:key=Proposer,valueonly)' "$H" | sed '/^$/d')" = "counsel counsel-3" ] || die "the branch's commit lost its trailer; $1"
-  git branch -f "$B" "$H" || die "cannot set $B; $1"
-}
-gate() {  # the push verb's own read gate on B, as tools/jack defines it: prints its refusal, if any
-  python3 - "$B" <<'PY'
-import importlib.machinery, importlib.util, sys
-l = importlib.machinery.SourceFileLoader('jackcli', 'tools/jack')
-s = importlib.util.spec_from_loader('jackcli', l); m = importlib.util.module_from_spec(s); l.exec_module(m)
-try:
-    m.push_read_gate(sys.argv[1], None)
-except m.Refused as x:
-    print(x); sys.exit(1)
+# The push branch as fetched now: prints "L B" (its last commit, the base the builder started from) if it holds an accepting
+# code read of the builder's commits as the text's §2 gives it, and nothing otherwise.
+branch_ok() {
+  git fetch -q origin "+refs/heads/$BR:refs/remotes/origin/$BR" 2> /dev/null || return 0
+  python3 - "$BR" "$RVF" "$BJ" "$BW" <<'PY'
+import hashlib, re, subprocess, sys
+br, rvf, bj, bw = sys.argv[1:5]
+def git(*a):
+    r = subprocess.run(["git", *a], capture_output=True)
+    if r.returncode: raise SystemExit(0)
+    return r.stdout
+L = git("rev-parse", f"origin/{br}").decode().strip()
+ps = git("rev-list", "--parents", "-n", "1", L).decode().split()[1:]
+if len(ps) != 1: sys.exit(0)
+P = ps[0]
+if git("diff", "--name-only", "--no-renames", P, L).decode().split() != [rvf]: sys.exit(0)
+text = git("show", f"{L}:{rvf}").decode("utf-8", "replace").split("\n")
+if text[0] not in ("VERDICT: ACCEPT", "VERDICT: ACCEPT WITH OBLIGATIONS"): sys.exit(0)
+tree = next((x for x in text if x.startswith("Reviewed tree:")), "")
+if re.findall(r"\b[0-9a-f]{40}\b", tree)[:1] != [P]: sys.exit(0)
+reader = next((x for x in text if x.startswith("Reader:")), "")
+m = re.search(r"model ([a-z0-9.-]+)/", reader)
+if not m or "reviewer" not in reader: sys.exit(0)
+if "Proposer: reviewer" not in git("log", "-1", "--format=%B", L).decode(): sys.exit(0)
+B = git("merge-base", "origin/main", P).decode().strip()
+commits = git("rev-list", "--reverse", f"{B}..{P}").decode().split()
+if not commits: sys.exit(0)
+providers = set()
+for c in commits:
+    if len(git("rev-list", "--parents", "-n", "1", c).decode().split()) != 2: sys.exit(0)
+    t = git("log", "-1", "--format=%(trailers:key=Proposer,valueonly)", c).decode().strip()
+    k = re.fullmatch(r"builder ([a-z0-9.-]+)/[a-z0-9.-]+ \S+", t)
+    if not k: sys.exit(0)
+    providers.add(k.group(1))
+if len(providers) != 1 or m.group(1) in providers: sys.exit(0)
+if sorted(git("diff", "--name-only", "--no-renames", B, P).decode().split()) != [".github/workflows/tests.yml", "judge/judge.py"]: sys.exit(0)
+for rev in (B, "origin/main"):
+    if hashlib.sha256(git("show", f"{rev}:judge/judge.py")).hexdigest() != bj: sys.exit(0)
+    if hashlib.sha256(git("show", f"{rev}:.github/workflows/tests.yml")).hexdigest() != bw: sys.exit(0)
+print(L, B)
 PY
 }
-
-# The outside read, as tools/jack's push_read_gate checks one for a layer, and more: an accepting
-# REVIEW-$LAYER-*.md on main whose Reviewed tree is a commit on main with the text at T, added by a signed proposal of a
-# party other than counsel and merged with the same blob, and whose text names counsel's commit C in full (the text,
-# §2: the read covers the code). Prints the first such review's path; prints nothing if none.
+# The push, built afresh: origin/main with the builder's commits (B..L^) cherry-picked onto it; its two files must be
+# the builder's bytes; sets H and the local branch $BR, and writes the review file to $X/. $1 L, $2 B, $3 for a stop.
+build() {
+  rm -rf "$X/wt"; git worktree prune
+  git worktree add -q --detach "$X/wt" origin/main || die "cannot make the push's worktree; $3"
+  git -C "$X/wt" cherry-pick "$2..$1^" > /dev/null 2>&1 || { git -C "$X/wt" cherry-pick --abort 2> /dev/null; git worktree remove --force "$X/wt"; die "the builder's commits do not apply to main; $3"; }
+  H=$(git -C "$X/wt" rev-parse HEAD)
+  git worktree remove --force "$X/wt"
+  [ "$(git diff --no-renames --name-only origin/main "$H" | sort | tr '\n' ' ')" = ".github/workflows/tests.yml judge/judge.py " ] || die "the push is not exactly the two files on main; $3"
+  [ "$(git rev-parse "$H:judge/judge.py")" = "$(git rev-parse "$1^:judge/judge.py")" ] && [ "$(git rev-parse "$H:.github/workflows/tests.yml")" = "$(git rev-parse "$1^:.github/workflows/tests.yml")" ] || die "the push's two files are not the builder's bytes; $3"
+  git show "$1:$RVF" > "$X/REVIEW-PACE-20261216-code.md" || die "cannot read the code's review; $3"
+  git branch -f "$BR" "$H" || die "cannot set $BR; $3"
+}
 review_gate() {
-  python3 - "$LAYER" "$F" "$C" <<'PY'
+  python3 - "$LAYER" "$F" <<'PY'
 import importlib.machinery, importlib.util, json, re, sys
 l = importlib.machinery.SourceFileLoader('jackcli', 'tools/jack')
 s = importlib.util.spec_from_loader('jackcli', l); m = importlib.util.module_from_spec(s); l.exec_module(m)
-layer, brief, C = sys.argv[1:4]
+layer, brief = sys.argv[1:3]
 g = lambda *a, **k: m.git(*a, cwd=m.ROOT, **k)
 ancestor = lambda x, y: not m.fails("git", "merge-base", "--is-ancestor", x, y, cwd=m.ROOT)
 current = m.tree_bytes(m.ROOT, "origin/main", brief)
 if current is None:
     sys.exit(0)
 reviews = [p for p in g("ls-tree", "-r", "--name-only", "origin/main", "--", "transcripts/").splitlines()
-           if re.fullmatch(rf"transcripts/REVIEW-{re.escape(layer)}-.*\.md", p)]
+           if re.fullmatch(rf"transcripts/REVIEW-{re.escape(layer)}-.*\.md", p) and not p.endswith("-code.md")]
 lines = m.check.read_lines(m.tree_bytes(m.ROOT, "origin/main", "log.jsonl") or b"")
 if not reviews or not lines or not m.check.check(lines)["ok"]:
     sys.exit(0)
@@ -242,7 +256,7 @@ proposals = [e for i, e in enumerate(entries) if e["type"] == "proposal" and
 for review in reviews:
     raw = m.tree_bytes(m.ROOT, "origin/main", review).decode("utf-8", "replace")
     text = raw.split("\n")
-    if text[0] not in ("VERDICT: ACCEPT", "VERDICT: ACCEPT WITH OBLIGATIONS") or C not in raw:
+    if text[0] not in ("VERDICT: ACCEPT", "VERDICT: ACCEPT WITH OBLIGATIONS"):
         continue
     header = next((x for x in text if x.startswith("Reviewed tree:")), "")
     tokens = re.findall(r"\b[0-9a-fA-F]{40}\b", header) or re.findall(r"\b[0-9a-fA-F]{12}\b", header)
@@ -264,6 +278,7 @@ for review in reviews:
 PY
 }
 
+
 # 1. The text and its read on main. 48 hours at most; a line every five minutes; a failed fetch is tried again.
 S1=$(date +%s); i=0; RV=""
 while :; do
@@ -274,72 +289,73 @@ while :; do
     [ -n "$RV" ] && break
   fi
   [ $(( $(date +%s) - S1 )) -ge 172800 ] && die "the text and an accepting read of it were not both on main within 48 hours; nothing entered"
-  [ $((i % 5)) = 0 ] && echo "1. waiting for $F and an accepting REVIEW-$LAYER-*.md on main that read counsel's commit, by a party not counsel ($(date -u +%H:%MZ)). You may leave this."
+  [ $((i % 5)) = 0 ] && echo "1. waiting for $F and an accepting read of it on main, by a party not counsel ($(date -u +%H:%MZ)). You may leave this."
   i=$((i+1)); sleep 60
 done
 git pull -q --ff-only || die "main does not fast-forward; nothing entered"
 [ "$(git show "origin/main:$F" | sha256sum | cut -c1-64)" = "$T" ] || die "$F on main is not the text this paste names; nothing entered"
-echo "1. on main: $F at sha256 $T, and an accepting read of it and of counsel's commit ($RV)"
+echo "1. on main: $F at sha256 $T, and an accepting read of it ($RV)"
 
-# 2. Counsel's commit.
-git fetch -q origin "$B" || die "cannot fetch $B; nothing entered"
-git cat-file -e "$C^{commit}" 2> /dev/null || die "counsel's commit $C is not here; nothing entered"
-[ "$(git rev-list --parents -n 1 "$C" | wc -w)" = 2 ] || die "counsel's commit is a merge or a root; nothing entered"
-[ "$(git log -1 --format='%(trailers:key=Proposer,valueonly)' "$C" | sed '/^$/d')" = "counsel counsel-3" ] || die "counsel's commit lacks the trailer Proposer: counsel counsel-3; nothing entered"
-matches "$C^" "$C" || die "counsel's commit is not exactly the text's change to judge/judge.py and the workflow; nothing entered"
-echo "2. counsel's commit ${C:0:12}: judge/judge.py and .github/workflows/tests.yml, as the text gives them"
-[ "$(state_ok)" = pushed ] && { echo "Done: main's judge is already the pushed one; nothing entered. Send counsel this line."; exit 0; }
-build "nothing entered"
-g=$(gate) || die "the push's read gate refuses $B: $g; nothing entered"
-echo "2. the push's read gate admits $B at ${H:0:12}"
-
-# 3. The grant.
-s=$(state_ok) || die "main's judge or log could not be read as expected ($s); nothing entered"
+# 2. The grant.
+s=$(state_ok) || die "main's two files moved, or its log could not be read ($s); nothing entered"
 case "$s" in
-  pushed) echo "Done: main's judge is already the pushed one; nothing entered. Send counsel this line."; exit 0;;
-  granted) echo "3. his grant of the text is already on main's log; nothing entered for it"
-           after_merge 3 "his grant stands; nothing pushed";;
-  none) after_merge 3 "nothing entered"
+  pushed) echo "Done: the code's review is already on main; nothing entered. Send counsel this line."; exit 0;;
+  granted) echo "2. his grant of the text is already on main's log; nothing entered for it";;
+  none) after_merge 2 "nothing entered"
         fresh "nothing entered"
         case "$(state_ok)" in
-          none) echo "3. entering the grant ($(date -u +%H:%MZ)): the verb signs, then runs the judge's self-check, which prints nothing while it runs. Leave it."
+          none) echo "2. entering the grant ($(date -u +%H:%MZ)): the verb signs, then runs the judge's self-check, which prints nothing while it runs. Leave it."
                 if ! tools/jack decision grant "$SUBJ"; then
                   s=$(state_ok)
                   [ "$s" = granted ] || { [ "$s" = none ] && die "the grant was refused, and main's log shows no grant of the text; nothing entered"; die "the grant verb failed, and main's log could not be read ($s): whether the grant is on main is not known"; }
-                  echo "3. the verb reported a failure, but his grant of the text is on main's log; going on"
+                  echo "2. the verb reported a failure, but his grant of the text is on main's log; going on"
                 else
                   [ "$(state_ok)" = granted ] || die "the grant is not on main as entered"
-                  echo "3. entered: the grant ($(date -u +%H:%MZ))"
+                  echo "2. entered: the grant ($(date -u +%H:%MZ))"
                 fi;;
-          granted) echo "3. his grant of the text is already on main's log; nothing entered for it";;
+          granted) echo "2. his grant of the text is already on main's log; nothing entered for it";;
           *) die "main changed or could not be read while this waited; nothing entered";;
         esac;;
 esac
 
-# 4. The push, at once; again after the next merge if main moved under it.
+
+# 3. The builder's code and its read on the push branch. 48 hours at most; a line every ten minutes.
+S3=$(date +%s); i=0
+while :; do
+  LB=$(branch_ok) && [ -n "$LB" ] && break
+  [ $(( $(date +%s) - S3 )) -ge 172800 ] && die "the push branch did not carry an accepted code read within 48 hours; his grant stands; nothing pushed"
+  [ $((i % 10)) = 0 ] && echo "3. waiting for $BR to carry the builder's code and an accepting read of it by another family ($(date -u +%H:%MZ)). You may leave this."
+  i=$((i+1)); sleep 60
+done
+echo "3. $BR at ${LB%% *}: the builder's code, read and accepted by another family"
+
+# 4. The push, after the next merge lands; checked again just before it runs; again after the next merge if main moved.
 try=1
 while :; do
+  after_merge 4 "his grant stands; nothing pushed"
   fresh "his grant stands; nothing pushed"
   case "$(state_ok)" in
-    pushed) echo "Done: main's judge is already the pushed one. Send counsel this line."; exit 0;;
+    pushed) echo "Done: the code's review is already on main. Send counsel this line."; exit 0;;
     granted) ;;
-    *) die "his grant is not on main's log, or the log could not be read; nothing pushed";;
+    *) die "his grant is not on main's log, main's two files moved, or the log could not be read; nothing pushed";;
   esac
-  build "his grant stands; nothing pushed"
-  echo "4. try $try of $TRIES: pushing $B at ${H:0:12} ($(date -u +%H:%MZ)): the verb runs the tests and pins, then the self-check. Leave it."
-  tools/jack push "$B" --review "$RV" 2>&1 | tee "$X/push.out"; rc=${PIPESTATUS[0]}
+  LB2=$(branch_ok)
+  [ -n "$LB2" ] || die "the push branch no longer carries an accepted code read as checked; his grant stands; nothing pushed"
+  [ "$LB2" = "$LB" ] || die "the push branch changed after it was read ($LB, now $LB2); his grant stands; nothing pushed"
+  build "${LB%% *}" "${LB##* }" "his grant stands; nothing pushed"
+  echo "4. try $try of $TRIES: pushing $BR at ${H:0:12} ($(date -u +%H:%MZ)): the verb runs the tests and pins, then the self-check. Leave it."
+  tools/jack push "$BR" --review "$X/REVIEW-PACE-20261216-code.md" 2>&1 | tee "$X/push.out"; rc=${PIPESTATUS[0]}
   s=$(state_ok)
   if [ "$s" = pushed ]; then
-    [ "$rc" = 0 ] || echo "4. the verb reported a failure, but main's judge is the pushed one: the push is on main"
+    [ "$rc" = 0 ] || echo "4. the verb reported a failure, but the code's review is on main: the push is on main"
     echo "Done: his grant of the text and his push of its parts 2 and 3 are on main ($(date -u +%H:%MZ)). Send counsel this line."
     exit 0
   fi
-  [ "$rc" = 0 ] && die "the verb reported success but main's judge is not the pushed one ($s); his grant stands"
-  [ "$s" = granted ] || die "the push verb failed, and main's log or judge could not be read as expected ($s): whether the push is on main is not known; his grant stands"
+  [ "$rc" = 0 ] && die "the verb reported success but the code's review is not on main ($s); his grant stands"
+  [ "$s" = granted ] || die "the push verb failed, and main could not be read as expected ($s): whether the push is on main is not known; his grant stands"
   grep -q -e 'rejected (not a fast-forward' -e 'main is not up to date' "$X/push.out" || die "the push was refused for a reason other than main moving (above); his grant stands; nothing pushed"
   [ "$try" -ge "$TRIES" ] && die "the push was refused $TRIES times as main moved; his grant stands; nothing pushed"
-  echo "4. main moved under the push ($(date -u +%H:%MZ)); the verb undid itself. Waiting for the next merge to land."
+  echo "4. main moved under the push ($(date -u +%H:%MZ)); the verb undid itself."
   try=$((try+1))
-  after_merge 4 "his grant stands; nothing pushed"
 done
 }
