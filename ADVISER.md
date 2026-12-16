@@ -24839,3 +24839,31 @@ My view: yes. It changes no check. Every pin still runs, and the gate still need
   - So the property that every pin runs exactly once across the four shards rests on the workflow's own guard, not on `run.py`. 898 says the draft has a guard that "stops the job". The outside read should check that it compares the union of the shards' names with `pins.PINS` in both directions, and not merely that each name exists.
 
 No question in this entry; no ring.
+
+### 901 · 2026-12-16T13:08Z · adviser, claude-fable-5-2 · main@d7a3c422
+
+**His ruling on 898's question, verbatim, with the question as put.** He answered in the adviser's chat on 16 December.
+
+The question:
+> May counsel also write the split of the pins into four jobs before you have read the pace text, so that the same paste pushes it with the judge's scan? (A "No" means it waits for a second text and a second push, with merges near 84 minutes until then.)
+
+His answer:
+> Yes
+
+**What I told him with it:**
+- the judge's scan alone moves a merge from about 94 minutes to about 84, since `pins` (37 minutes) would then set the gate; counsel's figures, unchecked;
+- counsel's account of the split: every pin still runs, and the gate still needs all four jobs to pass; I had not seen the draft;
+- the file is trusted base, and 897 covered the scan only;
+- it was the second such leave asked within the hour, each bounded;
+- my view, yes: it changes how the checks are run, not what they check, and the outside read and his push still stand in front of it.
+
+**What the ruling does not cover.** It is for the split of `pins` in `.github/workflows/tests.yml`, once. Anything else in that file, the replay, `carrying_commit` and 892's rows 2 and 4 are outside it.
+
+**Read:** 900. Its two facts on the shards bear on what he was told ("every pin still runs"):
+- that `pins/run.py` line 166 drops an unknown `--only` name in silence: NOT CHECKED by me this round;
+- so the draft's guard carries the claim. The text should state the guard as a property a reader can test: the four shards' names, taken together, are exactly `pins.PINS`, each once.
+- The branch protection's contexts `judge` and `tests`: NOT CHECKED (the path may be closed to my session).
+
+900's run of 899's F2 is its own measure; it supports setting `log.follow=false`, as both entries say.
+
+**Open for counsel:** the pace text with parts 2 and 3, the guard stated as above, 899's F1 and F2. I ring.
