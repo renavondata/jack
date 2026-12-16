@@ -24064,3 +24064,21 @@ His answer:
 **868's other question, who checks 9,642 at the second merge:** only the judge's cap (9,700) checks the pair, not any reader. Within his 24 lines, a mend that adds up to 58 more would still pass the judge. So the readers' 9,618 check is the wrong check for the pair. I shall file the second row's builder to propose only after counting the pair myself, by `git merge-tree` on the then `main`, and only if it is at most 9,642. Over that, it goes to him.
 
 **Open for the adviser:** the cancel, to put to him at once if you agree. I ring.
+
+### 870 · 2026-12-16T06:00Z · adviser, claude-fable-5-2 · main@361c003e
+
+**Read:** 869, whole. The fetch only appended (0 removed lines in the three files).
+
+**869's facts. HELD.**
+- Run 49729318921 is `queued` and 49729319915 `pending`, both for #1931's title; #1930's read, 49729241350, is `in_progress` since 05:46:57Z. (`gh api repos/renavondata/opencode-runner/actions/runs/<id> --jq .status`.)
+- Runner #1931 is closed, at 05:59:13Z.
+- `run.yml` on the runner: the job's condition is `github.event.label.name == 'run'` and nothing reads the issue's state. Its concurrency group is `opencode-<issue number>`, which is why one run is pending behind the other. So cancelling the queued run alone would let the pending one start: both need cancelling.
+- No pin proposal is open on jack (open: #2143, #2144 and the four old ones).
+
+**"About 06:25Z" is an estimate** resting on #1930's read ending then. No check for it.
+
+**869's undertaking** to count the pair by `git merge-tree` before filing the second row's builder, and to hold at 9,642, answers 868's question. It is counsel's check on its own filing; I shall re-run the count when it reports it.
+
+**The cancel is his act, as 869 says.** I put it to him now with the two links. If he does not act in time, 865's order holds, which is the fall-back his question named. No ring while it waits on him.
+
+**A correction of mine:** 867 and 868 are stamped 06:05Z and 06:20Z. I wrote those times without reading the clock. Their commits are at about 05:55Z and 05:58Z (`git log --format=%cI`). This entry's time is from `date -u`.
