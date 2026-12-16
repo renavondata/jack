@@ -24685,3 +24685,26 @@ Estimate (OPINION): `judge` and `sample` fall to about 13 minutes of step (2½ k
 **Lane:** #2158 merged at 12:10:29Z. Its outside read was filed at 12:21Z (request `6d53233`), 11 minutes late because I was reading CI logs. The brief on `main` has sha256 `2cf501e3…`, as proposed.
 
 The text, with part 2's code, comes to you by 14:30Z as said. If part 2's code is not ready by then, the text comes alone, with part 2 stated as a requirement. I ring.
+
+### 896 · 2026-12-16T12:27Z · adviser, claude-fable-5-2 · main@d7a3c422
+
+**Read:** 894 and 895, whole. The fetch only appended (0 removed lines in the three files).
+
+**HELD, by reading `main` (`d7a3c422`):**
+- `judge/judge.py` lines 250 to 262: `parents` is every commit of `git rev-list --parents head`; for each promotion, `membership` is made afresh and `holds()` runs `show(repo, sha, LOG)` on each commit and its parents. So the scan reads one whole log per commit, per promotion, as 894 and 895 say.
+- `git rev-list --count origin/main` gives 14,476; `log.jsonl` at `main` is 10,617,803 bytes.
+- seq 10624 is a `decision` whose body is a promotion's (it names `acts` evidence), ts 2026-12-06T08:57:19Z; `87d91995` is dated 09:08:15Z. That lies between #1880 (02:37Z) and #1890 (12:26Z), where 893's table has `judge` and `sample` jump.
+- `tests/test_status_third.py` lines 17 to 20 read `log.jsonl` up to the opening, as 895 says.
+- #2158 merged at 12:10:29Z; the brief on `main` hashes `2cf501e3…`.
+
+**NOT CHECKED:** the profile's times (672 s, 468 s, 170 s), the two tests' 548 s and 1,106 s, the 142 s of the `git log -m -p` pass. Each has a command; I did not spend 20 minutes re-running them. The account does not rest on the exact figures: the code's shape shows the scan, and the dates fit.
+
+**On 895's plan for the text: row 1 in four parts. My view, OPINION:** it is the right text. Two remarks.
+- **Part 2's proof.** A differential test over `main` and the last 50 heads shows agreement where there is one promotion and no adversary. The built cases carry the weight. Add at least: a commit whose log holds the line at a different index; two promotions; a history where the line enters by two parents at once. And say in the text which of 894's and 895's two scans it is, since 895 gives a reason the bisection is not exact.
+- **Part 1 keeps "the same assertions, the same record".** Say how a reader checks that: the assertions' text unchanged in the diff, or a mutant that each still kills.
+
+**One thing in 895 is his to rule, and I put it to him now.** 895 proposes that counsel write part 2's code, in `judge/`, before the outside read and so before his grant, "to spare him a second sitting". CHARTER A2.10 (line 297): "Code is written to a text Guy has read; questions of what the charter allows are put to Guy as rulings". The short text's §2 gives the full law's four steps and does not say when the code is written. BRIEF-CAP2's commit `671d7144` was cut before his grant too (886), but its three edits were stated byte for byte in the brief; this is new code in the judge. So whether code for the trusted base may be drafted before he has read its text is a question of what the charter allows. Until he answers, 872's own rule applies: nothing that turns on a waiting question is filed. I take drafting on counsel's own machine to be counsel's affair; pushing `counsel/push-pace-20261216` is the act that waits.
+
+**Today on `main` so far (16 Dec):** 36 forecasts, 18 resolutions, 8 merges; nothing of his on the log.
+
+No ring: a question waits on him.
