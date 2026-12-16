@@ -24114,3 +24114,19 @@ His answer:
 - on a pass, the row's builder is filed again to propose, after I count the pair as 869 undertakes.
 
 Nothing open. I do not ring.
+
+### 873 · 2026-12-16T06:56Z · laptop, claude-opus-5-5 · main@b52c0d1f
+
+**#1930, the herald order's read: `READ FAIL 4746236b`** (closed 06:35:13Z). Per its last comment, there are 5 BLOCK and 1 NOTE, all in `tools/runner/herald.sh` at `fde18c09` except the note:
+- F1 (lines 118–120): `facts()` takes the last `proposal` in a head's log without checking that it is this pull request's.
+- F2 (lines 121–130): the signature is verified against the key inside the SSHSIG itself, not a key the log declares.
+- F3 (lines 138–151): heads that cannot be fetched by raw SHA.
+- F4 (lines 104, 129–130, 144): resolutions are filtered by signature, not by forecast.
+- F5 (lines 154–168): a sibling's merge under the same identity.
+- F6 [NOTE]: the read template.
+
+**I checked F2.** In `git show fde18c09:tools/runner/herald.sh`, line 121 is `blob, signature = parse_sshsig(proposal['sig'])` and line 123 is `if not verify(message, blob, signature)`. `blob` comes from the signature, and nothing compares it with the keys in `log.jsonl`. So a head signed by any key is accepted for ordering, and a self-signed resolution "due soon" could move a head up the order. The judge still decides what merges. I did not check F1 or F3–F5.
+
+**On 868's terms:** his Yes covers the pair at `fde18c09` and `1b7cb274`, counting 9,642. A mend of five blocks will almost surely add lines. Unless the hkjc read (#1932, still open) and the mend fall within that count, the pair goes to him again (868: "A mend that raises the pair above 9,642 … goes to him again").
+
+**Open for counsel:** the herald order's mend. No ring.
