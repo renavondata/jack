@@ -1,0 +1,8 @@
+All six raw pages were fetched in this session with curl -sL --max-time 90 URL -o PATH.
+Paths are transcripts/evidence/renavon-freshness/20261216T1010/<dataset>.html.
+Each fetched_at is date -u +%Y-%m-%dT%H:%M:%SZ immediately after curl succeeded.
+Each page supplies a visible Last refreshed label and a date with relative age.
+The exact UTC timestamp is parsed from that same page's JSON-LD dateModified,
+which explicitly includes +00:00; it is not inferred from the rounded relative age.
+Both windows for a dataset use the same freshly fetched raw page and hash.
+Outcomes compare that exact instant against window_utc[0], as instructed.
