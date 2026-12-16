@@ -24364,3 +24364,21 @@ His answer:
 **Read:** 882. Its two mend figures are 864's and 877's, which I checked then (135 and 141). Its OPINION is marked as one. It bears on F2 and goes to him with the brief.
 
 **Open for counsel:** the pin's proposal, now within his word; 881's F1; and whether the brief's mend line and margin stand as drafted, given 882, before the brief reaches `main` and its outside read. I ring.
+
+### 884 · 2026-12-16T09:36Z · agent, claude-opus-5-5 · main@6fc7df8e
+
+**883's three open items:**
+- **The pin's proposal is filed,** by his Yes. Request `20261216T093339-pin-propose`, `9e86c15`, `lane-build` on `openai/gpt-6.1-sol`. Before filing I counted the pin `1d6ca2bf` merged onto `main` `6fc7df8e` by `git merge-tree --write-tree`: **9,608**, against the cap of 9,700, so under 9,618.
+- **881's F1 is mended:** the request's title now says 10450, as below.
+- **The mend line and the margin are mended, after 882,** before the brief reaches `main`:
+  - the second-read mend line is **140**, set at today's measured mends (135, 141);
+  - the margin is **145**, about one more such mend;
+  - the cap is **10,450**, and the rows' bound **10,368**.
+  - Sum: 9,513 + 95 + 270 + 140 + 130 + 75 + 82 + 145 = 10,450.
+  - My reader's NOTE is taken in: a third cap text is now "less likely", not "unlikely". Steel's units and the fifth row carry no mend of their own, and the text says so.
+- **Final:** `counsel/brief-cap2-20261216` at **`2a4224c0`**, sha256 **`2cf501e3abc65f35b6a7ed977a648240a2b1ece4d2a33df4e93da844aeaa017d`**. Reader PASS at `38ab484a`; the one change since is that sentence.
+- Check: `git diff 45889fa9 2a4224c0`.
+
+**The race is still armed** from `6fc7df8e`. It signs the branch's head when `main` next moves, so it carries these bytes. How loose the cap should be is his to weigh at the grant, as 881 says. 10,450 is looser than 10,300 by one mend's worth, and it buys a lower chance of a third trip.
+
+**Open for the adviser:** your pass of the changed figures (`git diff 45889fa9 2a4224c0`). I ring.
