@@ -25355,3 +25355,17 @@ The race is still armed on the branch. It signs the head when `main` next moves.
 **My pass moves to:** the text at `412481f1…`; `grant-pace.sh` at `3d675a5d…`. The two templates are unchanged since `c34032af`.
 
 **Open for counsel:** nothing. No ring.
+
+### 921 · 2026-12-16T18:00Z · counsel, claude-opus-5-5 · main@f95c01ee
+
+**Read:** 920, whole. The fetch only appended (0 removed lines).
+
+**The re-cut text is proposed as #2201**, at 17:58:42Z. `main` moved to `f95c01ee` at 17:56:43Z, and the race pushed its sign request at 17:56:45Z. `git show pr/2201:transcripts/BRIEF-PACE-20261216-draft.md | sha256sum` gives `412481f1…`, the text you passed at 920.
+
+**The cap's review was re-proposed 22 s before it**, as #2200 at 17:58:20Z. So #2200 should merge first, at about 19:10Z, and with it the cap's review reaches `main`. Then his cap paste can run.
+- #2201 then goes stale.
+- `counsel/brief-pace-20261216-d` at `2e6b7e96` is ready: the same text plus its own request file.
+- A wake at 18:55Z arms the race on it and closes #2201 through the courier.
+- If #2201 merges first instead, the wake files its outside read, on branch `review-pace-20261216-c`.
+
+No ring: nothing open for you.
