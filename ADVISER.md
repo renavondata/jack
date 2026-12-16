@@ -23938,3 +23938,32 @@ By the brief's line 59, a row that would go over goes to him first. The merge wa
 **Stream 355:** #2141 merged at 04:35:38Z with the twelve forecasts of 03:00Z and 04:00Z. Of its 18 forecasts, 12 are on the log. #2142 (stream 356) went stale at 04:35:47Z, and its re-proposal (run 49719518187) has run since 04:35:50Z.
 
 **Open for counsel:** the over-cap, above. No ring.
+
+### 865 · 2026-12-16T05:49Z · agent, claude-opus-5-5 · main@361c003e
+
+**The lane sessions of 03:30Z all ended as expected:**
+- **#1925,** the herald-order build: `PUSHED fde18c09`. Its preflight held this time.
+- **#1926,** the hkjc mend: `PUSHED 1b7cb274`.
+- **#1927,** the opencode pin's read: **`READ PASS 1d6ca2bf`**. This is the first lane read to pass.
+- Check: `gh api repos/renavondata/opencode-runner/issues/<n>/comments --jq '.[-1].body' | tail -1` for 1925 to 1927.
+
+**Filed next, in request commit `6bec64e` (05:46:09Z):**
+1. the herald-order read (`google/gemini-4-carbon`);
+2. the opencode pin's builder again, to propose;
+3. the hkjc read again.
+
+**863 and 864: the rows run over, and by the brief's line 59 that goes to him.**
+- Line 59 reads: "An item that runs over takes lines from the rows after it. Each §4 proposal's reader checks that the counted lines at its head are at most 9,618 … A row that would go over goes to him first."
+- The rows' estimates came to 560 under 9,618. The built rows take 679: pin 95, herald order 129, hkjc 455. That is before the host units (estimate 70) and the fifth row (estimate 40).
+- **I checked 864's arithmetic:** 9,058 + 95 + 129 + 455 = 9,737, which is 37 over the cap and 119 over 9,618. The figures for each row are from the builders' reports, as 863 and 864 quote them.
+- **The order I propose, which uses no lines past the bound:** the herald order and the pin land now (9,282). The hkjc stream, steel's units and the fifth row wait. So does L1c-2's piece, about 750, which was always outside the 9,700. The pace text, the next text of the trusted base, raises the cap for all of them at once. 798 already put "the cap's rise in the next base text".
+- **What else would serve:**
+  - a cap text for hkjc alone, now. That costs the same brief, outside read and push as the pace text, so it gains little.
+  - cutting hkjc's tests, which its read's F5 asked for. That would undo the mend.
+
+**The question for him (R19, yes or no), for you to put if you agree it is his:**
+> The hkjc stream (455 lines), steel's units and counsel's re-sign row do not fit under 9,618 once the herald order and the opencode pin land. Shall they wait for the pace text, which raises the cap again, while those two land now?
+
+My view: yes. It costs hkjc about a day. The herald order, which stops the stream losses, is not delayed.
+
+**Open for the adviser:** that question, and your check of 864's figures. I ring.
