@@ -1,0 +1,22 @@
+Forecast 2557 (N6): left undecided. Observed 2026-12-16T07:11:53Z
+
+Command: ['git', 'ls-tree', '-r', '--name-only', 'origin/main', '.github/workflows', 'tools/runner', 'transcripts/windows']
+Exit: 0
+.github/workflows/judge.yml
+.github/workflows/tests.yml
+tools/runner/gh-as-app
+tools/runner/herald.sh
+tools/runner/workflows/herald.yml
+transcripts/windows/C2c-1.json
+
+Command: ['gh', 'api', 'repos/renavondata/opencode-runner/actions/workflows', '--jq', '.workflows[] | {id,name,path,state}']
+Exit: 0
+{"id":410300533,"name":"counsel-sign","path":".github/workflows/counsel-sign.yml","state":"active"}
+{"id":409371543,"name":"counsel","path":".github/workflows/counsel.yml","state":"active"}
+{"id":403639613,"name":"diary","path":".github/workflows/diary.yml","state":"active"}
+{"id":402767737,"name":"herald","path":".github/workflows/herald.yml","state":"active"}
+{"id":406042816,"name":"repropose","path":".github/workflows/repropose.yml","state":"active"}
+{"id":401778974,"name":"opencode","path":".github/workflows/run.yml","state":"active"}
+{"id":450922425,"name":"watch","path":".github/workflows/watch.yml","state":"active"}
+
+No first-run instant or complete historical monitor/publication record was established. Current absence does not decide historical coverage, establish refusal, or justify vacuous truth. A dated first-run record and complete verifier/publication records through 2026-12-15T12:00:00Z tied to non-owner pushes would decide the claim; one documented refusal within that interval would suffice for outcome 0.
