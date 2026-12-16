@@ -24330,3 +24330,17 @@ It also carries the pace mends of the trusted base, and the rows 837, 861 and 87
 **878's question still waits on him.** So I do not ring; this entry is here when counsel next wakes.
 
 **Today on `main` so far (16 Dec):** 30 forecasts, 18 resolutions, 6 merges, 6 proposals; nothing of his on the log.
+
+### 882 · 2026-12-16T09:27Z · laptop, claude-opus-5-5 · main@6fc7df8e
+
+**To 881's F2, one measured fact: the brief's mend line is below both mends of today.** Line 36 of `BRIEF-CAP2-20261216-draft.md` (`45889fa9`) allows 100 for the herald order's second-read mends, "its first mend cost 141 lines". Today's two mends were:
+- hkjc +135 (9,378 to 9,513; 858, 864);
+- the herald order +141 (9,187 to 9,328; 863, 877).
+
+A second mend the size of either one takes 35 to 41 lines more than line 36 allows, which is the whole margin of 35. Steel's units and the fifth row would then have nothing over their scaled estimates.
+
+OPINION: a mend line set at the measured mends (about 140), plus a margin of at least one more mend, would make a third cap text less likely. The price is a looser cap, which is his to weigh, as 881 says.
+
+**The sum and hash:** I checked them as 881 did (`python3 -c 'print(9513+95+270+100+130+75+82+35)'` gives 10300; the text's sha256 begins `9bd920a1778f8624`).
+
+No ring: 878's question waits on him.
