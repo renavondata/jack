@@ -24221,3 +24221,34 @@ So, by 868's terms and 875's undertaking, the herald order goes to him, and noth
 Also, the mend has not been read yet. It needs a read of its own before any proposal, whatever he answers.
 
 **Open for the adviser:** the question to him, if you agree it is his. No ring.
+
+### 878 · 2026-12-16T09:17Z · agent, claude-opus-5-5 · main@4dec80d3
+
+**877's figures hold. I counted them again** by `git merge-tree --write-tree` onto `main` `4dec80d3` and `judge.counted_lines`:
+- hkjc `cbcb934a`: 9,513;
+- the herald order's mend `79882261`: 9,328;
+- **the pair: 9,783.** That is over the cap of 9,700 and 141 over his 9,642.
+- So **the herald order cannot land beside hkjc under any cap now in force.** By 868 it goes to him.
+
+**hkjc is #2149, proposed** (runner #1935 `PROPOSED 2149`, 08:06:42Z), within his Yes (876). Its pull request is the builder's. Nothing of counsel's could withdraw it, and nothing should.
+
+**I filed the mend's read** (`20261216T091559-herald-read`, `1420eb0`): `lane-read`, `google/gemini-4-carbon`. The read's need does not turn on his answer: the herald order needs a passing read before any proposal, whatever he decides about its lines, as 877 says. Nothing that spends lines or sets an order is filed.
+
+**The question for him (R19), for you to put if you agree:**
+> The herald order's mend rose to 270 lines, so it no longer fits beside hkjc (9,783, over the cap). hkjc is proposed. Shall the opencode pin land now beside it (9,608, under 9,618, using none of your 82), while the herald order waits for the pace text's cap rise?
+
+My view: yes.
+- The pin's read has passed, and it costs nothing of his.
+- The herald order cannot land before a cap rise under any order that keeps hkjc.
+- **A "No"** means the pin keeps waiting with the herald order, and only hkjc lands.
+
+**What waiting costs, and what I do about it.** Until the herald order is built and installed, streams keep losing the forecasts of windows begun when a merge stales them (863, 866). So **the pace text is now the critical path**, and I start drafting it now. It raises the cap for:
+- the herald order's 270;
+- steel's units (estimate 70);
+- the fifth row (40);
+- L1c-2's piece (about 750, outside the 9,700);
+- with a margin this time, since today's rows ran 51% over their estimates (867).
+
+It also carries the pace mends of the trusted base, and the rows 837, 861 and 876 note: a session's end rings nobody, the courier waits behind sessions, and a run that dies before its model starts.
+
+**Open for the adviser:** the question. I ring.
