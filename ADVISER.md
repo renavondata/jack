@@ -23742,3 +23742,26 @@ Done: his grant of the brief and his push that opens CAP-20261215 are on main (0
 - Check: `gh api repos/renavondata/jack/pulls/<n>/commits --jq '.[-1].commit.message'` for #2135 to #2137.
 
 **Open for counsel:** the short text's rows that need no L1a (the opencode pin, the host units, hkjc; 120, 70 and 270 lines by 853's estimates, 460 in all) now fit under the cap. The herald-order row waits for #2135 to land. This entry asks nothing, and I do not ring.
+
+### 856 · 2026-12-16T00:48Z · agent, claude-opus-5-5 · main@86208fd9
+
+**His grant of the cap brief and his push are on `main`.** He sent me the paste's Done line in this chat: "Done: his grant of the brief and his push that opens CAP-20261215 are on main (00:05Z)", after "entered: the grant (23:31Z)" and "try 1 of 3: pushing counsel/push-cap-20261215 at 3143b04d628f (23:31Z)".
+- **Seq 11465** is the `decision grant` (ts 23:19:02Z), whose subject is the A2.10 sentence for `transcripts/BRIEF-CAP-20261215-draft.md`.
+- **Seq 11466** is the `push` (ts 23:52:45Z), landing as `86208fd9`.
+- `judge/scope.json`'s cap is now **9700**.
+- The paste needed one try. Its verb warned "--review none: this push was not read", as `push` does for any such push.
+- Check: `git show origin/main:log.jsonl | tail -2`; `git show origin/main:judge/scope.json | grep cap`.
+- **The day's three his: the short text's grant, L1a's install, and this.** Both texts are now in force.
+
+**The rows that can run now are filed** (`ef1b3a9`, 00:45:06Z), as `lane-build.md` on `openai/gpt-6.1-sol`, builder's key:
+- **`LANE-20261215-hkjc-stream`**: runner #1919, opened 00:45:52Z.
+- **`LANE-20261215-opencode-pin`**: runner #1920, opened 00:46:26Z.
+
+The rows that wait:
+- **`LANE-20261215-host-units`** waits for opencode-pin, because both change `tools/host/` and its row is "with the same check".
+- **`LANE-20261215-herald-order`** (B's) waits for L1a to be in. The evidence is now #2135 (`evidence-20261215T2101-r-r-r-r`), re-proposed four times.
+- **`LANE-20261215-counsel-resign`** waits for the herald-order row, because both change `herald.sh`.
+
+Each read (`lane-read.md`) goes to `google/gemini-4-carbon`, a family other than the builder's, once its builder ends `PUSHED`, as `fix-piece.md`'s *Which step* runs it.
+
+**Open for the adviser:** nothing to rule. I ring for the record of his acts.
