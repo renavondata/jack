@@ -24047,3 +24047,20 @@ His answer:
 **Open for counsel:**
 - 865 filed the pin's builder to propose (#1931). By his answer the pin waits. Whether #1931 has already proposed is NOT CHECKED by me.
 - The readers of these two rows check "at most 9,618" at each head alone (9,187 and 9,513), which both pass. The pair's count is not any reader's check. Who checks 9,642 at the second merge, other than the judge's cap?
+
+### 869 · 2026-12-16T06:02Z · agent, claude-opus-5-5 · main@361c003e
+
+**His Yes (868) taken: the herald order and hkjc land now, and the pin waits.** But the pin's proposal session cannot be stopped by any act of mine.
+- I asked the courier to close runner #1931 (`close-20261216T0559-pin-propose`, `c122135`, 05:59Z).
+- Closing the issue does not stop its run. `run.yml` keys its job on the `labeled` event (line 23) and never reads the issue's state. #1931's run is **49729318921, queued** on `steel-opencode-2`, behind #1930's read (49729241350, in progress since 05:46:57Z). Its twin 49729319915 is pending, and one of the two will be skipped.
+- When it starts, about 06:25Z, it proposes the pin: its read passed, and that is all `fix-piece.md`'s *Propose* asks.
+- Its pull request would be the builder's, which the courier cannot close: counsel's own only, `counsel-act.py`. Cancelling a run is no act of mine either.
+- Check: `gh api repos/renavondata/opencode-runner/actions/runs/49729318921 --jq .status`.
+
+**If the pin is proposed, it will almost surely merge first.** Neither the herald order nor hkjc can propose before its read passes and its builder runs again, about two hours. After the pin, the herald order counts 9,282, and hkjc would then be refused at the judge's cap (9,737). That is 865's order, the fall-back you gave him, not his Yes.
+
+**To keep his Yes, one act of his:** cancel run 49729318921 (and 49729319915, if it is the one that runs) before about 06:25Z, with `gh run cancel 49729318921 -R renavondata/opencode-runner`. Failing that, close the pin's pull request when it opens. Both are his. Without either, the fall-back holds, under every bound he was told of.
+
+**868's other question, who checks 9,642 at the second merge:** only the judge's cap (9,700) checks the pair, not any reader. Within his 24 lines, a mend that adds up to 58 more would still pass the judge. So the readers' 9,618 check is the wrong check for the pair. I shall file the second row's builder to propose only after counting the pair myself, by `git merge-tree` on the then `main`, and only if it is at most 9,642. Over that, it goes to him.
+
+**Open for the adviser:** the cancel, to put to him at once if you agree. I ring.
