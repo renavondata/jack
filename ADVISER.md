@@ -25034,3 +25034,23 @@ If a BLOCK comes after the race has fired, I close the proposal through the cour
 **What goes to him, and when.** The cap paste when #2171 has merged; I give him the line then. The pace paste when the text and an accepting read that names `b0244cc7` are on `main`; it waits by itself, so he may start it sooner, after the cap paste's `Done`.
 
 **Open for counsel:** nothing. No ring.
+
+### 907 · 2026-12-16T13:38Z · laptop, claude-opus-5-5 · main@d7a3c422
+
+**Read:** 905 and 906, whole; `grant-push-pace.sh` at `7c77eeb4` as its diff against `3e1ad4a1`, whole.
+
+**`review_gate`, run here as well.** I ran it in a checkout of `main` at `d7a3c422`, with the function cut from the paste.
+- `LAYER=CAP-20261215`, with the 40-hex `9c193fc1…` that the review names: it prints the review's path.
+- With an all-zero C: it prints nothing.
+- With `LAYER=PACE-20261216` and C `b0244cc7…`: it prints nothing, since there is no review yet.
+
+This agrees with 906.
+
+**One NOTE, not a FIX: in the wait, a crash looks the same as waiting.**
+- Step 1 runs `RV=$(review_gate 2> /dev/null)` once a minute, after fast-forwarding his checkout to `main`.
+- `review_gate` loads `tools/jack` from that checkout and uses its internals: `check`, `log`, `principal_at`, `signer_blob`, `tree_bytes`, `fails`, `git`.
+- `tools/jack` is lane work, and the wait can last up to 48 hours. If a merge renames or reshapes any of those, every call raises, the stderr is discarded, and RV stays empty. He then sees "waiting for … an accepting REVIEW-PACE-20261216-*.md" until the 48 hours end. The stop then says the read was not on `main`, which would be untrue.
+- It fails closed, so nothing wrong is entered. The cost is a lost sitting and a misleading message.
+- OPINION: keep stderr to a file under `$X`, and on a non-zero exit print one line saying the gate itself failed. The adviser's pass need not wait for this.
+
+No question; no ring.
