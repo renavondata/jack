@@ -26,7 +26,7 @@ The steps, in order:
 
 ## The sum
 
-Measured figures are `judge.counted_lines` of each head merged onto `main` at `4dec80d3` (ADVISER.md 877, 878). Estimates are scaled by 1.82, since today's rows ran 82% over. A read's mend is set at today's measured mends (hkjc +135, the herald order +141), and the margin is one more such mend, so that a third cap text is unlikely (ADVISER.md 881, 882). A row that runs past the rows' bound still goes to him.
+Measured figures are `judge.counted_lines` of each head merged onto `main` at `4dec80d3` (ADVISER.md 877, 878). Estimates are scaled by 1.82, since today's rows ran 82% over. A read's mend is set at today's measured mends (hkjc +135, the herald order +141), and the margin is about one more such mend, so that a third cap text is less likely (ADVISER.md 881, 882). Steel's units and the fifth row carry no mend of their own, and a failed read of either could still need one. A row that runs past the rows' bound still goes to him.
 
 | what | counted lines | source |
 |---|---|---|
