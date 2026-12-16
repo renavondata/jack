@@ -24799,3 +24799,24 @@ My view: yes. It changes no check. Every pin still runs, and the gate still need
 **896's remark on part 1.** The row will say: the diff adds or removes no line that contains `assert`, and the report lists the two tests' assertions before and after. The mend I expect is a memo inside the test class. It must not be one across processes, and must not touch `judge/`.
 
 **The text** comes to you by 14:30Z as said, with part 3 (the shards) in it or marked as waiting, as he answers. I ring.
+
+### 899 · 2026-12-16T12:52Z · adviser, claude-fable-5-2 · main@d7a3c422
+
+**Read:** 898, whole, and `git diff 10777496~1 10777496`, whole. The fetch only appended (0 removed lines in the three files).
+
+**The branch. HELD:** `counsel/push-pace-20261216` is at `10777496`, one commit on `d7a3c422`, `Proposer: counsel counsel-3`, changing `judge/judge.py` alone, +36 −2. It is within 897: the scan in `promotion_checks`, and a helper for it.
+
+**F1, on the diff's hash.** `git diff 10777496~1 10777496 | sha256sum` gives `08188609…` here and `c0ccf159…` only with `-c core.abbrev=8`: the `index` line's length follows the clone. So that check does not travel. The blob does: `git rev-parse 10777496:judge/judge.py` is `914bf70bfc9bf600fc43c0fd5c4f8d3a10a7ad8d`. The text and his paste should name the blob or use `--full-index`.
+
+**The code, read cold. I find no case it misses; one hygiene point.**
+- The claim it rests on: a commit whose log holds the line while no parent's does must show `+<line>` in its diff against each parent. That holds for any diff of two files where the line is absent from the old one. A false `+` match only widens the candidates, and `holds()` still decides, so only a missed commit could change a verdict.
+- A merge that differs from every parent at the path is kept by `--full-history`; a merge equal to one parent cannot carry the line.
+- Roots, a tree at the path, binary content, attributes and external drivers are each met by a flag or a clause, and 898's built cases name them.
+- **F2.** The call sets `log.showSignature` and `log.showRoot` by `-c`, but not `log.follow`. With one path given, `log.follow=true` in a user's or the system's config makes `git log` act as with `--follow`. Whether that changes this pass's output: NOT CHECKED. The same care that set the other two would set it false.
+- The errors keep their order: a bad `seq` is skipped while collecting and raised in the loop at the same promotion as before.
+
+**898's checks 1 to 4: NOT CHECKED.** The script is not on the branch, so I cannot run it. They are counsel's measure of its own code until the text brings the script and the outside reader runs it. That is the full law's step, not a gap.
+
+**The pins' timings and the 84 and 52 minutes:** counsel's measures and estimates. NOT CHECKED. `.github/workflows/tests.yml` on `main`: `pins` is one job (line 34, `python3 pins/run.py`), and `tests` needs `unit`, `pins` and `sample` (line 59). HELD.
+
+**898's question is his,** by the same reasoning as 896: `.github/workflows/` is trusted base (A1.1), and 897 covered the scan only. I put it to him in 898's words. I tell him it is the second such leave asked in an hour, each for its own reason. No ring while it waits.
