@@ -2,13 +2,14 @@
 import datetime
 import json
 import os
+import shutil
 from pathlib import Path
 import subprocess
 import sys
 import tempfile
 import unittest
 from harness.keys import make_key, sign
-from kernel.log import canonical
+from kernel.log import canonical, line_hash
 
 ROOT = Path(__file__).resolve().parents[1]
 GH = '''import json, os, pathlib, sys
@@ -29,7 +30,8 @@ elif a[0] == 'api' and '/pulls?' in a[1]:
                                state=s['heads'][str(n)].get('state', 'OPEN').lower(),
                                draft=s['heads'][str(n)].get('draft', False),
                                created_at=s['heads'][str(n)]['filed'],
-                               merged_at=s['heads'][str(n)].get('merged_at')) for n in s['order']]))
+                               merged_at=s['heads'][str(n)].get('merged_at'),
+                               closed_at=s['heads'][str(n)].get('closed_at', s['heads'][str(n)]['filed'])) for n in s['order']]))
     else:
         for n, h in s['heads'].items():
             if h.get('state', 'OPEN') == 'OPEN':
@@ -77,7 +79,7 @@ if s.get('move'):
 
 
 class HeraldTests(unittest.TestCase):
-    def run_case(self, heads, order=None, move=False, api_error=None, forecasts=(), main_age=None, move_target=None, repeat=1):
+    def run_case(self, heads, order=None, move=False, api_error=None, forecasts=(), main_age=None, move_target=None, repeat=1, resolved_on_main=()):
         with tempfile.TemporaryDirectory() as tmp:
             home = Path(tmp)
             repo, origin, bin_dir = home / 'git/jack', home / 'origin', home / 'bin'
@@ -92,8 +94,24 @@ class HeraldTests(unittest.TestCase):
             git('config', 'user.name', 'Herald fixture')
             git('config', 'user.email', 'herald@example.invalid')
             git('config', 'commit.gpgsign', 'false')
-            base = json.dumps({'type': 'decision', 'ts': '2026-01-01T00:00:00Z'}) + '\n'
-            base += ''.join(json.dumps(e) + '\n' for e in forecasts)
+            key = make_key(str(home), 'fixture-key')
+            other_key = make_key(str(home), 'other-key')
+            rogue_key = make_key(str(home), 'undeclared-key')
+            party_keys = {'builder': key, **{party: make_key(str(home), party) for party in
+                          {h.get('party', 'builder') for h in heads.values()} - {'builder'}}}
+            declarations = [dict(key_id=party, principal=party, pubkey=k.pubkey,
+                                 powers=['proposal', 'resolution', 'decision', 'merge']) for party, k in party_keys.items()]
+            declarations += [dict(key_id='other', principal='builder', pubkey=other_key.pubkey, powers=['proposal', 'resolution'])]
+            if any(h.get('no_proposal_power') for h in heads.values()): declarations[-1]['powers'] = ['resolution']
+            base = json.dumps({'type': 'genesis', 'ts': '2026-01-01T00:00:00Z', 'body': {'keys': declarations}}) + '\n'
+            base += ''.join(json.dumps(dict(e, proposer=e.get('proposer', 'forecaster'))) + '\n' for e in forecasts)
+            if any(h.get('inherited') for h in heads.values()):
+                for type_, body in [('proposal', {'title': 'shared: already merged', 'commit': '0' * 40}),
+                                    ('merge', {'proposal': 99, 'commit': '0' * 40, 'checker': '0' * 64})]:
+                    e = dict(type=type_, body=body, proposer='builder', seq=len(base.splitlines()),
+                             parent=line_hash(base.splitlines()[-1]), ts='2026-01-01T00:00:00Z')
+                    e['sig'] = sign(key, canonical(e).encode())
+                    base += canonical(e) + '\n'
             (repo / 'log.jsonl').write_text(base)
             (repo / 'tools').mkdir()
             (repo / 'tools/jack').write_text(JACK)
@@ -104,25 +122,51 @@ class HeraldTests(unittest.TestCase):
             git('remote', 'add', 'origin', str(origin))
             git('push', '-qu', 'origin', 'main')
             state = {'heads': {}, 'order': order if order is not None else list(heads), 'api_error': api_error}
-            key = make_key(str(home), 'fixture-key')
-            other_key = make_key(str(home), 'other-key')
             def commit_head(n, info):
                 ts = datetime.datetime.now(datetime.timezone.utc) - datetime.timedelta(minutes=info.get('age', 0))
-                entry = {'type': info.get('kind', 'proposal'), 'ts': ts.isoformat(), 'n': n}
-                proposal = dict(entry, type='proposal', proposer=info.get('party', 'builder'),
-                                body={'title': info.get('title', 'Piece ' + str(n))})
-                proposal['sig'] = sign(other_key if info.get('other_signer') else key, canonical(proposal).encode())
+                party = info.get('party', 'builder')
+                signer = other_key if info.get('other_signer') else party_keys[party]
+                if info.get('rogue'): signer = rogue_key
+                def append(type_, body):
+                    lines = (repo / 'log.jsonl').read_text().splitlines()
+                    entry = dict(type=type_, ts=ts.strftime('%Y-%m-%dT%H:%M:%SZ'), seq=len(lines),
+                                 parent=line_hash(lines[-1]), proposer=party, body=body)
+                    entry['sig'] = sign(signer, canonical(entry).encode())
+                    with (repo / 'log.jsonl').open('a') as f:
+                        f.write(canonical(entry) + '\n')
+                    return entry
+                (repo / 'log.jsonl').write_text(base)
+                for resolution in info.get('resolutions', ()):
+                    e = append('resolution', dict(resolution['body'], outcome=1, evidence='fixture'))
+                    if info.get('unsigned_resolution'):
+                        (repo / 'log.jsonl').write_text((repo / 'log.jsonl').read_text().replace(e['sig'], 'bad'))
+                proposal = append('proposal', {'title': info.get('title', 'Piece ' + str(n)),
+                                               'commit': git('rev-parse', 'HEAD')})
                 if info.get('forged'): proposal['body']['title'] = 'forged'
-                extra = list(info.get('resolutions', ())) + [proposal]
-                if entry['type'] != 'proposal': extra.append(entry)
-                (repo / 'log.jsonl').write_text(('' if info.get('stale') else base) + ''.join(json.dumps(e) + '\n' for e in extra))
+                if info.get('malformed_sig'): proposal['sig'] = 'not an SSHSIG'
+                if info.get('forged') or info.get('malformed_sig'):
+                    lines = (repo / 'log.jsonl').read_text().splitlines()
+                    (repo / 'log.jsonl').write_text('\n'.join(lines[:-1] + [canonical(proposal)]) + '\n')
+                if 'raw' in info: (repo / 'log.jsonl').write_text(info['raw'])
+                if info.get('missing_log'):
+                    (repo / 'log.jsonl').unlink()
+                if info.get('inherited'):
+                    (repo / 'log.jsonl').write_text(base)
+                    (repo / 'other').write_text(str(n))
+                    git('add', 'other')
                 git('add', 'log.jsonl')
                 git('-c', 'user.useConfigOnly=true', 'commit', '-qm', 'head ' + str(n),
                     env_date=ts.isoformat())
+                if info.get('kind', 'proposal') != 'proposal':
+                    append(info['kind'], {'proposal': int(n), 'commit': git('rev-parse', 'HEAD'), 'checker': '0' * 64})
+                    git('add', 'log.jsonl')
+                    git('commit', '-qm', 'merge head', env_date=ts.isoformat())
                 sha = git('rev-parse', 'HEAD')
                 git('push', '-q', 'origin', 'HEAD:refs/heads/fixture-' + str(n) + '-' + sha)
+                git('push', '-q', 'origin', 'HEAD:refs/pull/' + str(n) + '/head')
                 return sha
             for n, info in heads.items():
+                git('reset', '--hard', 'origin/main')
                 filed = datetime.datetime.now(datetime.timezone.utc) - datetime.timedelta(minutes=info.get('filed_age', info.get('age', 0)))
                 state['heads'][str(n)] = dict(info, sha=commit_head(n, info), filed=filed.isoformat())
             if move:
@@ -130,15 +174,18 @@ class HeraldTests(unittest.TestCase):
                 if move_target is not None:
                     state.update(move_target=str(move_target), move_pending=True)
             git('reset', '--hard', 'origin/main')
-            if main_age is not None:
-                base += json.dumps({'type': 'decision', 'ts': '2026-01-02T00:00:00Z'}) + '\n'
+            if main_age is not None or any(h.get('stale') for h in heads.values()):
+                base += json.dumps({'type': 'decision', 'ts': '2026-01-02T00:00:00Z', 'body': {}}) + '\n'
+                base += ''.join(json.dumps(dict(type='resolution', body={'forecast': n}, sig='different-main-signature',
+                                                ts='2026-01-02T00:00:00Z')) + '\n' for n in resolved_on_main)
                 (repo / 'log.jsonl').write_text(base)
                 git('add', 'log.jsonl')
-                ts = datetime.datetime.now(datetime.timezone.utc) - datetime.timedelta(minutes=main_age)
+                ts = datetime.datetime.now(datetime.timezone.utc) - datetime.timedelta(minutes=main_age or 0)
                 git('commit', '-qm', 'main moved', env_date=ts.isoformat())
                 git('push', '-q', 'origin', 'main')
                 for n, info in heads.items():
-                    if info.get('fresh_main'):
+                    if info.get('fresh_main') or (main_age is None and not info.get('stale')):
+                        git('reset', '--hard', 'origin/main')
                         state['heads'][str(n)]['sha'] = commit_head(n, info)
                 git('reset', '--hard', 'origin/main')
             fixture = home / 'state.json'
@@ -147,13 +194,25 @@ class HeraldTests(unittest.TestCase):
                 path = bin_dir / name
                 path.write_text('#!' + sys.executable + '\n' + script)
                 path.chmod(0o755)
+            if any(h.get('pr_ref_only') for h in heads.values()):
+                wrapper = bin_dir / 'git'
+                wrapper.write_text('#!' + sys.executable + '\nimport os, sys\na = sys.argv[1:]\n'
+                    + 'if a[:2] == [\'cat-file\', \'-e\']: sys.exit(1)\n'
+                    + 'if a[:3] == [\'fetch\', \'-q\', \'origin\'] and len(a) == 4 and not a[3].startswith(\'refs/pull/\'): sys.exit(1)\n'
+                    + 'os.execv(' + repr(shutil.which('git')) + ', [\'git\', *a])\n')
+                wrapper.chmod(0o755)
             env = dict(os.environ, HOME=str(home), RUNNER_TEMP=str(home / 'temp'),
                        GITHUB_REPOSITORY='renavondata/opencode-runner', FIXTURE=str(fixture),
                        PYTHONPATH=str(ROOT),
                        PATH=str(bin_dir) + os.pathsep + os.environ['PATH'])
-            for _ in range(repeat):
+            output = ''
+            for attempt in range(repeat):
+                if attempt and any(h.get('expire_seen') for h in heads.values()):
+                    for path in (repo / '.git').glob('herald-seen-*'):
+                        path.write_text(str(float(path.read_text()) - 3700))
                 result = subprocess.run(['bash', '-e', str(ROOT / 'tools/runner/herald.sh')],
                                         env=env, text=True, capture_output=True, timeout=40)
+                output += result.stdout
             if api_error:
                 self.assertNotEqual(result.returncode, 0, result.stdout + result.stderr)
                 self.assertIn(api_error + ' unavailable', result.stderr)
@@ -162,7 +221,7 @@ class HeraldTests(unittest.TestCase):
             merges = fixture.with_suffix('.merges')
             calls = fixture.with_suffix('.calls')
             return (merges.read_text().splitlines() if merges.exists() else [],
-                    [json.loads(l) for l in calls.read_text().splitlines()], result.stdout)
+                    [json.loads(l) for l in calls.read_text().splitlines()], output)
 
     def test_t1_merges_only_admitted(self):
         for checks in ([], ['success'], ['success', None], ['success', 'failure'],
@@ -336,3 +395,78 @@ class HeraldTests(unittest.TestCase):
         merges, _, _ = self.run_case({1: dict(age=1, checks=[], runs=runs),
                                        2: dict(checks=['success', 'success'])})
         self.assertEqual(merges, [])
+
+    def test_unattributed_heads_neither_hold_nor_lend_an_age(self):
+        merges, calls, _ = self.run_case({1: dict(inherited=True, age=50, checks=[]),
+                                         2: dict(age=20, checks=['success', 'success'])})
+        self.assertEqual(merges, ['2'])
+        self.assertFalse(any(c[:2] == ['pr', 'merge'] for c in calls))
+        merges, _, _ = self.run_case({1: dict(inherited=True, age=50, state='CLOSED', checks=[]),
+                                      2: dict(age=20, checks=['success', 'success']),
+                                      3: dict(age=10, title='shared: new', checks=['success', 'success'])})
+        self.assertEqual(merges, ['2', '3'])
+
+    def test_invalid_heads_are_skipped_without_stopping_the_queue(self):
+        for invalid in [dict(raw='not json\n'), dict(raw='null\n'), dict(raw='[]\n'),
+                        dict(raw='{}\n'), dict(raw=''), dict(rogue=True), dict(malformed_sig=True), dict(missing_log=True),
+                        dict(other_signer=True, no_proposal_power=True)]:
+            with self.subTest(invalid=invalid):
+                merges, _, _ = self.run_case({1: dict(age=10, checks=[], **invalid),
+                                              2: dict(checks=['success', 'success'])})
+                self.assertEqual(merges, ['2'])
+        merges, _, _ = self.run_case({1: dict(pr_ref_only=True, checks=['success', 'success'])})
+        self.assertEqual(merges, ['1'])
+
+    def test_only_authenticated_unresolved_forecasts_receive_priority(self):
+        now = datetime.datetime.now(datetime.timezone.utc)
+        forecasts = [dict(type='forecast', seq=n, body={'resolves_by': (now + datetime.timedelta(minutes=m)).isoformat()})
+                     for n, m in [(10, 10), (11, 20)]]
+        resolution = lambda n: [dict(body={'forecast': n})]
+        merges, _, _ = self.run_case({1: dict(age=10, checks=[], resolutions=resolution(10), unsigned_resolution=True),
+                                      2: dict(age=20, checks=['success', 'success'])}, forecasts=forecasts)
+        self.assertEqual(merges, ['2'])
+        for state in ['OPEN', 'CLOSED']:
+            with self.subTest(state=state):
+                merges, _, _ = self.run_case({1: dict(age=90, state=state, stale=state == 'CLOSED',
+                                                     checks=[], resolutions=resolution(10)),
+                                              2: dict(checks=['success', 'success'], fresh_main=True, resolutions=resolution(11))},
+                                             forecasts=forecasts, main_age=1, resolved_on_main=[10], repeat=2)
+                self.assertEqual(merges, ['2'] * 2)
+
+    def test_terminal_action_required_releases_the_queue(self):
+        runs = [[dict(name=name, run_number=1, status='action_required', conclusion=None)
+                 for name in ['judge', 'tests']]]
+        merges, _, _ = self.run_case({1: dict(age=10, checks=[], runs=runs),
+                                      2: dict(checks=['success', 'success'])})
+        self.assertEqual(merges, ['2'])
+
+    def test_future_head_clock_has_a_fixed_observed_deadline(self):
+        merges, _, output = self.run_case({1: dict(age=-90, filed_age=10, checks=[]),
+                                           2: dict(checks=['success', 'success'])}, repeat=2)
+        self.assertEqual(merges, [])
+        deadlines = [int(line.rsplit(' ', 1)[-1]) for line in output.splitlines() if 'waiting in order' in line]
+        self.assertEqual(len(deadlines), 2)
+        self.assertEqual(deadlines[0], deadlines[1])
+        self.assertLessEqual(deadlines[0], datetime.datetime.now(datetime.timezone.utc).timestamp() + 3600)
+        for stale in [False, True]:
+            merges, _, _ = self.run_case({1: dict(age=-90 if not stale else 90, filed_age=90,
+                                                 checks=[], expire_seen=True),
+                                          2: dict(fresh_main=stale, checks=['success', 'success'])},
+                                         main_age=-90 if stale else None, repeat=2)
+            self.assertEqual(merges, ['2'])
+
+    def test_concurrent_stale_heads_survive_a_sibling_merge_and_close(self):
+        now = datetime.datetime.now(datetime.timezone.utc)
+        stamp = lambda m: (now - datetime.timedelta(minutes=m)).isoformat()
+        for sibling in ['merged', 'open', 'stale']:
+            with self.subTest(sibling=sibling):
+                head = dict(age=80, state='CLOSED', stale=True, title='shared: being remade',
+                            closed_at=stamp(1), checks=[])
+                other = dict(age=40, title='shared: sibling', checks=['success', 'success'])
+                if sibling != 'open':
+                    other.update(state='CLOSED', stale=sibling == 'stale', closed_at=stamp(2))
+                if sibling == 'merged': other['merged_at'] = stamp(2)
+                merges, _, output = self.run_case({1: head, 2: other,
+                                                   3: dict(age=20, fresh_main=True, checks=['success', 'success'])}, main_age=1)
+                self.assertEqual(merges, [])
+                self.assertIn('#1: waiting in order', output)

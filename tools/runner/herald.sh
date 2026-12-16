@@ -55,8 +55,9 @@ PY
 order() {
   python3 - "$@" <<'PY'
 import datetime, json, os, pathlib, re, subprocess, sys
-from kernel.log import canonical
-from kernel.sig import parse_sshsig, verify
+from kernel.check import EMPTY, check_entry, declare
+from kernel.log import Refuse, line_hash
+from kernel.sig import parse_sshsig
 
 def git(*args):
     return subprocess.check_output(['git', *args], stderr=subprocess.DEVNULL)
@@ -72,9 +73,9 @@ def pages(endpoint):
         yield from page
         raw = raw.lstrip()[end:]
 
-def head_log(sha):
+def head_log(sha, number):
     if subprocess.run(['git', 'cat-file', '-e', sha + ':log.jsonl'], stderr=subprocess.DEVNULL).returncode:
-        subprocess.run(['git', 'fetch', '-q', 'origin', sha], check=True, stderr=subprocess.DEVNULL)
+        git('fetch', '-q', 'origin', 'refs/pull/' + str(number) + '/head')
     return git('show', sha + ':log.jsonl')
 
 if len(sys.argv) > 1:
@@ -82,8 +83,17 @@ if len(sys.argv) > 1:
     # that broke its prefix, not when this periodic herald happens to notice.
     sha, filed = sys.argv[1:]
     head = git('show', sha + ':log.jsonl')
-    start = max(instant(filed), instant(json.loads(head.splitlines()[-1])['ts']),
-                int(git('show', '-s', '--format=%ct', sha)))
+    # PR filing is GitHub's clock; entry/commit dates are author-controlled.
+    # Remember when each head was first seen so a future date cannot keep
+    # moving its deadline forward on every run.
+    now = datetime.datetime.now(datetime.timezone.utc).timestamp()
+    def first_seen(tag):
+        observed = pathlib.Path(git('rev-parse', '--git-path', 'herald-seen-' + tag).decode().strip())
+        if not observed.exists():
+            observed.write_text(str(now))
+        return float(observed.read_text())
+    start = max(instant(filed), min(first_seen(sha), max(
+        instant(json.loads(head.splitlines()[-1])['ts']), int(git('show', '-s', '--format=%ct', sha)))))
     if not head.startswith(pathlib.Path('log.jsonl').read_bytes()):
         common = git('merge-base', 'main', sha).decode().strip()
         commits = git('rev-list', '--first-parent', '--reverse', common + '..main', '--', 'log.jsonl').decode().splitlines()
@@ -95,39 +105,69 @@ if len(sys.argv) > 1:
             else:
                 hi = mid
         if lo < len(commits):
-            start = max(start, int(git('show', '-s', '--format=%ct', commits[lo])))
+            start = max(start, min(first_seen(sha + '-' + commits[lo]), int(git('show', '-s', '--format=%ct', commits[lo]))))
     print(int(start + 3600))
     sys.exit()
 
 now = datetime.datetime.now(datetime.timezone.utc).timestamp()
-base = [json.loads(line) for line in pathlib.Path('log.jsonl').read_bytes().splitlines()]
-known = {e.get('sig') for e in base}
-forecasts = {e['seq']: e for e in base if e['type'] == 'forecast'}
+base_lines = pathlib.Path('log.jsonl').read_bytes().splitlines()
+base = [json.loads(line) for line in base_lines]
+resolved = {e['body']['forecast'] for e in base if e['type'] == 'resolution'}
 # Closed PRs give the age, including the first filing years ago. Cache only
 # immutable signed-head facts in git's private metadata, never in the tree.
-cache = pathlib.Path(git('rev-parse', '--git-path', 'herald-order-v1').decode().strip())
+cache = pathlib.Path(git('rev-parse', '--git-path', 'herald-order-v2').decode().strip())
 cache.mkdir(exist_ok=True)
 
-def facts(sha):
+def facts(sha, number):
     if not re.fullmatch('[0-9a-f]{40}', sha):
         raise ValueError('invalid head SHA')
     path = cache / sha
     if path.exists():
         return json.loads(path.read_text())
-    entries = [json.loads(line) for line in head_log(sha).splitlines()]
+    lines = head_log(sha, number).splitlines()
+    entries = [json.loads(line) for line in lines]
     if entries[-1]['type'] not in ('proposal', 'merge'):
         return None
-    proposal = next(e for e in reversed(entries) if e['type'] == 'proposal')
-    blob, signature = parse_sshsig(proposal['sig'])
-    message = canonical({k: v for k, v in proposal.items() if k != 'sig'}).encode()
-    if not verify(message, blob, signature):
+    # A PR must introduce its own signed terminal entry, not inherit main's.
+    # A merge head is the herald's append on the proposal head.
+    parent = git('rev-parse', sha + '^').decode().strip()
+    before = git('show', parent + ':log.jsonl').splitlines()
+    if len(lines) <= len(before) or lines[:len(before)] != before:
         return None
+    if entries[-1]['type'] == 'merge':
+        if entries[-1]['body']['commit'] != parent:
+            return None
+        older = git('show', parent + '^:log.jsonl').splitlines()
+        if len(before) <= len(older) or before[:len(older)] != older or json.loads(before[-1])['type'] != 'proposal':
+            return None
+        proposal = entries[-2]
+    else:
+        proposal = entries[-1]
+    # Trust only the common bytes of main. Check every divergent entry with
+    # the kernel, including key changes, forecasts and resolutions, in order.
+    common = 0
+    while common < min(len(lines), len(base_lines)) and lines[common] == base_lines[common]:
+        common += 1
+    if not common:
+        return None
+    keys, owners = {}, {}
+    for e in base[:common]:
+        for d in e['body']['keys'] if e['type'] == 'genesis' else [e['body']] if e['type'] == 'key' else []:
+            keys, owners = declare(keys, owners, d)
+    prefix = base[:common]
+    state = EMPTY._replace(head=line_hash(lines[common - 1].decode()), keys=keys, owners=owners,
+        forecasts={e['seq']: e['proposer'] for e in prefix if e['type'] == 'forecast'},
+        resolved=frozenset(e['body']['forecast'] for e in prefix if e['type'] == 'resolution'), ts=prefix[-1]['ts'])
+    for i in range(common, len(lines)):
+        state = check_entry(state, i, lines[i].decode())
+    # Even an already-merged historical head must have introduced its entry.
+    # Its identity was authenticated when it entered main's trusted prefix.
+    blob, _ = parse_sshsig(proposal['sig'])
     # The displayed PR title/body never supplies a signer's identity or title.
     identity = [blob.hex(), proposal['proposer'], proposal['body']['title'].split(':', 1)[0]]
-    fs = {**forecasts, **{e['seq']: e for e in entries if e['type'] == 'forecast'}}
-    # Main's log only grows; already-landed resolutions never need caching.
-    resolutions = [(e.get('sig'), instant(fs[e['body']['forecast']]['body']['resolves_by'])) for e in entries
-                   if e['type'] == 'resolution' and e.get('sig') not in known and e['body']['forecast'] in fs]
+    fs = {e['seq']: e for e in entries if e['type'] == 'forecast'}
+    resolutions = [(e['body']['forecast'], instant(fs[e['body']['forecast']]['body']['resolves_by'])) for e in entries
+                   if e['type'] == 'resolution']
     result = [identity, resolutions]
     scratch = path.with_suffix('.' + str(os.getpid()))
     scratch.write_text(json.dumps(result))
@@ -135,35 +175,50 @@ def facts(sha):
     return result
 
 records = []
+comments = {}
+def stale(pr):
+    if pr['state'] != 'closed' or pr['merged_at']:
+        return False
+    if pr['number'] not in comments:
+        comments[pr['number']] = any(c['body'].startswith('Closed as stale:') for c in
+            pages('repos/renavondata/jack/issues/' + str(pr['number']) + '/comments?per_page=100'))
+    return comments[pr['number']]
+
 for pr in pages('repos/renavondata/jack/pulls?state=all&base=main&per_page=100'):
     try:
-        fact = facts(pr['head']['sha'])
+        fact = facts(pr['head']['sha'], pr['number'])
         if fact is None:
             continue
         identity, resolutions = fact
-        due = [t for signature, t in resolutions if signature not in known]
+        due = [t for forecast, t in resolutions if forecast not in resolved]
         due = min((t for t in due if now <= t <= now + 3600), default=float('inf'))
         records.append((tuple(identity), pr, due))
-    except (ValueError, KeyError, IndexError, StopIteration, subprocess.CalledProcessError):
-        # An unavailable/invalid historical head cannot lend an age to another.
-        # An open head must not silently disappear from the merge order.
-        if pr['state'] == 'open':
-            raise
+    except (Refuse, ValueError, KeyError, IndexError, TypeError, AttributeError, subprocess.CalledProcessError) as error:
+        print('Skipping invalid/unavailable PR #' + str(pr.get('number')) + ': ' + type(error).__name__, file=sys.stderr)
 
 queue = []
 for identity in {r[0] for r in records}:
     group = [(pr, due) for key, pr, due in records if key == identity]
     merged = max((pr['merged_at'] for pr, _ in group if pr['merged_at']), default='')
-    cycle = [(pr, due) for pr, due in group if pr['created_at'] > merged or pr['state'] == 'open']
+    # A concurrent filing survives a sibling's merge. It and its stale
+    # predecessor stay in that cycle until a replacement is actually filed.
+    def replaced(pr):
+        return any(p['created_at'] >= pr['closed_at'] for p, _ in group if p['number'] != pr['number'])
+    survivors = [pr['created_at'] for pr, _ in group if pr['state'] == 'open' or (stale(pr) and not replaced(pr))]
+    boundary = min(survivors, default=merged)
+    cycle = [(pr, due) for pr, due in group if pr['created_at'] > merged or
+             (not pr['merged_at'] and (pr['created_at'] >= boundary or
+              (stale(pr) and pr['closed_at'] > merged)))]
     if not cycle:
         continue
     age = min(pr['created_at'] for pr, _ in cycle)
     active = [(pr, due) for pr, due in cycle if pr['state'] == 'open' and not pr['draft']]
-    if not active:
-        pr, due = max(cycle, key=lambda r: (r[0]['created_at'], r[0]['number']))
-        comments = pages('repos/renavondata/jack/issues/' + str(pr['number']) + '/comments?per_page=100') if pr['state'] == 'closed' else ()
-        if not pr['draft'] and any(c['body'].startswith('Closed as stale:') for c in comments):
-            active = [(pr, due)]
+    for pr, due in cycle:
+        if not pr['draft'] and stale(pr):
+            # A later filing replaces a closed predecessor. An older live
+            # sibling (or another closure) is not that replacement.
+            if not replaced(pr):
+                active.append((pr, due))
     for pr, due in active:
         queue.append((due, age, pr['number'], pr['created_at'], pr['state']))
 for _, _, n, filed, state in sorted(queue):
@@ -172,7 +227,7 @@ PY
 }
 head_checks() {
   gh api "repos/renavondata/jack/actions/runs?head_sha=$H&per_page=100" --paginate |
-    jq -sr '[.[].workflow_runs[] | select(.name=="judge" or .name=="tests")] | group_by(.name) | map(max_by([.run_number // .id // 0, .run_attempt // 0])) | map(if .status == "completed" or .status == null then .conclusion // "pending" else "pending" end) | sort | join(",")'
+    jq -sr '[.[].workflow_runs[] | select(.name=="judge" or .name=="tests")] | group_by(.name) | map(max_by([.run_number // .id // 0, .run_attempt // 0])) | map(if .status == "action_required" then "action_required" elif .status == "completed" or .status == null then .conclusion // "pending" else "pending" end) | sort | join(",")'
 }
 waiting() {
   local until
@@ -196,7 +251,7 @@ while read -r N FILED STATE; do
     echo "#$N: no longer open; skip"; continue
   fi
   H=$(gh pr view "$N" -R renavondata/jack --json headRefOid -q .headRefOid)
-  git fetch -q origin "$H" 2>/dev/null || true
+  git fetch -q origin "refs/pull/$N/head" 2>/dev/null || true
   last=$(git show "$H:log.jsonl" 2>/dev/null | tail -1 | python3 -c 'import json,sys; print(json.load(sys.stdin)["type"])' 2>/dev/null || echo none)
   [ "$(gh pr view "$N" -R renavondata/jack --json isDraft -q .isDraft)" = true ] && { echo "#$N: draft; skip"; continue; }
   if [ "$STATE" = closed ]; then
