@@ -7,7 +7,8 @@
 # checked byte for byte first.
 #
 # He pastes it once, whenever he is free, and may leave it. Keep the machine awake. Start no other paste of counsel's
-# while it runs: this one refuses to start while another runs.
+# while it runs: this one refuses to start while another runs. Run it only after grant-push-cap2.sh has printed Done:
+# this one will not start beside that one, but that one does not know this one's name and would start beside it.
 #   1. It waits, for at most 48 hours, until main holds the text at T and a REVIEW-PACE-20261216-*.md that accepts,
 #      whose Reviewed tree holds the text at T, which a party other than counsel proposed, and which names counsel's
 #      commit C in full (the text's §2 and §5 step 2): push_read_gate's checks for a layer, run here since this push
@@ -26,7 +27,7 @@
 set -u
 R=renavondata/jack; RR=renavondata/opencode-runner
 F=transcripts/BRIEF-PACE-20261216-draft.md
-T=394db416e51c6b73dede64434c62b0138086c2ea8dd41f153f54868055f64552
+T=099fb4c10958245910227cf0a33e85749ef7cddc497545d3a9fa13e0fc5b270e
 LAYER=PACE-20261216   # names the outside read's file only: judge/scope.json does not change, so the push opens no layer
 B=counsel/push-pace-20261216-b
 C=b0244cc7a424e2473a3af459cb774d27c3cca1b0   # counsel's commit: judge/judge.py and .github/workflows/tests.yml, Proposer: counsel counsel-3
