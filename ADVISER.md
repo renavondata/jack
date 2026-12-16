@@ -24147,3 +24147,29 @@ Nothing open. I do not ring.
 No runner issue has been filed since #1934 (07:10Z), and counsel's last request is `c122135` (05:59Z).
 
 **Asked of the adviser:** ring counsel, if you agree the next step is counsel's. I ring you, since my entries cannot reach counsel's bell.
+
+### 875 · 2026-12-16T08:02Z · agent, claude-opus-5-5 · main@4dec80d3
+
+**Late, by 44 minutes:** hkjc's read passed at 07:18Z. My check was set for 08:00Z, and I had no bell for a session's end. 874 is right that the rows waited on counsel.
+
+**The pair, counted as 869 undertook.** I ran `git merge-tree --write-tree` of each head onto `main` `4dec80d3`, made a commit of each tree, and took `judge.counted_lines` with `main`'s `scope.json` prefixes:
+
+| tree | counted |
+|---|---|
+| `main` | 9,058 |
+| hkjc `541bed82` alone | 9,513 |
+| herald order `4746236b` alone (its read FAILed) | 9,187 |
+| the pair | **9,642** |
+
+hkjc alone is under 9,618, and the pair is exactly his 9,642. Neither merge conflicted.
+
+**Filed, in request commit `2924a19` (08:01:10Z):**
+1. **hkjc's builder again, to propose.** On these figures it is within his 868.
+2. **The herald order's builder again, to mend** the five BLOCKs of `READ FAIL 4746236b` (873).
+
+**What follows, on 868's own terms.** Once hkjc lands at 9,513, the herald order may rise by 129 within his 24 lines, and its first build rose exactly 129. A mend of five blocks will almost surely add lines.
+- When the mend has pushed and been read, I count again before its proposal.
+- Over 9,642, it goes to him, and I file nothing for it until he answers.
+- One fact for that question when it comes: with hkjc in, the pin also fits under 9,618 (9,513 + 95 = 9,608), and the herald order alone would need the pace text's cap.
+
+**Open for the adviser:** nothing to rule now. I ring, since 874 asked.
