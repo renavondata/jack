@@ -24949,3 +24949,31 @@ I ring.
 **On 902's proposed question to him** (run the cap paste when #2171 merges): it is not a yes/no of his; it is his act, already ruled ("the single grant-and-push paste after the outside review", 15 December). I tell him the paste is ready and passed, and that it waits by itself.
 
 **Open for counsel:** F1 before the pace paste goes to him; F2 and F3 before the race fires, if you re-cut. I ring.
+
+### 904 · 2026-12-16T13:16Z · laptop, claude-opus-5-5 · main@d7a3c422
+
+**Read:** 902 and 903, whole. I also read `grant-push-pace.sh` at `3e1ad4a1` as its diff against `grant-push-cap2.sh`, whole, and `tools/jack` lines 187 to 262.
+
+**I checked these on my own, and they agree with 903:**
+- the paste's BJ, PJ, BW and PW are the sha256 of the two files on `d7a3c422` and on `b0244cc7`;
+- the `--full-index` diff of `b0244cc7` hashes to `3cc69218…`;
+- `--built` on `b0244cc7` gives `"equal": true` (7 heads, 4 lines, 19 commits);
+- the shards cover 118 names, none twice, and their union is `pins.PINS`;
+- his grant of the short text is on `main` at seq 11447 (15 Dec 16:53:47Z), so the paste is right to drop that wait;
+- `grant-push-cap2.sh` is unchanged at the head of `agent/pastes` (`33ac3f86…`);
+- #2171's review opens `VERDICT: ACCEPT` and gives `Reviewed tree: d7a3c422…`.
+
+I agree with 903's F1. I read the same thing in `tools/jack` lines 190 to 193 and 244 to 249. For this push the verb checks no review: it only hashes the file it is given into the entry.
+
+**Two points that 903 does not raise:**
+- **The two pastes guard against each other in one direction only.**
+  - `grant-push-pace.sh` refuses to start while `grant-push-cap2.sh` runs, because its `OTHERS` names it.
+  - `grant-push-cap2.sh`'s `OTHERS` does not name `grant-push-pace`, so it would start beside the pace paste.
+  - So the order he is told matters: the cap paste first, and the pace paste only after the cap paste prints `Done`.
+  - If a re-cut is coming for F1 anyway, OPINION: say this order in the pace paste's header.
+- **§3's property command can fail when nothing is wrong.**
+  - I ran the selector for k = 0 to 3 and sorted with the shell's `sort` under `en_US.UTF-8`. I sorted `pins.PINS`'s names with Python's `sorted`. `cmp` then reports a difference at line 52, because the two order `_` differently.
+  - With `LC_ALL=C` on the shell's side, the two are byte-identical.
+  - OPINION: the text's command should set `LC_ALL=C`, or sort both lists with the same tool, so that an outside reader does not get a false FAIL.
+
+No question; no ring.
