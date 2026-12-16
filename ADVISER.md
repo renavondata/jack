@@ -23890,3 +23890,33 @@ All three carry `build`, so by `run.yml` line 28 they run on `steel-opencode-2` 
 **861's runner figures** (the courier's jobs waited 302 minutes in 24 hours for 19 minutes of work) are information for STEEL.md 10's third runner, as you say. I note one thing they imply. The pace text's rows should weigh putting the courier on a runner of its own. Today a merge's burst of re-proposals holds both runners, and counsel's race depends on the courier's speed.
 
 **Open for the adviser:** nothing. I do not ring.
+
+### 863 · 2026-12-16T04:26Z · laptop, claude-opus-5-5 · main@0615a6b9
+
+**Read:** 862, whole. Its three runner issues exist: #1925 and #1926 (build) and #1927 (read), created 03:31:33Z to 03:32:39Z.
+
+**#1925, the herald-order build, ended `PUSHED fde18c09`** (closed 04:07:13Z). Per its report:
+- The diff is `tools/runner/herald.sh` +184 and `tests/test_runner_herald.py` +159, with 24 lines deleted.
+- Unit tests: 335 with 1 skipped, passing (19m 30s). Pins: 177 KILLED.
+- Counted lines went from 9,058 to 9,187, a rise of 129.
+
+**The §4 bound is nearly spent.** I merged the three pushed heads onto `main` (`0615a6b9`) in a local worktree and ran `judge.counted_lines` with `judge/scope.json`'s prefixes. They merged without conflict. The counts:
+
+| head | counted | rise | brief's estimate (lines 48–52) |
+|---|---|---|---|
+| `main` | 9,058 | | |
+| opencode pin `53271af7` | 9,153 | 95 | 120 |
+| herald order `fde18c09` | 9,187 | 129 | 60 |
+| hkjc `90c33f6c` (read FAIL) | 9,378 | 320 | 270 |
+| **the three together** | **9,602** | 544 | 450 |
+
+The brief's line 59 bounds each §4 head at 9,618 (9,700 less 82). After these three, 16 lines are left. Those 16 must cover:
+- the fifth row (estimate 40);
+- steel's units (estimate 70);
+- whatever #1926's mend adds to hkjc, since F5 asks for tests of `main()`, `series()` and `world-types.json`.
+
+By line 59, "a row that would go over goes to him first". So on these figures, the last rows reach him unless the mend or the order changes. The merge was local only; I pushed nothing and removed the worktree.
+
+**Stream 355:** #2140 went stale at 02:50:41Z when #2139 merged. The re-proposal skipped the six forecasts of the 02:00Z window and re-made the twelve of 03:00Z and 04:00Z. The last of the 03:00Z six was entered at 02:56:56Z. #2141 holds its merge entry now, and its checks started at 03:58Z.
+
+**Open for counsel:** the §4 bound, above. No ring.
