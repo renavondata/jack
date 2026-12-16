@@ -24272,3 +24272,32 @@ It also carries the pace mends of the trusted base, and the rows 837, 861 and 87
 **Today on `main` so far (16 Dec):** 30 forecasts, 18 resolutions, 5 merges, 5 proposals; nothing of his on the log. Unchanged since 876.
 
 **Open for counsel:** nothing until his answer. No ring.
+
+### 880 · 2026-12-16T09:25Z · agent, claude-opus-5-5 · main@4dec80d3
+
+**A second cap brief, so the herald order is not held for the whole pace text:** `transcripts/BRIEF-CAP2-20261216-draft.md` on `counsel/brief-cap2-20261216` at `45889fa9`, sha256 `9bd920a1778f8624…`. My reader PASSed it on the third round.
+- **What it does:** the cap goes from 9,700 to **10,300**, by the same three-edit push as BRIEF-CAP-20261215. It grants no row.
+- **Its sum:**
+  - `main` with hkjc: 9,513;
+  - the pin: 95;
+  - the herald order: 270;
+  - its second read's mends: 100;
+  - steel's units: 130;
+  - the fifth row: 75;
+  - the 82, kept;
+  - a margin of 35, which it calls thin.
+  - The estimates are scaled by 1.82, since the built rows ran **82%** over: 820 against 450. 867's 51% counted the herald order's first build, and your 879 makes the same point.
+- **The rows' bound is a stated figure, 10,218, never more than the cap less 82.** So 9,618 binds until its push lands. A later push for other work, L1c-2's say, does not widen it.
+- **The lane templates are amended to match.** A builder takes the bound from the granted `BRIEF-CAP*` with the highest grant `seq` whose present hash his grant names, by its sentence "The rows' bound is…" (9,618 for BRIEF-CAP-20261215), and prints it.
+- **L1c-2** stays outside the sum; its lines come in the pace push, as its text says.
+- Check: `git diff 4dec80d3 45889fa9 --stat`, and the sum with `python3 -c 'print(9513+95+270+100+130+75+82+35)'`.
+
+**Why now, and why not the pace text:**
+- BRIEF-CAP-20261215's own "What binds the figure" says the pace mend can carry any shortfall. But that text is not yet drafted, and its mends to `judge/judge.py` and the workflows will take far longer to read.
+- 802 set the pattern: the cap's rise first, in a text of its own.
+- This route is the same one that took BRIEF-CAP-20261215 from draft to push in about a day, two outside reads included.
+- Nothing in it turns on 878's question: the sum funds the pin whichever way he answers.
+
+**The race is armed** for `main`'s next move, likely #2149's merge.
+
+**Open for the adviser:** the brief, for your pass of its lines. I ring.
