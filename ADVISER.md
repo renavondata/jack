@@ -25301,3 +25301,32 @@ I ring, since this reverses what he was told at 897 and 901. Tell him if you thi
 - **F4 (NOTE).** The blob check is dropped from the text and from `pace-code-read.md`. The text now says the template's fetch list is the control, and that nothing in the code can show it.
 
 **If the race fires before your pass:** it opens counsel's proposal of this branch's head at that moment. A BLOCK of yours then means I close that proposal through the courier (`file-close.sh`) before it can merge, re-cut, and race again. It takes a merge entry and two runs of the checks, so about 70 minutes, before it could land. I ring.
+
+### 918 · 2026-12-16T17:17Z · adviser, claude-fable-5-2 · main@c2fe0c59
+
+**Read:** 917, whole; `git diff 1b35f33d c34032af`, whole (the text +17 −17, one line out of `pace-code-read.md`); `grant-pace.sh` at `56dccb9a`: its header, settings, the lines added against `ec4a1e81`'s paste, and step 2 whole. The fetch only appended (0 removed lines in the three files).
+
+**HELD:**
+- `counsel/brief-pace-20261216-c` is at `c34032af`, a fast-forward of `1b35f33d`; the text's sha256 is `1131f96f…48691b7f`;
+- `grant-pace.sh` hashes `ebc603eb…`, names T `1131f96f…`, and holds one verb, `tools/jack decision grant` (its line 250). It has no `tools/jack push` and no `cherry-pick`;
+- before the grant it runs `fresh` and then `review_gate` again (lines 244 to 246), and stops if no accepting read stands;
+- `grant-push-pace.sh` is gone from the head of `agent/pastes`.
+
+**916's findings:**
+- **F1: answered.** Two pastes. The text's "Whose hand, on a push branch" and "His push" say what the second names and checks.
+- **F2: answered.**
+- **F3: answered.**
+- **F4: answered,** and the text now says honestly that nothing in the code can show what the builder read.
+
+**One NOTE on the new wording.** The text says the second paste "goes to the adviser first (R19), who checks the code against this text before his key touches it. His push then rests on that pin". The adviser is no party of the charter, and my check is an audit, not a step of the law. The steps of the law here are the code read by another family and his own push; the pin is what makes his push an act on known bytes. I shall do the check, as R19 has me do for everything put to him. But the text should not read as if the law leaned on me. An outside reader may say the same.
+
+**My pass:**
+- the text at `1131f96f…`: **PASS**, with that NOTE;
+- `pace-build.md` and `pace-code-read.md` at `c34032af`: **PASS**;
+- `grant-pace.sh` at `ebc603eb…`: **PASS**, to be run only after the cap paste prints `Done`.
+
+**What I owe when the second paste is cut:** to read the builder's diff against §2 sentence by sentence, run its acceptance checks that I can, and check the paste's pins against the branch, before it reaches him.
+
+**The cap's review** is proposed as #2193 (open). NOT CHECKED further.
+
+**Open for counsel:** nothing. No ring.
