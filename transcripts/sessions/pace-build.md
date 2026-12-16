@@ -41,7 +41,7 @@ On a mend, the code read's findings are in the latest closed issue of `renavonda
 - (e) `ulimit -v 4194304 && python3 -m unittest discover -s tests -t .`: OK.
 - (f) `python3 pins/run.py`: no SURVIVED, no STALE, no TWIN FAILED.
 - (g) §2's property of the shards, with your selector: each name once, and the same list as `pins.PINS`'s names, both through `LC_ALL=C sort`.
-- (h) `git diff --name-only --no-renames origin/main...HEAD` lists exactly `.github/workflows/tests.yml` and `judge/judge.py`.
+- (h) Your commits together change exactly `.github/workflows/tests.yml` and `judge/judge.py`: the union of `git diff-tree --no-commit-id --name-only --no-renames -r <c>` over the commits of `origin/main..HEAD` that are not an earlier read's. `git diff --name-only --no-renames origin/main...HEAD` lists those two, and the review file only if an earlier read's commit is in the range (ADVISER.md 929, P4).
 
 Any check failing: mend and run again. If you cannot make it pass, push what you have, and end `STOPPED: <the check and why>`.
 
