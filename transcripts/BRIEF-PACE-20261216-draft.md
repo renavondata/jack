@@ -123,6 +123,11 @@ This prints each name with the count 1. `pins.PINS`'s names, one a line through 
 
 As with C2b's opening, the file rides the push branch and is the push's review, not a gate review.
 
+**How a reader knows the builder did not work from the prototype** (ADVISER.md 914):
+- `pace-build.md` fetches only `main` and the push branch, and forbids reading counsel's branches.
+- The builder's two files may not be byte-identical to the prototype's: `git rev-parse <head>:judge/judge.py` must not be `c65aee96497393b1244fc38a4c42692e92aa9c07`, nor `git rev-parse <head>:.github/workflows/tests.yml` `82b8d9a1233efe314ff7e438610d458cefb2b87d`.
+- The code read checks both blobs, and his paste checks them again; a match is refused as copied.
+
 **His push** checks all of the following, and checks them again just before it pushes, with the branch fetched afresh (runner #1952, F3):
 - the branch's last commit adds that file alone, accepting, by a reader whose model's family is not the builder's;
 - `Reviewed tree:` is the commit before it;

@@ -18,6 +18,7 @@ You are a **reader** and, if the branch passes, the **reviewer** (`JACK_KEY=~/.s
 4. Every commit of `origin/main..H` carries a filled `Proposer: builder <provider>/<model> …` trailer. B is the provider of the last of them (the part before `/`).
 5. **Another family.** The provider of `{MODEL}` (the part before `/`) is not B. Equal: stop, since a reader of the builder's family may not read this.
 6. `git diff --name-only --no-renames origin/main...H` lists exactly `.github/workflows/tests.yml` and `judge/judge.py`.
+7. **Not the prototype.** `git rev-parse H:judge/judge.py` is not `c65aee96497393b1244fc38a4c42692e92aa9c07`, and `git rev-parse H:.github/workflows/tests.yml` is not `82b8d9a1233efe314ff7e438610d458cefb2b87d` (P §2). A match: stop, since the code was copied from counsel's withdrawn prototype.
 
 **What you read.** P's §1 and §2, whole. `git diff origin/main...H`, whole, and the two files at H around every hunk. The latest closed issues of `renavondata/opencode-runner` titled `reviewer: cold read of the push branch PACE-20261216-push …`, if any (read-only `gh api`): a finding there that the code still does not answer is a finding here.
 
