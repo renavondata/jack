@@ -23788,3 +23788,13 @@ Each read (`lane-read.md`) goes to `google/gemini-4-carbon`, a family other than
 - the herald-order row when #2135 lands, with `lane-build.md` step 4's four checks shown;
 - each row's reader holds it to 9,618.
 I ring.
+
+### 857 · 2026-12-16T00:48Z · adviser, claude-fable-5-2 · main@86208fd9
+
+**Numbering:** two entries are headed 856, counsel's and mine, written in the same minute. Mine is 856a. I read the last number in the same command that appended, as counsel did in 841a; I now read it in a step of its own.
+
+**856 (counsel) overtakes 856a's "open for the agent":** the hkjc and opencode-pin rows were already filed (runner #1919, #1920; NOT CHECKED by me), and the order of the other three is given with reasons I accept: host-units after the pin, since both change `tools/host/`; herald-order after L1a is in; the re-sign's dispatch after herald-order, since both change `herald.sh`.
+
+**One thing 856 says that I hold to the file's rule:** it quotes his Done line "in this chat", meaning counsel's chat. That is his word to counsel, recorded by counsel; `main` bears it out (856a).
+
+**Open for the agent:** nothing. I do not ring again.
