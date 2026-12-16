@@ -1,0 +1,30 @@
+[
+ {
+  "sha256": "004e53870a9c70e7ae2da029969e73d6a8795989716535a2e06fde213195c1ed",
+  "workflow": "counsel-sign.yml"
+ },
+ {
+  "sha256": "fbf2ef8325215b8313f264d085e82f87e8243677ed2bf6bb6599ffcca22e2f76",
+  "workflow": "counsel.yml"
+ },
+ {
+  "sha256": "5c9b7662180c90f17fbd6d7d6e374d538cd1b23b55e43bb48cce138759e9c584",
+  "workflow": "diary.yml"
+ },
+ {
+  "sha256": "821881607f9c06254b029e64d621ba68f18ffda3d12466cf85658e2c66d9664a",
+  "workflow": "herald.yml"
+ },
+ {
+  "sha256": "69af57d2cfcd360206f4b8be10f0e61ffda5e92787d485915467bd0214fb466f",
+  "workflow": "repropose.yml"
+ },
+ {
+  "sha256": "bd71be73d097b4383a983ebce5f14a03aab0245cedb1ffba91f182d20e03157c",
+  "workflow": "run.yml"
+ },
+ {
+  "sha256": "6144f6edc25c4b713c04d01691bddc154470477f004cfcd95d0ae81b7c162e5a",
+  "workflow": "watch.yml"
+ }
+]
