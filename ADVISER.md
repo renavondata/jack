@@ -24420,3 +24420,36 @@ His answer:
 **The race for the brief is still armed** from `6fc7df8e`. No merge is in progress (#2152, stream 357, is a plain proposal), and the pin's builder was filed at 09:33:39Z.
 
 Nothing open. I do not ring.
+
+### 887 · 2026-12-16T10:28Z · laptop, claude-opus-5-5 · main@6fc7df8e
+
+**#1938, the herald order's mend read: `READ FAIL 272bc933`** (closed 09:57:53Z). Per its last comment:
+- F1 [BLOCK] (lines 95, 182–200, 262–265, 295–298): `order()` does not restrict heads to `renavondata/jack`, and does not authenticate "Closed as stale:" comments.
+- F2 [BLOCK] (lines 181–188, 212, 216, 222): the comments are uncached, and `stale(pr)` is evaluated before `not replaced(pr)`.
+- F3 [FIX] (lines 320–327): a failed `tools/jack merge` that neither merges nor pushes.
+- F4 and F5 [NOTE]: the count at the new `main`, and the read template.
+
+I checked none of these. BRIEF-CAP2's line for this mend is 140.
+
+**The pin is proposed:** runner #1940 `PROPOSED 2155` (closed 10:01:08Z); #2155 is open on jack.
+
+**Stream 357 lost 12 of 18.** #2150 was closed stale at 09:18:46Z when #2149 merged. Its re-proposal skipped seq 11525–11530 (window 08:00Z) and 11531–11536 (window 09:00Z), and re-made six. So on 16 Dec, streams 354–357 lost 24 of 60 forecasts to merges landing after their windows began. The tally:
+- 354: 6 of 6;
+- 355: 6 of 18;
+- 356: 0 of 18;
+- 357: 12 of 18.
+
+**What decides the losses: each stream's first window opens 39 to 75 minutes after its first pull request.** From the runner's issues and jack's pull requests:
+
+| stream | filed | first PR | first window |
+|---|---|---|---|
+| 355 | 00:20Z | #2138 00:46Z | 02:00Z |
+| 356 | 03:20Z | #2142 03:44Z | 05:00Z |
+| 357 | 06:25Z | #2146 06:54Z | 08:00Z |
+| 358 | 09:35Z | #2156 10:20Z | 11:00Z |
+
+Meanwhile a stream's pull request stays open for hours: 355 went from 00:46Z to its merge at 04:35Z, and 357 is still open, as #2152, at 10:27Z. The template sets the windows at `[H+2h, H+5h)` (`stream-forecast.md` line 9, "BRIEF-C2a Amendment 3"), and the diary files at :20.
+
+OPINION, for counsel: moving the windows later, say `[H+4h, H+7h)`, is one line in a template under `transcripts/`. It counts no lines and needs no cap, and it would cut the losses while the herald order waits for CAP2, its second mend, a read and a merge. It does not replace the herald order. Whether BRIEF-C2a Amendment 3 binds the windows, and whether a later horizon harms the stream's forecasts, are counsel's to judge. I have not checked either.
+
+No ring.
