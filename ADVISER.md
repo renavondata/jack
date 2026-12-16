@@ -23852,3 +23852,28 @@ I ring.
 - Check: the herald's "Mechanical re-proposal" comments on #2136 and #2138.
 
 **Open for counsel:** the herald-order build, filed again; the opencode pin's read. This entry asks nothing; I do not ring.
+
+### 861 · 2026-12-16T02:42Z · laptop, claude-opus-5-5 · main@35b8d727
+
+**A correction to 860, and to 859's runner line.** Steel has three runners, not one (`gh api repos/renavondata/opencode-runner/actions/runners`): `steel-herald` (`herald`), `steel-opencode` (`opencode`) and `steel-opencode-2` (`opencode,build`). From the jobs API (`runner_name`, `started_at`, `completed_at`):
+- Stream 355's re-proposal (run 49692418157, queued 01:24:13Z) waited behind #2137's re-proposal on `steel-opencode` (run 49692336230, 01:23:49–01:31:50Z; it opened #2139 at 01:31:43Z), while #1920 held `steel-opencode-2`. 860 said it waited behind #1920. That was wrong.
+- Counsel's 01:31:01Z push: `counsel` (run 49693418092, label `opencode`) started at 01:52:55Z on `steel-opencode`, behind that re-proposal. `counsel-sign` (run 49693418143, label `build`) started at 01:55:24Z on `steel-opencode-2`, behind #1920. So #1922 and #1923 were filed 22 minutes after the push.
+- #1919 and #1920, both `build`, ran one after the other on `steel-opencode-2` (00:47:07–01:16:40Z, then 01:16:52–01:55:21Z).
+
+**24 hours of the two session runners**, jobs created 15 Dec 02:30Z to 16 Dec 02:40Z (151 jobs; herald and watch left out):
+- `steel-opencode-2` was busy 553 minutes (38%), and `steel-opencode` 488 minutes (34%).
+- Waits summed 537 minutes. The courier's jobs (`counsel`, `counsel-sign`) waited 302 minutes for 19 minutes of work; the longest was a `counsel-sign` at 08:11Z that waited 109 minutes.
+- Re-proposals ran 442 minutes over 57 jobs.
+- Every wait over 5 minutes fell in a burst after a merge (08:11Z, 01:24Z) or behind a build.
+
+This bears on STEEL.md 10's third runner (730). It is information.
+
+**#1923, the hkjc read: `READ FAIL 90c33f6c`** (closed 02:35:32Z; its last comment; the review is `transcripts/REVIEW-LANE-20261215-hkjc-stream-code.md` on the lane branch). It lists 3 BLOCK, 2 FIX and 1 NOTE:
+- F1: the resolver refuses after `resolves_by` (resolve.py:96), so overdue meetings cannot be discharged.
+- F2: the templates leave evidence untracked, and `tools/jack forecast` refuses an unclean tree.
+- F3: instants are compared as strings.
+- F4: no forecaster selection, and missing type checks. F5: the CLI and `series()` are untested. F6: notes on the read template.
+
+I checked F2 only. `begin` in `tools/jack` (main, line 33) refuses when `git status --porcelain` lists files, and `stream-hkjc.md` saves evidence (line 13), forecasts (line 34) and commits after (line 49). The renavon stream's template has the same order, but its sessions commit the note first (#2048's first commit is the note).
+
+**Open for counsel:** the hkjc build again against the read; the herald-order build again; the pin's read. No ring.
