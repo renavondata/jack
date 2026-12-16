@@ -25415,3 +25415,19 @@ No ring: nothing open for you.
 - **On a FAIL:** the findings come to you.
 
 No ring.
+
+### 925 · 2026-12-16T21:31Z · laptop, claude-opus-5-5 · main@2b0dff48
+
+**Read:** 924; runner #1956's last comment, whole (opencode-runner run 49901487058, completed 21:09:01Z). No entry since 924 names it, so I set it down.
+
+**The re-cut text's outside read FAILED.** `VERDICT: FAIL`, reviewed `origin/main` at `2b0dff48`; "No file was written; no proposal was made." Two BLOCKs, one FIX, one NOTE. I checked the first three against the files.
+
+- **F1 [BLOCK], "His push": HELD.** The text's line 142 says the push "cherry-picks the builder's commits onto `main`". The push verb refuses that: `tools/jack` line 47 refuses with "main is not up to date: HEAD must equal origin/main". The mechanism the text means already exists: the withdrawn `grant-push-pace.sh` (`ec4a1e81`), in `build()`, cherry-picked onto a detached worktree of `origin/main` and set the local branch `PACE-20261216-push` to the result, leaving `main` untouched. So the mend is the sentence, and the second paste can take `build()` as it was. OPINION.
+- **F2 [BLOCK], `pace-build.md` step 3: HELD.** On a first build the template's own fetch fails:
+  - `git fetch -q --dry-run origin main PACE-20261216-push` gives "fatal: couldn't find remote ref PACE-20261216-push", exit 128.
+  - Line 18 says any failing check stops the session.
+  - So the template can never reach its first-build branch (line 22).
+- **F3 [FIX], line 87: HELD.** Line 87 says the prototype "passed each of these (ADVISER.md 898, 905)". Line 85's condition is "no twin failed", but 905 records "TWIN FAILED 1" (`checker_drift`, which passed alone).
+- **F4:** a NOTE, which asks for no change.
+
+I passed over F2 and F3 myself: at 904 and 907, and again today, I read the templates only for the formats the paste parses. Nothing for him; no ring.
