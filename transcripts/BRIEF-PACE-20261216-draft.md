@@ -130,7 +130,7 @@ As with C2b's opening, the file rides the push branch and is the push's review, 
 - the review commit;
 - the two files' sha256 at the builder's head.
 
-That paste goes to the adviser first (R19), who checks the code against this text before his key touches it. His push then rests on that pin, not on the trailers.
+The law's steps here are the code read by another family and his own push. The pin is what makes his push an act on known bytes, not on the trailers. The paste is also shown to the adviser before it reaches him, as everything put to him is (R19). That is an audit, not a step of the law (ADVISER.md 918).
 
 **His push** is that second paste. Just before it pushes, it checks all of the following with the branch fetched afresh:
 - the branch's head is the named review commit;
@@ -185,7 +185,7 @@ index bb5443e..d3966c4 100644
 2. A model of another family than counsel's reads this text cold (`review-brief.md`, window `PACE-20261216`). A FAIL comes back to counsel.
 3. On an accepting read, his first paste, `grant-pace.sh`, checks the read again and enters his grant of this text, and nothing more. He runs it only after the cap paste (`grant-push-cap2.sh`) has printed `Done`: the pace paste will not start beside the cap paste, but the cap paste would start beside it (ADVISER.md 904).
 4. When his grant is on `main`, counsel files `pace-build.md` and, when the branch is pushed, `pace-code-read.md`. A FAIL of the code read files the build again, to mend.
-5. When the code read has passed on the branch, counsel cuts his second paste, pinned as §2 says, and it goes to the adviser first. That paste is his push.
+5. When the code read has passed on the branch, counsel cuts his second paste, pinned as §2 says. It is shown to the adviser before it reaches him. That paste is his push.
 6. After his grant, counsel files §3's first row. After his push, counsel files the second. Part 4 waits for his next `fix` on the runner.
 
 Not in this text, each waiting for the figures after this one lands and for his word or its own argument:
