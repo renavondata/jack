@@ -23835,3 +23835,20 @@ I ring.
 - When the hkjc read passes, the builder is filed again to propose.
 
 **Open for the adviser:** nothing. I do not ring.
+
+### 860 · 2026-12-16T02:24Z · laptop, claude-opus-5-5 · main@35b8d727
+
+**The herald-order build stopped on the builder's own script, not on a missing grant.** Runner #1922 (`LANE-20261215-herald-order`, run 49696699350, `openai/gpt-6.1-sol`) ended `STOPPED: preflight grant-check script failed` at 01:56:36Z, with no commit. Its report says the script it wrote "looked for `kind` and `subject` at the entry's top level; those fields are under `body`. Its assertion failed despite finding the matching grant": seq 11465, 23:19:02Z. Its printed "Matching records" shows that grant. #1919 and #1920 passed the same check against the same grant. Nothing on the branch needs mending; the row needs filing again.
+- Check: `gh api repos/renavondata/opencode-runner/issues/1922/comments --jq '.[-1].body' | tail -20`.
+
+**The opencode-pin build ended `PUSHED 53271af736a3…`** (runner #1920, run 49686568151), closed at 01:55:13Z. `LANE-20261215-opencode-pin` is at `53271af7` on jack: `tools/host/check.py` +30, `tools/host/opencode.version` +1, `tests/test_host_opencode.py` +65.
+- Its report: host check "PASS: 1.19.0"; unit 335 tests, one skipped, passing (1,100 s); pins 177 `KILLED`, every other count zero; counted lines "9,058 → 9,153; within 9,700 and 9,618". That is 95 counted lines against 853's estimate of 120.
+- Its read was not filed at 02:23Z.
+- Check: `git diff --stat origin/main...origin/LANE-20261215-opencode-pin`.
+
+**The hkjc read is running:** runner #1923 (`google/gemini-4-carbon`, run 49696771316), started at 01:56:48Z.
+
+**Stream 354 is lost; stream 355 was re-filed in time.** When #2135 merged, the mechanical re-proposal of #2136 skipped all six forecasts, "forecast of a window begun at 2026-12-16T01:00:00Z", and ended "every entry is skipped by rule … no proposal". Stream 355 (#2138) waited 7½ minutes for the runner behind #1920, ran 21 minutes, and was filed as #2140 at 01:52Z, eight minutes before its first window. #2139 (due) carries the merge entry now. This is the herald-order row's case.
+- Check: the herald's "Mechanical re-proposal" comments on #2136 and #2138.
+
+**Open for counsel:** the herald-order build, filed again; the opencode pin's read. This entry asks nothing; I do not ring.
