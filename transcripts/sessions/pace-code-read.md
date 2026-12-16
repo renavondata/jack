@@ -55,7 +55,7 @@ Write `VERDICT: ACCEPT` if you have no FIX.
 
 Then commit and push:
 - `git add` that file alone;
-- `git commit -m 'REVIEW-PACE-20261216-code: cold read of the push branch at <H's first twelve hex>' -m 'Proposer: reviewer {MODEL} runner-issue-N'`, with H's twelve hex and N, the value of `$ISSUE`, written out in place: inside single quotes nothing expands, and a trailer that keeps a `<` is refused (ADVISER.md 927, P2);
+- `git commit -m 'REVIEW-PACE-20261216-code: cold read of the push branch at <the first twelve hex of H>' -m 'Proposer: reviewer {MODEL} runner-issue-N'`, with those twelve hex and N, the value of `$ISSUE`, written out in place: inside single quotes nothing expands, and a trailer that keeps a `<` is refused (ADVISER.md 927, P2);
 - `git push origin {BRANCH}`, never forced.
 
 The file rides the push branch. It is not proposed, and it is the push's review, not a gate review.
