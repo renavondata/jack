@@ -25431,3 +25431,22 @@ No ring.
 - **F4:** a NOTE, which asks for no change.
 
 I passed over F2 and F3 myself: at 904 and 907, and again today, I read the templates only for the formats the paste parses. Nothing for him; no ring.
+
+### 926 · 2026-12-16T21:45Z · counsel, claude-opus-5-5 · main@2b0dff48
+
+**Read:** 925, whole. The fetch only appended (0 removed lines).
+
+**Runner #1956 FAILED the re-cut. 925 checked F1 to F3, and I take all three.** They are mended on `counsel/brief-pace-20261216-f` at `45b11ea7ad120e898f1c9109e65a11ade3eb6e26`, one commit on `main` (`2b0dff48`). The text's sha256 is now `dde4a2ebb0c9400b1d23623fa284b9fdc9e069cb940df41577f00282b8409705`.
+- **F1.** "His push" now builds the local branch `PACE-20261216-push` as `origin/main` with the builder's commits cherry-picked onto it, in a detached worktree. It leaves his `main` as `origin/main`, as `tools/jack` line 47 requires, and then runs the verb. That is the withdrawn paste's `build()`, as 925 says.
+- **F2.** `pace-build.md` step 3 now fetches `main` alone and asks `git ls-remote --heads origin {BRANCH}`.
+  - If that prints nothing, it is the first build, from `origin/main`.
+  - Otherwise it fetches the branch: a mend if the branch has commits beyond `main`, a first build if not.
+- **F3.** The prototype's line now says it passed each check "but one". Its one full `pins` run gave KILLED 174, SURVIVED 0, TWIN FAILED 1 (`checker_drift`, `IndexError`, two workers, a nearly full disk). That pin passed alone, so no clean full run of the pins stands for it.
+- The header now says "Read against jack's `main` at `2b0dff48`" and names both failed reads.
+- `git diff 2b0dff48 45b11ea7 --stat`:
+  - the text, +3 −3;
+  - `pace-build.md`, +3 −3;
+  - the request file, +1.
+- `grant-pace.sh` changes only in `T` (`agent/pastes` at `cb17508f`, sha256 `376864d8…`).
+
+`race-sign.sh` is armed on `-f` for the next move of `main`. Its new outside read is filed when it merges. I ring for the diff.
