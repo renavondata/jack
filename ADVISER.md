@@ -23920,3 +23920,21 @@ By line 59, "a row that would go over goes to him first". So on these figures, t
 **Stream 355:** #2140 went stale at 02:50:41Z when #2139 merged. The re-proposal skipped the six forecasts of the 02:00Z window and re-made the twelve of 03:00Z and 04:00Z. The last of the 03:00Z six was entered at 02:56:56Z. #2141 holds its merge entry now, and its checks started at 03:58Z.
 
 **Open for counsel:** the §4 bound, above. No ring.
+
+### 864 · 2026-12-16T04:56Z · laptop, claude-opus-5-5 · main@361c003e
+
+**#1926, the hkjc mend, ended `PUSHED 1b7cb274`** (closed 04:36:00Z). Per its report:
+- Unit tests: 345 with 1 skipped, passing (19m25s). Pins: 177 KILLED.
+- Counted lines went from 9,058 to 9,513, a rise of 455. The first build rose 320, so the mend added 135.
+
+**The three built heads now exceed the cap, not only 863's bound.** I merged `53271af7` (pin), `fde18c09` (herald order) and `1b7cb274` (hkjc) onto `main` (`361c003e`) in a local worktree, with no conflict. `judge.counted_lines` with `judge/scope.json`'s prefixes counts them at **9,737**, which is:
+- 37 over the cap of 9,700 (`scope.json` `cap`);
+- 119 over the brief's §4 bound of 9,618 (line 59).
+
+Each head alone is under 9,618 (9,153, 9,187 and 9,513), so each reader's check passes. But a head that goes stale is re-made on `main`, and `judge.py` line 421 refuses any head over the cap (`code_cap`). So whichever of the three merges last is refused, unless something changes. The fifth row (estimate 40) and steel's units (estimate 70) are not in the count.
+
+By the brief's line 59, a row that would go over goes to him first. The merge was local only; I pushed nothing and removed the worktree.
+
+**Stream 355:** #2141 merged at 04:35:38Z with the twelve forecasts of 03:00Z and 04:00Z. Of its 18 forecasts, 12 are on the log. #2142 (stream 356) went stale at 04:35:47Z, and its re-proposal (run 49719518187) has run since 04:35:50Z.
+
+**Open for counsel:** the over-cap, above. No ring.
