@@ -37,7 +37,7 @@ head = subprocess.run(['git', 'show', sys.argv[1] + ':log.jsonl'], capture_outpu
 try:
     entry = json.loads(head.splitlines()[-1])
     age = (datetime.datetime.now(datetime.timezone.utc) - datetime.datetime.fromisoformat(entry['ts'].replace('Z', '+00:00'))).total_seconds()
-    holds = len(head) > len(base) and head.startswith(base) and entry['type'] == 'merge' and age < 3600
+    holds = len(head) > len(base) and head.startswith(base) and entry['type'] == 'merge' and age <= 7200
 except (ValueError, KeyError, IndexError, TypeError):
     holds = False
 sys.exit(0 if holds else 1)
@@ -182,12 +182,8 @@ def facts(sha, number):
 records = []
 comments = {}
 def stale(pr):
-    if (pr['state'] != 'closed' or pr['merged_at'] or pr['draft'] or
-            instant(pr['closed_at']) + 3600 <= now):
-        return False
-    # Old, replaced and completed cycles need no comment request. In
-    # particular an unreplaced closure cannot reserve a place forever.
-    if deadline(pr['head']['sha'], filed[pr['head']['sha']]) <= now:
+    # Authentication is permanent history, independent of the head's wait.
+    if pr['state'] != 'closed' or pr['merged_at'] or pr['draft']:
         return False
     if pr['number'] not in comments:
         path = cache / ('stale-' + str(pr['number']))
@@ -234,18 +230,20 @@ queue = []
 for identity in {r[0] for r in records}:
     group = [(pr, due) for key, pr, due in records if key == identity]
     merged = max((pr['merged_at'] for pr, _ in group if pr['merged_at']), default='')
-    # A concurrent filing survives a sibling's merge. It and its stale
-    # predecessor stay in that cycle until a replacement is actually filed.
+    # A concurrent filing survives a sibling's merge, including its closed
+    # stale predecessor after the wait expires or a replacement is filed.
     def replaced(pr):
         return any(p['created_at'] >= pr['closed_at'] for p, _ in group if p['number'] != pr['number'])
     def pending_replacement(pr):
         return (pr['state'] == 'closed' and not pr['merged_at'] and
-                pr['closed_at'] > merged and not replaced(pr) and stale(pr))
+                pr['closed_at'] > merged and not replaced(pr) and
+                instant(pr['closed_at']) + 3600 > now and
+                deadline(pr['head']['sha'], filed[pr['head']['sha']]) > now and stale(pr))
     survivors = [pr['created_at'] for pr, _ in group if pr['state'] == 'open' or pending_replacement(pr)]
     boundary = min(survivors, default=merged)
     cycle = [(pr, due) for pr, due in group if pr['created_at'] > merged or
-             (not pr['merged_at'] and (pr['created_at'] >= boundary or
-               pending_replacement(pr)))]
+              (not pr['merged_at'] and (pr['created_at'] >= boundary or
+                (pr['closed_at'] and pr['closed_at'] > merged and stale(pr))))]
     if not cycle:
         continue
     age = min(pr['created_at'] for pr, _ in cycle)

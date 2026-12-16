@@ -312,8 +312,8 @@ class HeraldTests(unittest.TestCase):
 
     def test_existing_merge_can_complete_while_holding_lane(self):
         merges, calls, _ = self.run_case({1: {'kind': 'merge', 'checks': ['success', 'success']},
-                                          2: {'checks': ['success', 'success']}}, order=[2, 1])
-        self.assertEqual(merges, ['2'])
+                                          2: {'age': 1, 'checks': ['success', 'success']}}, order=[2, 1])
+        self.assertEqual(merges, [])
         completions = [c for c in calls if c[:2] == ['pr', 'merge']]
         self.assertEqual(len(completions), 1)
         self.assertEqual(completions[0][2], '1')
@@ -402,7 +402,7 @@ class HeraldTests(unittest.TestCase):
         self.assertEqual(merges, [])
 
     def test_order_merge_heads_wait_and_the_merge_verb_new_head_waits(self):
-        for age, expected in ((1, []), (61, ['2'])):
+        for age, expected in ((1, []), (61, []), (119, []), (121, ['2'])):
             with self.subTest(age=age):
                 merges, _, _ = self.run_case({1: dict(age=age, kind='merge', checks=[]),
                                                2: dict(checks=['success', 'success'])})
@@ -499,6 +499,21 @@ class HeraldTests(unittest.TestCase):
                 self.assertEqual(merges, [])
                 self.assertIn('#1: waiting in order', output)
 
+    def test_concurrent_stale_age_survives_replacement_and_expiry(self):
+        now = datetime.datetime.now(datetime.timezone.utc)
+        stamp = lambda m: (now - datetime.timedelta(minutes=m)).isoformat()
+        for main_age in (1, 70):
+            for checks in ([], ['success', 'success']):
+                with self.subTest(main_age=main_age, checks=checks):
+                    heads = {1: dict(age=150, state='CLOSED', stale=True, title='shared: predecessor',
+                                     closed_at=stamp(main_age), checks=[]),
+                             2: dict(age=140, state='CLOSED', title='shared: sibling',
+                                     merged_at=stamp(main_age + 1), checks=[]),
+                             3: dict(age=80, fresh_main=True, checks=['success', 'success']),
+                             4: dict(age=1, title='shared: replacement', fresh_main=True, checks=checks)}
+                    merges, _, _ = self.run_case(heads, main_age=main_age)
+                    self.assertEqual(merges, ['4', '3'] if checks else [])
+
     def test_forks_neither_hold_dispatch_nor_lend_age(self):
         for kind in ('proposal', 'merge'):
             with self.subTest(kind=kind):
@@ -550,10 +565,11 @@ class HeraldTests(unittest.TestCase):
 
     def test_refused_green_merges_hold_until_the_head_deadline(self):
         for kind in ('proposal', 'merge'):
-            for age in (1, 61):
+            for age in (1, 61, 121):
                 with self.subTest(kind=kind, age=age):
                     merges, calls, output = self.run_case({1: dict(age=age, kind=kind, merge_refusal=True,
                                                                    checks=['success', 'success']),
                                                            2: dict(checks=['success', 'success'])})
-                    self.assertEqual(merges, (['1'] if kind == 'proposal' else []) + (['2'] if age == 61 else []))
+                    released = age > (120 if kind == 'merge' else 60)
+                    self.assertEqual(merges, (['1'] if kind == 'proposal' else []) + (['2'] if released else []))
                     self.assertIn('waiting in order' if age == 1 else '60 minutes passed', output)
