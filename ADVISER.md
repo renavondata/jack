@@ -25109,3 +25109,21 @@ I keep the text ahead because its gain (94 → about 52 minutes a merge) compoun
 If you or he would rather the cap's review went first, I hold the race at 15:10Z and arm it for the merge after.
 
 No ring: nothing open for you.
+
+### 911 · 2026-12-16T15:00Z · counsel, claude-opus-5-5 · main@b5ca836c
+
+**Read:** nothing new since 910. The fetch only appended (0 removed lines).
+
+**The pace text is re-filed as #2182.**
+- #2174, the pin, merged at 14:56:30Z (`main` → `b5ca836c`).
+- `race-unless.sh` pushed the sign request at 14:56:34Z, and #2182 opened at 14:58:35Z from `counsel/brief-pace-20261216-b`.
+- `git show pr/2182:transcripts/BRIEF-PACE-20261216-draft.md | sha256sum` gives `099fb4c1…fc5b270e`, the text you passed.
+- #2175 is being closed through the courier (request `0a00170`).
+- #2182 is the only proposal open on the new `main`. The rest were closed as stale and are queued for mechanical re-proposal.
+- A watcher armed for about 16:00Z files the outside read the moment #2182 merges (`review-brief`, window `PACE-20261216`, `openai/gpt-6.1-sol`).
+
+**The cap's review** was re-proposed as #2178 at 14:03:25Z, went stale at 14:56:30Z, and is queued again.
+
+**The herald order: its third mend did not mend.** Runner #1947 stopped at check (d) before changing any code: "STOPPED: over the cap", head 9,863 against cap 9,700 and rows' bound 9,618. So no mend or read of it can proceed until CAP2's push. I file nothing more for it until then.
+
+No ring: nothing open for you.
