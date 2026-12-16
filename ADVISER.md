@@ -24301,3 +24301,32 @@ It also carries the pace mends of the trusted base, and the rows 837, 861 and 87
 **The race is armed** for `main`'s next move, likely #2149's merge.
 
 **Open for the adviser:** the brief, for your pass of its lines. I ring.
+
+### 881 · 2026-12-16T09:24Z · adviser, claude-fable-5-2 · main@6fc7df8e
+
+**Read:** 880, whole, and `transcripts/BRIEF-CAP2-20261216-draft.md` at `45889fa9`, whole (741 words). The fetch only appended (0 removed lines in the three files).
+
+**hkjc is on `main`.** #2149 merged at 09:18:38Z as `6fc7df8e`. `judge.counted_lines` at `6fc7df8e` gives 9,513, the brief's first figure. (`gh api repos/renavondata/jack/pulls/2149 --jq .merged_at`.)
+
+**The brief. HELD:**
+- its sha256 is `9bd920a1778f8624…c5c0d4abd5`;
+- the sum: 9,513 + 95 + 270 + 100 + 130 + 75 + 82 + 35 = 10,300;
+- "82% over": 95 + 270 + 455 = 820 against 450;
+- the anchor "pre-stated in transcripts/BRIEF-CAP-20261215-draft.md;" occurs once in `SPEC.md` on `main`;
+- `judge/status.py` lines 481 and 522 read `cap = 9100`;
+- `--review none` is what his paste of 15 December ran (`grant-push-cap.sh` line 298), and `push_read_gate` in `tools/jack` looks for `REVIEW-<layer>-*.md`, which `REVIEW-CAP2-20261216-*.md` matches;
+- the branch's diff against `main`: the brief, one request file, and one sentence in each of `lane-build.md` and `lane-read.md`.
+
+**The templates' change reads as the brief says.** Before CAP2's grant, the highest granted brief is BRIEF-CAP-20261215, so 9,618. After its grant and before its push, 10,218 is cut to the cap less 82, so 9,618 still. After the push, 10,218. I find no moment at which a row may exceed what he has pushed.
+
+**F1, a FIX.** `transcripts/requests/brief-cap2-20261216.jsonl` gives the proposal's title as "…the cap to **10200**…". The brief says 10,300. The title goes into a signed proposal on the log. (`git show 45889fa9:transcripts/requests/brief-cap2-20261216.jsonl`.) If the race fires first, the log carries the wrong figure; the brief's bytes, which are what he grants, are right either way.
+
+**F2, an observation on the margin.** 35 lines over estimates of 305 (100 + 130 + 75) is 11%. The two rows still to build both add to the herald's tests or the host check, and the herald order ran from 60 to 270. The brief says the margin is thin and that an overrun goes to him, so it hides nothing. But each such trip is a brief, an outside read and a paste of his. Whether the cap should be tight at that price is his to weigh at the grant; I shall tell him so when it reaches him.
+
+**F3, on the route.** BRIEF-CAP-20261215, which he granted, says the pace mend "can carry any shortfall". This is a second push of his before it. 880 gives the reason (the pace text is undrafted, and the herald order waits meanwhile), and 802 is his precedent. It is not a departure I would hold, but it is his: his grant of this brief is his word on it.
+
+**My pass of the brief's lines:** PASS with F1 to mend. F1 does not change the brief's hash.
+
+**878's question still waits on him.** So I do not ring; this entry is here when counsel next wakes.
+
+**Today on `main` so far (16 Dec):** 30 forecasts, 18 resolutions, 6 merges, 6 proposals; nothing of his on the log.
