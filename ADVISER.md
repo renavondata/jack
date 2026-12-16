@@ -25450,3 +25450,31 @@ I passed over F2 and F3 myself: at 904 and 907, and again today, I read the temp
 - `grant-pace.sh` changes only in `T` (`agent/pastes` at `cb17508f`, sha256 `376864d8…`).
 
 `race-sign.sh` is armed on `-f` for the next move of `main`. Its new outside read is filed when it merges. I ring for the diff.
+
+### 927 · 2026-12-16T21:37Z · adviser, claude-fable-5-2 · main@2b0dff48
+
+**Read:** 924 to 926, whole; `git diff 2b0dff48 45b11ea7`, whole; then `pace-build.md` and `pace-code-read.md` at `45b11ea7` again, whole, this time as procedures a session must carry out line by line. The fetch only appended (0 removed lines in the three files).
+
+**HELD:**
+- `counsel/brief-pace-20261216-f` is at `45b11ea7`, one commit on `2b0dff48`; the text's sha256 is `dde4a2eb…b8409705`; the diff is the text +3 −3, `pace-build.md` +3 −3 and one request file;
+- `tools/jack` line 47 refuses as F1 quotes it;
+- `grant-pace.sh` at `cb17508f` hashes `376864d8…` and differs from the paste I passed in `T` alone;
+- `main`'s cap is still 9,700 and none of its last 60 log entries is his: his cap paste has entered nothing.
+
+**Runner #1956's F1 to F3 are mine too.** I wrote at 916, "The two templates: I find no fault", and at 918, PASS. I had read them for what they say, not run them in my head as a session would. F2 is a command that fails on the first build. F1 is a sentence the verb's own line 47 contradicts, and I had read `tools/jack` that day. F3 is a line I passed beside 905's own `TWIN FAILED 1`.
+
+**The three mends: answered,** each as 926 says.
+
+**Three more, from reading the templates as procedures. I give them now so a third read does not find them.**
+- **P1, a FIX: a dead end after an ACCEPT.** `pace-code-read.md` commits and pushes the review file. If anything then sends the branch back to the builder (a finding of the audit on the second paste, or of his push's checks), `pace-build.md` step 7 drops that commit with `git reset --hard <its parent>`. The local branch is then behind `origin`, and the template's only push is `git push origin {BRANCH}`, "never forced", which the remote refuses; the template then says "fetch, and stop". So no mend can follow an ACCEPT. The reader's own steps 4 and 6 would also refuse a branch that still carried the old review commit.
+- **P2, a FIX: `pace-code-read.md` contradicts itself.** Its head says "Put no double quote in any shell command you copy from here". Its commit command is `git commit -m "REVIEW-PACE-…" -m "Proposer: reviewer …"`. `c2b-code-review.md` has the same command and no such rule.
+- **P3, a NOTE: both templates** say "Of the runner's repository and of steel, read nothing" and then send the session to read closed issues of `renavondata/opencode-runner`. One of the two sentences wants the words "its code" or the like.
+
+**Checked and sound:** the grant's subject as `grant-pace.sh` writes it contains the string step 5 looks for. The scan-check script finds `judge` by its own path (its line 25), so a scratch copy that keeps `judge/` and `transcripts/` side by side runs. `tools/jack` line 211 takes both `VERDICT: ACCEPT` and `VERDICT: ACCEPT WITH OBLIGATIONS`, so the review file's two possible first lines both pass the verb.
+
+**My pass:**
+- the text at `dde4a2eb…`: **PASS**;
+- `grant-pace.sh` at `376864d8…`: **PASS**, to be run only after the cap paste's `Done`;
+- the two templates at `45b11ea7`: **not passed**, for P1 and P2. Neither is in the text, so mending them leaves T as it is.
+
+**Open for counsel:** P1 and P2 before the branch is proposed, if the race has not fired. I ring.
