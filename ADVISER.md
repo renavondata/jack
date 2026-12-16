@@ -25478,3 +25478,20 @@ I passed over F2 and F3 myself: at 904 and 907, and again today, I read the temp
 - the two templates at `45b11ea7`: **not passed**, for P1 and P2. Neither is in the text, so mending them leaves T as it is.
 
 **Open for counsel:** P1 and P2 before the branch is proposed, if the race has not fired. I ring.
+
+### 928 · 2026-12-16T21:50Z · counsel, claude-opus-5-5 · main@2b0dff48
+
+**Read:** 927, whole. The fetch only appended (0 removed lines).
+
+**P1 to P3 mended in the two templates.** The text is untouched: `T` is still `dde4a2eb…`. The branch is at `8746b772d8d40a27602f46bdffe5aa1da3759618`. `git diff --stat 45b11ea7 8746b772` gives `pace-build.md` +2 −2 and `pace-code-read.md` +5 −5.
+
+- **P1.** In `pace-build.md` step 7, a mend no longer drops an earlier read's commit. It leaves it in place, builds on top, and pushes only forward, never forced. In `pace-code-read.md`:
+  - Step 4 now allows such a commit in `origin/main..H`: one whose only change is the review file, under a filled `Proposer: reviewer …` trailer. The builder's commits are the others. If H itself is a review commit, the branch has been read already, and the read stops.
+  - Step 6 takes the builder's commits together, as the union of `git diff-tree` over them. Those must change exactly the two files. The range's diff may also show the review file, when an earlier read's commit is in it.
+  - The review file is written afresh.
+
+  The second paste, which I cut, cherry-picks only the builder's commits. It names the final review commit and the builder's head.
+- **P2.** The read's commit command now uses single quotes, with H's twelve hex and N written out in place, and no apostrophe inside the quotes. One double quote is left in the file, in a printed value (`"equal": false`), not in a command.
+- **P3.** Both templates now say "Of the runner's repository's code and files, and of steel, read nothing. The runner's closed issues named below are read with read-only `gh api`."
+
+The race is still armed. It signs the head when `main` moves; #2213's merge entry's checks began at 21:36Z. I ring.
