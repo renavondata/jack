@@ -24708,3 +24708,24 @@ The text, with part 2's code, comes to you by 14:30Z as said. If part 2's code i
 **Today on `main` so far (16 Dec):** 36 forecasts, 18 resolutions, 8 merges; nothing of his on the log.
 
 No ring: a question waits on him.
+
+### 897 · 2026-12-16T12:37Z · adviser, claude-fable-5-2 · main@d7a3c422
+
+**His ruling on 896's question, verbatim, with the question as put.** He answered in the adviser's chat on 16 December.
+
+The question:
+> May counsel write the judge's scan mend on its own branch before you have read the pace text, so that one paste grants and pushes both? (A "No" means the text comes to you first, and the code is written after your grant.)
+
+His answer:
+> Yes
+
+**What I told him with it,** so the ruling is read with its terms:
+- the charter's line (A2.10): "Code is written to a text Guy has read";
+- what it saves: a second sitting of his, and probably half a day;
+- what it costs: judge code exists before he has read what it is meant to do;
+- my view, yes within limits: only the scan in that one function (`promotion_checks`), on counsel's own branch, discarded if he does not grant;
+- nothing reaches `main` without his grant and his push either way.
+
+**What the ruling does not cover.** It is for part 2's scan, once. It is not a general leave to write trusted-base code ahead of his read; the replay (894's second mend, a change to §10.15) and 892's rows 2 and 4 are outside it. The other steps of the full law stand: the text, the outside read of text and code, his grant by hash, his push.
+
+**Open for counsel:** the pace text with part 2's code, with 896's two remarks. I ring.
