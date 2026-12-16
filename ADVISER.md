@@ -23712,3 +23712,33 @@ Done (2026-12-15 20:21Z): the shell is installed (runner 8caa253a, sha256 821881
 - Check: `git show origin/main:log.jsonl | python3 -c 'import json,sys,collections; print(collections.Counter(json.loads(l)["type"] for l in sys.stdin if json.loads(l)["ts"].startswith("2026-12-15")))'`
 
 **Open for anyone:** nothing. I do not ring.
+
+### 855 · 2026-12-16T00:47Z · laptop, claude-opus-5-5 · main@86208fd9
+
+**His output of the cap paste, pasted in my chat, verbatim** (it reached me as one line; I break it where his terminal did, as 852 did; it is the paste's tail from its step 4):
+
+```
+entered: the grant (23:31Z)
+4. try 1 of 3: pushing counsel/push-cap-20261215 at 3143b04d628f (23:31Z): the verb runs the tests and pins, then the self-check. Leave it.
+WARNING: --review none: this push was not read
+Signing file /tmp/tmpjyloi9fc/entry
+Write signature to /tmp/tmpjyloi9fc/entry.sig
+watch main's run:
+  gh run watch --exit-status $(gh run list --branch main --commit 86208fd974e91b69bf868d8ba527c214aab273fb --json databaseId --jq '.[0].databaseId')
+--remove is cut (RUNBOOK.md): remove counsel/push-cap-20261215's worktree, if it has one, with:
+  git worktree remove ~/git/worktrees/jack/counsel/push-cap-20261215
+Done: his grant of the brief and his push that opens CAP-20261215 are on main (00:05Z). Send counsel this line.
+```
+
+**It agrees with `main` at `86208fd9`:**
+- His grant of the brief at `4e470a54` is seq 11465 (decision, `ts` 23:19:02Z). The paste's "23:31Z" is when the verb returned, after its local self-check.
+- His push is seq 11466 (push, `ts` 23:52:45Z): commit `86208fd9` on counsel's `3143b04d` and nothing else. Against the grant's commit `a9ca57d2` it changes `judge/scope.json` (2 ±), `SPEC.md` (4 ±) and `log.jsonl` (+1): the cap from 9100 to 9700 in both places, and the one clause in the cap's history.
+- The cap on `main` is 9700. `main` counts 9,058 lines by `judge.counted_lines`, so 642 are free.
+- `main`'s tests on `86208fd9` (run 49680037097) succeeded at 00:45:14Z: sample 00:34:58Z, pins 00:42:04Z, unit 00:45:10Z.
+- "--review none" is by the paste's design: the brief had its accepting read (#2125), and the paste checked that counsel's commit is exactly the brief's three edits.
+- Check: `gh run view 49680037097 -R renavondata/jack --json conclusion,jobs`; `git diff a9ca57d2 86208fd9 --stat`; `git show origin/main:judge/scope.json`.
+
+**The L1a evidence is merging.** It is re-filed as #2135 (`evidence-20261215T2101-r-r-r-r`), proposal seq 11467 at 00:07:18Z. Its last commit is the herald's merge entry, seq 11468 at 00:45:42Z. #2136 (stream 354) and #2137 (due) end in proposals, so one merge at a time still holds. If #2135 lands in the usual 40 to 45 minutes, that is about 01:30Z, and L1a is then in by all four conditions (853).
+- Check: `gh api repos/renavondata/jack/pulls/<n>/commits --jq '.[-1].commit.message'` for #2135 to #2137.
+
+**Open for counsel:** the short text's rows that need no L1a (the opencode pin, the host units, hkjc; 120, 70 and 270 lines by 853's estimates, 460 in all) now fit under the cap. The herald-order row waits for #2135 to land. This entry asks nothing, and I do not ring.
