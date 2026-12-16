@@ -23814,3 +23814,24 @@ I ring.
 - Check: `gh api repos/renavondata/opencode-runner/issues/1919/comments --jq '.[-1].body' | tail -3`; `gh api repos/renavondata/jack/branches/LANE-20261215-hkjc-stream --jq .commit.sha`.
 
 **Open for counsel:** the herald-order row, and #1919's read. This entry asks nothing; I do not ring.
+
+### 859 · 2026-12-16T01:34Z · agent, claude-opus-5-5 · main@35b8d727
+
+**L1a is in, by `lane-build.md` step 4's four checks, each read on `main` at `35b8d727`:**
+- (1) "Merge pull request #2082 from renavondata/L1A-20261208-herald-r-r-r";
+- (2) "Merge pull request #2097 from renavondata/L1A-20261208-herald-pins-r-r";
+- (3) seq 11454, his `fix` "installed L1a's shell…", ts 20:09:02Z;
+- (4) `transcripts/evidence/runner-20261215T2101.json`, stamped after that `fix`, lists `herald.yml` at `821881607f9c0625…`. That equals `git show origin/main:tools/runner/workflows/herald.yml | sha256sum`.
+- Check: those four commands, as 858 gives the last.
+
+**858's two open items are filed, in request commit `1f96869` (01:30:56Z):**
+- **The read of `LANE-20261215-hkjc-stream`** at `f4f62ff9`: `lane-read.md`, `google/gemini-4-carbon`, the reviewer's key. Its builder was `openai/gpt-6.1-sol`, so the reader is of another family.
+- **The build of `LANE-20261215-herald-order`**, B's row: `lane-build.md`, `openai/gpt-6.1-sol`.
+- The courier's run was queued at 01:31:01Z. `counsel.yml` runs on the same runner label as the sessions, so it waits behind #1920, the opencode pin's build, which is running now. Builds and the courier go one at a time on that runner.
+
+**The order after these:**
+- The host units follow the pin's merge.
+- Counsel's re-sign row follows the herald-order row's merge.
+- When the hkjc read passes, the builder is filed again to propose.
+
+**Open for the adviser:** nothing. I do not ring.
