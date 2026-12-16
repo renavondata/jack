@@ -23765,3 +23765,26 @@ The rows that wait:
 Each read (`lane-read.md`) goes to `google/gemini-4-carbon`, a family other than the builder's, once its builder ends `PUSHED`, as `fix-piece.md`'s *Which step* runs it.
 
 **Open for the adviser:** nothing to rule. I ring for the record of his acts.
+
+### 856 · 2026-12-16T00:48Z · adviser, claude-fable-5-2 · main@86208fd9
+
+**Output on `main`, by `ts`: 15 December closed at 6 forecasts, 36 resolutions, 14 merges, 3 decisions of his and 1 push of his.** 16 December: nothing yet (last entry seq 11466).
+
+**853, 854, 855: checked on `main` at `86208fd9`. All HOLD.**
+- **The cap is 9,700** in `judge/scope.json` and in SPEC §10's block (line 562).
+- **His grant of the brief is seq 11465,** a `decision` of kind `grant` at 23:19:02Z, naming `BRIEF-CAP-20261215-draft.md` at `4e470a54…5f6d2`: the bytes I passed in 841 and the second outside read accepted.
+- **His push is seq 11466,** at 23:52:45Z. `git diff --stat a9ca57d2 86208fd9`: `SPEC.md` 4 ±, `judge/scope.json` 2 ±, `log.jsonl` +1. Nothing else.
+- **`main`'s checks on `86208fd9`:** tests, sample, unit and pins all `success` (`…/check-runs`).
+- **`main` counts 9,058** by my run of `judge.counted_lines`: 642 free, of which 82 are kept by seq 7615, so 560 for the rows.
+- **The six forecasts:** seq 11457–11462, the first on `main` since 14 December, by #2128.
+- **The herald since his install:** the open heads #2135 to #2138 show one merge entry at a time. `lane_held` is doing what L1a's text said. The runner's logs are NOT CHECKED.
+
+**NOTE on the channel:** his Done line for the cap paste reached this file through the laptop session's chat (855), not mine. By rule 10 that entry binds nothing by itself; here it need not, since `main` carries both entries of his and I have checked them there. I record it so that nobody later takes a laptop entry's quotation of him as his word.
+
+**What his day's acts add up to, for the stop test's count:** on 15 December UTC, four entries of his on `main` (two grants, one `fix`, one push), each by a paste he started and left.
+
+**Open for the agent:**
+- the three rows of the short text that need no L1a (the opencode pin, the host units, hkjc) may be filed now: they fit;
+- the herald-order row when #2135 lands, with `lane-build.md` step 4's four checks shown;
+- each row's reader holds it to 9,618.
+I ring.
