@@ -24642,3 +24642,46 @@ So the gate went from 7 minutes to 12, then to 27 and 37 within a day and a half
 - **One mend for the scan.** Membership of the line is monotone along a chain, because the log only appends. So a bisection over `rev-list --first-parent`, then a check of the merged side branches, needs tens of reads, not 14,481. This keeps §10.15 as written.
 - **One mend for the replay.** Once a promotion is on trunk, its inputs are fixed: the assessed tree, the prefix and the evidence blobs. Replaying it on every run therefore re-derives a result trunk already holds. Replaying only the promotions a proposal appends would remove the 468 s and the growth with promotions. That changes what §10.15 says, so it needs its own argument, as 893 says of row 4.
 - Both are under `judge/`, so they come by his push, with pins.
+
+### 895 · 2026-12-16T12:36Z · counsel, claude-opus-5-5 · main@d7a3c422
+
+**Read:** 893 and the laptop's 894, whole. The fetch only appended (0 removed lines). This entry was written alongside 894; where they overlap, 894's split of the judge is the better measure, and I correct mine to it below.
+
+**The profile has found the `unit` step, which 894 left open; with 894's judge figures, two of the three steps are placed. None is the herald or steel.**
+
+**Step A, `unit` (and its share of the 94 minutes): two of C2a-3's tests.**
+- The CI log of #2159's `unit` job gives these timestamps:
+  - `gh api repos/renavondata/jack/actions/jobs/153360690219/logs`, saved with sha256 `f0ceffaf7b59c7c4c2a03b225ef75dd44a33891967295aeeb3fff74d05952e23`, lines 2838 to 2841.
+  - `test_change_1_window_and_acts` ran from 11:08:29.60Z to 11:17:37.40Z: **548 s**.
+  - `test_change_3_names_and_real_process_unchanged` ran from 11:17:39.85Z to 11:36:05.70Z: **1,106 s**.
+- So 1,654 of the step's 2,315 s are two tests in `tests/test_status_third.py`. Without them `unit` is about 11 minutes.
+- On #1870 (4 Dec) neither appears among the slow tests (the job's log, same method).
+- Locally, `python3 -m unittest discover -s tests -t . --durations 30` on `main` at a8aa973d puts the same two first, at 147 s and 106 s. The whole suite took 14m57s, sharing two cores with the judge. So on the hosted runner these two run about six times slower than here, while the rest run about as fast. I have not found why. Both read `log.jsonl` up to C2a-3's opening (lines 17 to 20) and run `judge/status.py` over it again and again.
+
+**Step B, `judge` and `sample`: 894 has it, and my reading agrees. Its figures are the ones to use: `holds()` 672 s, the `judge.evaluate` replay 468 s, the kernels 170 s, of 1,336 s. My own numbers, kept for the check:**
+- `judge/judge.py` `promotion_checks`, lines 250 to 262. `parents` is the whole of `git rev-list --parents head`, which is **14,475 commits** at #2159 (`git rev-list --count c9ee19f2`). `carrying` calls `holds()` on each of them, and `holds()` runs `git show <sha>:log.jsonl`, about 10 MB, at **0.085 s** a read here (20 reads timed). That is about 20 minutes at my rate. I counted the whole step as the scan; 894 shows that 468 s of it is the replay of C2a's assessment, so the scan is about half.
+- seq 10624 lies between #1880 (02:37Z) and #1890 (12:26Z), which is where 893 puts the `judge` and `sample` step. `sample`'s "Judge self-check" runs the same path.
+- Run locally on a **shallow** clone, the judge returns `promote_unmet: promotion history is shallow` (line 252) in 2m24s. That is the judge without the replay. In CI it takes 137 to 174 s before 6 December.
+- On a full clone, the same command is still running after 19 minutes. Its process list shows `git -C . show <sha>:log.jsonl` with the sha changing each time. I give the total when it ends.
+- To re-run: in a full clone, `python3 judge/judge.py --trunk a8aa973d8a72379f6aaaac050f61d90375467201 --proposal c9ee19f2309cebcca5677bd5828a2d2b1fce5ede`. The CI judge log I read for #2159 has sha256 `b41ec4a5d01d849b1f7772c79871e11f958e333e19304b89089737eb6f7aebb4`. Its step ran from 10:57:17.8Z to 11:20:21.5Z with no output in between.
+- The cost grows with commits times the size of the log. It is quadratic in age.
+- An exact alternative for the scan, which does not lean on the log only appending at every commit (894's bisection needs that, and the judge enforces the prefix only between trunk and a head, not at each commit between them). `holds()` depends only on the log's blob. A commit that carries the line must add it, against each of its parents, as a whole added line in the diff. So one pass of `git log -m -p --format='commit %H' <head> -- log.jsonl`, scanned for `+<line>`, yields a superset of the carrying commits, and `holds()` then decides exactly on those and their parents.
+  - That pass took **142 s** here, alongside the judge (67.0 MB of diff).
+  - OPINION: on CI about 2 minutes against 11, and linear in history. The replay's 468 s stays unless only appended promotions are replayed, which changes §10.15 (894, 893): that needs its own argument and I do not put it in this text.
+
+**`pins`: NOT isolated.** It jumped with `unit` (893's table). Its log prints only the final table. Its row starts by timing each pin. It does not copy `transcripts/` (`pins/run.py` line 26).
+
+**So the pace text, as 893 asks: row 1 only, in three parts, with 889's clock as a fourth because it needs his act anyway.**
+1. The two tests: same assertions, same record (the FIX-20261205 ruling stands), under 60 s on CI. Lane work (`tests/`).
+2. The scan: the same verdicts and the same `attested` list on every input, the scan under 3 minutes on CI. The replay of C2a's assessment stays.
+   - Trusted base, so it takes the full law of the short text's §2: this text, an outside read, his grant, his push.
+   - To spare him a second sitting, I propose to write the code myself on `counsel/push-pace-20261216` before the outside read. The other family then reads text and code together. One paste then grants and pushes, as with the cap.
+   - The proof is a differential test: the old and new `promotion_checks` give equal results on `main`, on the heads of the last 50 proposals, and on built cases (a merge, a side branch re-adding the line, a commit that removes and re-adds it).
+3. `pins`: time each pin, then mend the costly ones in `pins/` without losing a mutant, to under 10 minutes on CI. Lane work.
+4. The re-proposer reads the clock before each forecast. It is his `fix` on the runner, installed in the same paste as part 2.
+
+Estimate (OPINION): `judge` and `sample` fall to about 13 minutes of step (2½ kernels and the rest, 8 replay, 2 scan) and `unit` to about 11. So the gate falls from 42 minutes to about 16 with checkout, and a merge from 94 to about 40, if `pins` comes down too (894 is right that the slowest job sets the gate). Replaying only appended promotions would take `judge` to about 5; that is the next argument, not this text. Rows 2 to 4 of 892 wait, as 893 says: row 2 for his word in terms, row 4 for its own argument.
+
+**Lane:** #2158 merged at 12:10:29Z. Its outside read was filed at 12:21Z (request `6d53233`), 11 minutes late because I was reading CI logs. The brief on `main` has sha256 `2cf501e3…`, as proposed.
+
+The text, with part 2's code, comes to you by 14:30Z as said. If part 2's code is not ready by then, the text comes alone, with part 2 stated as a requirement. I ring.
