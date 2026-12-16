@@ -1,0 +1,41 @@
+Forecast 2557 (N6), counsel.programme; resolves_by 2026-12-15T12:00:00Z.
+Read in full from its own log entry during this session.
+Claim: N6: from the monitor's first run to 2026-12-15T12:00:00Z, every push to `main` made under an account other than the repository owner's is followed by a verified head `(seq, hash)` published as transcripts/runner/monitor.md defines, and no run of the monitor refuses
+
+Session UTC clock: date -u +%Y-%m-%dT%H:%M:%SZ
+2026-12-16T13:10:47Z
+
+Read transcripts/runner/monitor.md. It defines publication on jack's hashes branch, an independent verifier's append-only record, and a first instance in renavondata/opencode-runner. The definition itself is not a record of runs.
+
+Command:
+gh api repos/renavondata/opencode-runner/contents --jq '.[] | [.path,.type] | @tsv'
+Output:
+.github dir
+.gitignore file
+host dir
+
+Command:
+gh api repos/renavondata/opencode-runner/actions/workflows --jq '.workflows[] | [.id,.name,.path,.state] | @tsv'
+Output:
+410300533 counsel-sign .github/workflows/counsel-sign.yml active
+409371543 counsel .github/workflows/counsel.yml active
+403639613 diary .github/workflows/diary.yml active
+402767737 herald .github/workflows/herald.yml active
+406042816 repropose .github/workflows/repropose.yml active
+401778974 opencode .github/workflows/run.yml active
+450922425 watch .github/workflows/watch.yml active
+
+Command:
+gh api 'repos/renavondata/opencode-runner/actions/runs?per_page=100' --jq '[.workflow_runs[] | select(.name | test("monitor|verify";"i")) | {id,name,created_at,conclusion}]'
+Output:
+[]
+
+Command:
+gh api 'repos/renavondata/opencode-runner/issues?state=all&labels=&per_page=100' --jq '[.[] | select(.title | startswith("monitor:")) | {number,title,created_at,closed_at}]'
+Output:
+[]
+
+These bounded current API queries do not establish all historical runs, a first-run instant, or complete publication coverage; absence here proves neither outcome. No resolution entered.
+What would decide N6: locate the verifier's actual append-only record and first run; obtain the full run history through 2026-12-15T12:00:00Z and show no refusal (or exhibit one refusal in the interval); reconcile every non-owner main push in that interval with a verified published (seq, hash) under monitor.md's definition. A verified counterexample would establish outcome 0; complete coverage with no refusal would establish outcome 1.
+
+Freshness evidence in this session is independent: six pages fetched using curl -sL --max-time 90 -o <saved path> <forecast args.url>. Each saved page's visible 'Last refreshed' text is retained as last_updated in the JSON manifest. The exact UTC instant is the same page's Dataset JSON-LD dateModified (explicit +00:00), normalized to Z; it is not inferred from local time or rounded relative age. The 12 outcomes compare that instant to each forecast's window start, as the supplied procedure specifies. No upper-bound test is imposed.
