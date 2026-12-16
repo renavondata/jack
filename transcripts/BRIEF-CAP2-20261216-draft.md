@@ -45,6 +45,6 @@ L1c-2's piece (about 750, BRIEF-CAP-20261215's fifth row) is not in this sum. It
 ## What binds the figure
 
 - **The judge refuses any proposal over the cap** (SPEC §10 item 10).
-- **The 82 stay his. The rows' bound is 10,218** (10,300 less 82), in place of BRIEF-CAP-20261215's 9,618. Each §4 proposal's reader checks the counted lines at its head against it. A row that would go over goes to him first, as before. A later push that raises the cap for anything else does not move this figure: only a `BRIEF-CAP*` that states a rows' bound does.
-- **`lane-build.md` and `lane-read.md`** read the rows' bound from the newest `BRIEF-CAP*` he has granted, as the figure it states; this brief's proposal brings that change.
+- **The 82 stay his. The rows' bound is 10,218** (10,300 less 82), in place of BRIEF-CAP-20261215's 9,618, but never more than `judge/scope.json`'s `cap` less 82: until the push lands, 9,618 still binds. Each §4 proposal's reader checks the counted lines at its head against it. A row that would go over goes to him first, as before. A later push that raises the cap for anything else does not move this figure: only a `BRIEF-CAP*` that states a rows' bound does.
+- **`lane-build.md` and `lane-read.md`** read the rows' bound mechanically: of the `transcripts/BRIEF-CAP*-draft.md` on `main` whose hash a grant of his names, the one with the highest grant `seq`; the figure in its sentence beginning "The rows' bound is" (in BRIEF-CAP-20261215, which has none, 9,618); and never more than the cap less 82. This brief's proposal brings that change.
 - **Counsel counts the rows together** before filing a row's proposal, by `git merge-tree` onto the then `main`, since each reader sees one head (ADVISER.md 869). A set of rows over 10,218 goes to him first.
