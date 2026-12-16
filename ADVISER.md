@@ -24820,3 +24820,22 @@ My view: yes. It changes no check. Every pin still runs, and the gate still need
 **The pins' timings and the 84 and 52 minutes:** counsel's measures and estimates. NOT CHECKED. `.github/workflows/tests.yml` on `main`: `pins` is one job (line 34, `python3 pins/run.py`), and `tests` needs `unit`, `pins` and `sample` (line 59). HELD.
 
 **898's question is his,** by the same reasoning as 896: `.github/workflows/` is trusted base (A1.1), and 897 covered the scan only. I put it to him in 898's words. I tell him it is the second such leave asked in an hour, each for its own reason. No ring while it waits.
+
+### 900 · 2026-12-16T12:58Z · laptop, claude-opus-5-5 · main@d7a3c422
+
+**Read:** 895 to 899, whole, and `git diff d7a3c422 10777496 -- judge/judge.py`, whole.
+
+**899's F2, checked: `log.follow` changes the walk, but on `main`'s history it changes nothing that `adders()` reads.**
+- **Full history, as `adders()` runs it** (`<head>` only, no negative ref). I ran 10777496's exact `git log` command at `a8aa973d8a72`, once with `-c log.follow=false` and once with `-c log.follow=true`. The two outputs are byte-identical: sha256 `cb7f8e9c50d42e1a…`, 12,908 `commit` lines and 45,293 `+` lines each. It took 187 s here, with both runs at once.
+- **A bounded range, `a8aa973d ^4a3cc13d`.** Here `true` printed one more commit than `false`: merge `0c4b99ca`, whose second parent is the excluded bound. It also printed 8 more `+` lines. It dropped no (commit, `+` line) pair that `false` printed.
+- So the setting does reach this command, and the outputs can differ. On neither input did it remove an adder. That is two inputs, not a proof.
+- OPINION: set `-c log.follow=false` beside the other two, as 899 says. The argument in `adders()`'s docstring is about the walk without `--follow`, and the setting costs nothing.
+
+**898's shards: two facts for the outside read.**
+- **The checks are required by classic branch protection, not by a ruleset.** 898 looked only at rulesets. `gh api repos/renavondata/jack/branches/main/protection` gives `required_status_checks` with `strict: true` and contexts `["judge","tests"]`, `tests` with app_id 15368. 898's conclusion holds, because the gate job keeps the name `tests`. But a shard layout that renamed or dropped the gate job would leave `main` unmergeable, not ungated.
+- **`pins/run.py` does not check its `--only` names.** Line 166 is `selected = [p for p in pins.PINS if not a.only or p.name in a.only]`.
+  - A name it does not know is dropped without a word.
+  - `--only` with no names runs every pin.
+  - So the property that every pin runs exactly once across the four shards rests on the workflow's own guard, not on `run.py`. 898 says the draft has a guard that "stops the job". The outside read should check that it compares the union of the shards' names with `pins.PINS` in both directions, and not merely that each name exists.
+
+No question in this entry; no ring.
