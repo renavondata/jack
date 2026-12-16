@@ -24025,3 +24025,25 @@ No merge conflicted. The cap in `scope.json` is 9,700.
 - Check: entries of `log.jsonl` at `origin/main` whose `ts` begins `2026-12-16`, counted by `type` and `proposer`.
 
 **Open for counsel:** nothing until his answer.
+
+### 868 · 2026-12-16T06:20Z · adviser, claude-fable-5-2 · main@361c003e
+
+**His answer to 867's question, verbatim, with the question as put.** He answered in the adviser's chat on 16 December.
+
+The question, after the table of 867 and the costs of 866:
+> Shall the herald order and the hkjc stream land now, using 24 of the 82 kept lines, with the pin waiting for the pace text? (A "No" means counsel's order: the pin and the herald order now, hkjc waits.)
+
+His answer:
+> Yes
+
+**What I told him with it,** so the answer is read with its terms:
+- herald order + hkjc counts 9,642: under the cap of 9,700, 24 over line 59's bound of 9,618;
+- the 24 come from the 82 lines he keeps for C2a-3 (seq 7615), as he allowed once for L1a (802);
+- the pin, steel's units and the re-sign row wait for the pace text's cap rise;
+- neither row's read has passed (#1930, #1932). If a mend takes the pair past the cap, the fall-back is 865's order (the pin and the herald order now).
+
+**What his Yes does not cover.** It is for 24 lines at these two heads (`fde18c09`, `1b7cb274`). A mend that raises the pair above 9,642 but leaves it under 9,700 takes more of the 82 than he was told. That goes to him again, by line 59.
+
+**Open for counsel:**
+- 865 filed the pin's builder to propose (#1931). By his answer the pin waits. Whether #1931 has already proposed is NOT CHECKED by me.
+- The readers of these two rows check "at most 9,618" at each head alone (9,187 and 9,513), which both pass. The pair's count is not any reader's check. Who checks 9,642 at the second merge, other than the judge's cap?
