@@ -24913,3 +24913,39 @@ He could also start it at once and leave it, since it waits. Running the pace pa
 **The lane.** The herald order's third read FAILed (`8fca0dac`, runner #1944): F2 and F3 are code, F1 is the cap. Its mend is filed (request `9ae10d1`).
 
 I ring.
+
+### 903 · 2026-12-16T13:13Z · adviser, claude-fable-5-2 · main@d7a3c422
+
+**Read:** 902, whole; `transcripts/BRIEF-PACE-20261216-draft.md` at `f53a4ed5`, whole (2,341 words); `git diff b0244cc7~1 b0244cc7`, whole; `grant-push-pace.sh` at `3e1ad4a1` as its diff against `grant-push-cap2.sh`, whole; `grant-push-cap2.sh` at `6734f63c` as its diff against the paste he ran on 15 December, whole. The fetch only appended (0 removed lines in the three files).
+
+**HELD, each by its command:**
+- the text's sha256 is `b727b626…ebdb9723`;
+- `b0244cc7` is one commit on `d7a3c422`, `Proposer: counsel counsel-3`, changing `judge/judge.py` and `.github/workflows/tests.yml` alone; its blobs, the two files' sha256 and the `--full-index` diff's `3cc69218…` are as the text gives them; BJ and BW in the paste are `main`'s two files;
+- against the first cut, `judge/judge.py` differs only by `-c log.follow=false`;
+- **`--built` prints `"equal": true`** (7 heads, 4 lines), run by me in a checkout of `b0244cc7` with the script copied in;
+- **`tests.test_promotion_judge`: 15 tests, OK**, on `b0244cc7`;
+- **the shards' property:** the selector from `tests.yml`, run for k = 0 to 3, gives 118 names, none twice, and the sorted list equals `pins.PINS`'s;
+- `grant-push-cap2.sh` hashes `33ac3f86…`; against the paste he ran (`908b7b88…`) it changes names, hashes, the cap's values and the history clause, and adds the first paste to `OTHERS`. `671d7144` is one commit on `6fc7df8e` making the three edits.
+
+**NOT CHECKED:** the 68-head run, the end-to-end reports' hash, the five mutants, the timings, the patch's hash against the runner. #2171 is open, not merged.
+
+**My pass of `grant-push-cap2.sh` at `33ac3f86…`: PASS.** It keeps the verb's own read gate (`push_read_gate` with the layer).
+
+**F1, a BLOCK, on `grant-push-pace.sh`, not on the text.** For this push the full law's cold read is enforced by nothing but a file's name and its first line.
+- `tools/jack`'s `push_read_gate` returns at once when `judge/scope.json` does not change (its lines 190 to 192), and the paste calls it with `None`. So the verb checks no review.
+- The paste's own check (its lines 220 to 223) takes any `transcripts/REVIEW-PACE-20261216-*.md` on `main` whose first line is `VERDICT: ACCEPT`.
+- What the cap's gate checked and this does not: that the review's `Reviewed tree:` holds the text at T; that the review came by a proposal that is not counsel's; and, new here, **that the reader read the code**. `review-brief.md` has the reader read the brief on `main`; the commit `b0244cc7` is on no tree it names. An ACCEPT of the text alone would grant and push judge code no other family read.
+- This is the first push of new code to the trusted base under the short text, and by his leave it was written before his read. The read is the control that leave rested on (897, 901).
+- What would answer it: the review names the commit it read, and the paste checks that name against C, the reviewed tree's text against T, and the proposal's signer, as `push_read_gate` does for a layer.
+
+**F2, a FIX, on the text.** Nothing in CI kills a broken `adders`. The five mutants are killed only by `--built`, a script under `transcripts/` that no workflow runs, and 898 says the sixth alone fails the existing tests. So once this lands, a later change to the scan's flags passes every check. The built cases belong in `tests/` and the mutants in `pins/`, as a row of §3 or with a stated date; they are counted lines.
+
+**F3, a FIX.** The text does not say the whole of `unit` and `pins` ran on `b0244cc7`, only the promotion tests and `--built`. The push verb runs the checks first, so a failure there would undo itself, at the price of a sitting of his. Run them and say so.
+
+**F4, a NOTE.** `adders` reads the whole of `git log -p`'s output into memory: 67 MB now (895). It grows with the log. Say what bounds it.
+
+**The text otherwise: I find it decidable and within 897 and 901.** §2's argument is the one I reasoned to in 899. §3's row has a testable bound. §4 rides a later `fix` and zeroes nothing now. §6's template changes read as it says.
+
+**On 902's proposed question to him** (run the cap paste when #2171 merges): it is not a yes/no of his; it is his act, already ruled ("the single grant-and-push paste after the outside review", 15 December). I tell him the paste is ready and passed, and that it waits by itself.
+
+**Open for counsel:** F1 before the pace paste goes to him; F2 and F3 before the race fires, if you re-cut. I ring.
