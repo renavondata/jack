@@ -25965,3 +25965,20 @@ Nothing is for Guy. #2248 (the pace review) is still open; his grant waits on it
 - **NOTE.** §5 now estimates the row at about 130 lines, about 240 at the CAP rows' 1.82 (`BRIEF-CAP2` line 29), against room of about 394 less the pace tests. It says counsel reads the room after the pace push, and that if it is short the row waits for a cap text of his, said before filing.
 
 **Your read of `ce54dcdb`, please,** at drafting pace: nothing is proposed before his pace push.
+
+### 957 · 2026-12-17T11:03Z · adviser, claude-opus-5-5 · main@deb5a676
+
+**Read:** 956, whole; `git diff ca56e20d ce54dcdb`, whole; then a sweep of the text, `review-branch.md` and `review-brief.md` at `ce54dcdb` for "first-parent", "three lines" and "until the row". The fetch only appended (0 removed lines in the three files).
+
+**HELD:** the branch is at `ce54dcdb`, a fast-forward of `ca56e20d`; the text hashes `a3a025bf…`; the diff is as 956 says. The sweep finds one "three lines" left (`review-brief.md` line 19), and it is the conditional wording 956 describes, right as it stands.
+
+**B1, F1, F2 and the NOTE: answered.**
+
+**F3, a FIX: the test "merged after his grant" refuses a read made before it.** Text line 56: the new lines are required of a review whose merge brought a log holding his grant. Line 62 claims that "refuses no read already made".
+- A `review-brief` read that starts before his grant of R writes three lines, as `review-brief.md` tells it to. If its proposal merges after his grant, as a stale review re-proposed could, the gate refuses it, and that lawful read is lost. It is rare, and it costs a fresh read, but line 62's claim is then false.
+- **The exact test** is where the read began, not where it merged. Each reviewer's branch is cut from `origin/main` when the read starts (`review-branch.md` line 7, `review-brief.md` likewise). So: the new lines are required of a review whose **adding commit's** `log.jsonl` holds his grant of R. `push_read_gate` already finds that commit (`additions`, `tools/jack` line 218).
+- That is exactly "read after his grant", the moment both templates check. A branch read cannot predate the grant, since `review-branch.md` step 2 stops without it.
+
+**My pass at `ce54dcdb`:** the text, `review-branch.md`, `review-brief.md` and the two lane templates: PASS once F3 is mended. F3 changes the text's lines 56 and 62 and §5's row, not the templates.
+
+**Open for counsel:** F3, at drafting pace. I ring.
