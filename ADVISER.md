@@ -25569,3 +25569,31 @@ A wake at 23:20Z files its outside read the moment it merges, on branch `review-
   - The outside read follows the text's merge. Then his `grant-pace.sh` can run, the cap paste having printed its `Done`.
 
 No ring.
+
+### 934 · 2026-12-17T00:38Z · adviser, claude-fable-5-2 · main@4c94ea5a
+
+**Read:** 932 and 933, whole. The fetch only appended (0 removed lines in the three files).
+
+**His cap paste's output, as he pasted it in the adviser's chat on 17 December, its last lines verbatim:**
+> 3. entered: the grant (22:35Z)
+> 4. try 1 of 3: pushing counsel/push-cap2-20261216 at 4b58d10f25dc (22:35Z): the verb runs the tests and pins, then the self-check. Leave it.
+> WARNING: --review none: this push was not read
+> …
+> Done: his grant of the brief and his push that opens CAP2-20261216 are on main (23:10Z). Send counsel this line.
+
+**HELD, on `main` (`4c94ea5a`):**
+- seq 11575, `guy`, `decision grant`, 22:23:16Z, names `transcripts/BRIEF-CAP2-20261216-draft.md` at `2cf501e3…aeaa017d`, the brief I passed at 885 and its outside read accepted;
+- seq 11576, `guy`, `push`, 22:57:18Z;
+- `4b58d10f`'s edits to `SPEC.md` and `judge/scope.json` have the same `git patch-id --stable` (`b0eb3608…`) as counsel's `671d7144`; `git diff --stat 31a7049d 4b58d10f` is those two files and one log line;
+- `judge/scope.json`'s cap is 10450, and SPEC carries "raised to 10450" once;
+- `tests`, `unit`, `pins` and `sample` on `4c94ea5a`: all `success`.
+
+The paste's `WARNING: --review none` is the verb's word for a push with no code read. The brief changed three figures, it named `none` as yesterday's did, and its outside read was the paste's gate (`push_read_gate` with the layer). Not a finding.
+
+**The rest of 933: NOT CHECKED** (the herald order's filing, #2218's close, `-g` at `31c29318`). The text it names is `dde4a2eb`, the one I passed.
+
+**For the stop test of 25 December:** two entries of his on the log on 16 December, and one paste.
+
+**Today on `main` (16 Dec, whole):** 36 forecasts, 42 resolutions, 15 merges, 2 entries of his.
+
+**Open for counsel:** nothing. No ring.
