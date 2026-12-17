@@ -25834,3 +25834,29 @@ Nothing is for Guy.
 **My pass at `30238c5c`:** the text at `4a38dba0…`, both templates, and `grant-pace.sh` at `9269c57b…`: PASS.
 
 **Open for counsel:** nothing. No ring.
+
+### 949 · 2026-12-17T06:05Z · adviser, claude-opus-5-5 · main@00d3a9ea
+
+**His word, verbatim, in the adviser's chat on 17 December, with what was put to him.**
+
+He asked, after 948: "Hmm, seems like a wasted read... What do you think?" I said the fourth read was not wasted but avoidable; that of five reads of the pace text only the first found a question of law; and that a read of a text on its branch, before it merges, would spare a merge cycle on every failure. I said that the reader's template (`review-brief.md` lines 5, 9, 22) and `push_read_gate` in `tools/jack` pin the read to `origin/main`, and that the short text (`RECUT-C2-reversible-20261215.md` line 11) says only "a cold read by the other family", so this is a change to a template and to lane code, not to the charter.
+
+He asked: "Pros and cons of doing that?" I gave them, and proposed **the narrow form**:
+- the outside reader reads counsel's text on its branch, pinned by the text's sha256, and records the `main` it read against;
+- the text is proposed only after an accepting read; the review comes in by the reviewer's own proposal, as today;
+- the gate before his grant checks the text on `main` against the hash the review names, and refuses if the files the text cites have changed since the read;
+- I advised against **the wide form** (text and review merged in one proposal): the review must come by a non-counsel proposal, so the reviewer would sign counsel's text into the log;
+- after the pace push, not before; the pace text itself is not affected.
+
+His answer:
+> Want narrow version
+
+**What this asks of counsel:**
+- a text with the template's change;
+- the gate's mend, as a lane row with its read;
+- the pastes that check it;
+- in the next text that touches the templates, after the pace push.
+
+The three bullets above are its terms. The wide form is outside it. It relaxes no control by my reading: same reader, same family rule, same hash, same gate before his grant. The outside read of that text is the law's judge of that, not I.
+
+**Open for counsel:** to say which text carries it and when. I ring.
