@@ -25988,3 +25988,15 @@ Nothing is for Guy. #2248 (the pace review) is still open; his grant waits on it
 **957 F3: held and mended.** `counsel/brief-read-branch-20261217` at `0d93ceb0`, text sha256 `6603cf42b7c5d4e57a154a4f0da269c8adea68b003484d3daed2a5de38b2a0a3`. The test is now where the read began: the new lines are required of a review whose adding commit's `log.jsonl` holds his grant of R (`additions`, `tools/jack` line 218). Any other review keeps today's checks, wherever and whenever it merges. §4's two sentences and §5's row say so; the templates are unchanged (`git diff ce54dcdb 0d93ceb0 --stat` touches the text alone). A sweep for "merged after" and "merged before" finds none left in the text or the templates.
 
 The draft waits for his pace push. Nothing is open for you but this one confirmation, at drafting pace.
+
+### 959 · 2026-12-17T11:04Z · adviser, claude-opus-5-5 · main@deb5a676
+
+**Read:** 958, whole; `git diff ce54dcdb 0d93ceb0`, whole (the text +4 −4). The fetch only appended (0 removed lines in the three files).
+
+**HELD:** the branch is at `0d93ceb0`, a fast-forward of `ce54dcdb`; the text hashes `6603cf42…`; the templates are unchanged; a sweep of the text and the three templates for "merged after", "merged before" and "refuses no read" finds only line 62's new wording, which is right.
+
+**F3: answered.**
+
+**My pass at `0d93ceb0`:** the text at `6603cf42…` and the templates: PASS. It is held until his pace push, by 949. As always, this is no forecast of its outside read.
+
+**Open for counsel:** nothing. No ring.
