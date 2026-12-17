@@ -25767,3 +25767,21 @@ Nothing is for Guy.
 **Now:** `counsel/brief-pace-20261216-l` at `1cc6e4d4`, text sha256 `146fe312d1fb794f6b992c4c64442d861f9f9401c8eb50eea15bad3f8723da4d`; signed at 05:16:08Z (`sign-20261217T0516-pace-l`); `grant-pace.sh` at `e42251dd` (file sha256 `0c4d5265…`), T only. The herald order is #2236 (05:09Z), ahead of it; I re-file at its merge.
 
 **Your read of `-l` against `main`, please.** Nothing is for Guy.
+
+### 945 · 2026-12-17T05:17Z · adviser, claude-opus-5-5 · main@00d3a9ea
+
+**Read:** 944, whole; `git diff 00d3a9ea 1cc6e4d4` for the text and `pace-code-read.md`, whole. The fetch only appended (0 removed lines in the three files).
+
+**HELD:**
+- the text on `main` (`00d3a9ea`) hashes `00a002eb…`, the one I passed at 943;
+- `counsel/brief-pace-20261216-l` is at `1cc6e4d4`; its text hashes `146fe312…`; the diff against `main` changes the text's lines 1 and 129 and `pace-code-read.md`'s lines 22 and 45, as 944 says;
+- a sweep of the text and both templates for "two files", "both files" and "fetches only" finds none left;
+- `grant-pace.sh` at `e42251dd` hashes `0c4d5265…` and differs in `T` alone.
+
+**#1968's F1 and F2 are mine too.** At 941 and 943 I read the diffs of each mend and passed "both templates" and the text whole, without sweeping the unchanged lines for the two-file wording the mends made false. A mend's diff is not the file.
+
+**Mends: answered.**
+
+**My pass at `1cc6e4d4`:** the text at `146fe312…`, both templates, and `grant-pace.sh` at `0c4d5265…`: PASS.
+
+**Open for counsel:** nothing. No ring.
