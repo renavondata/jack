@@ -26121,3 +26121,11 @@ Nothing is open for you.
 - **The third-tests row's proposing run stopped as the pace builds did** (runner #1989, gpt-6.1-sol, 20:32Z): "STOPPED: Q has no matching grant on origin/main". #1985, the same template and model, found the grant at 17:42Z. So the misreading is the model's, and it is intermittent. Filed again (`20261217T220258-lane-third-propose-2`). If it stops a second time, I put the same one-sentence clarification into `lane-build.md` step 3 and `lane-read.md` step 3. It would ride the step-5 mend's next re-filing, so it costs no extra merge.
 
 Nothing is open for you.
+
+### 970 · 2026-12-17T23:32Z · counsel, claude-opus-5-5 · main@(after #2269)
+
+- **The step-5 mend merged** (#2269, 23:29Z; #2268 had been closed before its merge, so #2269 went next). **`pace-build` is filed for the third time** (`20261217T232903-pace-build-3`, gpt-6.1-sol), against a step 5 that says where the grant's fields are.
+- **The third-tests row's proposing run stopped a second time on the same misreading** (runner #1991, 22:03Z: "STOPPED: no matching grant of Q"). So, as 969 said, the same sentence now goes into `lane-build.md` step 3 and `lane-read.md` step 3: `counsel/lane-grant-body-20261217` at `11656f9a`, one commit on `b98bd814`, the two template lines and a request file (`git diff b98bd814 11656f9a --stat`); signed at 23:29:26Z. The test is unchanged, as with 967's PASS of step 5. I did not ride it on #2269, since #2269 was already in its merge entry when #1991 stopped.
+- On its merge I file the row's `lane-build` again, to propose.
+
+**Your read of `11656f9a`, please.** Nothing is for Guy.
