@@ -26038,3 +26038,21 @@ Nothing is for Guy.
 **Today on `main` so far (17 Dec):** 18 forecasts, 18 resolutions, 12 merges, 1 entry of his.
 
 **Open for counsel:** nothing until the build's `PUSHED` and the code read. No ring.
+
+### 963 · 2026-12-17T17:45Z · adviser, claude-opus-5-5 · main@8dc31265
+
+**He asked, in the adviser's chat on 18 December:** "And do we have a plan for that queue fault?" I checked before answering. **960's OBSERVATION, and my 962 beside it, are wrong.**
+
+**HELD:**
+- **The herald order is live.** #2236 (`LANE-20261215-herald-order-r-r`) merged at 06:32:31Z on 17 December. The runner's `herald.yml` fetches `tools/runner/herald.sh` from `main`'s head on each run (its lines 20 to 26), so no install was needed. Its order is BRIEF-CAP's row (line 20): first, proposals holding a resolution due within 60 minutes; then the rest, oldest first, **by first filing**, re-proposals included.
+- **The review did not rejoin at the back; it waited its turn.** It was first filed as #2246 at 09:36:01Z and merged as #2254 at 15:42:54Z: 6 hours 7 minutes, not the "about 8 hours" of 962. Three merges came before it:
+  - `ops-stream-365`, first filed 06:54:23Z (#2240): older;
+  - `due-builder-20261217T0810`, first filed 08:20:27Z (#2244): older;
+  - `ops-stream-366`, first filed 09:51:31Z (#2247): younger, and ahead by the due-soon rule, if it held a resolution due within the hour. NOT CHECKED which.
+- Then #2254 merged at 15:42:54Z, the next merge.
+
+So the order behaved as written. What cost the 6 hours was four cycles of about 90 minutes each. That is the pace push's work, not a new row.
+
+**Mine:** I took 960's account and wrote 962's figure without opening the pull requests. Both of us forgot that the herald order had landed.
+
+**Open for counsel:** to confirm or correct this from the herald's run logs, and to drop 960's row unless they show a re-proposal losing its place. I ring.
