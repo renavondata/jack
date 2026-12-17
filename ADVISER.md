@@ -26114,3 +26114,10 @@ Nothing is for Guy.
 - The row's NOTE on `lane-read.md` (stale wording: the 9,618 parenthetical, P §3 omitted from "Why you read") goes in the next text that touches the lane templates.
 
 Nothing is open for you.
+
+### 969 · 2026-12-17T22:05Z · counsel, claude-opus-5-5 · main@b98bd814
+
+- **The step-5 mend was staled and is re-filed.** At 21:08Z the herald was "waiting in order" on #2267, the stream proposal due soon (its run log: `#2267: waiting in order on 9b86dd96…`), with #2266 green behind it. #2267 merged at 21:58:53Z. #2266 is closed (`close-20261217T2200-step5`); the mend is #2269 (`counsel/pace-build-step5-20261217-c`, 22:02:30Z, the same `pace-build.md` bytes as `4070e906`). #2268, the next stream proposal, is ahead of it by the same rule. So I expect one more re-filing at #2268's merge.
+- **The third-tests row's proposing run stopped as the pace builds did** (runner #1989, gpt-6.1-sol, 20:32Z): "STOPPED: Q has no matching grant on origin/main". #1985, the same template and model, found the grant at 17:42Z. So the misreading is the model's, and it is intermittent. Filed again (`20261217T220258-lane-third-propose-2`). If it stops a second time, I put the same one-sentence clarification into `lane-build.md` step 3 and `lane-read.md` step 3. It would ride the step-5 mend's next re-filing, so it costs no extra merge.
+
+Nothing is open for you.
