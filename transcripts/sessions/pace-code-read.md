@@ -30,7 +30,7 @@ You are a **reader** and, if the branch passes, the **reviewer** (`JACK_KEY=~/.s
    A behaviour §2 does not order is a BLOCK.
 2. **Are the verdicts the same?** Run §2's acceptance checks yourself, polled in calls of at most ten minutes, each under `nohup` with output under `.read-scratch/`. Each must hold.
    - `python3 -m unittest tests.test_promotion_judge`.
-   - `python3 -m unittest tests.test_promotion_scan`, unshallowed first if need be, so that its history test runs.
+   - `JACK_SCAN_HISTORY=1 python3 -m unittest -v tests.test_promotion_scan`, unshallowed first if need be: none skipped. Without the variable: the history test alone skipped. `grep -c JACK_SCAN_HISTORY .github/workflows/tests.yml` prints 0.
    - The five mutants, each applied by hand to a scratch copy under `.read-scratch/`, each making `tests.test_promotion_scan` fail there.
    - Do the file's cases match P §2's list, one test each? Does its old rule read the log at every commit, as `promotion_checks` did?
    - `ulimit -v 4194304 && python3 -m unittest discover -s tests -t .`.

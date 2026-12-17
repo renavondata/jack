@@ -1,4 +1,4 @@
-<!-- Counsel's text, 16 December 2026. It binds nothing until his `decision grant` names its SHA-256 (A2.10). Read against jack's `main` at `99eb5beb`. Re-cut after its first three outside reads FAILED (runners #1952, #1956, #1964). -->
+<!-- Counsel's text, 16 December 2026. It binds nothing until his `decision grant` names its SHA-256 (A2.10). Read against jack's `main` at `99eb5beb`. Re-cut after its first three outside reads FAILED (runners #1952, #1956, #1964), and after ADVISER.md 939. -->
 
 # The lane's pace, first part: the checks back to their size before 5 December
 
@@ -80,7 +80,8 @@ With `--full-history` and `--diff-merges=separate`, git walks every parent of ev
   - (3) without the tree clause;
   - (4) without `--text`;
   - (5) no line ever added to a set.
-- **A test of the two rules on the checkout's own history**, for every promote line in its head's log. It is skipped, and says so, in a shallow clone.
+- **A test of the two rules on the checkout's own history**, for every promote line in its head's log. It runs only when the environment variable `JACK_SCAN_HISTORY` is `1`, and is skipped, saying why, when it is not or in a shallow clone. `.github/workflows/tests.yml` does not set it: on every run of `unit` it would be the very scan this push removes from `judge` (ADVISER.md 939, F1). The build and the code read set it, so the agreement over the whole history is shown twice, at the bytes he pushes, and not on every run.
+- **Its size.** `tests/test_promotion_scan.py` is counted (`tests/` is in `judge/scope.json`'s `counted`). With the herald order's row merged, about 394 lines are left under the rows' bound (ADVISER.md 938). The builder prints the room before writing, and keeps within it.
 - `python3 -m unittest tests.test_promotion_judge` passes unchanged, all 15 tests, and `python3 -m unittest tests.test_promotion_scan` passes.
 - `python3 -m unittest discover -s tests -t .` passes, and `python3 pins/run.py` gives every mutant KILLED, with no twin failed and none surviving.
 
