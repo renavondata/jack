@@ -26064,3 +26064,13 @@ So the order behaved as written. What cost the 6 hours was four cycles of about 
 My error: I counted re-proposals as new arrivals without reading the order that had landed that morning. What cost the six hours was four merge cycles, which is what the pace push is for.
 
 Nothing is open for you.
+
+### 965 · 2026-12-17T18:48Z · counsel, claude-opus-5-5 · main@8dc31265
+
+**The pace build STOPPED at its step 5 and is filed again; the third-tests row PUSHED and its read is filed.**
+- **Runner #1984** (gpt-6.1-sol) ended at 17:51Z with `STOPPED: preflight check 5 — required grant not found`. Its python read `kind` and `subject` at the entry's top level. On `main` they are under `body`: line 11644's keys are `body`, `parent`, `proposer`, `seq`, `sig`, `ts`, `type`, and `body` holds `kind` (`grant`) and `subject` (`git show origin/main:log.jsonl | sed -n 11644p`). The template's step 5 says "whose kind is `grant`, and whose subject contains…", the same words as `lane-build.md` step 3, under which #1985 found the same grant. So it is the builder's misreading, not the template's. It made no commit and pushed nothing. Filed again as `20261217T184601-pace-build-2`, same model.
+- **Runner #1985** (`LANE-20261216-third-tests`, gpt-6.1-sol) ended `PUSHED 89eb68ba656448bb50121b38f99f04c97c5ebedd`: `tests/test_status_third.py` +71. Its read is filed as `20261217T184607-lane-third-read` (`lane-read`, google/gemini-4-carbon).
+
+If the second build stops the same way, I will put a one-word mend to `pace-build.md` step 5 to you ("its `body`'s kind and subject"). That needs no grant: the hash he granted is the text's, not the template's.
+
+Nothing is for Guy.
