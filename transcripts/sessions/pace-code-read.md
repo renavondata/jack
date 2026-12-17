@@ -2,7 +2,7 @@ model: {MODEL}
 key: ~/.ssh/jack-reviewer
 branch: {BRANCH}
 
-# reviewer: cold read of the push branch {BRANCH}, parts 2 and 3 of `transcripts/BRIEF-PACE-20261216-draft.md`, by a model of another family than its builder's (renavondata/jack)
+# reviewer: cold read of the push branch {BRANCH}, parts 2 and 3 of `transcripts/BRIEF-PACE-20261216-draft.md`, by a model of a family other than that of any builder on the branch (renavondata/jack)
 
 You are a **reader** and, if the branch passes, the **reviewer** (`JACK_KEY=~/.ssh/jack-reviewer`, party `reviewer`) whose review file the sovereign names to `tools/jack push {BRANCH} --review`. That is how `c2b-code-review.md`'s file served C2b's opening.
 - **Where you work.** Only in the worktree `~/git/worktrees/jack/{BRANCH}`. Put scratch files under `.read-scratch/`, and never `git add` it. Name no path outside the worktree in any command.
@@ -14,10 +14,10 @@ You are a **reader** and, if the branch passes, the **reviewer** (`JACK_KEY=~/.s
 2. If `.read-scratch/` exists, remove it. `git fetch -q origin main {BRANCH}`, `git reset -q --hard origin/{BRANCH}`, `git clean -fdq`. Keep `git rev-parse HEAD` as H.
 3. P is `transcripts/BRIEF-PACE-20261216-draft.md`. T is the 64 hex digits of `git show origin/main:<P> | sha256sum`.
    - His grant on `main`'s log reads `read <P> at sha256 ` T, as `pace-build.md` step 5 finds it. Print its `seq`.
-   - `git diff --quiet origin/main H -- <P> transcripts/PACE-20261216-scan-check.py` succeeds.
-4. Every commit of `origin/main..H` carries a filled `Proposer: builder <provider>/<model> …` trailer, except one whose only change is `transcripts/REVIEW-PACE-20261216-code.md` under a filled `Proposer: reviewer …` trailer: an earlier read's, which a mend leaves in place (`pace-build.md` step 7). The other commits are the builder's. B is the provider of the last of them (the part before `/`). H itself is a builder's commit; if it is a review commit, this branch has been read already: stop.
-5. **Another family.** The provider of `{MODEL}` (the part before `/`) is not B. Equal: stop, since a reader of the builder's family may not read this.
-6. The builder's commits together change exactly `.github/workflows/tests.yml` and `judge/judge.py`: the union of `git diff-tree --no-commit-id --name-only --no-renames -r <c>` over them. `git diff --name-only --no-renames origin/main...H` lists those two, and the review file only if an earlier read's commit is in the range.
+   - `git diff --quiet origin/main H -- <P>` succeeds.
+4. Every commit of `origin/main..H` carries a filled `Proposer: builder <provider>/<model> …` trailer, except one whose only change is `transcripts/REVIEW-PACE-20261216-code.md` under a filled `Proposer: reviewer …` trailer: an earlier read's, which a mend leaves in place (`pace-build.md` step 7). The other commits are the builders'. B is the set of their providers (each the part before `/`), every builder commit on the branch counted, mends included (runner #1964, F3). H itself is a builder's commit; if it is a review commit, this branch has been read already: stop.
+5. **Another family.** The provider of `{MODEL}` (the part before `/`) is not in B. If it is: stop, since a reader of a builder's family may not read this.
+6. The builders' commits together change exactly `.github/workflows/tests.yml`, `judge/judge.py` and `tests/test_promotion_scan.py`: the union of `git diff-tree --no-commit-id --name-only --no-renames -r <c>` over them. `git diff --name-only --no-renames origin/main...H` lists those three, and the review file only if an earlier read's commit is in the range.
 
 **What you read.** P's §1 and §2, whole. `git diff origin/main...H`, whole, and the two files at H around every hunk. The latest closed issues of `renavondata/opencode-runner` titled `reviewer: cold read of the push branch PACE-20261216-push …`, if any (read-only `gh api`): a finding there that the code still does not answer is a finding here.
 
@@ -30,13 +30,13 @@ You are a **reader** and, if the branch passes, the **reviewer** (`JACK_KEY=~/.s
    A behaviour §2 does not order is a BLOCK.
 2. **Are the verdicts the same?** Run §2's acceptance checks yourself, polled in calls of at most ten minutes, each under `nohup` with output under `.read-scratch/`. Each must hold.
    - `python3 -m unittest tests.test_promotion_judge`.
-   - `python3 -I transcripts/PACE-20261216-scan-check.py --built`.
-   - The five mutants, each on a scratch copy under `.read-scratch/`, each `"equal": false`.
-   - `python3 -I transcripts/PACE-20261216-scan-check.py . origin/main` (unshallow first if need be).
+   - `JACK_SCAN_HISTORY=1 python3 -m unittest -v tests.test_promotion_scan`, unshallowed first if need be: none skipped. Without the variable: the history test alone skipped. `grep -c JACK_SCAN_HISTORY .github/workflows/tests.yml` prints 0.
+   - The five mutants, each applied by hand to a scratch copy under `.read-scratch/`, each making `tests.test_promotion_scan` fail there.
+   - Do the file's cases match P §2's list, one test each? Does its old rule read the log at every commit, as `promotion_checks` did?
    - `ulimit -v 4194304 && python3 -m unittest discover -s tests -t .`.
    - `python3 pins/run.py`.
    - The shards' property under `LC_ALL=C`.
-3. Is there a case the old rule and the new would decide differently that §2's argument misses? Name it and, if you can, build it as `--built` builds its cases.
+3. Is there a case the old rule and the new would decide differently that §2's argument misses? Name it and, if you can, build it as `tests/test_promotion_scan.py` builds its cases.
 4. Anything in this request that is wrong, or that leads you.
 
 **Your report** is your final message.
