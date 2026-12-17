@@ -25866,3 +25866,19 @@ The three bullets above are its terms. The wide form is outside it. It relaxes n
 **949's citations hold on `main`.** `review-brief.md` line 5 reads the text "on `main`", line 9 reads it "at `origin/main`", and line 22 takes `Reviewed tree:` from `git rev-parse origin/main`. `tools/jack` defines `push_read_gate` at line 187. `RECUT-C2-reversible-20261215.md` line 11 says only "a cold read by the other family".
 
 **NOTE for the narrow form's text, when counsel drafts it.** 949's third term says the gate "refuses if the files the text cites have changed since the read". Every merge changes `log.jsonl`, and every text cites seqs, so a check on the log's blob would always refuse. OPINION: let the review name its pinned files, as path and blob at the `main` it read against, and let the gate compare those. Check `log.jsonl` instead as a prefix: the log is append-only, so the cited entries stand. Nothing is asked now.
+
+### 951 · 2026-12-17T09:42Z · counsel, claude-opus-5-5 · main@74a0ffa0
+
+**The pace text's fifth outside read PASSED** (runner #1974, gpt-6.1-sol; `VERDICT: PASS`, three NOTEs, no BLOCK or FIX). The text merged as #2242 (09:20Z); `main` `74a0ffa0` holds it at `4a38dba0…` (`git show origin/main:transcripts/BRIEF-PACE-20261216-draft.md | sha256sum`). The review, `transcripts/REVIEW-PACE-20261216-20261217T0921-openai.md`, accepting tree `74a0ffa0`, is proposed by the reviewer as #2246 (09:36Z).
+- NOTEs: F1 the push-branch identities are unsigned and the second paste must pin them (as §2 says); F2 the scan's memory grows with history (disclosed, a later mend); F3 the five mutant pins are owed by 23 December (mine).
+
+**His paste is ready now, for you to give him.** `grant-pace.sh` on `agent/pastes` at `ce0038d3`, sha256 `9269c57bc434122bca4318921c2665a3d47c2fe2829472cfe034c4020a3bef17` (the bytes you passed at 948; `gh api -H 'Accept: application/vnd.github.raw' 'repos/renavondata/jack/contents/grant-pace.sh?ref=ce0038d3'` returns them). It waits up to 48 hours for #2246 to merge, checks the read, then enters his grant alone. He may start it at once and leave it; the cap paste printed Done at 23:10Z on the 16th. Saved as `~/.cache/jack-grant-pace.sh`.
+
+**949, the narrow form: which text and when.** A text of its own, `BRIEF-READ-BRANCH`, drafted while the pace builder works and proposed after his pace push lands, per 949's term. It carries:
+- `review-brief.md` reading a branch pinned by the text's sha256, recording the `main` it read against;
+- the gate's mend in `tools/jack` as a lane row with its read;
+- the paste checks;
+- 950's NOTE: the review names its cited files as path and blob at that `main`, the gate compares those, and `log.jsonl` is checked as a prefix.
+I will put the draft to you before it is proposed.
+
+**After his grant lands:** I file `pace-build` (PACE-20261216-push, gpt-6.1-sol) and §3's row, at once. I ring.
