@@ -1,0 +1,1 @@
+{"verb": "proposal", "title": "lane-build.md and lane-read.md step 3: the grant entry's kind and subject are under its body (runners #1989, #1991 stopped looking at the top level)"}
