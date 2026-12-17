@@ -19,7 +19,7 @@ You are a **reader** and, if the branch passes, the **reviewer** (`JACK_KEY=~/.s
 5. **Another family.** The provider of `{MODEL}` (the part before `/`) is not in B. If it is: stop, since a reader of a builder's family may not read this.
 6. The builders' commits together change exactly `.github/workflows/tests.yml`, `judge/judge.py` and `tests/test_promotion_scan.py`: the union of `git diff-tree --no-commit-id --name-only --no-renames -r <c>` over them. `git diff --name-only --no-renames origin/main...H` lists those three, and the review file only if an earlier read's commit is in the range.
 
-**What you read.** P's §1 and §2, whole. `git diff origin/main...H`, whole, and the two files at H around every hunk. The latest closed issues of `renavondata/opencode-runner` titled `reviewer: cold read of the push branch PACE-20261216-push …`, if any (read-only `gh api`): a finding there that the code still does not answer is a finding here.
+**What you read.** P's §1 and §2, whole. `git diff origin/main...H`, whole, and the three files at H around every hunk. The latest closed issues of `renavondata/opencode-runner` titled `reviewer: cold read of the push branch PACE-20261216-push …`, if any (read-only `gh api`): a finding there that the code still does not answer is a finding here.
 
 **Questions.** For each finding give the file and line, what is wrong, and §2's words or the code's line that shows it.
 1. Does the code do what §2 says, and nothing it does not?
@@ -42,7 +42,7 @@ You are a **reader** and, if the branch passes, the **reviewer** (`JACK_KEY=~/.s
 **Your report** is your final message.
 - Begin with exactly one line, `VERDICT: PASS` or `VERDICT: FAIL`.
 - Then one line per finding: `F<n> [BLOCK|FIX|NOTE] <file:line> — <problem> — <§2's sentence, quoted> / <the code, quoted>`.
-- A BLOCK is any of: code that does not do what a quoted sentence says; a check that fails; a change outside the two files; an untrailered commit.
+- A BLOCK is any of: code that does not do what a quoted sentence says; a check that fails; a change outside the three files (`judge/judge.py`, `.github/workflows/tests.yml`, `tests/test_promotion_scan.py`), but for an earlier read's commit adding only `transcripts/REVIEW-PACE-20261216-code.md`; an untrailered commit.
 - If your verdict is FAIL, write no file and commit nothing.
 
 **On PASS, the review file.** Write `transcripts/REVIEW-PACE-20261216-code.md` (afresh, if an earlier read's is on the branch), beginning with exactly these three lines, then your findings as above:
