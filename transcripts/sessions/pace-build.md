@@ -23,25 +23,25 @@ You are the **builder** (`JACK_KEY=~/.ssh/jack-builder`, party `builder`). You w
    - otherwise `git fetch -q origin {BRANCH}`. If `origin/{BRANCH}` has no commit that is not on `origin/main`, this is the first build: `git reset -q --hard origin/main`. Otherwise `git reset -q --hard origin/{BRANCH}`: this is a mend.
 4. P is `transcripts/BRIEF-PACE-20261216-draft.md`. T is the 64 hex digits of `git show origin/main:<P> | sha256sum`.
 5. His grant of P is on `main`: a `decision` entry on `main`'s log whose `proposer` is `guy`, whose kind is `grant`, and whose subject contains `read transcripts/BRIEF-PACE-20261216-draft.md at sha256 ` followed by T. Find it yourself (`git show origin/main:log.jsonl`, read line by line in `python3`), and print its `seq` and `ts`. None: stop. The text binds nothing before his grant (CHARTER A2 clause 10).
-6. `git diff --quiet origin/main HEAD -- <P> transcripts/PACE-20261216-scan-check.py` succeeds.
+6. `git diff --quiet origin/main HEAD -- <P>` succeeds.
 7. On a mend, every commit of `origin/main..HEAD` carries a filled `Proposer: builder …` trailer, except one whose only change is `transcripts/REVIEW-PACE-20261216-code.md` under a filled `Proposer: reviewer …` trailer: an earlier read's. Leave such a commit where it is, and drop nothing. Your commits go on top, and the next read writes the review file afresh. The branch is pushed only forward, never forced (ADVISER.md 927, P1).
 
 **The text you build to** is P's §2, *Parts 2 and 3, in the trusted base*, whole: *Part 2: the scan*, *Part 3: the pins in four shards* and *The code, and his push*. Read P's §1 too.
 - Build what §2 says and nothing it does not.
 - Where the text and today's code disagree, the text governs. Where the text is silent, keep today's behaviour.
-- You may change `judge/judge.py` and `.github/workflows/tests.yml`, and nothing else.
+- You may change `judge/judge.py`, `.github/workflows/tests.yml` and `tests/test_promotion_scan.py` (new), and nothing else.
 
 On a mend, the code read's findings are in the latest closed issue of `renavondata/opencode-runner` titled `reviewer: cold read of the push branch PACE-20261216-push …`. Read it with read-only `gh api`, and mend each BLOCK and FIX.
 
 **The checks.** Run each, under `nohup` with output under `.review-logs/`, polled in calls of at most ten minutes, and report each one's result and time.
 - (a) `python3 -m unittest tests.test_promotion_judge`: all pass.
-- (b) `python3 -I transcripts/PACE-20261216-scan-check.py --built`: `"equal": true`.
-- (c) The five mutants of §2, each applied in turn to a scratch copy of the tree under `.review-logs/` (copy `judge/` and `transcripts/PACE-20261216-scan-check.py` there, mutate the copy's `judge/judge.py`, and run the copy's script with `--built`). Each must print `"equal": false`. Report each mutant's exact edit and result.
-- (d) `python3 -I transcripts/PACE-20261216-scan-check.py . origin/main`: `"equal": true`. Run `git fetch -q --unshallow origin` first if `git rev-parse --is-shallow-repository` prints `true`.
+- (b) `python3 -m unittest tests.test_promotion_scan`: all pass. That is your file, holding P §2's cases, its mutant test and its test on the checkout's own history. Run `git fetch -q --unshallow origin` first if `git rev-parse --is-shallow-repository` prints `true`, so that the history test runs and is not skipped.
+- (c) Each of the five mutants, applied by hand to a scratch copy of the tree under `.review-logs/`, makes `tests.test_promotion_scan` fail there. Report each mutant's exact edit and the test that failed. This checks that your mutant test has teeth.
+- (d) `judge.judge.counted_lines` at HEAD, over `judge/scope.json`'s `counted`, is at most `judge/scope.json`'s `cap` and at most the rows' bound, read as `transcripts/sessions/lane-build.md` on `main` reads it (its paragraph beginning **Which step**, the sentence beginning *The rows' bound:*). Print the figure and the bound. Over either: stop and report, and push nothing.
 - (e) `ulimit -v 4194304 && python3 -m unittest discover -s tests -t .`: OK.
 - (f) `python3 pins/run.py`: no SURVIVED, no STALE, no TWIN FAILED.
 - (g) §2's property of the shards, with your selector: each name once, and the same list as `pins.PINS`'s names, both through `LC_ALL=C sort`.
-- (h) Your commits together change exactly `.github/workflows/tests.yml` and `judge/judge.py`: the union of `git diff-tree --no-commit-id --name-only --no-renames -r <c>` over the commits of `origin/main..HEAD` that are not an earlier read's. `git diff --name-only --no-renames origin/main...HEAD` lists those two, and the review file only if an earlier read's commit is in the range (ADVISER.md 929, P4).
+- (h) Your commits together change exactly `.github/workflows/tests.yml`, `judge/judge.py` and `tests/test_promotion_scan.py`: the union of `git diff-tree --no-commit-id --name-only --no-renames -r <c>` over the commits of `origin/main..HEAD` that are not an earlier read's. `git diff --name-only --no-renames origin/main...HEAD` lists those three, and the review file only if an earlier read's commit is in the range (ADVISER.md 929, P4).
 
 Any check failing: mend and run again. If you cannot make it pass, push what you have, and end `STOPPED: <the check and why>`.
 
