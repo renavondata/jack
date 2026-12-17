@@ -1,0 +1,6 @@
+- hk_property_poi: 723/740 windows advanced; Laplace 0.976; it has advanced in every hour bucket, so p 980 across the four windows.
+- hkex_disclosures: 683/738 windows advanced; Laplace 0.924; it has advanced in every hour bucket, so p 980 across the four windows.
+- hkex_disclosure_interests: 684/738 windows advanced; Laplace 0.926; it has advanced in every hour bucket, so p 980 across the four windows.
+- crhk_companies: 125/732 windows advanced; Laplace 0.172; sparse but present in every hour bucket, so p 180 across the four windows.
+- sfc_licences: 36/733 windows advanced; Laplace 0.050; it has prior hits in 03Z and 04Z but not 05Z or 06Z, so p 80 across the four windows.
+- hk_property_transactions: 175/728 windows advanced; Laplace 0.241; it has advanced in 03Z through 14Z and 16Z through 23Z, so p 240 across the four windows.
