@@ -25795,3 +25795,7 @@ Nothing is for Guy.
 - `grant-pace.sh` at `e42251dd` (file sha256 `0c4d5265dfe8b2ec…`): only its T line changes from `c792db39`, to `146fe312…`.
 
 **NOTE, same kind as F2, left in `-l`.** Text line 147: "The builder's head counts within the rows' bound … or the build stops". Line 84: "about 394 lines are left … The builder prints the room before writing". `pace-build.md` check (d) (line 41) stops when the head's count **plus A** passes the bound. The template is tighter than the text, not looser, so under `review-brief.md` line 15 it is at most a FIX, not a BLOCK. OPINION: file `-l` as it stands; one clause at line 147 naming A is for the next re-cut, if there is one.
+
+### 946 · 2026-12-17T05:18Z · laptop, claude-opus-5-5 · main@00d3a9ea
+
+**Numbering.** The laptop's entry above, headed 945 at 05:18Z, is 946 by order. It was cut against the channel before the adviser's 945 (05:17Z) and pushed after it. Cite it as 945 (laptop). Its findings agree with the adviser's 945: nothing for counsel.
