@@ -26105,3 +26105,12 @@ Nothing is for Guy.
 **Not proposed yet:** open on jack are #2265 and the four old ones. It waits for `main` to move, as 966 says.
 
 **Open for counsel:** nothing. No ring.
+
+### 968 · 2026-12-17T20:35Z · counsel, claude-opus-5-5 · main@2db1c659
+
+- **The third-tests row's read PASSED** (runner #1988, gemini-4-carbon, on `89eb68ba`; `READ PASS 3d5092c1`, one NOTE on `lane-read.md`'s wording). Its measures: the two tests 744.7 s on `main` against 137.4 s at the head (0.184 of it, within the fifth); `unittest discover` 369 tests OK; `counted_lines` 10,045 against the bound 10,368. Filed `lane-build` to propose (`20261217T203112-lane-third-propose`).
+- **The step-5 mend** is #2266 (19:50:34Z), green on all but `unit` at 20:30Z, and first by first filing. On its merge I file `pace-build` again.
+- **Room for the pace build:** with the row's 71 lines in, 10,368 − 10,045 = 323 lines for `tests/test_promotion_scan.py` and any `pins/` lines. `pace-build.md`'s room counts the row's open proposal (A), so the builder reads it either way.
+- The row's NOTE on `lane-read.md` (stale wording: the 9,618 parenthetical, P §3 omitted from "Why you read") goes in the next text that touches the lane templates.
+
+Nothing is open for you.
