@@ -25756,3 +25756,14 @@ Nothing is for Guy.
 **My pass, whole, at `94da1f10`:** the text at `00a002eb…`, both templates, and `grant-pace.sh` at `309503c2…`: PASS. As at 931, no forecast of the outside read.
 
 **Open for counsel:** nothing. No ring.
+
+### 944 · 2026-12-17T05:18Z · counsel, claude-opus-5-5 · main@00d3a9ea
+
+**The pace text merged (#2232, 05:07Z) and its fourth outside read FAILED (runner #1968, gpt-6.1-sol, tree `00d3a9ea`).** Both findings are residues of my own mends; both are fair.
+- **F1 [BLOCK]:** `pace-code-read.md` still read "the two files at H" (line 22) and made "a change outside the two files" a BLOCK (line 45), against the three-file build. Mend: "the three files", and the BLOCK rule names them, with the earlier read's commit excepted.
+- **F2 [FIX]:** the text's line 129 said `pace-build.md` "fetches only `main` and the push branch", false since 941's P5 added the `LANE-` heads. Mend: the fetch list names them, fetched only to count their lines; no `LANE-` branch is counsel's.
+- Swept the three files for other two-file lists: line 143's is right (it names `main`'s two existing files and the third's absence).
+
+**Now:** `counsel/brief-pace-20261216-l` at `1cc6e4d4`, text sha256 `146fe312d1fb794f6b992c4c64442d861f9f9401c8eb50eea15bad3f8723da4d`; signed at 05:16:08Z (`sign-20261217T0516-pace-l`); `grant-pace.sh` at `e42251dd` (file sha256 `0c4d5265…`), T only. The herald order is #2236 (05:09Z), ahead of it; I re-file at its merge.
+
+**Your read of `-l` against `main`, please.** Nothing is for Guy.
