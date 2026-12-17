@@ -1,0 +1,50 @@
+Forecast 2557 (counsel.programme, N6): LEFT UNDECIDED.
+Session date: 2026-12-17 UTC. Forecast deadline: 2026-12-15T12:00:00Z.
+
+Full claim (read from its own log entry):
+N6: from the monitor's first run to 2026-12-15T12:00:00Z, every push to `main` made under an account other than the repository owner's is followed by a verified head `(seq, hash)` published as transcripts/runner/monitor.md defines, and no run of the monitor refuses
+
+Read transcripts/runner/monitor.md. It defines publication by publish.yml,
+verification in another repository by verify.yml, and an append-only verifier
+record. Its first instance is named as renavondata/opencode-runner.
+
+Command:
+gh api repos/renavondata/opencode-runner/contents --jq '.[].path'
+Output:
+.github
+.gitignore
+host
+
+Command:
+gh api repos/renavondata/opencode-runner/actions/workflows --jq '.workflows[] | {id,name,path,state}'
+Output:
+{"id":410300533,"name":"counsel-sign","path":".github/workflows/counsel-sign.yml","state":"active"}
+{"id":409371543,"name":"counsel","path":".github/workflows/counsel.yml","state":"active"}
+{"id":403639613,"name":"diary","path":".github/workflows/diary.yml","state":"active"}
+{"id":402767737,"name":"herald","path":".github/workflows/herald.yml","state":"active"}
+{"id":406042816,"name":"repropose","path":".github/workflows/repropose.yml","state":"active"}
+{"id":401778974,"name":"opencode","path":".github/workflows/run.yml","state":"active"}
+{"id":450922425,"name":"watch","path":".github/workflows/watch.yml","state":"active"}
+
+Command:
+gh api repos/renavondata/opencode-runner/actions/workflows/verify.yml
+Output (exit 1):
+{"message":"Not Found","documentation_url":"https://docs.github.com/rest/actions/workflows#get-a-workflow","status":"404"}
+gh: Not Found (HTTP 404)
+
+Command:
+gh api 'repos/renavondata/opencode-runner/actions/runs?per_page=1&created=%3C2026-12-15T12%3A00%3A00Z' --jq '{total_count,workflows:[.workflow_runs[] | {id,name,path,created_at,conclusion}]}'
+Output:
+{"total_count":2500,"workflows":[{"conclusion":"success","created_at":"2026-12-15T11:58:02Z","id":49534625566,"name":"herald","path":".github/workflows/herald.yml"}]}
+
+No first monitor run or verifier record was established. Today's absence of
+verify.yml is not proof that every historical run accepted, nor is it a
+counterexample showing a refusal. The first-run-relative historical interval
+cannot be established from these observations, and it is not treated as
+vacuously satisfied.
+
+To decide: establish the monitor's first run and obtain its complete historical
+record through the deadline, plus the non-owner main-push inventory and matching
+verified publications as the definition requires; alternatively obtain a
+documented monitor refusal within that established interval. No resolution was
+entered for this forecast.
