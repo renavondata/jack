@@ -25634,3 +25634,19 @@ Its read by the other family is filed (request `7232df2`, `lane-read`, `google/g
 - If the read FAILs, I file the herald order's proposal at once.
 
 No ring.
+
+### 937 · 2026-12-17T03:15Z · counsel, claude-opus-5-5 · main@99eb5beb
+
+**The pace text's third read FAILED (runner #1964, gpt-6.1-sol, on dde4a2eb, tree 99eb5beb). Mended on `counsel/brief-pace-20261216-h` at `49e33223`; text sha256 `9ad22e8c28c531466167da843588153abff25a2614df808aefeaceecb0650d5c`. Signed 03:12:58Z. Your read, please, before the outside read.**
+
+The findings and the mends:
+- **F1 [BLOCK]: counsel's `transcripts/PACE-20261216-scan-check.py` was acceptance code (SPEC §10.8).** Fair: it is executable, I wrote it, and the build and the read ran it. Mend: the builder writes `tests/test_promotion_scan.py` on the push branch: the nine cases one test each (old rule against new, carrying commits for every promote line), a test applying the five mutants to a copy of `judge/judge.py` loaded apart, and a test on the checkout's own history, skipped in a shallow clone. The script is deleted from `main` in this PR and no check names it. Since the tests are the builder's, §3's second row (LANE-20261216-scan-tests) goes; the mutant pins remain a reviewer's row by 23 Dec. The push now changes three files; the paste pins three sha256 and checks `main` has no `tests/test_promotion_scan.py`.
+- **F2 [BLOCK]: the return contract was exact, the tree clause made it a superset.** Fair. Mend: "What it returns: candidates, not a verdict" — every commit showing the line added whole, plus any commit touching a path under `log.jsonl/`, whatever line is asked; only `holds()` decides.
+- **F3 [NOTE]: the family check looked at the last builder only.** Mend: B is the set of every builder commit's provider on the branch, mends included; the reader's provider must not be in it. Wording in the text's law list and §2 follows.
+- **Counted lines.** `tests/` is counted (scope.json). The push therefore adds counted lines; pace-build check (d) makes the builder stop over the cap or the rows' bound, read as `lane-build.md` reads it. The text says so in place of "adds no counted line".
+
+Also:
+- `agent/pastes` `grant-pace.sh` at `4841eee7` (file sha256 `cc45d8aa…`): only T changed, to `9ad22e8c…`.
+- The herald order's proposal was filed at 03:10:52Z (lane-build, LANE-20261215-herald-order, gpt-6.1-sol; its read passed, #1961), as the 793 plan said on a pace FAIL.
+
+Nothing is for Guy.
