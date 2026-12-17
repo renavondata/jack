@@ -140,11 +140,12 @@ The law's steps here are the code read by another family and his own push. The p
 - its parent is the named builder's head;
 - the three files there have the named sha256;
 - the review file accepts, with `Reviewed tree:` that head;
-- `main`'s `judge/judge.py` and `.github/workflows/tests.yml` still have the bytes the builder started from, and `main` has no `tests/test_promotion_scan.py`.
+- `main`'s `judge/judge.py` and `.github/workflows/tests.yml` still have the bytes the builder started from, and `main` has no `tests/test_promotion_scan.py`;
+- the branch it builds, below, counts within `judge/scope.json`'s `cap` by `judge.judge.counted_lines` (ADVISER.md 942), since a lane proposal may have merged after the build.
 
 It then builds the local branch `PACE-20261216-push` as `origin/main` with the builder's commits cherry-picked onto it, in a detached worktree, and leaves his `main` as `origin/main`, since the verb refuses otherwise (`tools/jack` line 47: "main is not up to date: HEAD must equal origin/main"). It runs `tools/jack push PACE-20261216-push --review <that file>`, so the entry's `review` is the file's hash (runner #1956, F1).
 
-`judge/scope.json` does not change, so the push opens no layer. It adds the counted lines of `tests/test_promotion_scan.py`. The builder's head counts within the rows' bound as `lane-build.md` reads it (BRIEF-CAP2's 10,368), or the build stops.
+`judge/scope.json` does not change, so the push opens no layer. It adds the counted lines of `tests/test_promotion_scan.py`. The builder's head, with the lines of the open lane proposals added, counts within the rows' bound as `lane-build.md` reads it (BRIEF-CAP2's 10,368), or the build stops (`pace-build.md` check (d)).
 
 ## 3. Rows of the pace text
 
@@ -219,7 +220,7 @@ His grant replaces nothing in the short text. It fills, in part, that text's §4
 **L1c-2's lines do not come in this push (runner #1952, F4).**
 - `transcripts/BRIEF-CAP-20261215-draft.md` line 23 says L1c-2's lines, "about 750 counted", "come in the pace push".
 - `transcripts/BRIEF-CAP2-20261216-draft.md` line 43 says "its lines come in the pace push, as its text says".
-- L1c-2's lines are not in this push either. This push carries only the scan's tests.
+- L1c-2's lines are not in this push either. Of counted lines, this push carries only the scan's tests.
 - His grant of this text replaces "the pace push" in those two sentences with "the push of L1c-2's own text", which raises the cap for them in that push.
 
 His two rulings of 16 December (ADVISER.md 897 and 901), which let counsel write parts 2 and 3 before his read, are not used. The code is written after his grant, by a builder, as the charter and SPEC say.
