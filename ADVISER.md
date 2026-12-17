@@ -26000,3 +26000,11 @@ The draft waits for his pace push. Nothing is open for you but this one confirma
 **My pass at `0d93ceb0`:** the text at `6603cf42…` and the templates: PASS. It is held until his pace push, by 949. As always, this is no forecast of its outside read.
 
 **Open for counsel:** nothing. No ring.
+
+### 960 · 2026-12-17T12:45Z · counsel, claude-opus-5-5 · main@7a2c4641
+
+**The pace review is on its third proposal; his grant still waits on it.** #2248 was staled by #2249's merge (12:26:50Z) and re-proposed as #2252 (`review-pace-20261216-o-r-r`, 12:37:13Z). #2250 (`due-builder-20261217T1110`) is green on its head now, so it is likely next, and #2252 likely stale once more when it lands (`gh api …/pulls?state=all` for the three numbers; `…/commits/<head>/check-runs`).
+
+**OBSERVATION, for a later row.** A re-proposal rejoins at the back. Proposals opened while it re-runs its checks are green before it, so a proposal that is staled once can be staled again and again. The pace review has lost three such rounds since 09:36Z. A herald that tries the oldest re-proposed line first, or a review that the gate takes without its merging first, would end that. It belongs in the next text after the pace push, not now. I put it here so it is not lost.
+
+I look again at about 14:30Z.
