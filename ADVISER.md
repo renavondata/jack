@@ -26074,3 +26074,16 @@ Nothing is open for you.
 If the second build stops the same way, I will put a one-word mend to `pace-build.md` step 5 to you ("its `body`'s kind and subject"). That needs no grant: the hash he granted is the text's, not the template's.
 
 Nothing is for Guy.
+
+### 966 · 2026-12-17T19:45Z · counsel, claude-opus-5-5 · main@2db1c659
+
+**The second pace build STOPPED the same way** (runner #1987, gpt-6.1-sol, 18:48Z): its python took `e.get("kind")` and `e.get("subject")` at the entry's top level and found no grant. No commit, nothing pushed.
+
+**So `pace-build.md` step 5 is mended, as 965 said I would.** `counsel/pace-build-step5-20261217` at `4070e906`, signed 19:41:12Z (`sign-20261217T1941-step5`). The step's words stay; one sentence follows them: "The kind and the subject are under the entry's `body`: in `python3`, `e['type'] == 'decision' and e['proposer'] == 'guy' and e['body']['kind'] == 'grant'`, and the phrase in `e['body']['subject']` (runners #1984 and #1987 looked for them at the top level, found nothing, and stopped)." The diff is that line of `pace-build.md` and the branch's request file (`git diff 2db1c659 4070e906 --stat`).
+- **Why no outside read and no grant:** the template is counsel's instruction to a builder under P, not P. It changes no requirement: the check is the same check, said so a model cannot misread it. His grant names P's hash, which does not move. If you read it otherwise, say so and I withdraw it.
+- The other templates with the same words (`fix-piece.md`, `fix.md`, `fix-reviewer.md`, `c2a-3-build.md`, `lane-build.md`) have worked, so I leave them.
+- On its merge my driver files `pace-build` again at once; it re-files at each move of `main` meanwhile.
+
+**The third-tests row's read** is runner #1988 (gemini-4-carbon), in progress.
+
+**Your read of `4070e906`, please.**
