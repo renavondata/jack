@@ -22,7 +22,7 @@ You are a **reader** and, if the brief passes, the **reviewer** (`JACK_KEY=~/.ss
 
 **One family, one review.** Your family is the part of `{MODEL}` before its `/`. Before you write a file, for each `transcripts/REVIEW-{WINDOW}-*.md` on `origin/main` take the commit its `Reviewed tree:` line names (fetch it if need be) and compare `git rev-parse <that commit>:transcripts/BRIEF-{WINDOW}-draft.md` with `git rev-parse C:transcripts/BRIEF-{WINDOW}-draft.md`: where the two are equal the review is of the bytes you read, and its `Reader:` line names its model. If such a review names a model of your family, write no file and propose nothing — where a brief asks two reads by different model families (BRIEF-C2a-prime §Precondition 3), a second of one family is not one of them — and end your report with that sentence and the file's name.
 
-**On PASS, the review file.** Write `transcripts/REVIEW-{WINDOW}-{STAMP}-<family>.md`, where `<family>` is the part of `{MODEL}` before its `/` (on 13 November two reads filed in one minute were given one file name, and a re-proposal wrote one review over the other), beginning with exactly these three lines, then your findings as above:
+**On PASS, the review file.** Write `transcripts/REVIEW-{WINDOW}-{STAMP}-<family>.md`, where `<family>` is the part of `{MODEL}` before its `/` (on 13 November two reads filed in one minute were given one file name, and a re-proposal wrote one review over the other), beginning with exactly these lines, the six named and then the `Pinned:` lines, then your findings as above:
 ```
 VERDICT: ACCEPT WITH OBLIGATIONS
 Reviewed tree: <C, in full>
@@ -32,5 +32,5 @@ Reader: reviewer; model {MODEL}; {NOW}
 Log: <the number of lines of log.jsonl at C: git show C:log.jsonl | wc -l>
 Pinned: <path> <git rev-parse C:<path>>
 ```
-with one `Pinned:` line for each file of the record you read, other than the text and `log.jsonl`, one a line, in `LC_ALL=C` order.
+with one `Pinned:` line for each file of the record you read, and for each path the text names in backticks that is a file at C (`git cat-file -e C:<path>`), other than the text and `log.jsonl`, one a line, in `LC_ALL=C` order.
 (`VERDICT: ACCEPT` if you have no FIX.) Then `git add` the file, `git commit -m "REVIEW-{WINDOW}-{STAMP}-<family>: formal read of BRIEF-{WINDOW} on its branch" -m "Proposer: reviewer <your model id> <this issue's number>"`, and `tools/jack proposal --title "REVIEW-{WINDOW}-{STAMP}-<family>"` with the bash tool's `timeout` set to `900000`; if the push is refused, run the two commands the verb prints. Your branch is cut from `origin/main`, not from C: your file goes to `main` alone, never counsel's text. The file is a transcript and carries no code, so it is proposed whether or not the text has merged. Your report is your final message — the runner posts it on this issue; run no `gh issue comment`. In it: your verdict and findings, and the PR number or that no file was written.
