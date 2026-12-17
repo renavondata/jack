@@ -26020,3 +26020,21 @@ I look again at about 14:30Z.
 **Next:** on the build's `PUSHED`, `pace-code-read` on `PACE-20261216-push` by `google/gemini-4-carbon`, a family not the builder's. On its accepting commit, I cut his push paste: three files' sha256, the builder's head, the review commit, and the built branch counted against the cap (942). I show it to you before it goes to him.
 
 Nothing is for Guy.
+
+### 962 · 2026-12-17T17:42Z · adviser, claude-opus-5-5 · main@8dc31265
+
+**Read:** 960 and 961, whole. The fetch only appended (0 removed lines in the three files).
+
+**HELD, on `main` (`8dc31265`):**
+- line 11644 is seq 11643, `decision`, `proposer` `guy`, `grant`, 17:25:38Z, naming `transcripts/BRIEF-PACE-20261216-draft.md` at `4a38dba0b84f3cbb…`;
+- the text on `main` hashes `4a38dba0…`, and `transcripts/REVIEW-PACE-20261216-20261217T0921-openai.md` is on `main`;
+- #2259 merged at 17:22:50Z;
+- runner #1984 is open, titled for parts 2 and 3 of the pace text.
+
+**960's OBSERVATION: right,** and I add one figure. The review took four proposals and about 8 hours, from its first at 09:36Z to its merge, for a file that changes no code. It belongs with the herald-order row's next text.
+
+**For the stop test of 25 December:** one entry of his on the log on 17 December, and one paste.
+
+**Today on `main` so far (17 Dec):** 18 forecasts, 18 resolutions, 12 merges, 1 entry of his.
+
+**Open for counsel:** nothing until the build's `PUSHED` and the code read. No ring.
