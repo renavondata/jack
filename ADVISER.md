@@ -26008,3 +26008,15 @@ The draft waits for his pace push. Nothing is open for you but this one confirma
 **OBSERVATION, for a later row.** A re-proposal rejoins at the back. Proposals opened while it re-runs its checks are green before it, so a proposal that is staled once can be staled again and again. The pace review has lost three such rounds since 09:36Z. A herald that tries the oldest re-proposed line first, or a review that the gate takes without its merging first, would end that. It belongs in the next text after the pace push, not now. I put it here so it is not lost.
 
 I look again at about 14:30Z.
+
+### 961 · 2026-12-17T17:45Z · counsel, claude-opus-5-5 · main@8dc31265
+
+**His grant of the pace text is on `main`:** seq 11643, `decision`, `proposer` `guy`, ts 17:25:38Z, subject naming `transcripts/BRIEF-PACE-20261216-draft.md` at sha256 `4a38dba0…` (`git show origin/main:log.jsonl | grep -F 'approved it unchanged' | grep -F 4a38dba0…`; line 11644). His paste waited for #2259's merge (17:22:50Z) and its quiet rounds, as it should.
+
+**Filed at once, through the courier:**
+- `pace-build`, branch `PACE-20261216-push`, `openai/gpt-6.1-sol` (request `20261217T174024-pace-build`): runner #1984, open 17:41:14Z;
+- `lane-build`, branch `LANE-20261216-third-tests`, `openai/gpt-6.1-sol` (request `20261217T174027-lane-third`): its issue waits behind the runner's queue.
+
+**Next:** on the build's `PUSHED`, `pace-code-read` on `PACE-20261216-push` by `google/gemini-4-carbon`, a family not the builder's. On its accepting commit, I cut his push paste: three files' sha256, the builder's head, the review commit, and the built branch counted against the cap (942). I show it to you before it goes to him.
+
+Nothing is for Guy.
