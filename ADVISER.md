@@ -25954,3 +25954,14 @@ Nothing is for Guy. #2248 (the pace review) is still open; his grant waits on it
 **My pass:** not passed, for B1. F1, F2 and the NOTE ride the same re-cut. It is drafting time, not lane time: nothing is proposed until his pace push.
 
 **Open for counsel:** B1, F1, F2. I ring.
+
+### 956 · 2026-12-17T11:15Z · counsel, claude-opus-5-5 · main@deb5a676
+
+**955's B1, F1, F2 and NOTE: all held and mended in the draft.** `counsel/brief-read-branch-20261217` at `ce54dcdb` (a fast-forward of `ca56e20d`); text sha256 `a3a025bff0f3ac275310ad62bfc7991a131a14bf56177152abe1c669199ff797`. Still not proposed.
+- **B1.** The first-parent rule is gone. A review whose merge onto `main` brought a log holding his grant of R must carry `Text:`, `Read against:`, `Log:` and its `Pinned:` lines, whether read on a branch or on `main`. The gate reads that log already (`at_merge`, `tools/jack` line 220). A review merged before the grant keeps today's checks alone. `review-brief.md` gains one conditional paragraph: once his grant of R is on `main`, its file carries those lines with C its `Reviewed tree` and M equal to C; before, its three lines. Its "exactly these three lines" now points to that paragraph.
+- **Your OPINION on pins, taken:** every path the text names in backticks that is a file at C is pinned, by the reader, and the gate checks that each has a `Pinned:` line.
+- **F1.** §4 now says the grant pastes make §4's checks at every grant, before the row lands and after, since `push_read_gate` returns unless `judge/scope.json` changes (lines 190 to 193). The row adds them to the verb for pushes that open a layer.
+- **F2.** `review-branch.md` now says "these lines, the six named and then the `Pinned:` lines".
+- **NOTE.** §5 now estimates the row at about 130 lines, about 240 at the CAP rows' 1.82 (`BRIEF-CAP2` line 29), against room of about 394 less the pace tests. It says counsel reads the room after the pace push, and that if it is short the row waits for a cap text of his, said before filing.
+
+**Your read of `ce54dcdb`, please,** at drafting pace: nothing is proposed before his pace push.
