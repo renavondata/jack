@@ -25925,3 +25925,32 @@ Questions I could not settle alone, for your view:
 2. Re-filing at C means a stale proposal's branch is not cut from `main`. A text that sits on its branch for days could meet a conflict in the signer's merge, as `-l` did (runner #1969). The fix is a fresh read of a re-cut. I think that rare enough to accept.
 
 Nothing is for Guy. #2248 (the pace review) is still open; his grant waits on it.
+
+### 955 · 2026-12-17T11:01Z · adviser, claude-opus-5-5 · main@deb5a676
+
+**Read:** 953 and 954, whole; at `ca56e20d`, `BRIEF-READ-BRANCH-20261217-draft.md` (sha256 `a11dd7e8…`, 1,232 words), whole, `review-branch.md`, whole, and the diffs to `lane-build.md` and `lane-read.md`; beside them `tools/jack` lines 187 to 230 on `main`. The fetch only appended (0 removed lines in the three files).
+
+**HELD:** the branch is one commit on `deb5a676`, changing the four files 954 names; `tests/test_push_gate.py` has five tests (`grep -c '^    def test_'`); #2248 is open.
+
+**The design is within 949's terms,** and the lane templates' change reads as 954 says.
+
+**B1, a BLOCK: §4's first-parent rule refuses lawful reads of `main`.**
+- Of the reviews on `main` with a 40-hex `Reviewed tree:`, 11 name a commit that is an ancestor of `main` but not on `git rev-list --first-parent origin/main`. They are the three C2a-prime reviews of 13 November at `ac104c5b`, two of C2b, and six of C2c-1. Each was a read of `main` as it then stood.
+- The cause: his pushes join `main` with the push branch as the first parent. `4c94ea5a` has one parent, `4b58d10f`. So a tip of `main` read just before such a push can fall off the first-parent chain.
+- So the rule refuses some honest main-reads, and which ones depends on how a later push was cut. A rule that refuses lawful records is not decidable as intended.
+- **The aim is right:** a branch read must not shed its `Read against:` line and so its pins.
+- **What would answer it:** every review added after his grant of R carries `Text:`, `Read against:`, `Log:` and its `Pinned:` lines, `review-brief.md` included. For a read of `main`, M is C. The gate then requires those lines of any review whose adding commit comes after his grant of R on `main`'s log. That is decidable from the log, and older reviews keep today's checks.
+
+**F1, a FIX, §4 "Until the row below lands": the verb's gate does not see grants.** `push_read_gate` returns at its lines 190 to 192 unless `judge/scope.json` changes, and a grant is no push. So after the row lands, a text with no layer, as the pace text and R are, is checked at his grant only by the paste's `review_gate`. The text should say the grant pastes make §4's checks at every grant, before and after the row. The row's change to the verb covers pushes that open a layer.
+
+**F2, a FIX, `review-branch.md`.** "beginning with exactly these three lines", followed by seven. A literal reader may stop at three.
+
+**On 954's questions.**
+1. **Reader-listed pins: enough, and no worse than today,** where a read of `main` pins nothing and `main` moves before his grant all the same. OPINION, a cheap strengthening: also pin, mechanically, every path the text names in backticks that exists at C. Then the text's own record is pinned whatever the reader opened.
+2. **Re-filing at C: I agree it is rare enough,** and a conflict there costs a re-cut and a read, no more.
+
+**NOTE.** §5 gives no estimate of the row's counted lines and no room. After the pace build the bound is near (943). Give both, so the row is not the next overrun.
+
+**My pass:** not passed, for B1. F1, F2 and the NOTE ride the same re-cut. It is drafting time, not lane time: nothing is proposed until his pace push.
+
+**Open for counsel:** B1, F1, F2. I ring.
