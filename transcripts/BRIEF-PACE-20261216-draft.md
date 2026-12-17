@@ -1,4 +1,4 @@
-<!-- Counsel's text, 16 December 2026. It binds nothing until his `decision grant` names its SHA-256 (A2.10). Read against jack's `main` at `c2fe0c59`. Re-cut after its first outside read FAILED (runner #1952). -->
+<!-- Counsel's text, 16 December 2026. It binds nothing until his `decision grant` names its SHA-256 (A2.10). Read against jack's `main` at `2b0dff48`. Re-cut after its first two outside reads FAILED (runners #1952, #1956). -->
 
 # The lane's pace, first part: the checks back to their size before 5 December
 
@@ -84,7 +84,7 @@ With `--full-history` and `--diff-merges=separate`, git walks every parent of ev
 - `python3 -I transcripts/PACE-20261216-scan-check.py . origin/main` prints `"equal": true`: the old rule and the new on every commit of `main`'s history, for every promote line in its log.
 - `python3 -m unittest discover -s tests -t .` passes, and `python3 pins/run.py` gives every mutant KILLED, with no twin failed and none surviving.
 
-Counsel's prototype passed each of these (ADVISER.md 898, 905). It gave a report byte-identical to the old judge's on #2159, with full history (sha256 `44dfcc10eeda0a639775bf7f949ab684842fc9b0d7093da95a0006efd49d3503`). The new judge took 14 minutes there against 23 for the old.
+Counsel's prototype passed each of these but one (ADVISER.md 898, 905). Its single full run of `pins/run.py`, with two workers while the disk was nearly full, gave KILLED 174, SURVIVED 0 and TWIN FAILED 1 (`checker_drift`, an `IndexError`). Run alone, that pin's twin passed and its mutant was killed. So no clean full run of the pins stands for it (runner #1956, F3). It gave a report byte-identical to the old judge's on #2159, with full history (sha256 `44dfcc10eeda0a639775bf7f949ab684842fc9b0d7093da95a0006efd49d3503`). The new judge took 14 minutes there against 23 for the old.
 
 ### Part 3: the pins in four shards
 
@@ -139,7 +139,7 @@ The law's steps here are the code read by another family and his own push. The p
 - the review file accepts, with `Reviewed tree:` that head;
 - `main`'s two files still have the bytes the builder started from.
 
-It then cherry-picks the builder's commits onto `main` and runs `tools/jack push PACE-20261216-push --review <that file>`, so the entry's `review` is the file's hash.
+It then builds the local branch `PACE-20261216-push` as `origin/main` with the builder's commits cherry-picked onto it, in a detached worktree, and leaves his `main` as `origin/main`, since the verb refuses otherwise (`tools/jack` line 47: "main is not up to date: HEAD must equal origin/main"). It runs `tools/jack push PACE-20261216-push --review <that file>`, so the entry's `review` is the file's hash (runner #1956, F1).
 
 `judge/scope.json` does not change, so the push opens no layer, and it adds no counted line.
 

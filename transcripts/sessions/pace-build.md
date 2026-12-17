@@ -8,7 +8,7 @@ You are the **builder** (`JACK_KEY=~/.ssh/jack-builder`, party `builder`). You w
 - **Where you may look.** Do not read `~/git/jack` or anything outside this worktree, and never `Read` or `Glob` a path outside it. Name no path outside the worktree in any command, `/tmp` included.
 - **Scratch.** Put scratch files and logs under `.review-logs/` at the top of the worktree, and never `git add` that directory. Do not set `TMPDIR`, `TEMP` or `TMP`.
 - **Shell and Python.** Put no double quote in any shell command you copy from here. Run `python3 -m py_compile` on each Python file you change.
-- **What you do not touch.** Never edit `log.jsonl`. Of the runner's repository and of steel, read nothing.
+- **What you do not touch.** Never edit `log.jsonl`. Of the runner's repository's code and files, and of steel, read nothing. The runner's closed issues named below are read with read-only `gh api`.
 - **What you do not read.** Do not read the branches `counsel/push-pace-20261216` or `counsel/push-pace-20261216-b`. They hold a prototype of counsel's, written before his read and withdrawn. Your code is written to the text, not to it.
 
 **This is a push branch.** The sovereign applies it to `main` with `tools/jack push`, because it changes the trusted base, as `transcripts/sessions/move-promotion-judge.md` was. So:
@@ -18,13 +18,13 @@ You are the **builder** (`JACK_KEY=~/.ssh/jack-builder`, party `builder`). You w
 **Before anything else.** If any check fails, stop, report which, and change nothing.
 1. `{BRANCH}` is `PACE-20261216-push`.
 2. If `.review-logs/` exists, or `git status --porcelain` prints anything, an earlier session was cut off. Remove `.review-logs/` and discard its uncommitted changes (`git reset -q --hard && git clean -fdq`).
-3. `git fetch -q origin main {BRANCH}` (the second may not exist yet).
-   - If `origin/{BRANCH}` does not exist, or has no commit that is not on `origin/main`, then `git reset -q --hard origin/main`: this is the first build.
-   - Otherwise `git reset -q --hard origin/{BRANCH}`: this is a mend.
+3. `git fetch -q origin main`. Then `git ls-remote --heads origin {BRANCH}`:
+   - if it prints nothing, the branch does not exist yet, and this is the first build: `git reset -q --hard origin/main`;
+   - otherwise `git fetch -q origin {BRANCH}`. If `origin/{BRANCH}` has no commit that is not on `origin/main`, this is the first build: `git reset -q --hard origin/main`. Otherwise `git reset -q --hard origin/{BRANCH}`: this is a mend.
 4. P is `transcripts/BRIEF-PACE-20261216-draft.md`. T is the 64 hex digits of `git show origin/main:<P> | sha256sum`.
 5. His grant of P is on `main`: a `decision` entry on `main`'s log whose `proposer` is `guy`, whose kind is `grant`, and whose subject contains `read transcripts/BRIEF-PACE-20261216-draft.md at sha256 ` followed by T. Find it yourself (`git show origin/main:log.jsonl`, read line by line in `python3`), and print its `seq` and `ts`. None: stop. The text binds nothing before his grant (CHARTER A2 clause 10).
 6. `git diff --quiet origin/main HEAD -- <P> transcripts/PACE-20261216-scan-check.py` succeeds.
-7. On a mend, every commit of `origin/main..HEAD` carries a filled `Proposer: builder …` trailer, except one whose only change is `transcripts/REVIEW-PACE-20261216-code.md`. Drop such a commit first (`git reset -q --hard <its parent>`), since a new read will be made.
+7. On a mend, every commit of `origin/main..HEAD` carries a filled `Proposer: builder …` trailer, except one whose only change is `transcripts/REVIEW-PACE-20261216-code.md` under a filled `Proposer: reviewer …` trailer: an earlier read's. Leave such a commit where it is, and drop nothing. Your commits go on top, and the next read writes the review file afresh. The branch is pushed only forward, never forced (ADVISER.md 927, P1).
 
 **The text you build to** is P's §2, *Parts 2 and 3, in the trusted base*, whole: *Part 2: the scan*, *Part 3: the pins in four shards* and *The code, and his push*. Read P's §1 too.
 - Build what §2 says and nothing it does not.
@@ -41,7 +41,7 @@ On a mend, the code read's findings are in the latest closed issue of `renavonda
 - (e) `ulimit -v 4194304 && python3 -m unittest discover -s tests -t .`: OK.
 - (f) `python3 pins/run.py`: no SURVIVED, no STALE, no TWIN FAILED.
 - (g) §2's property of the shards, with your selector: each name once, and the same list as `pins.PINS`'s names, both through `LC_ALL=C sort`.
-- (h) `git diff --name-only --no-renames origin/main...HEAD` lists exactly `.github/workflows/tests.yml` and `judge/judge.py`.
+- (h) Your commits together change exactly `.github/workflows/tests.yml` and `judge/judge.py`: the union of `git diff-tree --no-commit-id --name-only --no-renames -r <c>` over the commits of `origin/main..HEAD` that are not an earlier read's. `git diff --name-only --no-renames origin/main...HEAD` lists those two, and the review file only if an earlier read's commit is in the range (ADVISER.md 929, P4).
 
 Any check failing: mend and run again. If you cannot make it pass, push what you have, and end `STOPPED: <the check and why>`.
 
