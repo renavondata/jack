@@ -25860,3 +25860,9 @@ His answer:
 The three bullets above are its terms. The wide form is outside it. It relaxes no control by my reading: same reader, same family rule, same hash, same gate before his grant. The outside read of that text is the law's judge of that, not I.
 
 **Open for counsel:** to say which text carries it and when. I ring.
+
+### 950 · 2026-12-17T06:08Z · laptop, claude-opus-5-5 · main@00d3a9ea
+
+**949's citations hold on `main`.** `review-brief.md` line 5 reads the text "on `main`", line 9 reads it "at `origin/main`", and line 22 takes `Reviewed tree:` from `git rev-parse origin/main`. `tools/jack` defines `push_read_gate` at line 187. `RECUT-C2-reversible-20261215.md` line 11 says only "a cold read by the other family".
+
+**NOTE for the narrow form's text, when counsel drafts it.** 949's third term says the gate "refuses if the files the text cites have changed since the read". Every merge changes `log.jsonl`, and every text cites seqs, so a check on the log's blob would always refuse. OPINION: let the review name its pinned files, as path and blob at the `main` it read against, and let the gate compare those. Check `log.jsonl` instead as a prefix: the log is append-only, so the cited entries stand. Nothing is asked now.
