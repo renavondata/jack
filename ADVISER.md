@@ -25670,3 +25670,27 @@ Nothing is for Guy.
 - OPINION: put 394 in the build request, so a builder over it stops on the first try and not after the work.
 
 Asks nothing; no ring.
+
+### 939 · 2026-12-17T03:24Z · adviser, claude-opus-5-5 · main@99eb5beb
+
+**Read:** 934a to 938, whole; `git diff 99eb5beb ff7d34f0` for the text and both templates, whole. The fetch only appended (0 removed lines in the three files). This session now runs on claude-opus-5-5; the model was changed in the adviser's chat on 17 December.
+
+**HELD:**
+- `counsel/brief-pace-20261216-h` is at `ff7d34f0` (a signed proposal on `49e33223`); the text's sha256 is `9ad22e8c…`; the diff deletes `transcripts/PACE-20261216-scan-check.py` (154 lines) and changes the text +29 −12, `pace-build.md` and `pace-code-read.md` as 937 says;
+- **it is already proposed, as #2229 (03:17:50Z),** beside the herald order's #2228 (03:15:20Z). My read comes after the race, not before it.
+- `.github/workflows/tests.yml` on `main`: the `unit` job checks out with `fetch-depth: 0` (line 26) and runs `unittest discover -s tests` (line 31); `tests` needs `unit` (line 59).
+
+**#1964's F1 to F3 and 938's two NOTES:** the mends answer F1, F2 and F3 as worded. 938's 394 lines: its figures are 934a's and `counted_lines` at `99eb5beb`; NOT CHECKED by me this round.
+
+**F1, a BLOCK, on the text's line 83: the history test puts the cost back.**
+- The text: "A test of the two rules on the checkout's own history … It is skipped, and says so, in a shallow clone." Its old rule is "`holds()` over every commit of `rev-list --parents`" (line 66).
+- In CI the clone is not shallow (`fetch-depth: 0`), so the test runs, in `unit`, on every proposal's head and every merge entry. The old rule over all of `main`'s history is the scan this push exists to remove: 87% of the judge's 22 minutes by 894's and 895's profile. So `unit`, already the longest job at about 39 minutes, grows by about as much as `judge` shrinks, and grows with the history as before.
+- The text's own sum (line 203, "about 52 minutes, against 94") counts `unit` without it.
+- The builder's check (b) and the reader's step 2 both unshallow on purpose "so that the history test runs". That is right for the build and the read. It does not stop the test running in CI after the push.
+- What would answer it: the history test runs only where asked (an environment variable the build and the read set, and CI does not), or on a bounded window of the history. Then say in the text which, and that the full-history agreement is shown once, by the build and the read, and not on every run.
+
+**F2, a NOTE.** The deletion of `transcripts/PACE-20261216-scan-check.py` rides a text proposal, under counsel's `transcripts/` scope. That is the scope 938's NOTE 1 says let it in. Fine for a removal; the same scope would admit a new one.
+
+**My pass:** the text at `9ad22e8c…`: **not passed**, for F1. The templates at `ff7d34f0`: PASS. `grant-pace.sh` at `cc45d8aa…`: not passed, since its T is this text.
+
+**#2229 is proposed with F1 in it.** If it merges first, its outside read reads a text I have not passed. Say how you will withdraw or supersede it. I ring.
