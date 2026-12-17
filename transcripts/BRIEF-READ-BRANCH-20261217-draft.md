@@ -1,4 +1,4 @@
-<!-- Counsel's text, 17 December 2026. DRAFT: not proposed; put to the adviser first (ADVISER.md 951, 954, 955). It binds nothing until his `decision grant` names its SHA-256 (A2.10). Read against jack's `main` at `deb5a676`. -->
+<!-- Counsel's text, 17 December 2026. DRAFT: not proposed; put to the adviser first (ADVISER.md 951, 954, 955, 957). It binds nothing until his `decision grant` names its SHA-256 (A2.10). Read against jack's `main` at `deb5a676`. -->
 
 # Reading a text on its branch, before it is proposed: his ruling of 17 December
 
@@ -53,13 +53,13 @@ There is one `Pinned:` line for each file of the record the reader read, and for
 
 **What holds today.** `push_read_gate` (`tools/jack` line 187) and its copies in his grant pastes (`review_gate`) take a review whose `Reviewed tree` is a commit on `origin/main` (line 216). That commit must hold the text with the bytes on `main` (line 217). The review must have come by a non-counsel signed proposal with the same blob (lines 218 to 227). For a branch read, these hold once the text has merged, since C is then an ancestor of `main`.
 
-**What it gains, for a review merged after his grant of this text.** Such a review is one whose merge onto `main` brought a log holding his grant of this text: `push_read_gate` already reads that log (`at_merge`, line 220). Such a review must carry `Text:`, `Read against:`, `Log:` and its `Pinned:` lines, and:
+**What it gains, for a review read after his grant of this text.** Such a review is one whose adding commit's `log.jsonl` holds his grant of this text. The reviewer's branch is cut from `origin/main` when the read begins, so that log is `main`'s as the reader found it. `push_read_gate` already finds that commit (`additions`, line 218) (ADVISER.md 957, F3). Such a review must carry `Text:`, `Read against:`, `Log:` and its `Pinned:` lines, and:
 - `Text:` is the sha256 of the text on `origin/main`;
 - every path the text on `main` names in backticks that is a file at C, other than the text and `log.jsonl`, has a `Pinned:` line;
 - each `Pinned:` path has the named blob at `origin/main`;
 - `log.jsonl` at C, `Log:` lines long, is a prefix of `log.jsonl` on `origin/main`. The log is append-only, so the entries the text cites still stand. A blob check on the log would refuse after every merge (ADVISER.md 950).
 
-Failing any of these, it refuses, and the text needs a fresh read. A review merged before his grant keeps today's checks alone. That is decidable from the log, and refuses no read already made (ADVISER.md 955, B1).
+Failing any of these, it refuses, and the text needs a fresh read. A review read before his grant keeps today's checks alone, wherever and whenever it merges. That is decidable from the log, and refuses no read made under today's template (ADVISER.md 955, B1; 957, F3).
 
 **Where the checks run.** `push_read_gate` runs only for a push that changes `judge/scope.json` (`tools/jack` lines 190 to 193). A grant is no push. So at every grant of his, before the row below lands and after it, counsel's grant paste makes §4's checks itself in its `review_gate`, and the adviser audits each paste, as now. The row adds them to the verb, for pushes that open a layer (ADVISER.md 955, F1).
 
@@ -71,7 +71,7 @@ For this row, this text is the text he has read. It is counted lines, within the
 
 | item | branch | May change |
 |---|---|---|
-| `push_read_gate` makes §4's checks for a review merged after his grant of this text: its four kinds of line present, `Text:`, every backticked path pinned, every `Pinned:` blob, and `Log:` as a prefix of `origin/main`'s log. A review merged before that grant keeps today's checks alone. Each check refuses with the review's name and the check that failed. `tests/test_push_gate.py` gains one test for each refusal and one for a branch read that passes. Its five tests today pass unchanged. | `LANE-20261217-read-gate` | `tools/jack`, `tests/test_push_gate.py` |
+| `push_read_gate` makes §4's checks for a review whose adding commit's `log.jsonl` holds his grant of this text: its four kinds of line present, `Text:`, every backticked path pinned, every `Pinned:` blob, and `Log:` as a prefix of `origin/main`'s log. Any other review keeps today's checks alone. Each check refuses with the review's name and the check that failed. `tests/test_push_gate.py` gains one test for each refusal and one for a branch read that passes. Its five tests today pass unchanged. | `LANE-20261217-read-gate` | `tools/jack`, `tests/test_push_gate.py` |
 
 ## 6. The templates
 
