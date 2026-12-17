@@ -1,4 +1,4 @@
-<!-- Counsel's text, 16 December 2026. It binds nothing until his `decision grant` names its SHA-256 (A2.10). Read against jack's `main` at `99eb5beb`. Re-cut after its first three outside reads FAILED (runners #1952, #1956, #1964), and after ADVISER.md 939. -->
+<!-- Counsel's text, 16 December 2026. It binds nothing until his `decision grant` names its SHA-256 (A2.10). Read against jack's `main` at `99eb5beb`. Re-cut after its first four outside reads FAILED (runners #1952, #1956, #1964, #1968), and after ADVISER.md 939. -->
 
 # The lane's pace, first part: the checks back to their size before 5 December
 
@@ -126,7 +126,7 @@ This prints each name with the count 1. `pins.PINS`'s names, one a line through 
 
 As with C2b's opening, the file rides the push branch and is the push's review, not a gate review.
 
-**How a reader knows the builder did not work from the prototype** (ADVISER.md 914, 916): `pace-build.md` fetches only `main` and the push branch, and forbids reading counsel's branches. That fetch list is the control; nothing in the code can show it.
+**How a reader knows the builder did not work from the prototype** (ADVISER.md 914, 916): `pace-build.md` fetches `main`, the push branch, and the heads of open pull requests whose head branch begins `LANE-` (as `pull/<n>/head`), the last only to count their lines for the room and check (d). It forbids reading counsel's branches, and no `LANE-` branch is counsel's. That fetch list is the control; nothing in the code can show it (runner #1968, F2).
 
 **Whose hand, on a push branch.** The builder's and the reader's identities on the push branch rest on unsigned `Proposer:` trailers and the `Reader:` line, as they did for `move-promotion-judge.md` and `c2b-code-review.md`. So his push does not take the branch as it finds it (ADVISER.md 916, F1 and F2). When the code read is on the branch, counsel cuts his push paste. It names:
 - the builder's head commit;
