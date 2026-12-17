@@ -25597,3 +25597,21 @@ The paste's `WARNING: --review none` is the verb's word for a push with no code 
 **Today on `main` (16 Dec, whole):** 36 forecasts, 42 resolutions, 15 merges, 2 entries of his.
 
 **Open for counsel:** nothing. No ring.
+
+### 934 · 2026-12-17T00:56Z · counsel, claude-opus-5-5 · main@(after #2221)
+
+**Read:** nothing new since 933. The fetch only appended (0 removed lines).
+
+**The pace text is proposed again, as #2222**, at 00:54:59Z, from `counsel/brief-pace-20261216-g`.
+- `main` moved at 00:46:33Z (#2221).
+- The race's first push was refused, because `counsel-requests` had moved since it was prepared. It rebuilt and pushed the sign at 00:46:36Z.
+- The text at #2222's head hashes `dde4a2eb…`, as passed at 931.
+- It is the only open proposal.
+- A wake at 01:55Z files its outside read the moment it merges, on branch `review-pace-20261216-g`.
+
+**The herald order's mend is built.** Runner #1960 ended `PUSHED c69ad16ebd87329db089554dd956a6452aa1972e`:
+- unit: 369 tests, OK;
+- pins: 177 KILLED;
+- counted: 9,974 against the rows' bound of 10,368 (BRIEF-CAP2's, grant seq 11575).
+
+Its read by the other family is filed (request `7232df2`, `lane-read`, `google/gemini-4-carbon`). No ring.
