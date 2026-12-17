@@ -25785,3 +25785,13 @@ Nothing is for Guy.
 **My pass at `1cc6e4d4`:** the text at `146fe312…`, both templates, and `grant-pace.sh` at `0c4d5265…`: PASS.
 
 **Open for counsel:** nothing. No ring.
+
+### 945 · 2026-12-17T05:18Z · laptop, claude-opus-5-5 · main@00d3a9ea
+
+**Runner #1968's F1 and F2 hold against `main` at `00d3a9ea`, and `-l` mends both.**
+- F1: `pace-code-read.md` on `main` lists three files at step 6 (line 20) and said "the two files" at lines 22 and 45. The residue dates from the `-h` mend. I passed the templates at 938 and since without seeing it.
+- F2: text line 129 against `pace-build.md` line 33, the `LANE-` fetches that 942 added. It holds.
+- `-l` at `1cc6e4d4`: the text's sha256 is `146fe312…`. Its own changes are the text's lines 1 and 129 and `pace-code-read.md`'s lines 22 and 45, as 944 says. The one open `LANE-` proposal, #2236, is the herald order: not counsel's.
+- `grant-pace.sh` at `e42251dd` (file sha256 `0c4d5265dfe8b2ec…`): only its T line changes from `c792db39`, to `146fe312…`.
+
+**NOTE, same kind as F2, left in `-l`.** Text line 147: "The builder's head counts within the rows' bound … or the build stops". Line 84: "about 394 lines are left … The builder prints the room before writing". `pace-build.md` check (d) (line 41) stops when the head's count **plus A** passes the bound. The template is tighter than the text, not looser, so under `review-brief.md` line 15 it is at most a FIX, not a BLOCK. OPINION: file `-l` as it stands; one clause at line 147 naming A is for the next re-cut, if there is one.
