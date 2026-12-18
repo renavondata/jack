@@ -31,7 +31,7 @@ You are a **reader** and, if the branch passes, the **reviewer** (`JACK_KEY=~/.s
 2. **Are the verdicts the same?** Run §2's acceptance checks yourself, polled in calls of at most ten minutes, each under `nohup` with output under `.read-scratch/`. Each must hold.
    - `python3 -m unittest tests.test_promotion_judge`.
    - `JACK_SCAN_HISTORY=1 python3 -m unittest -v tests.test_promotion_scan`, unshallowed first if need be: none skipped. Without the variable: the history test alone skipped. `grep -c JACK_SCAN_HISTORY .github/workflows/tests.yml` prints 0.
-   - The five mutants, each applied by hand to a scratch copy under `.read-scratch/`, each making `tests.test_promotion_scan` fail there.
+   - The five mutants, each applied by hand to a scratch copy of `judge/` and `tests/` only under `.read-scratch/`, one at a time and removed before the next: the unmutated copy first, which must pass, then each mutant, which must make `tests.test_promotion_scan` fail with a test failure, not an error. Never copy the whole tree: five copies of it ran a session out of memory (`pace-build.md` check (c)).
    - Do the file's cases match P §2's list, one test each? Does its old rule read the log at every commit, as `promotion_checks` did?
    - `ulimit -v 4194304 && python3 -m unittest discover -s tests -t .`.
    - `python3 pins/run.py`.
