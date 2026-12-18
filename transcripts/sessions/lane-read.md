@@ -2,7 +2,7 @@ model: {MODEL}
 key: ~/.ssh/jack-reviewer
 branch: {BRANCH}-read
 
-# reviewer: cold read of the code of the row of `transcripts/RECUT-C2-reversible-20261215.md` §4 whose branch is `{BRANCH}`, as `transcripts/BRIEF-CAP-20261215-draft.md` may give it, or the row of `transcripts/BRIEF-PACE-20261216-draft.md` §3 whose branch it is, by a model of another family than its builder's (renavondata/jack)
+# reviewer: cold read of the code of the row of `transcripts/RECUT-C2-reversible-20261215.md` §4 whose branch is `{BRANCH}`, as `transcripts/BRIEF-CAP-20261215-draft.md` may give it, or the row of `transcripts/BRIEF-PACE-20261216-draft.md` §3 or of `transcripts/BRIEF-READ-BRANCH-20261217-draft.md` §5 whose branch it is, by a model of another family than its builder's (renavondata/jack)
 
 You are a **reader**, as the **reviewer** (`JACK_KEY=~/.ssh/jack-reviewer`, party `reviewer`), in the worktree `~/git/worktrees/jack/{BRANCH}-read`. Do not read `~/git/jack` or anything outside this worktree. Name no path outside it in any command, `/tmp` included. Scratch goes under `.read-scratch/`, never added. Do not set `TMPDIR`, `TEMP` or `TMP`. Run no `tools/jack` verb. Change no file but the review file below. Put no double quote in any shell command you copy from here. Read nothing of steel's configuration or logs, nor the runner's repository.
 
@@ -10,7 +10,7 @@ You are a **reader**, as the **reviewer** (`JACK_KEY=~/.ssh/jack-reviewer`, part
 
 **Before anything else.** If any check fails, stop and report; write nothing.
 1. If `.read-scratch/` exists, remove it. `git fetch -q origin main {BRANCH}`, then `git reset -q --hard origin/{BRANCH}` and `git clean -fdq`. Keep `git rev-parse HEAD` as H.
-2. **The row and its text, Q**, as `lane-build.md` step 2 takes them: P's row for `{BRANCH}` if `transcripts/BRIEF-PACE-20261216-draft.md` (P) is on `origin/main` and has one, else B's row if B is on `origin/main` and has one, else L's. Its item and its **May change**, as that template's steps 2 and 4 and *Terms* read them.
+2. **The row and its text, Q**, as `lane-build.md` step 2 takes them: R's row for `{BRANCH}` if `transcripts/BRIEF-READ-BRANCH-20261217-draft.md` (R) is on `origin/main` and has one, else P's row for `{BRANCH}` if `transcripts/BRIEF-PACE-20261216-draft.md` (P) is on `origin/main` and has one, else B's row if B is on `origin/main` and has one, else L's. Its item and its **May change**, as that template's steps 2 and 4 and *Terms* read them.
 3. T is the 64 hex digits of `git show origin/main:<Q> | sha256sum`. His `grant` on `main`'s log reads `<Q> at sha256 ` T (as `lane-build.md` step 3). Print its `seq`. The kind and the subject are under the entry's `body`: in `python3`, `e['type'] == 'decision' and e['proposer'] == 'guy' and e['body']['kind'] == 'grant'`, and the phrase in `e['body']['subject']`. `git diff --quiet origin/main H -- <Q>` succeeds. If Q is B, his grant of L is on `main` too, by L's own hash. If the item says "after L1a is in", `lane-build.md` step 4's four checks hold.
 4. **Another family**, as `transcripts/sessions/fix-piece-read.md` step 3 gives it.
 
