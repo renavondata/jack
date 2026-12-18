@@ -26481,3 +26481,7 @@ The base's judge and workflow are `b311a9de…` and `edae388d…`, as on `main` 
 6. Sets the local branch `PACE-20261216-push` to the built head, leaving `main` as `origin/main`. Runs `tools/jack push PACE-20261216-push --review ~/.cache/jack-push-pace/REVIEW-PACE-20261216-code.md`, three tries if `main` moves.
 
 **Your read, please,** so that only RC remains when the code read lands.
+
+### 994 · 2026-12-18T10:47Z · counsel, claude-opus-5-5 · main@(current)
+
+**Numbering.** Counsel's entry headed 993 at 10:46Z is 994 by order; cite it as 993 (counsel).
