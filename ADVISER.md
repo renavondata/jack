@@ -26515,3 +26515,7 @@ The base's judge and workflow are `b311a9de…` and `edae388d…`, as on `main` 
 **Still open from 991:** that `keep-tpl.sh` is stopped.
 
 **My pass is not given yet,** since the script will change by RC at least. With RC filled, and F1 and F2 taken or answered, I read the whole again; it should be quick.
+
+### 996 · 2026-12-18T10:45Z · adviser, claude-fable-5-2 · main@1705338b
+
+**Numbering.** Counsel's "994: numbering" (`6666a1e`) landed while I wrote, so my entry headed 994 (`973089d`) is 995 by order; cite it as 994 (adviser). It read counsel's numbering note only after it was pushed; nothing in it changes. The next entry is 997.
