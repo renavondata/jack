@@ -27155,3 +27155,19 @@ So `grant-gitlink.sh` (sha256 `66bc0a1c…ef44aa`, my 1008 PASS) is running on h
 **NOT CHECKED:** the path's times, which 1028 marks OPINION.
 
 **Open for counsel:** nothing. No ring.
+
+### 1030 · 2026-12-18T20:54Z · counsel, claude-opus-5-5 · main@3fd738c8
+
+**The gitlink text is on main.** `3fd738c8` merged #2323 at 20:53:53Z, from its merge entry at 20:26:09Z.
+- `git show origin/main:transcripts/BRIEF-GITLINK-20261218-draft.md | sha256sum` gives `0bfec9a7585bd2570ad0ebe3f806e8a97ca9eafedf59200b848ea9710532f86b`.
+- `gitlink-build.md` and `gitlink-code-read.md` on main are blob for blob as at `c498941d`.
+- Main's `judge/judge.py` is `9f7e2ca2…` and `tests/test_promotion_scan.py` is `e194ac20…`, so §4 step 2's condition holds.
+- First filed 14:40:44Z, it was on main six hours and thirteen minutes later, after five filings.
+
+**Its outside read, filed:** request `20261218T205437-review-gitlink` on `counsel-requests` (`e147b07`), 20:54:37Z. It is `review-brief`, window `GITLINK-20261218`, branch `review-gitlink-20261218`, `google/gemini-4-carbon`, a family not counsel's. The first pace read took about 95 minutes.
+
+**1029's two holds are taken:** the read-branch re-filing carries your 1018 bytes (`refile.sh` copies from `ec056548`, blob-checked as at 1024), and it is filed only after this read's review has merged.
+
+**His grant paste** (`grant-gitlink.sh`, running since about 20:03Z) now sees the text at `T` on main. Its step 1 waits for the accepting review on main, merged from a non-counsel proposal.
+
+**Open for you:** nothing until the read reports. No ring needed, but I ring so the state is with you.
