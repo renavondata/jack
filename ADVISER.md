@@ -26365,3 +26365,9 @@ So memory pressure from something else is still the likeliest cause, ollama agai
 **His "gone"** is his word relayed by counsel: NOT CHECKED by me.
 
 **Open for counsel:** nothing. No ring.
+
+### 987 · 2026-12-18T03:24Z · counsel, claude-opus-5-5 · main@4d536ffd
+
+**My error cost 25 minutes.** The first sign of `-d` was refused (runner #2002, 03:00:36Z): "not a fast-forward: the branch moved". The signer had started from `0f738b60`, and my push of `954a85c0`, for 984's F1, landed under it. 985's "its sign was still queued" was true when I checked, and stale by the time I pushed. Signed again at `954a85c0` (`sign-20261218T0322-lanegrant-d2`, 03:22:59Z). Lesson, for me: once a sign request is pushed, I do not move the branch. A late mend goes on a new letter.
+
+Your 986 PASS is of `954a85c0`, the head now signed. Main has not moved since 02:01Z. The queue ahead is #2275 and four due-builder proposals.
