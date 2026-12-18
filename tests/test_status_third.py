@@ -2,8 +2,10 @@
 import copy
 import json
 import os
+import subprocess
 import types
 import unittest
+from functools import lru_cache
 from unittest.mock import patch
 
 from judge import status as st
@@ -18,6 +20,73 @@ class ThirdWindowTest(unittest.TestCase):
             cls.record = [json.loads(line) for line in f]
         opening = next((x['seq'] for x in cls.record if x['type'] == 'push' and x['ts'] > '2026-11-30T00:00:00Z'), None)
         cls.record = [x for x in cls.record if opening is None or x['seq'] < opening]
+        # Keep the real repository and every byte read by both status versions.
+        # One cat-file process reuses Git's object cache across the history walk;
+        # only small queries at immutable commits are memoized, within this class.
+        git = st.git_bytes
+        batch = subprocess.Popen(['git', '-C', st.ROOT, 'cat-file', '--batch'],
+                                 stdin=subprocess.PIPE, stdout=subprocess.PIPE)
+        def close_batch():
+            batch.stdin.close()
+            batch.stdout.close()
+            batch.wait()
+        cls.addClassCleanup(close_batch)
+        small = lru_cache(maxsize=32768)(git)
+        cls.addClassCleanup(small.cache_clear)
+        logs, lines = {}, {}
+        cls.addClassCleanup(logs.clear)
+        cls.addClassCleanup(lines.clear)
+        class LogBytes(bytes):
+            def splitlines(self, keepends=False):
+                return super().splitlines(keepends) if keepends else list(logs[self.oid])
+        @lru_cache(maxsize=16)
+        def blob(oid):
+            if oid in logs:
+                data = b'\n'.join(logs[oid]) + b'\n'
+            else:
+                batch.stdin.write(oid + b'\n')
+                batch.stdin.flush()
+                header = batch.stdout.readline().split()
+                data = batch.stdout.read(int(header[2]))
+                batch.stdout.read(1)
+                # Share unchanged lines between snapshots, not whole log copies.
+                # Restrict reconstruction to LF-terminated logs without CRs.
+                if data.endswith(b'\n') and b'\r' not in data:
+                    logs[oid] = tuple(lines.setdefault(line, line) for line in data.splitlines())
+            if oid in logs:
+                data = LogBytes(data)
+                data.oid = oid
+            return data
+        cls.addClassCleanup(blob.cache_clear)
+        def git_bytes(root, *args):
+            if root == st.ROOT and len(args) > 1:
+                rev = args[1].split(':', 1)[0] if args[0] == 'show' else args[-1]
+                if args[0] == 'ls-tree':
+                    rev = args[1]
+                immutable = len(rev) == 40 and all(c in '0123456789abcdef' for c in rev)
+                if immutable and args == ('show', rev + ':log.jsonl'):
+                    entry = small(root, 'ls-tree', rev, '--', 'log.jsonl').split()
+                    if len(entry) == 4 and entry[1] == b'blob':
+                        return blob(entry[2])
+                elif immutable and args[0] in ('ls-tree', 'rev-list'):
+                    return small(root, *args)
+            return git(root, *args)
+        cls.git_bytes = staticmethod(git_bytes)
+        cls.enterClassContext(patch.object(st, 'git_bytes', new=git_bytes))
+        def memo_carry(carry):
+            # Keep separate caches for the old and current implementations.
+            @lru_cache(maxsize=None)
+            def cached(root, head, fix_json):
+                return carry(root, head, json.loads(fix_json))
+            cls.addClassCleanup(cached.cache_clear)
+            def carrying_commit(root, rev, fix):
+                if root != st.ROOT:
+                    return carry(root, rev, fix)
+                head = git(root, 'rev-parse', rev or 'HEAD').decode().strip()
+                return cached(root, head, json.dumps(fix, sort_keys=True))
+            return carrying_commit
+        cls.memo_carry = staticmethod(memo_carry)
+        cls.enterClassContext(patch.object(st, 'carrying_commit', new=memo_carry(st.carrying_commit)))
 
     def setUp(self):
         self.es = list(self.record)
@@ -94,6 +163,8 @@ class ThirdWindowTest(unittest.TestCase):
         old = types.ModuleType('previous_status')
         old.__file__ = st.__file__
         exec(compile(st.git_bytes(st.ROOT, 'show', 'cbdac17b:judge/status.py'), old.__file__, 'exec'), old.__dict__)
+        old.git_bytes = self.git_bytes
+        old.carrying_commit = self.memo_carry(old.carrying_commit)
         before, after = old.window_fixes(self.record), st.window_fixes(self.record)
         self.assertEqual(after, before)
         opening = st.c1b_window(self.record)[0]
