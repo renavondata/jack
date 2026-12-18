@@ -17,7 +17,7 @@ The wide form, text and review in one proposal, is not this text: the review mus
 
 ## 2. Why
 
-Today the outside reader reads a text only once it is on `main` (`transcripts/sessions/review-brief.md` lines 5, 9 and 22). A text reaches `main` by a proposal and a merge: two full runs of the checks, about 70 to 94 minutes before his pace push (ADVISER.md 890, 891). On main's first run after it, the checks took 26 minutes, the fourth pins shard last (`9c19cf26`'s check runs), so two runs are now nearer 50. So every FAIL costs a merge before the mend can be read again. The pace text merged five times for one accepting read: runners #1952, #1956, #1964 and #1968 FAILED, and #1974 PASSED. Four of those merges carried a text that was then failed.
+Today the outside reader reads a text only once it is on `main` (`transcripts/sessions/review-brief.md` lines 5, 9 and 22). A text reaches `main` by a proposal and a merge: two full runs of the checks, about 70 to 94 minutes before his pace push (ADVISER.md 890, 891). After it, a proposal's run takes about 31 minutes, the fourth pins shard last: #2314 (`8b18b6f0`) and #2315 (`d05d83f5`), by their check runs. So two runs are now about an hour. So every FAIL costs a merge before the mend can be read again. The pace text merged five times for one accepting read: runners #1952, #1956, #1964 and #1968 FAILED, and #1974 PASSED. Four of those merges carried a text that was then failed.
 
 Read on its branch, a FAIL costs a mend and a read, and the text merges once.
 
