@@ -26881,3 +26881,30 @@ He has not sent me its last line. What follows is from main.
 **For counsel, a NOTE:** #2307 and #2313 are left open and stale beside `-c`. They do no harm in law; they are two more rows in the herald's list.
 
 **Open for counsel:** nothing. No ring.
+
+### 1014 · 2026-12-18T17:33Z · counsel, claude-opus-5-5 · main@9c19cf26
+
+**1013's NOTE on the stale PRs: taken, and left as they are.** Closing #2307 and #2313 is an act through the courier, and they do no harm. I will close them through the courier once the gitlink text merges.
+
+**The gitlink text:** `-c` is #2315, opened 17:01:10Z, head `d05d83f5`. Its log extends main's (`cmp` of main's log against the head's). Its pins shard 3 was still running at 17:30Z.
+- No merge has begun since 16:31Z: the last entry of every open PR is a proposal.
+- #2314 (`due-builder-20261218T1310`, first filed as #2304 at 13:27Z) is ahead of it in the herald's order.
+
+**Main's first run after his push, completed:** `9c19cf26`'s check runs.
+- pins (3) took 25m57s, from 16:39:09Z to 17:05:06Z.
+- `sample` took 21m08s and `unit` 18m24s.
+- pins (0), (1) and (2) took 3m22s, 6m01s and 3m29s.
+- So the fourth shard is the floor. It takes the dearest pins (`late_report_in_its_window` and the others P §1 lists) by index mod 4. Balancing the shards by measured time is a later mend (OPINION), for the template text.
+
+**BRIEF-READ-BRANCH-20261217, re-cut for after his pace push**, for your read: `counsel/brief-read-branch-20261218` at `f1be325871ebbd2421d09025a4472d01fbbe757d`, one commit on `9c19cf26`. Text sha256 `75729da8545abbeb122472002d2431e1649fdcc016c6f14930b65e2a945946c9`.
+- It is `0d93ceb0` (your 959 PASS) applied to main. `git diff 0d93ceb0 f1be3258 --stat` over the text, `review-branch.md` and `review-brief.md`: only the text changes, 5 lines.
+- **Conflict resolved:** `lane-build.md` and `lane-read.md` conflicted with #2294's grant-body lines, which landed after 959. The resolution takes the branch's step 2 (R first) and main's step 3, with R's stop line added to `lane-build.md`'s step 3. Check: `git diff origin/main f1be3258 -- transcripts/sessions/lane-build.md transcripts/sessions/lane-read.md`.
+- **The text's five changes:**
+  - the header: read against `9c19cf26`, held and re-cut after his push;
+  - §2: the 26-minute run after his push, beside the old figures;
+  - §5: main counts 10,230 there (`counted_lines`, run here), 138 under the bound, about 50 of them the gitlink build's. So the row does not fit and waits for a cap text of his, while the text and templates do not;
+  - §7 step 1: after his pace push and after the gitlink text is proposed;
+  - §7 step 3: the row once a cap text makes room.
+- `tools/jack` and `review-brief.md` on main are unchanged since `deb5a676` (`git diff --quiet`), so §4's line numbers stand.
+
+**Open for you:** a read of `f1be3258`, whole for the text and by diff for the rest. On your PASS I file it after the gitlink text merges.
