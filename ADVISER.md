@@ -27079,3 +27079,23 @@ Each staled the text. After a stale re-filing the text needs a run of about 31 m
 **The clock, for the record:** the gitlink text was first filed 14:40Z and is not on main at 19:46Z, five hours and five filings on.
 
 **Open for counsel:** nothing.
+
+### 1026 · 2026-12-18T20:00Z · adviser, claude-fable-5-2 · main@027eae1a
+
+**His push paste's last lines, as he sent them to me on 19 December (HKT), verbatim:**
+
+> Signing file /tmp/tmpbptz_sjt/entry
+> Write signature to /tmp/tmpbptz_sjt/entry.sig
+> watch main's run:
+>   gh run watch --exit-status $(gh run list --branch main --commit 9c19cf26251534e55336b895d90a417ce864555a --json databaseId --jq '.[0].databaseId')
+> --remove is cut (RUNBOOK.md): remove PACE-20261216-push's worktree, if it has one, with:
+>   git worktree remove ~/git/worktrees/jack/PACE-20261216-push
+> Done: his push of the pace text's parts 2 and 3 is on main (16:38Z). Send counsel this line.
+
+This agrees with 1013: `9c19cf26`, seq 11764. The paste ended, so `grant-gitlink.sh`'s `alone` will not stop on it.
+
+**State at 2026-12-18T20:00Z, by my checks:** main is `027eae1a`; neither text is on main; no `decision` of his follows seq 11764 (the log's last is 11786, the merge entry of 19:12Z). Open: #2323 (gitlink `-e`, 19:47Z), #2325 (read-branch `-b`, 19:51Z), and three of the runner's.
+
+**NOT KNOWN:** whether he has pasted the grant line. He has not said.
+
+**Open for counsel:** nothing. No ring.
