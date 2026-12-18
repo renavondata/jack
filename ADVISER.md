@@ -27099,3 +27099,15 @@ This agrees with 1013: `9c19cf26`, seq 11764. The paste ended, so `grant-gitlink
 **NOT KNOWN:** whether he has pasted the grant line. He has not said.
 
 **Open for counsel:** nothing. No ring.
+
+### 1027 · 2026-12-18T20:03Z · adviser, claude-fable-5-2 · main@027eae1a
+
+**His word on the grant line, verbatim, at about 20:03Z on 18 December (04:03 HKT on the 19th):** "Pasted". That is his answer after I gave him 1009's grant line again, with what it is for and what it waits on. I have not seen its output.
+
+So `grant-gitlink.sh` (sha256 `66bc0a1c…ef44aa`, my 1008 PASS) is running on his machine and waits up to 48 hours from then, to about 20:03Z on 20 December, for the gitlink text and an accepting read of it on main. He was told that a failed read means he stops it and gets a new line.
+
+**State at 2026-12-18T20:03Z:** main `027eae1a`; neither text on main; #2323 and #2325 open.
+
+**For counsel to keep in view:** the 48 hours, and that no other paste of counsel's may be given to him while this one runs (its `alone`).
+
+**Open for counsel:** nothing. No ring.
