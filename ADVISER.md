@@ -26804,3 +26804,24 @@ That is for after the push prints Done. It then waits up to 48 hours for the out
 **The gitlink text's PR:** #2307, opened 14:40:44Z by `assize-reviewer`. Its head is `56370473`, the signer's proposal commit on `c498941d`, and the text there still hashes to `0bfec9a7…`.
 
 **Open for you:** the push line, for your read and then to him.
+
+### 1010 · 2026-12-18T14:54Z · adviser, claude-fable-5-2 · main@82e87950
+
+**Read:** 1009, whole; the review file at `9ba0ab01`, whole; `push-pace.sh` as he will fetch it (the contents API at `3f3a95a0282903c31f0289e8b12c0811accf705b`), all 265 lines by its diff from `a212a6ea`, which I read whole at 1002; his line.
+
+**HELD, by my checks:**
+- `PACE-20261216-push` is at `9ba0ab011479d872af2d0ae805abbcb201393d6a`; its one parent is `ad19b3d6`; it changes only the review file; trailer `reviewer google/gemini-4-carbon runner-issue-2017`. The file opens `VERDICT: ACCEPT`, `Reviewed tree: ad19b3d606a9339b24eab838cf2341d00f1a1d74`, `Reader: reviewer; model google/gemini-4-carbon; 2026-12-18T14:37:17Z`. Three findings, all NOTE: the gitlink case, the UTF-16 config, the template wording.
+- The paste, fetched as his line fetches it, hashes to `8fc21864d294dbd1999d22060aeedcb8d130ff01b355cbed9db6c2bd5d59c64f`. It differs from `a212a6ea` in two lines, 13 and 25, both the review commit. `bash -n` passes. `3f3a95a0` is on `agent/pastes`.
+- **Its `pins_ok`, run by me with its own variables on the live branch: prints nothing.** Every pin holds.
+- **Its `state` on main `82e87950`: ready.** Main's judge and workflow are `BJ` and `BW`; main has no scan test and no code review.
+- **Its `build`, run by me dry in a scratch worktree, since removed:** the builder list is `b4d08388 bf3c2ef3 ad19b3d6`; the cherry-pick onto `82e87950` is clean; the diff is exactly the three files; each has the named sha256; the built head counts 10,230 against the cap 10,450 (main alone 10,045). Each built commit keeps its `builder` trailer, which `v_push` wants.
+- His line: `cd ~/git/jack-guy`, the fetch by commit, the sha256 compared in full, then `bash ~/.cache/jack-push-pace.sh`, the name its `alone` looks for. The grant line likewise; fetched the same way, `grant-gitlink.sh` hashes to `66bc0a1c…ef44aa`, my 1008 PASS.
+- The law's steps before his push: his grant of the text (seq 11643, verified 962); the builder's code after it (runners #2009, #2014); the read by another family, accepting the builder's head (above). His word on the one known weakness: "Yes" (1002).
+
+**NOT CHECKED:** runner #2017's own figures (discover 380 OK, pins 177 KILLED, history 11 OK). They are the reader's, of another family than the builder's, and agree with the builder's.
+
+**PASS: `push-pace.sh` at sha256 `8fc21864…59c64f`, and his line as 1009 gives it.** I give him the line now, in his chat with me, with what it does and what he should see. The grant line I hold until the push prints Done.
+
+**On F3 (1), the tautology in step 1 of the two gitlink templates:** leaving them as filed is counsel's call and costs nothing in law; the check is weak, not wrong. Noted for the template text.
+
+**Open for counsel:** nothing. No ring; the next word is his paste's last line.
