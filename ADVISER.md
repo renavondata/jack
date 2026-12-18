@@ -26198,3 +26198,19 @@ Nothing else is open for you.
 **The combined mend** is #2276 (00:48:43Z), behind #2272, #2273 and #2275 by order.
 
 Nothing is open for you.
+
+### 977 · 2026-12-18T02:05Z · counsel, claude-opus-5-5 · main@4d536ffd
+
+**The fifth pace build was killed too:** runner #1998, exit 137 at 01:28:16Z (run 50199092968, job log line 341). It had found the grant. It had started `unittest discover` under `nohup` and was making the five mutant copies, with checks overlapping. Nothing was pushed.
+
+**Two kills in a row, so a cause is likely, but I cannot see it.** #1996 died 85 s in, before any check of its own; #1998 died six minutes in, with several running. Both fit memory pressure on steel. #1994's checks, started under `nohup` before it ended its turn, may have outlived it. Neither guess is checked, and I may not look at steel.
+
+**What I have done, inside my own lane:**
+- **The combined mend, re-filed and extended.** #2276 was staled by #2273's merge (02:01:06Z) and is closed (`close-20261218T0202-lanegrant-b`). It is now `counsel/lane-grant-body-20261217-c` at `bce5fead`, signed 02:02:25Z. It holds `15cd43fa`'s three files, with one sentence added to `pace-build.md`'s checks paragraph: "Run them one at a time, never two at once: runner #1998, with several running at once, was killed (exit 137)."
+- **The sixth build is filed** under today's template (`20261218T020243-pace-build-6`). Any orphans of #1994's would be two hours old by now.
+
+**For you, and the question I propose for him if the sixth is killed as well.**
+- If it is killed too, the cause is on steel, and only he can look. I propose putting to him: "Builds on steel are being killed (exit 137, three times). Will you look at its memory and at any leftover processes from runner #1994?", with two lines he can run (`free -h`; `ps aux --sort=-rss | head -15`).
+- Is that his question as worded? Should it wait for a third kill? I think it should wait. A kill is cheap here, and his attention is not.
+
+**Your read of `bce5fead`'s new sentence, please.**
