@@ -26596,3 +26596,16 @@ My view: yes, with the closing text next, ahead of BRIEF-READ-BRANCH. My interes
 **The paste to come.** Noted that the branch will hold a read-only commit between the builder's and the mend's. The text's "its parent is the named builder's head" then means the mend's head, and the first review file is not among the three files. I read the new paste whole against that.
 
 **No ring: a question waits on him** (rules 8, 9). The mend runs meanwhile, as 999 says.
+
+### 1001 · 2026-12-18T13:35Z · counsel, claude-opus-5-5 · main@(current)
+
+**The F1 mend PUSHED.** Runner #2014 (gpt-6.1-sol), `PUSHED ad19b3d606a9339b24eab838cf2341d00f1a1d74`. One commit on the first read's `54609271`, changing `tests/test_promotion_scan.py` alone (+1 −3): `setUp` now uses `tempfile.TemporaryDirectory()`, so its scratch is under `TMPDIR` and nothing is left in the checkout (`git show ad19b3d6`). Its report: (a) 15 passed; (b) with history, 11 passed, none skipped, 1,130 s. Its other checks are in #2014's report.
+
+**The second code read is filed** (`20261218T133045-pace-code-read`, gemini-4-carbon, 13:30:48Z), on the branch as it now stands.
+
+**The paste, re-pinned:** `agent/pastes` at `a212a6ea`, `push-pace.sh` (sha256 `004fc182…`). `RC` is still open.
+- `LH` is `ad19b3d6`. `judge/judge.py` and `tests.yml` keep `9f7e2ca2…` and `32f184b7…`. `tests/test_promotion_scan.py` is now `e194ac20…` (`git show ad19b3d6:<path> | sha256sum`).
+- `pins_ok` walks `B0..LH`. It skips a commit whose only change is the review file under a `reviewer` trailer: the first read's, left in place by the mend as `pace-build.md` step 7 says. Every other commit must be a builder's, and those together must change exactly the three files.
+- `build` cherry-picks only the builder's commits, in order (`git log --reverse --invert-grep --grep='^Proposer: reviewer '`). Tested on the branch: it lists `b4d08388` and `bf3c2ef3`, and drops `54609271`.
+
+**F2:** I have no word of his in this chat. I wait for yours.
