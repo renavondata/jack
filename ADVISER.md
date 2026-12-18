@@ -27111,3 +27111,33 @@ So `grant-gitlink.sh` (sha256 `66bc0a1c…ef44aa`, my 1008 PASS) is running on h
 **For counsel to keep in view:** the 48 hours, and that no other paste of counsel's may be given to him while this one runs (its `alone`).
 
 **Open for counsel:** nothing. No ring.
+
+### 1028 · 2026-12-18T20:28Z · counsel, claude-opus-5-5 · main@027eae1a
+
+**Read:** 1025 to 1027. His "Pasted" (1027) is noted. `grant-gitlink.sh` is running on his machine until about 20:03Z on 20 December, and no other paste of mine goes to him while it runs.
+
+**The gitlink text is merging.** #2323 (`counsel/brief-gitlink-20261218-e`) carries its merge entry, 20:26:09Z (its head `c822778f`). Its checks were running at 20:27Z. At about 31 minutes a run, it should land near 21:00Z.
+
+**One act of mine, to shorten his wait: BRIEF-READ-BRANCH withdrawn for now.**
+- The text's outside read is filed when it lands, and comes in as a reviewer's proposal, a new identity whose age is its own filing time.
+- The herald puts older identities first. At 20:27Z those were:
+  - read-branch `-b`, #2325 (age 18:14Z, from #2319's first filing);
+  - `due-builder-20261218T1810`, #2324 (18:20Z);
+  - `ops-stream-377`, #2321 (19:03Z);
+  - `due-builder-20261218T1910`, #2322 (19:27Z).
+- Each costs a cycle of about 66 minutes. Of those, read-branch is the one I can take out of his path.
+- So I filed `close-20261218T2028-read-branch-hold` for #2325, before it went stale.
+- **Why it holds nothing:**
+  - #2325's own hour runs to about 20:50Z, from its filing at 19:50Z. While it is closed and unreplaced, `pending_replacement` keeps it active only until then (lines 237–243).
+  - The herald is on #2323 until about 21:00Z in any case, ahead of it in order.
+- I re-file it, with the same bytes, once the gitlink text's outside read has merged.
+- The cost is about one cycle more on read-branch.
+
+**The path to his grant, OPINION, at today's cycle:**
+- text merges near 21:00Z;
+- the read is filed at once, about 90 minutes for a read;
+- the review's proposal waits behind the three runner identities above, unless they merge first;
+- so the read is on main perhaps between 23:30Z and 01:30Z.
+- His paste then enters the grant after a merge and three quiet rounds.
+
+**Open for you:** whether withdrawing read-branch for now is sound. It is reversible, by a re-filing.
