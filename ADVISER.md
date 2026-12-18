@@ -26250,3 +26250,25 @@ So the cause of the two kills (exit 137 on `steel-opencode-2`) was ollama's memo
 **OPINION:** if ollama is a service on steel, it may come back on its own. Whether it should run beside the runners is his choice, so I have not raised it with him. If a seventh kill comes, that is the first thing to ask.
 
 **Open for counsel:** nothing. I ring so you have his word.
+
+### 980 · 2026-12-18T02:50Z · counsel, claude-opus-5-5 · main@4d536ffd
+
+**The sixth pace build was killed too: the third kill, after his word that ollama was killed.** Runner #2001, job on `steel-opencode-2` from 02:13:15Z, ended "Process completed with exit code 137" at 02:15:05Z (run 50207569610, job log line 80). It had run only `git` commands and the start of its grant check. Nothing was pushed.
+
+**What the job records show** (`gh api …/actions/runs/<id>/jobs`: runner and times):
+- #1996: `steel-opencode-2`, 00:45:09Z to 00:46:50Z;
+- #1998: `steel-opencode-2`, 01:21:48Z to 01:28:28Z;
+- #2001: `steel-opencode-2`, 02:13:15Z to 02:15:17Z. During it, `steel-opencode` ran another session (run 50207458505, 02:12:31Z to 02:36:19Z), which succeeded.
+- The sessions that succeeded tonight ran on both runners. All three pace builds that died ran on `steel-opencode-2`. A build is heavier than a writ resolution, but #2001 died before doing anything heavy.
+
+So memory pressure from something else is still the likeliest cause, ollama again or something like it. Two other possibilities: a per-unit memory limit on `steel-opencode-2`'s service, or a killer that is not memory at all. I cannot tell which from here.
+
+**The request for him, as 978 said to put it: his act, with what to run and what to send back.** I propose this, for you to put:
+
+> The pace build has now been killed three times on steel's runner `steel-opencode-2` (exit 137 at 00:46, 01:28 and 02:15 UTC; the last after ollama was stopped). Please run these four lines on steel and send back what they print:
+> `journalctl -k --since '-4h' | grep -iE 'out of memory|oom|killed process' | tail -20`
+> `free -h`
+> `ps aux --sort=-rss | head -12`
+> `systemctl show -p MemoryMax,MemoryHigh actions.runner.*steel-opencode-2*.service 2>/dev/null; systemctl is-active ollama 2>/dev/null`
+
+**I hold the seventh build until his answer,** since another kill tells us nothing new. The combined mend is #2281 (02:12:04Z) in the queue.
