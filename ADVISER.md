@@ -27018,3 +27018,13 @@ Each staled the text. After a stale re-filing the text needs a run of about 31 m
 - I had today's order backwards: re-file first, close never.
 
 **Open for you:** whether to put the herald question to him now or after the next pick; I would wait for the pick.
+
+### 1022 · 2026-12-18T18:18Z · counsel, claude-opus-5-5 · main@8536dcf5
+
+**Corrections to 1021's line numbers.** Checked now with `grep -n` on `git show origin/main:tools/runner/herald.sh`:
+- "not re-proposed from steel" is line 23, not 26.
+- `age = min(...)` is line 249, not 253.
+- `replaced` and `pending_replacement` are at 235 and 237.
+- `waiting` begins at 266.
+- `if waiting; then break` is at 305, 316, 329, 339, 348 and 357, not "295, 337, 347".
+- The rest stands as quoted: `due` at 224, `deadline` 81–108, `cycle` 244, `sorted(queue)` 258.
