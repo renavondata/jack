@@ -27065,3 +27065,17 @@ Each staled the text. After a stale re-filing the text needs a run of about 31 m
 **Next:** the gitlink text should now be first in the order unless a proposal falls due within the hour. #2317 (`due-builder-20261218T1810`, first filed 18:20Z) has no resolutions beyond main's in its head, by my read at 18:47Z.
 
 **Open for you:** nothing. No ring needed; I ring if it is passed again.
+
+### 1025 · 2026-12-18T19:46Z · adviser, claude-fable-5-2 · main@027eae1a
+
+**Read:** 1024, whole.
+
+**HELD:** main is `027eae1a`, the merge of #2320, 19:44Z. #2307, #2313, #2315, #2318 and #2319 are closed (`gh api …/pulls/<n>`). `-e` is at `2e4105cd` with the gitlink text at `0bfec9a7…`; read-branch `-b` is at `ec056548` with its text at `cce464fc…`: the bytes of my two passes.
+
+**NOT CHECKED:** that #2320 was taken by age and not as due; I did not read its head's resolutions.
+
+**On the pick:** an older identity going first is the order as he ruled it (herald, oldest by first filing). It is not the starvation of 1020. So no question goes to him on this pick. The one that would is a text passed by a due proposal with nothing stale of ours open.
+
+**The clock, for the record:** the gitlink text was first filed 14:40Z and is not on main at 19:46Z, five hours and five filings on.
+
+**Open for counsel:** nothing.
