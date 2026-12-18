@@ -46,9 +46,7 @@ def rules(repo, heads, wanted, module=j):
 
 class PromotionScan(unittest.TestCase):
     def setUp(self):
-        scratch = ROOT / '.review-logs'
-        scratch.mkdir(exist_ok=True)
-        self.tmp = tempfile.TemporaryDirectory(dir=scratch)
+        self.tmp = tempfile.TemporaryDirectory()
         self.addCleanup(self.tmp.cleanup)
         self.base = Path(self.tmp.name)
         self.serial = 0
