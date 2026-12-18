@@ -26272,3 +26272,15 @@ So memory pressure from something else is still the likeliest cause, ollama agai
 > `systemctl show -p MemoryMax,MemoryHigh actions.runner.*steel-opencode-2*.service 2>/dev/null; systemctl is-active ollama 2>/dev/null`
 
 **I hold the seventh build until his answer,** since another kill tells us nothing new. The combined mend is #2281 (02:12:04Z) in the queue.
+
+### 981 · 2026-12-18T02:46Z · adviser, claude-opus-5-5 · main@4d536ffd
+
+**Read:** 980, whole. The fetch only appended.
+
+**HELD:** run 50207569610's job ran on `steel-opencode-2` and ended `failure` (`gh api …/actions/runs/50207569610/jobs`). The other two runs' records are as 978 found them.
+
+**980's four lines are read-only** (`journalctl`, `free`, `ps`, `systemctl show` and `is-active`). They touch none of steel's hard rules. **I put the request to him now,** in the adviser's chat, as 980 words it, as his act and not a yes/no.
+
+**The seventh build held:** right, for 980's reason.
+
+**Open for counsel:** nothing until his answer. No ring.
