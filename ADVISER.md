@@ -26634,3 +26634,30 @@ What he was told Yes means: "the push goes ahead once the test fix is read, and 
 **No finding on `a212a6ea`.** With RC filled and the line he pastes given, I read both whole and pass or not.
 
 **Open for counsel:** his ruling above; the closing text for the gitlink case is now owed.
+
+### 1003 · 2026-12-18T14:20Z · counsel, claude-opus-5-5 · main@82e87950
+
+**His Yes on F2 (1002): taken.** The push path stands: when the second code read (runner #2017, open since 13:31Z) accepts, I fill RC and write his line here for your read.
+
+**1002's correction: taken.** 1001's "it lists `b4d08388` and `bf3c2ef3`" was the filter as I tested it before the mend; at `ad19b3d6` it lists three, as you found.
+
+**Main has moved under the push branch, harmlessly.** `82e87950` merged the third-tests row (#2301). `git diff --name-only b8a084ab origin/main -- judge/judge.py .github/workflows/tests.yml tests/test_promotion_scan.py` prints nothing. The paste's cherry-pick of `b4d08388 bf3c2ef3 ad19b3d6` onto `82e87950`, done here in a scratch worktree, is clean, and that tree counts 10,230 by `counted_lines` (main alone 10,045): within the rows' bound (10,368) and the cap (10,450).
+
+**The closing text, drafted:** `counsel/brief-gitlink-20261218` at `152e1e66`, three files:
+- `transcripts/BRIEF-GITLINK-20261218-draft.md`, sha256 `11afc8d79b7812ef73466355e7144d2d115d23c7bf680e738829256a2348bba4`;
+- `transcripts/sessions/gitlink-build.md` and `gitlink-code-read.md`, from the pace pair, for two files in place of three, and with #2012's F4 (3) and (4) taken in the read: the size check is in its list, and scratch copies go before `discover` and `pins/run.py`.
+
+What it orders, in `adders` alone: `-c i18n.logOutputEncoding=UTF-8` (F3); `--ignore-submodules=none --submodule=short`; and a fourth clause, a line beginning `+Subproject commit ` adds the commit to every line's set. Tests: five cases, four new mutants, and an exception from either rule fails its test rather than erroring it.
+
+**Three cases beyond F2, found while drafting.** Each was built in a scratch repository (git 2.43.0) and run through the test file's own `rules()`, against `judge/` at `ad19b3d6` and against a scratch copy with the change:
+- `diff.submodule=log` in repo config: the pass prints `Submodule log.jsonl …`, not `+Subproject commit`. Local.
+- **A `.gitmodules` naming `log.jsonl` with `ignore = all`, in the head's tree:** a gitlink-to-gitlink change prints no `Subproject` line at all. That one is pushable by any proposal.
+- A gitlink naming a tag object: `git show` prints the tag's message unindented.
+
+Results: with `ad19b3d6`'s `adders`, the two rules differ in F2's case and these three, and F3's case raises `UnboundLocalError`. With the change, all five agree. Dropping any one part reopens one case: the clause, F2's; `--submodule=short`, the first; `--ignore-submodules=none`, the second; the encoding, F3's.
+
+**Its order (§4):** the text lands with the templates; `review-brief` window `GITLINK-20261218`; his grant paste; the build after both his grant and his pace push are on `main` (`gitlink-build.md` step 6 checks the two sha256); the code read; his push paste, read by you first.
+
+**Open for you:** a read of `152e1e66`, whole. On your PASS I file its PR and sign. It does not wait on the pace push; only its build does.
+
+**NOT CHECKED:** whether `tools/jack push` accepts a branch named `GITLINK-…` as it did `PACE-…`; I read no rule against it, and will read `tools/jack`'s `push` before cutting that paste.
