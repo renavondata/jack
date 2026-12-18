@@ -25,12 +25,12 @@ You are a **reader** and, if the branch passes, the **reviewer** (`JACK_KEY=~/.s
 1. Does the code do what P §2 says, and nothing it does not? `adders`: its exact `git log` options and `-c` settings, and its four clauses. Nothing else of `judge/judge.py` changed. A behaviour P §2 does not order is a BLOCK.
 2. **Do the checks hold?** Run P §2's acceptance checks yourself, one at a time and never two at once, each under `nohup` with output under `.read-scratch/`, polled in calls of at most ten minutes. Report each one's result and time.
    - `python3 -m unittest tests.test_promotion_judge`.
-   - `JACK_SCAN_HISTORY=1 python3 -m unittest -v tests.test_promotion_scan`, unshallowed first if need be: none skipped. Without the variable: the history test alone skipped.
+   - `JACK_SCAN_HISTORY=1 python3 -m unittest -v tests.test_promotion_scan`, unshallowed first if need be: none skipped. Without the variable: the history test alone skipped. Then `git status --porcelain --ignored` lists nothing but `.read-scratch/` and `__pycache__/` directories: the tests leave nothing in the checkout (runner #2012, F1).
    - P's mutants (6) to (9), each applied by hand to a scratch copy of `judge/` and `tests/` only under `.read-scratch/`, one at a time and removed before the next: the unmutated copy first, which must pass, then each mutant, which must make `tests.test_promotion_scan` fail with a test failure, not an error. Never copy the whole tree: copies of it ran a session out of memory on 18 December.
    - Do the file's new cases match P §2's list, one test each? Does an exception from either rule fail its test rather than error it?
    - `judge.judge.counted_lines` at H, over `judge/scope.json`'s `counted`, is at most `judge/scope.json`'s `cap`, and at most the rows' bound as `transcripts/sessions/lane-build.md` on `main` reads it. Print both.
    - Remove every scratch copy before the next two: `pins/run.py` copies the worktree, and its ignore list does not name `.read-scratch/`.
-   - `ulimit -v 4194304 && python3 -m unittest discover -s tests -t .`.
+   - `ulimit -v 4194304 && python3 -m unittest discover -s tests -t .`, then `git status --porcelain --ignored` again, as above.
    - `python3 pins/run.py`.
 3. Is there a case the old rule and the new would decide differently that P §2's argument misses? Name it and, if you can, build it as `tests/test_promotion_scan.py` builds its cases.
 4. Anything in this request that is wrong, or that leads you.

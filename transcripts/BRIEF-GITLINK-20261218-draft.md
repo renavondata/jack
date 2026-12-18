@@ -1,4 +1,4 @@
-<!-- Counsel's text, 18 December 2026. It binds nothing until his `decision grant` names its SHA-256 (A2.10). Read against `judge/judge.py` with sha256 `9f7e2ca2882538c0ef8bad3d62bd4d8dad4fba832b1c5fb72a5b50f77b467d81` and `tests/test_promotion_scan.py` with sha256 `e194ac2030b8568f562104b1a1758b3bc89bdcafbc01d1e6c3a75301c27be3f4`: the bytes of `PACE-20261216-push` at `ad19b3d606a9339b24eab838cf2341d00f1a1d74`, which his pace push puts on `main`. It amends `transcripts/BRIEF-PACE-20261216-draft.md` §2, *Part 2: the scan*, and nothing else of it. -->
+<!-- Counsel's text, 18 December 2026. It binds nothing until his `decision grant` names its SHA-256 (A2.10). Read against `judge/judge.py` with sha256 `9f7e2ca2882538c0ef8bad3d62bd4d8dad4fba832b1c5fb72a5b50f77b467d81` and `tests/test_promotion_scan.py` with sha256 `e194ac2030b8568f562104b1a1758b3bc89bdcafbc01d1e6c3a75301c27be3f4`: the bytes of `PACE-20261216-push` at `ad19b3d606a9339b24eab838cf2341d00f1a1d74`. They reach `main` only if the second code read of that branch accepts them and he pushes it; if a mend there changes either file, this text is cut again before any read of it. It amends `transcripts/BRIEF-PACE-20261216-draft.md` §2, *Part 2: the scan*, and nothing else of it. -->
 
 # The scan's pass, closed against a gitlink at the log's path
 
@@ -26,7 +26,7 @@ In `adders`, and nowhere else:
 
 `holds()`, `promotion_checks` and the other three clauses are unchanged. The candidates are still candidates; only `holds()` decides.
 
-**Why the verdicts are now the same.** P §2's argument stands for a commit whose `log.jsonl` is a file or a symbolic link, and its tree clause for a tree. What is left is a commit whose `log.jsonl` is a gitlink and that carries a line. Then no parent's log holds the line. So each parent's entry at `log.jsonl` is something other than this same gitlink, since that would print the same bytes. So the diff from each parent shows this gitlink as new or as changed, and git prints `+Subproject commit <id>` for it. The two options make git print it, and in that form, whatever `diff.submodule`, `diff.ignoreSubmodules` or a `.gitmodules` entry says (§1). The encoding keeps the `commit ` lines in ASCII whatever `i18n.logOutputEncoding` says. A root is a candidate already.
+**Why the verdicts are now the same.** P §2's argument stands for a commit whose `log.jsonl` is a file or a symbolic link, and its tree clause for a tree. What is left is a commit whose `log.jsonl` is a gitlink and that carries a line. Then no parent's log holds the line. So no parent's entry at `log.jsonl` names the same object as this gitlink, in any mode: `git show` prints an object by what it is, so that parent's log would show the same lines and hold the line. So each parent's entry is absent or names another object, and the diff from each parent shows this gitlink as new or as changed, and git prints `+Subproject commit <id>` for it. The two options make git print it, and in that form, whatever `diff.submodule`, `diff.ignoreSubmodules` or a `.gitmodules` entry says (§1). The encoding keeps the `commit ` lines in ASCII whatever `i18n.logOutputEncoding` says. A root is a candidate already.
 
 **Acceptance: the builder writes the tests, runs each check and reports it, and the code read runs them again.**
 - **Cases**, in `tests/test_promotion_scan.py`, built as its cases are, one test each, the two rules giving the same carrying commits for every promote line in the head's log, and the old rule carrying each:
@@ -43,7 +43,8 @@ In `adders`, and nowhere else:
   - (9) without the encoding setting.
 
   Its name may change to say nine. P's five stay as they are.
-- **Its size.** Both files are counted. `main` counts 10,045 lines now. With the pace commits cherry-picked onto it, counted the same way (`judge.judge.counted_lines` over `judge/scope.json`'s `counted`), it counts 10,230, which leaves 138 under the rows' bound (10,368) and 220 under the cap (10,450). The builder prints the room before writing, as `gitlink-build.md` reads it, and keeps within it.
+- **Its size.** Both files are counted. `main` at `82e87950` counts 10,045 lines. With the pace commits cherry-picked onto it, counted the same way (`judge.judge.counted_lines` over `judge/scope.json`'s `counted`), it counts 10,230, which leaves 138 under the rows' bound (10,368) and 220 under the cap (10,450), less what open `LANE-` proposals add (none was open at `82e87950`). Counsel's estimate (OPINION): the five cases, the four mutants and the exception rule take about 50 lines, and `judge/judge.py` one or two. The builder prints the room before writing, as `gitlink-build.md` reads it, and keeps within it.
+- **The tests leave nothing in the checkout.** After the scan tests and after `unittest discover`, `git status --porcelain --ignored` lists nothing but the session's scratch directory and `__pycache__/` directories. `tools/jack`'s check runs the tests and the pins at once, and a test that wrote under the checkout raced the pins' copy of it (runner #2012, F1).
 - Everything else of P §2's acceptance holds unchanged: `tests.test_promotion_judge`, all 15; `tests.test_promotion_scan`, the history test included when `JACK_SCAN_HISTORY` is `1`; `unittest discover`; `pins/run.py`, every mutant KILLED.
 
 ## 3. The code, and his push
@@ -69,7 +70,7 @@ It then builds the local branch `GITLINK-20261218-push` as `origin/main` with th
 ## 4. The order
 
 1. This text lands, with `transcripts/sessions/gitlink-build.md` and `transcripts/sessions/gitlink-code-read.md`.
-2. A model of another family than counsel's reads it cold (`review-brief.md`, window `GITLINK-20261218`). A FAIL comes back to counsel.
+2. Once his pace push is on `main`, so that `main`'s two files have the sha256 of this text's header, a model of another family than counsel's reads it cold (`review-brief.md`, window `GITLINK-20261218`): its room is cut from `main`, and the code this text is about must be in it. A FAIL comes back to counsel.
 3. On an accepting read, his grant paste checks the read again and enters his grant of this text, and nothing more.
 4. When his grant and his pace push are both on `main`, counsel files `gitlink-build.md`, and, when the branch is pushed, `gitlink-code-read.md`. A FAIL of the code read files the build again.
 5. When the code read has passed, counsel cuts his push paste, and the adviser reads it before it reaches him.
