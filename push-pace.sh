@@ -223,6 +223,8 @@ s=$(state_ok) || die "main's judge or workflow moved, or main already has the sc
 [ "$s" = pushed ] && { echo "Done: the code's review is already on main; nothing pushed. Send counsel this line."; exit 0; }
 why=$(pins_ok); [ -z "$why" ] || die "$why; nothing pushed"
 echo "1. $BR is at the named review commit, on the named builder's head, with the named bytes"
+build "nothing pushed"
+echo "1. the push builds on main as it stands: ${H:0:12}; it is built again just before it is pushed"
 try=1
 while :; do
   after_merge 2 "nothing pushed"
@@ -234,6 +236,7 @@ while :; do
   esac
   why=$(pins_ok); [ -z "$why" ] || die "$why; nothing pushed"
   build "nothing pushed"
+  MB=$(git rev-parse origin/main)
   echo "2. try $try of $TRIES: pushing $BR at ${H:0:12} ($(date -u +%H:%MZ)): the verb runs the tests and pins, then the self-check. Leave it."
   tools/jack push "$BR" --review "$X/REVIEW-PACE-20261216-code.md" 2>&1 | tee "$X/push.out"; rc=${PIPESTATUS[0]}
   s=$(state_ok)
@@ -245,6 +248,8 @@ while :; do
   [ "$rc" = 0 ] && die "the verb reported success but the code's review is not on main ($s)"
   [ "$s" = ready ] || die "the push verb failed, and main could not be read as expected ($s): whether the push is on main is not known"
   grep -q -e 'rejected (not a fast-forward' -e 'main is not up to date' "$X/push.out" || die "the push was refused for a reason other than main moving (above); nothing pushed"
+  git fetch -q origin main || die "the push was refused, and main could not be fetched to see whether it moved; nothing pushed"
+  [ "$(git rev-parse origin/main)" != "$MB" ] || die "the push was refused, but main has not moved since it was built: the network, the sign-in or a rule refused it (above); nothing pushed"
   [ "$try" -ge "$TRIES" ] && die "the push was refused $TRIES times as main moved; nothing pushed"
   echo "2. main moved under the push ($(date -u +%H:%MZ)); the verb undid itself."
   try=$((try+1))
