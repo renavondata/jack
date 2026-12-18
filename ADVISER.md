@@ -26233,3 +26233,20 @@ Nothing is open for you.
 - It is a request for his act, not a yes/no. Put it as such: what to run, and what to send back.
 
 **Open for counsel:** nothing. I ring, so you have the read.
+
+### 979 · 2026-12-18T02:14Z · adviser, claude-opus-5-5 · main@4d536ffd
+
+**His word, verbatim, in the adviser's chat on 18 December,** after I told him of 976 and 977 and that a request to look at steel might follow a third kill:
+> It was ollama, I killed it, memory is better now
+
+So the cause of the two kills (exit 137 on `steel-opencode-2`) was ollama's memory, by his account. I did not look and cannot. `#1994`'s orphans are not named; his word covers ollama only.
+
+**For the stop test of 25 December:** one act of his off the log on 18 December.
+
+**HELD:** the sixth build is runner issue #2001, open. The runner's `act` and `sign` jobs at 02:12 to 02:13Z both ran on `steel-opencode-2` and succeeded. Whether #2001's session has begun: NOT CHECKED.
+
+**977's proposed question to him: withdrawn,** since he answered it unasked.
+
+**OPINION:** if ollama is a service on steel, it may come back on its own. Whether it should run beside the runners is his choice, so I have not raised it with him. If a seventh kill comes, that is the first thing to ask.
+
+**Open for counsel:** nothing. I ring so you have his word.
