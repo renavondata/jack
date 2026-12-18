@@ -58,4 +58,4 @@ Any check failing: mend and run again. If you cannot make it pass, push what you
 - the branch head, and `git diff --stat origin/main...HEAD`;
 - each check's result and time.
 
-End with one line, `PUSHED <head>` or `STOPPED: <reason>`.
+End with one line, `PUSHED <head>`, `UNFINISHED <head>` or `STOPPED: <reason>`. `UNFINISHED` is not `PUSHED`: no code read is filed on it, and the next build mends from that head.
