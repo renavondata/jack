@@ -1,14 +1,15 @@
 #!/bin/bash
 # The sovereign's push of the pace text's parts 2 and 3 (transcripts/BRIEF-PACE-20261216-draft.md, granted at seq 11643):
 # its second paste, pinned to bytes (the text's §2, "His push"). It pushes PACE-20261216-push, built as main with the
-# builder's two commits cherry-picked onto it, with the code read's review file as the push's review.
+# builder's commits cherry-picked onto it (an earlier read's commit, left in place by the mend, is not pushed), with
+# the last code read's review file as the push's review.
 #
 # It pushes only these bytes:
-#   the builder's head   bf3c2ef352fbb079e7ccbd81deb991a9709223d1 (runner #2009, gpt-6.1-sol)
+#   the builder's head   ad19b3d606a9339b24eab838cf2341d00f1a1d74 (runners #2009 and #2014, gpt-6.1-sol)
 #   its base on main     b8a084ab58892f4f185d0f292d4ac551534e5b34
 #   judge/judge.py               sha256 9f7e2ca2882538c0ef8bad3d62bd4d8dad4fba832b1c5fb72a5b50f77b467d81
 #   .github/workflows/tests.yml  sha256 32f184b7a124dbcbe572cae7a11dab18f33ebb00a5535ce44ad5de15fbd231e2
-#   tests/test_promotion_scan.py sha256 a7a942fbd060366c094a511ebeca0306f8ec853d225af9ec0f47823d04033e85
+#   tests/test_promotion_scan.py sha256 e194ac2030b8568f562104b1a1758b3bc89bdcafbc01d1e6c3a75301c27be3f4
 #   the review commit    RC_PLACEHOLDER (the code read, a family not the builder's)
 #
 # He pastes it once and may leave it: it waits for the next merge to land and three quiet rounds, checks everything
@@ -19,12 +20,12 @@ set -u
 R=renavondata/jack; RR=renavondata/opencode-runner
 BR=PACE-20261216-push
 RVF=transcripts/REVIEW-PACE-20261216-code.md
-LH=bf3c2ef352fbb079e7ccbd81deb991a9709223d1
+LH=ad19b3d606a9339b24eab838cf2341d00f1a1d74
 B0=b8a084ab58892f4f185d0f292d4ac551534e5b34
 RC=RC_PLACEHOLDER
 SJ=9f7e2ca2882538c0ef8bad3d62bd4d8dad4fba832b1c5fb72a5b50f77b467d81
 SW=32f184b7a124dbcbe572cae7a11dab18f33ebb00a5535ce44ad5de15fbd231e2
-ST=a7a942fbd060366c094a511ebeca0306f8ec853d225af9ec0f47823d04033e85
+ST=e194ac2030b8568f562104b1a1758b3bc89bdcafbc01d1e6c3a75301c27be3f4
 BJ=b311a9de3d4dbbcf40cdcdc075ccc2647f105821acd16c8ed0ffe5eb61295f9e   # judge/judge.py on main before the push
 BW=edae388d9affbbedbde0963ebbe265b79f23f7a1d992424e7f5f8aff2c1d8c47   # .github/workflows/tests.yml before
 TRIES=3
@@ -182,16 +183,21 @@ if re.findall(r"\b[0-9a-f]{40}\b", tree)[:1] != [lh]: no("the review's Reviewed 
 reader = next((x for x in text if x.startswith("Reader:")), "")
 m = re.search(r"model ([a-z0-9.-]+)/", reader)
 if not m or "reviewer" not in reader: no("the review has no reviewer's Reader line")
-commits = git("rev-list", "--reverse", f"{b0}..{lh}").decode().split()
-if not commits: no("no builder commits between the base and the head")
-providers = set()
-for c in commits:
+every = git("rev-list", "--reverse", f"{b0}..{lh}").decode().split()
+providers, builders, files = set(), [], set()
+for c in every:
+    if len(git("rev-list", "--parents", "-n", "1", c).decode().split()) != 2: no(f"commit {c[:12]} is not a single-parent commit")
     t = git("log", "-1", "--format=%(trailers:key=Proposer,valueonly)", c).decode().strip()
+    changed = git("diff-tree", "--no-commit-id", "--name-only", "--no-renames", "-r", c).decode().split()
+    if changed == [rvf] and re.fullmatch(r"reviewer [a-z0-9.-]+/[a-z0-9.-]+ \S+", t):
+        continue   # an earlier read's commit, left in place by the mend (pace-build.md step 7): not pushed
     k = re.fullmatch(r"builder ([a-z0-9.-]+)/[a-z0-9.-]+ \S+", t)
-    if not k: no(f"commit {c[:12]} has no builder's Proposer trailer")
-    providers.add(k.group(1))
+    if not k: no(f"commit {c[:12]} is neither a builder's nor an earlier read's")
+    providers.add(k.group(1)); builders.append(c); files.update(changed)
+if not builders: no("no builder commits between the base and the head")
 if m.group(1) in providers: no("the reader is of a builder's family")
-if sorted(git("diff", "--name-only", "--no-renames", b0, lh).decode().split()) != [".github/workflows/tests.yml", "judge/judge.py", "tests/test_promotion_scan.py"]: no("the builder's commits do not change exactly the three files")
+if sorted(files) != [".github/workflows/tests.yml", "judge/judge.py", "tests/test_promotion_scan.py"]: no("the builder's commits do not change exactly the three files")
+if " ".join(builders) != " ".join(git("log", "--reverse", "--format=%H", "--invert-grep", "--grep=^Proposer: reviewer ", f"{b0}..{lh}").decode().split()): no("the builder's commits could not be listed alone")
 PY
 }
 # The push, built afresh: origin/main with the builder's commits (B0..LH) cherry-picked onto it; its three files must be
@@ -199,7 +205,9 @@ PY
 build() {
   rm -rf "$X/wt"; git worktree prune
   git worktree add -q --detach "$X/wt" origin/main || die "cannot make the push's worktree; $1"
-  git -C "$X/wt" cherry-pick "$B0..$LH" > /dev/null 2>&1 || { git -C "$X/wt" cherry-pick --abort 2> /dev/null; git worktree remove --force "$X/wt"; die "the builder's commits do not apply to main; $1"; }
+  BC=$(git log --reverse --format=%H --invert-grep --grep='^Proposer: reviewer ' "$B0..$LH")   # the builder's commits, as pins_ok checked them
+  [ -n "$BC" ] || die "no builder commits to push; $1"
+  git -C "$X/wt" cherry-pick $BC > /dev/null 2>&1 || { git -C "$X/wt" cherry-pick --abort 2> /dev/null; git worktree remove --force "$X/wt"; die "the builder's commits do not apply to main; $1"; }
   H=$(git -C "$X/wt" rev-parse HEAD)
   git worktree remove --force "$X/wt"
   [ "$(git diff --no-renames --name-only origin/main "$H" | sort | tr '\n' ' ')" = ".github/workflows/tests.yml judge/judge.py tests/test_promotion_scan.py " ] || die "the push is not exactly the three files on main; $1"
