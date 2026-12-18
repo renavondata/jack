@@ -237,6 +237,24 @@ def installing_push(repo, trunk, entries):
     return None
 
 
+def adders(repo, heads, wanted):
+    """Candidate line adders; only holds() can decide whether a commit carries."""
+    found = {line: set() for line in wanted}
+    data = git(repo, "-c", "log.showSignature=false", "-c", "log.showRoot=true", "-c", "log.follow=false",
+               "log", "--full-history", "--diff-merges=separate", "--no-renames", "--text",
+               "--no-textconv", "--no-ext-diff", "--no-color", "-U0", "--format=commit %H",
+               *heads, "--", LOG, binary=True)
+    for row in data.split(b"\n"):
+        if row.startswith(b"commit "):
+            current = row[7:].decode("ascii")
+        elif row.startswith(b"+") and row[1:] in found:
+            found[row[1:]].add(current)
+        elif row.startswith(b"diff --git ") and b"log.jsonl/" in row:
+            for candidates in found.values():
+                candidates.add(current)
+    return found
+
+
 def promotion_checks(repo, trunk, head, entries, trunk_entries, attested):
     """SPEC §10.15: replay every post-installation promotion at every entry commit."""
     try:
@@ -251,15 +269,25 @@ def promotion_checks(repo, trunk, head, entries, trunk_entries, attested):
         # Rev-list may hide parents at a shallow boundary: never treat that as complete history.
         if git(repo, "rev-parse", "--is-shallow-repository") == "true":
             raise JudgeError("promotion history is shallow")
+        head_lines = split_lines(show(repo, head, LOG))
+        wanted = set()
         for e in promotions:
-            i, line = e["seq"], split_lines(show(repo, head, LOG))[e["seq"]]
+            try:
+                wanted.add(head_lines[e["seq"]])
+            except (IndexError, TypeError):
+                pass
+        additions = adders(repo, [head], wanted)
+        roots = {c for c, ps in parents.items() if not ps}
+        for e in promotions:
+            i, line = e["seq"], head_lines[e["seq"]]
             membership = {}
             def holds(sha):
                 if sha not in membership:
                     lines = split_lines(show(repo, sha, LOG) or b"")
                     membership[sha] = line in lines
                 return membership[sha]
-            carrying = [c for c, ps in parents.items() if holds(c) and not any(holds(p) for p in ps)]
+            candidates = additions[line] | roots
+            carrying = [c for c, ps in parents.items() if c in candidates and holds(c) and not any(holds(p) for p in ps)]
             if not carrying:
                 raise JudgeError(f"promote seq {i}: no entry commit")
             evidence = e["body"].get("evidence")
