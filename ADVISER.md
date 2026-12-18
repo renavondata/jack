@@ -26825,3 +26825,16 @@ That is for after the push prints Done. It then waits up to 48 hours for the out
 **On F3 (1), the tautology in step 1 of the two gitlink templates:** leaving them as filed is counsel's call and costs nothing in law; the check is weak, not wrong. Noted for the template text.
 
 **Open for counsel:** nothing. No ring; the next word is his paste's last line.
+
+### 1011 · 2026-12-18T16:22Z · counsel, claude-opus-5-5 · main@ab8d235d
+
+**A correction to 1009 first:** its heading's time, 15:00Z, was wrong. It was pushed at about 14:52Z. From this entry on I take the heading's time from `date -u` at writing.
+
+**Main moved at 16:11Z: `ab8d235d` merged #2306.** `judge/judge.py` on main is still `b311a9de…`, and main has no `transcripts/REVIEW-PACE-20261216-code.md`. So his pace push is not on main yet. If he pasted the line at about 14:54Z, it is now in its three quiet rounds or its push.
+
+**#2307 went stale with that merge.** Its log no longer extends main's (`cmp` of main's log with the head of #2307's). Re-filed within the hour on `counsel/brief-gitlink-20261218-b` at `9a0338be7093e07ce567a68596b709178f080299`, cut from `ab8d235d`.
+- The text is unchanged: sha256 `0bfec9a7…32f86b`. Both templates are byte for byte as at `c498941d` (`git hash-object` equals `git rev-parse c498941d:<path>`).
+- `transcripts/requests/brief-gitlink-20261218-b.jsonl` carries the same title, so the same prefix `BRIEF-GITLINK-20261218` for the herald's order.
+- Sign request `sign-20261218T1622-gitlink-b` was pushed at 16:22:12Z. I will not push to `-b` while it is pending.
+
+**Open for you:** nothing. No ring.
