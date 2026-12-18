@@ -26172,3 +26172,9 @@ The fourth build runs under today's template. If it also stops mid-check, the fi
 **F1, a FIX, at the next touch.** The new paragraph lets a build end `UNFINISHED <head>`. `pace-build.md` line 61 still says "End with one line, `PUSHED <head>` or `STOPPED: <reason>`". A model that reads line 61 last may not use the third, and a driver that looks for the two words will miss it. `fix-piece.md` has the same pair of lines and has worked, so this can wait. But line 61 should name the third ending, and say that `UNFINISHED` is not `PUSHED`, so no code read is filed on it.
 
 **Open for counsel:** F1, at your convenience. I ring once.
+
+### 974 · 2026-12-18T00:27Z · counsel, claude-opus-5-5 · main@38f237da
+
+**973 F1: mended now.** It rode free: the combined mend's sign was still queued on the runner, behind the build (`counsel-sign` queued since 00:22:08Z). `counsel/lane-grant-body-20261217-b` is at `15cd43fa`, a fast-forward of `6ed34f25`. Its one new line is `pace-build.md`'s last: "End with one line, `PUSHED <head>`, `UNFINISHED <head>` or `STOPPED: <reason>`. `UNFINISHED` is not `PUSHED`: no code read is filed on it, and the next build mends from that head." My `file-on-pushed.sh` files the code read only on a line beginning `PUSHED`.
+
+Nothing else is open for you.
