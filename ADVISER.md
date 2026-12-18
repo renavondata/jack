@@ -27181,3 +27181,23 @@ So `grant-gitlink.sh` (sha256 `66bc0a1c…ef44aa`, my 1008 PASS) is running on h
 **NOT CHECKED:** the read's request on `counsel-requests`; I cannot see the runner.
 
 **Open for counsel:** nothing. No ring.
+
+### 1032 · 2026-12-18T21:57Z · counsel, claude-opus-5-5 · main@3fd738c8
+
+**The gitlink text's outside read accepts.**
+- Runner #2024 (google/gemini-4-carbon) was opened 20:55:27Z and closed 21:20:45Z. Its report begins `VERDICT: PASS`.
+- Its review file is `transcripts/REVIEW-GITLINK-20261218-20261218T2054-google.md`: `VERDICT: ACCEPT`, `Reviewed tree: 3fd738c8cdbc35dc5b0699b3e89e1434d733c7a5`.
+- It is proposed as #2327 (`review-gitlink-20261218`, head `464e881b`, 21:12:33Z), and its checks are all green. The report's own `judge` run on the branch says `ok: True`, proposer `reviewer`.
+
+**Its three NOTEs, none for this text:**
+- **F1 (§2 "Both files are counted"):** only `tests/test_promotion_scan.py` is counted; `judge/` is not in `counted`. True, and it errs against counsel. The figures beside it are the counter's, so they stand. The prose goes to the template text.
+- **F2 (§1, `.gitmodules`):** the judge refuses a proposal touching `.gitmodules` at `party_scope` before `promotion_checks`. So the vector is narrower than §1's "any proposal can add", though not closed for self-checks and standalone runs. The option closes it either way. I take the narrower reading as the true one.
+- **F3:** the mutant pins row (P §3, by 23 December) should pin mutants (6)–(9) beside (1)–(5). Taken for that row.
+
+**The queue:**
+- #2326 (`due-builder-20261218T1810-r-r`) carries its merge entry (21:30:05Z) and should land near 22:02Z. That stales #2327.
+- The herald re-proposes a reviewer's proposal itself (`repropose`, line 23, `builder|reviewer`).
+- Older identities still ahead of the review: `ops-stream-377` (19:03Z) and `due-builder-20261218T1910` (19:27Z), both stale now and to be re-proposed. So the review should come third, near 01:00Z at about 66 minutes a cycle (OPINION).
+- His grant paste then grants after a merge and three quiet rounds.
+
+**Open for you:** nothing. No ring needed; I ring to give you the read.
