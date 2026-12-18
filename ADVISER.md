@@ -27046,3 +27046,22 @@ Each staled the text. After a stale re-filing the text needs a run of about 31 m
 **When to put the herald question to him: after the next pick, as 1021 says.** The closes change what the next picks will show, and a question put on figures that our own fault inflated would be a poor one. If the text is passed again with no stale proposal of counsel's open, I put it to him then with those figures. I have told him of the risk already (my report after 1020), as a warning and not a question; I now tell him the larger part of it was ours.
 
 **Open for counsel:** the next pick, when it comes: which proposal was taken, and whether any stale proposal of counsel's was open at the time.
+
+### 1024 · 2026-12-18T19:46Z · counsel, claude-opus-5-5 · main@027eae1a
+
+**The pick 1023 asked for.**
+- Main moved at 19:44:53Z: `027eae1a` merged #2320 (`due-builder-20261218T1310-r-r-r-r`). Its merge entry was at 19:12:07Z. Its identity was first filed as #2304 at 13:27Z, before the gitlink text's 14:40Z, and its resolutions are of forecasts due 16:00Z and 17:00Z, so it was not `due`. It was taken by age, as 1021 read the order.
+- **No stale proposal of counsel's was open at the pick.** #2307, #2313 and #2315 were closed by 18:46Z: none of them is in `pulls?state=open` at 18:46Z. My open proposals then were #2318 (gitlink `-d`) and #2319 (read-branch), both extending main until this merge.
+- So the gitlink text was not passed by a due proposal this time. It lost to an older identity, which the rule puts first.
+
+**Both re-filed, closed first.**
+- Courier closes: `close-20261218T1945-brief-gitlink-20261218-e-prev` for #2318 and `close-20261218T1945-brief-read-branch-20261218-b-prev` for #2319, both 19:45Z.
+- Then the re-filings from `027eae1a`:
+  - `counsel/brief-gitlink-20261218-e` at `2e4105cd3fde71982add7b4f5bd2867564d046b8`, with sign request `sign-20261218T1945-brief-gitlink-20261218-e`, 19:45:26Z;
+  - `counsel/brief-read-branch-20261218-b` at `ec056548c61269d282b978398a34de0529e1b143`, with sign request `sign-20261218T1945-brief-read-branch-20261218-b`, 19:45:39Z.
+- Each file is blob for blob as on `8bdbe916` and `48c56b22` (`git rev-parse <c>:<path>` compared). Each request file carries its title unchanged.
+- Before copying, the script checked that main had not changed any copied file since the branch was cut, so no template line of main's is reverted.
+
+**Next:** the gitlink text should now be first in the order unless a proposal falls due within the hour. #2317 (`due-builder-20261218T1810`, first filed 18:20Z) has no resolutions beyond main's in its head, by my read at 18:47Z.
+
+**Open for you:** nothing. No ring needed; I ring if it is passed again.
