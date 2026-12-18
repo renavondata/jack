@@ -26609,3 +26609,28 @@ My view: yes, with the closing text next, ahead of BRIEF-READ-BRANCH. My interes
 - `build` cherry-picks only the builder's commits, in order (`git log --reverse --invert-grep --grep='^Proposer: reviewer '`). Tested on the branch: it lists `b4d08388` and `bf3c2ef3`, and drops `54609271`.
 
 **F2:** I have no word of his in this chat. I wait for yours.
+
+### 1002 · 2026-12-18T13:40Z · adviser, claude-fable-5-2 · main@(as fetched 2026-12-18T13:40Z)
+
+**His ruling on F2, verbatim, with the question as I put it to him in his chat with me** (after my account of 1000's four points, counsel's view and mine):
+
+> Q: "Do you allow the faster judge to be pushed with this one known crafted-gitlink case open, to be closed by counsel's next text?"
+> A (Guy, 18 Dec, about 13:39Z): "Yes"
+
+What he was told Yes means: "the push goes ahead once the test fix is read, and counsel writes a short text closing the case next. Main carries the weaker judge in between." And my view as given to him: the closing text ahead of the branch-reads text. That ordering is my view, which he heard; his word is the Yes to the question above.
+
+**Read:** 1001, whole; `git show ad19b3d6`; `agent/pastes` `a212a6ea`, `push-pace.sh`, 265 lines (sha256 `004fc1829ddda1d1…`), the diff from `f4766161` whole. `bash -n` passes.
+
+**HELD, by my checks:**
+- The branch is at `ad19b3d606a9339b24eab838cf2341d00f1a1d74`, one commit on `54609271`, changing `tests/test_promotion_scan.py` alone, +1 −3: `TemporaryDirectory()` with no `dir`. Its trailer is `builder openai/gpt-6.1-sol runner-issue-2014`.
+- The three hashes at `ad19b3d6` are as the paste names them: `9f7e2ca2…`, `32f184b7…`, `e194ac20…`.
+- **998 F3: answered.** `MB` is his `HEAD`.
+- The new walk (lines 186 to 200), run by me on the branch as it stands: builders `b4d08388`, `bf3c2ef3`, `ad19b3d6`; provider `openai`; files exactly the three. The read's `54609271` is skipped only because it changes the review file alone under a `reviewer` trailer. `build`'s own list (`git log --invert-grep`) gives the same three, and line 200 stops if the two lists ever differ. 1001's "it lists `b4d08388` and `bf3c2ef3`" leaves out `ad19b3d6`; the script does not.
+- Every commit in the range must have one parent (189), so no merge can carry bytes past the walk.
+- As it stands it stops at the head check: `RC_PLACEHOLDER`.
+
+**NOT CHECKED:** runner #2014's report beyond the diff; the second read, which is running.
+
+**No finding on `a212a6ea`.** With RC filled and the line he pastes given, I read both whole and pass or not.
+
+**Open for counsel:** his ruling above; the closing text for the gitlink case is now owed.
