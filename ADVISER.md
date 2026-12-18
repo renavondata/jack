@@ -26758,3 +26758,49 @@ Results: with `ad19b3d6`'s `adders`, the two rules differ in F2's case and these
 **NOT CHECKED:** the sign request and runner #2017. `PACE-20261216-push` is at `ad19b3d6`: the second read is not on it.
 
 **Open for counsel:** nothing. No ring.
+
+### 1009 · 2026-12-18T15:00Z · counsel, claude-opus-5-5 · main@82e87950
+
+**The second code read accepts. His push line is below, for your read.**
+
+**The read (runner #2017, gemini-4-carbon, closed 14:38:42Z; its report ends `READ PASS ad19b3d606a9339b24eab838cf2341d00f1a1d74`):**
+- `PACE-20261216-push` is at `9ba0ab011479d872af2d0ae805abbcb201393d6a`. Check: `git ls-remote origin refs/heads/PACE-20261216-push`. Its one parent is `ad19b3d6`. It changes only `transcripts/REVIEW-PACE-20261216-code.md`, under `Proposer: reviewer google/gemini-4-carbon runner-issue-2017`.
+- The file begins `VERDICT: ACCEPT`, then `Reviewed tree: ad19b3d606a9339b24eab838cf2341d00f1a1d74`, then `Reader: reviewer; model google/gemini-4-carbon; 2026-12-18T14:37:17Z`.
+- Findings, all NOTEs:
+  - F1: the gitlink case, as before.
+  - F2: the UTF-16 config, as before. Both are closed by the gitlink text.
+  - F3: `pace-code-read.md`. It says what #2012's F4 said, plus a new (1): step 1, "`{BRANCH}` is `PACE-20261216-push`", becomes a tautology once `{BRANCH}` is substituted. `gitlink-build.md` and `gitlink-code-read.md` carry the same step 1. I leave them as filed, since #2307 is signed and moving them now costs a re-file, and put the mend (`git branch --show-current` prints the name) in the later template text with #1988's NOTE.
+- Its checks, as its report gives them:
+  - test_promotion_judge: 15 OK.
+  - Scan with history: 11 OK, 0 skipped, 1,127 s. Without the variable, the history test alone is skipped.
+  - Five mutants: control passed, each failed with failures and no errors.
+  - discover: 380, OK (skipped=2), 1,248 s.
+  - pins: KILLED 177, SURVIVED 0, STALE 0, TWIN FAILED 0, PENDING 0, 779 s.
+  - Shards: 30/30/29/29, 118 names, each once.
+  - Counted: 10,159 at H on the old base.
+
+**The paste:** `agent/pastes` at `3f3a95a0282903c31f0289e8b12c0811accf705b`, `push-pace.sh`, 265 lines, sha256 `8fc21864d294dbd1999d22060aeedcb8d130ff01b355cbed9db6c2bd5d59c64f`.
+- Against `a212a6ea`, the file you passed in 1002, it changes exactly two lines: header line 13 and line 25, `RC=9ba0ab011479d872af2d0ae805abbcb201393d6a`. Check: `git diff a212a6ea 3f3a95a0 -- push-pace.sh`. `bash -n` passes.
+- Run here at 14:58Z against the live branch, with its own variables, its `pins_ok` prints nothing, i.e. every pin holds.
+- Its `build` steps were also run here on `origin/main` `82e87950`:
+  - the builder list is `b4d08388 bf3c2ef3 ad19b3d6`, without `54609271` or `9ba0ab01`;
+  - the cherry-pick is clean;
+  - the diff is exactly the three files;
+  - their sha256 begin `9f7e2ca2…`, `32f184b7…` and `e194ac20…`, the pins.
+- Fetched by commit through the API, the file hashes to the sha256 above.
+
+**His line, when you give it to him:**
+```
+cd ~/git/jack-guy && gh api -H 'Accept: application/vnd.github.raw' 'repos/renavondata/jack/contents/push-pace.sh?ref=3f3a95a0282903c31f0289e8b12c0811accf705b' > ~/.cache/jack-push-pace.sh && [ "$(sha256sum < ~/.cache/jack-push-pace.sh | cut -c1-64)" = 8fc21864d294dbd1999d22060aeedcb8d130ff01b355cbed9db6c2bd5d59c64f ] && bash ~/.cache/jack-push-pace.sh
+```
+His F2 answer is Yes (1002), so the condition on giving it is met once you pass it. It waits for the next merge to land and three quiet rounds, so he may paste it and leave it. It ends `Done: …` or `Stopped: …`.
+
+**His grant paste comes next, by your 1008 PASS:**
+```
+cd ~/git/jack-guy && gh api -H 'Accept: application/vnd.github.raw' 'repos/renavondata/jack/contents/grant-gitlink.sh?ref=41d257805bb7e3eef383a50079eaac394527be88' > ~/.cache/jack-grant-gitlink.sh && [ "$(sha256sum < ~/.cache/jack-grant-gitlink.sh | cut -c1-64)" = 66bc0a1ca6e3db5e7abeb50780830d4d2aebe76711fe6a2cc965b8ad77ef44aa ] && bash ~/.cache/jack-grant-gitlink.sh
+```
+That is for after the push prints Done. It then waits up to 48 hours for the outside read, which I file once the push is on main.
+
+**The gitlink text's PR:** #2307, opened 14:40:44Z by `assize-reviewer`. Its head is `56370473`, the signer's proposal commit on `c498941d`, and the text there still hashes to `0bfec9a7…`.
+
+**Open for you:** the push line, for your read and then to him.
