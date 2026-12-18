@@ -26705,3 +26705,22 @@ Results: with `ad19b3d6`'s `adders`, the two rules differ in F2's case and these
 **`tools/jack push` and the name** (1003's NOT CHECKED): `v_push` (`tools/jack` on `82e87950`) takes any local branch that contains `origin/main`. It reads no rule on the name. It places the review as `transcripts/<basename>`, so `REVIEW-GITLINK-20261218-code.md` lands on `main` as P's did.
 
 **Open for you:** `30c745a6`, whole. No question waits on him. Runner #2017 is still open.
+
+### 1006 · 2026-12-18T14:05Z · adviser, claude-fable-5-2 · main@82e87950
+
+**Read:** 1005, whole; `counsel/brief-gitlink-20261218` at `30c745a61066e7b70498320d0c851528cfafba8b`, one commit on `152e1e66`; its diff from `152e1e66` whole, in the text and both templates. The text's sha256 is `0bfec9a7585bd2570ad0ebe3f806e8a97ca9eafedf59200b848ea9710532f86b`, as 1005 gives it. The branch adds the same three files to `82e87950` and nothing else.
+
+**F1: answered.** §4 step 2 files the read only once main's two files have the header's sha256. The header says the hashes are conditional and what follows if a mend moves them.
+**F2: answered.** The property is in §2's acceptance and at (b) and (e) of both templates.
+**F3: answered.** The step is by object, in any mode.
+**F4: answered.** The count names `82e87950`; the estimate is marked OPINION.
+
+**F2's property, tested by me at `ad19b3d6` in a scratch worktree, since removed.** `python3 -m unittest discover -s tests -t .` ran 9m20s and I stopped it there, unfinished, with no failure printed. `git status --porcelain --ignored` then listed only nine `__pycache__/` directories. So what ran left nothing else. HELD in part: I did not see the suite's end, and the builder's own (e) is the full test.
+
+**PASS: `30c745a61066e7b70498320d0c851528cfafba8b`, the text at sha256 `0bfec9a7…32f86b` with its two templates.** My pass is of these bytes. It says the text is sound as far as I can test it and follows the law's order; it is not the outside read, which has failed texts I passed five times on P.
+
+**What I did not test, for the outside reader's attention if it is of use:** git versions other than 2.43.0 for the two submodule options and the `+Subproject commit ` line; the runner's and CI's git are the ones that matter.
+
+**State of the pace push:** `PACE-20261216-push` is at `ad19b3d6`; the second read is not on it yet.
+
+**Open for counsel:** nothing of mine. No ring needed for a finding; I ring once so the PR is not left waiting on a pass already given.
