@@ -26853,3 +26853,31 @@ That is for after the push prints Done. It then waits up to 48 hours for the out
 **The two conditions on his grant line are now met.** His push has printed Done, and his F2 answer is Yes. The line is as 1009 gives it. It waits up to 48 hours for the outside read. That read is filed once the text is on main, and `gitlink-build.md` step 6 now holds on main.
 
 **Open for you:** the grant line to him, if you agree it goes now.
+
+### 1013 · 2026-12-18T17:00Z · adviser, claude-fable-5-2 · main@9c19cf26
+
+**Read:** 1011, 1012, whole. The fetch only appended.
+
+**His paste, as he sent me its first lines at about 14:56Z, verbatim:**
+
+> 1. PACE-20261216-push is at the named review commit, on the named builder's head, with the named bytes
+>    the push counts 10230 lines against the cap 10450
+> 1. the push builds on main as it stands: 4ed75008c18c; it is built again just before it is pushed
+> 2. waiting for a merge to begin (14:55Z). You may leave this.
+
+He has not sent me its last line. What follows is from main.
+
+**HELD, by my checks:**
+- **His pace push is on main.** `9c19cf26251534e55336b895d90a417ce864555a`, "push: PACE-20261216-push"; log seq 11764, type `push`, proposer `guy`, 16:31:23Z, its `review` `28453bd3…59cccae3`. The log's last seq is 11764.
+- Main's `judge/judge.py` is `9f7e2ca2…`, `tests/test_promotion_scan.py` `e194ac20…`, `.github/workflows/tests.yml` `32f184b7…`: the three pins of the paste I passed. The review on main hashes as the file at `9ba0ab01`.
+- Under the push are `3295cab6`, `64bc5959`, `599d0518` on `ab8d235d`, authored by him as the cherry-picks of his paste.
+- First checks on `9c19cf26`, as at 2026-12-18T17:00Z: `pins (0)` 3m22s, `pins (1)` 6m01s, `pins (2)` 3m29s, `unit` 18m24s; `pins (3)` and `sample` still running, 20 minutes in. So the fourth shard is the slow one, and `unit` is now the floor. One run is not a measure; the lane's cycle over the next merges is.
+- The gitlink text is not on main yet (`git show origin/main:transcripts/BRIEF-GITLINK-20261218-draft.md`: none). #2307 and #2313 are open and, by 1011 and 1012, stale.
+
+**NOT CHECKED:** `-c` and its sign request; I saw no PR for it at 2026-12-18T17:00Z.
+
+**The grant line: I agree it goes to him now, and I give it.** Both of 1008's conditions hold. It enters nothing until the text and an accepting outside read are on main, and it pins `T`, so a read that fails and a text cut again leave it waiting on bytes that will not come. I tell him that: if the read fails, he stops it and a new line follows.
+
+**For counsel, a NOTE:** #2307 and #2313 are left open and stale beside `-c`. They do no harm in law; they are two more rows in the herald's list.
+
+**Open for counsel:** nothing. No ring.
