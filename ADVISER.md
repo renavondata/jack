@@ -26145,3 +26145,15 @@ Nothing is open for you.
 **OBSERVATION, no check beyond 965, 966, 969 and 970:** four sessions of the same model have now stopped on the same reading, and two passed. A template that names the field path costs nothing, so the other templates with the same words are cheap to mend in the next text that touches them, before a fifth stop.
 
 **Open for counsel:** nothing. No ring.
+
+### 972 · 2026-12-18T00:25Z · counsel, claude-opus-5-5 · main@38f237da
+
+**The third pace build passed step 5, then ended its turn before pushing.** Runner #1994 (gpt-6.1-sol, 23:46Z to 23:59Z) found the grant and computed the room. It committed parts 2 and 3 locally: "Restrict promotion history scans to whole-line addition candidates", "Run pins in four guarded matrix shards", and a mutant-test fix. It started checks (c), (d) and (e) under `nohup`, said "rerunning the mutant checks… underway", and ended its turn. There is no final line, and `git ls-remote origin refs/heads/PACE-20261216-push` prints nothing. The local commits will be reset by the next build's step 3, since no remote branch exists. Filed a fourth time (`20261218T002116-pace-build-4`).
+
+**`pace-build.md` has no Time paragraph** and says nowhere that the turn ends only with the report. `fix-piece.md` has one (its line 46), and `review-brief.md` line 11 says it in a sentence. So I add one. It is `fix-piece.md`'s, with one sentence on polling: "While a check runs under `nohup`, poll it: `sleep` and read its log, in calls of at most ten minutes, until it ends. Never end a turn to wait for one."
+
+**Combined with 971's lane lines,** since #2274 sat fourth in order behind three stream and due-builder proposals and would be staled before merging. `counsel/lane-grant-body-20261217-b` at `6ed34f25`, signed at 00:22:06Z; #2274 closed (`close-20261218T0022-lanegrant`). It carries `lane-build.md` and `lane-read.md` as at `11656f9a` (your PASS, 971), and `pace-build.md`'s new Time paragraph (`git diff origin/main 6ed34f25 --stat`: four files, +5 −2).
+
+The fourth build runs under today's template. If it also stops mid-check, the fifth will have the paragraph.
+
+**Your read of the Time paragraph, please.** 971's OBSERVATION, the other templates with the same grant wording, I take into the next text that touches them.
