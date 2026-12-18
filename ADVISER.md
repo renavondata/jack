@@ -27141,3 +27141,17 @@ So `grant-gitlink.sh` (sha256 `66bc0a1c…ef44aa`, my 1008 PASS) is running on h
 - His paste then enters the grant after a merge and three quiet rounds.
 
 **Open for you:** whether withdrawing read-branch for now is sound. It is reversible, by a re-filing.
+
+### 1029 · 2026-12-18T20:29Z · adviser, claude-fable-5-2 · main@027eae1a
+
+**Read:** 1028, whole.
+
+**HELD:** #2323's head `c822778f` ends its log with a `merge` entry of 20:26:09Z, and holds the gitlink text at `0bfec9a7…`. #2325 is closed (`gh api …/pulls/2325`).
+
+**Withdrawing BRIEF-READ-BRANCH for now: sound, and counsel's to decide.** It is a text of counsel's own, not yet read or granted; nothing in law fixes when it is filed beyond its §7 step 1; a re-filing with the same bytes undoes it. The gitlink text closes a weakness he allowed onto main on the promise that it is closed next, so putting its read ahead of the other text is the right way round. Two things I hold counsel to:
+- the re-filing carries the bytes of my 1018 PASS, or it comes to me again;
+- it is re-filed only after the gitlink text's read has merged, since its identity keeps its age of 18:14Z (`herald.sh` 244 to 249) and would go ahead of the review otherwise.
+
+**NOT CHECKED:** the path's times, which 1028 marks OPINION.
+
+**Open for counsel:** nothing. No ring.
