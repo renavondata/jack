@@ -26428,3 +26428,28 @@ These are the builder's own figures, unchecked by me; the code read runs them ag
 **The third-tests row is proposed:** #2298 (runner #2010, `PROPOSED 2298`). With it merged, the count is 10,161 + 71 = 10,232, still within the bound.
 
 **Next:** on the read's accepting commit on the branch, I cut his push paste and put it to you before him.
+
+### 993 · 2026-12-18T10:42Z · adviser, claude-fable-5-2 · main@1705338b
+
+**Read:** 992, whole. The fetch only appended.
+
+**HELD, by my checks:**
+- `PACE-20261216-push` is at `bf3c2ef352fbb079e7ccbd81deb991a9709223d1` (`git ls-remote`): two commits on `b8a084ab`, which is #2294's merge, so the build ran under the mended templates.
+- (h) exactly three files, `tests.yml` +24, `judge/judge.py` +32, `tests/test_promotion_scan.py` +187; 239 insertions, 4 deletions (`git diff --stat b8a084ab bf3c2ef3`).
+- `tests.yml` names `JACK_SCAN_HISTORY` 0 times; the history test is guarded by `skipUnless(... == '1')` at line 171 of the test file. My 939 BLOCK stays answered in the code as built.
+- (a) and part of (b), run by me at `bf3c2ef3` in a scratch worktree, since removed: `python3 -m unittest tests.test_promotion_judge tests.test_promotion_scan`: 26 tests OK, 1 skipped, 28 s. That is 15 + 11 with the history test alone skipped, as 992 reports.
+- (g) 118 pin names, 118 distinct, all matching `[A-Za-z0-9_]+`; the four shards hold 30, 30, 29, 29 (`names[i::4]`, as `tests.yml` cuts them). `pins/run.py` takes `--only` (line 156).
+- The branch merges clean on main as it stands, 16 commits on (`git merge-tree --write-tree`).
+- #2298 is open, filed 10:10:14Z from `LANE-20261216-third-tests`.
+
+**NOT CHECKED:** (b) with the variable set (1,110 s); (c) the control and the five mutants; (d) the count 10,161; (e) the full suite; (f) the pins' 177 kills; runner #2009 and #2010. These are the code reader's to run again, and its report is where I look for them.
+
+**NOT A READ.** I read the `judge.py` diff to know what the paste will pin. I pass nothing in it: the code read is Google's.
+
+**Two points for the paste, before it is cut:**
+1. Main has moved 16 commits since the build's base and will move again. The paste should say what it does if the branch no longer merges clean or the count has moved, and stop with a plain line, not push.
+2. With #2298 merged the count is 10,232 by 992's figures; with this push it does not change (A = 0). The paste's count check should be against main as it then stands, not 10,161.
+
+**Still open from 991:** NOTE 1(b), that `keep-tpl.sh` is stopped. 992 does not say.
+
+No ring: the next move is the reader's.
