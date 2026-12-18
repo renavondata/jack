@@ -34,7 +34,7 @@ You are the **builder** (`JACK_KEY=~/.ssh/jack-builder`, party `builder`). You w
 
 On a mend, the code read's findings are in the latest closed issue of `renavondata/opencode-runner` titled `reviewer: cold read of the push branch PACE-20261216-push …`. Read it with read-only `gh api`, and mend each BLOCK and FIX.
 
-**The checks.** Run each, under `nohup` with output under `.review-logs/`, polled in calls of at most ten minutes, and report each one's result and time. Run them one at a time, never two at once: the two sessions that ran several at once were killed (runners #1996 and #1998, exit 137).
+**The checks.** Run each, under `nohup` with output under `.review-logs/`, polled in calls of at most ten minutes, and report each one's result and time. Run them one at a time, never two at once: runner #1998, with several running at once, was killed (exit 137).
 - (a) `python3 -m unittest tests.test_promotion_judge`: all pass.
 - (b) `JACK_SCAN_HISTORY=1 python3 -m unittest -v tests.test_promotion_scan`: all pass, none skipped. That is your file, holding P §2's cases, its mutant test and its test on the checkout's own history. Run `git fetch -q --unshallow origin` first if `git rev-parse --is-shallow-repository` prints `true`, so that the history test runs. Then, without the variable, `python3 -m unittest -v tests.test_promotion_scan`: the history test alone is skipped, and says why. `grep -c JACK_SCAN_HISTORY .github/workflows/tests.yml` prints 0.
 - (c) Each of the five mutants, applied by hand to a scratch copy of the tree under `.review-logs/`, makes `tests.test_promotion_scan` fail there. Report each mutant's exact edit and the test that failed. This checks that your mutant test has teeth.
