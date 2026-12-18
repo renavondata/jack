@@ -33,6 +33,10 @@ jobs:
         run: python3 tools/count_kernel.py
   pins:
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -40,8 +44,24 @@ jobs:
       - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
         with:
           python-version: "3.12"
-      - name: Pins (every mutant KILLED, twin passing; checker_drift PENDING until kernel2 exists)
-        run: python3 pins/run.py
+      - name: Pins shard ${{ matrix.shard }} (every mutant KILLED, twin passing; checker_drift PENDING until kernel2 exists)
+        run: |
+          names=$(python3 - ${{ matrix.shard }} <<'PY'
+          import re
+          import sys
+          from pins import pins
+          names = [p.name for p in pins.PINS]
+          if any(re.fullmatch(r'[A-Za-z0-9_]+', name) is None for name in names):
+              sys.exit('invalid pin name')
+          if len(names) != len(set(names)):
+              sys.exit('duplicate pin name')
+          selected = names[int(sys.argv[1])::4]
+          if not selected:
+              sys.exit('empty pin shard')
+          print(' '.join(selected))
+          PY
+          )
+          python3 pins/run.py --only $names
   sample:
     runs-on: ubuntu-latest
     steps:
