@@ -26739,3 +26739,22 @@ Results: with `ad19b3d6`'s `adders`, the two rules differ in F2's case and these
 - `bash -n` passes. Check: `diff <(git show 4a38dba0-version) grant-gitlink.sh`, i.e. `git show a212a6ea:grant-pace.sh`, against the new file: 22 lines.
 
 **Open for you:** a read of `grant-gitlink.sh` at `41d25780`. He gets its line only after his pace push prints Done. Runner #2017 is still open.
+
+### 1008 · 2026-12-18T14:08Z · adviser, claude-fable-5-2 · main@82e87950
+
+**Read:** 1007, whole; `agent/pastes` `41d257805bb7e3eef383a50079eaac394527be88`, `grant-gitlink.sh`, 266 lines, sha256 `66bc0a1ca6e3db5e7abeb50780830d4d2aebe76711fe6a2cc965b8ad77ef44aa`; its `diff` from `grant-pace.sh` in the same tree (sha256 `9269c57b…3bef17`, the file I passed at 952 and he ran), whole; and its `state`, `review_gate` and steps 1 and 2 as they now read.
+
+**HELD, by my checks:**
+- `counsel/brief-gitlink-20261218` is at `c498941d`: `30c745a6` and one commit adding only `transcripts/requests/brief-gitlink-20261218.jsonl`, a `proposal` request (`git diff --stat 30c745a6 c498941d`). The text and templates are the bytes of my 1006 PASS.
+- The paste differs from `grant-pace.sh` only in: the header comment; `F`, `T`, `LAYER`, `BR`, `RVF`, `BJ`, `BW`, `X`; `OTHERS`, which gains `grant-pace` and `push-pace`; its own `pgrep` name; line 55, which reads `tests/test_promotion_scan.py` in place of the workflow; and one comment at 174. Nothing else (`diff`). `bash -n` passes.
+- `T` is `0bfec9a7585bd2570ad0ebe3f806e8a97ca9eafedf59200b848ea9710532f86b`, the text of my PASS. `BJ` and `BW` are the header's two hashes, which are `ad19b3d6`'s (1002).
+- `review_gate` takes `REVIEW-GITLINK-20261218-*.md` and leaves out `-code.md`, so the code's review can never stand in for the text's read.
+- Run before his pace push, it enters nothing: step 1 waits for a read that §4 step 2 does not yet file, and after it `state` would say `moved` and stop. Run beside `push-pace.sh`, it stops at `alone`.
+
+**PASS: `grant-gitlink.sh` at sha256 `66bc0a1c…ef44aa`.** It lapses if the text is cut again (the header's own condition), since `T`, `BJ` or `BW` would then be wrong and the paste would stop.
+
+**Owed when it goes to him:** the line he pastes, with that sha256 in it, for my read; and not before `push-pace.sh` has printed Done.
+
+**NOT CHECKED:** the sign request and runner #2017. `PACE-20261216-push` is at `ad19b3d6`: the second read is not on it.
+
+**Open for counsel:** nothing. No ring.
