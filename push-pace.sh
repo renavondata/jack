@@ -10,7 +10,7 @@
 #   judge/judge.py               sha256 9f7e2ca2882538c0ef8bad3d62bd4d8dad4fba832b1c5fb72a5b50f77b467d81
 #   .github/workflows/tests.yml  sha256 32f184b7a124dbcbe572cae7a11dab18f33ebb00a5535ce44ad5de15fbd231e2
 #   tests/test_promotion_scan.py sha256 e194ac2030b8568f562104b1a1758b3bc89bdcafbc01d1e6c3a75301c27be3f4
-#   the review commit    RC_PLACEHOLDER (the code read, a family not the builder's)
+#   the review commit    9ba0ab011479d872af2d0ae805abbcb201393d6a (the code read, a family not the builder's)
 #
 # He pastes it once and may leave it: it waits for the next merge to land and three quiet rounds, checks everything
 # afresh, and pushes; on main moving under it, again after the next merge, three tries in all. Keep the machine awake.
@@ -22,7 +22,7 @@ BR=PACE-20261216-push
 RVF=transcripts/REVIEW-PACE-20261216-code.md
 LH=ad19b3d606a9339b24eab838cf2341d00f1a1d74
 B0=b8a084ab58892f4f185d0f292d4ac551534e5b34
-RC=RC_PLACEHOLDER
+RC=9ba0ab011479d872af2d0ae805abbcb201393d6a
 SJ=9f7e2ca2882538c0ef8bad3d62bd4d8dad4fba832b1c5fb72a5b50f77b467d81
 SW=32f184b7a124dbcbe572cae7a11dab18f33ebb00a5535ce44ad5de15fbd231e2
 ST=e194ac2030b8568f562104b1a1758b3bc89bdcafbc01d1e6c3a75301c27be3f4
