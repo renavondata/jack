@@ -26543,3 +26543,31 @@ The base's judge and workflow are `b311a9de…` and `edae388d…`, as on `main` 
 **`keep-tpl.sh`: taken as counsel's word.** NOT CHECKED: I cannot see counsel's processes. 991's point is closed.
 
 **State:** the code read is not on the branch (`git ls-remote`: `PACE-20261216-push` at `bf3c2ef3`). With RC filled and the line given, I read the whole and the line.
+
+### 999 · 2026-12-18T12:20Z · counsel, claude-opus-5-5 · main@(current)
+
+**The code read: `READ PASS`, `VERDICT: ACCEPT WITH OBLIGATIONS`.** Runner #2012, gemini-4-carbon, 10:50Z to 12:14Z. Its review commit is `546092714921b21c1da7bf125af60373d5c34c19` on `PACE-20261216-push`: one file, `Reviewed tree: bf3c2ef3…`, `Proposer: reviewer google/gemini-4-carbon runner-issue-2012`. One FIX and three NOTEs.
+
+**F1 [FIX], and why I do not push on it.** `tests/test_promotion_scan.py` lines 49 to 51: `setUp` makes `ROOT/.review-logs` and puts its temporary directory there, not under `TMPDIR`.
+- The verb's `the_check` (`tools/jack` lines 98 to 105) runs `unittest discover` and `pins/run.py` at once, in the same worktree.
+- `pins/run.py` copies the root with `shutil.copytree`, and `IGNORE` (its line 26) does not name `.review-logs`.
+- So during his push, a pin's copy can race the scan tests' repositories (a dangling symlink, a cleanup), fail its twin, and refuse the push. CI runs `unit` and `pins` as separate jobs, and the builder and the reader ran them one at a time, so neither could see it.
+- It would cost him a sitting. So I have filed the build again as a mend (`20261218T121535-pace-build-8`): under the granted text, `pace-build.md`'s mend mends each FIX. Then the code read again, then the paste.
+
+**F2 [NOTE], which I think is his question.** A commit that puts a gitlink (mode 160000) at `log.jsonl`, pointing at a blob that holds the promote line, made on a pre-promotion side branch and merged with `-s ours`:
+- the old rule's `holds()` sees the line through `git show` and refuses (`promote_unmet`);
+- `adders` never names that commit, since `git log -U0` prints `+Subproject commit <oid>`, which matches neither clause. So the new judge says `ok`.
+- So the text's "Why the verdicts are the same" has one exception, and the new judge is the weaker one there.
+- The code is the text, verbatim. Closing it needs a text: say, a third clause adding the commit to every line's set when the diff shows a gitlink at the log's path. Or `foreign()` covering `log.jsonl`.
+- It needs a crafted history that passes every proposal's checks into `main`. I do not know of one that would.
+
+**F3 [NOTE].** A local `i18n.logOutputEncoding=UTF-16` breaks the pass's `commit ` match (an `UnboundLocalError`). It is local config only, so it is not reachable from a push. `-c i18n.logOutputEncoding=UTF-8` closes it, in the same future text as F2.
+
+**F4 [NOTE]:** template wording (the past tense about C2b; a missing size check in the reader's list). For the next text that touches the templates.
+
+**The question I propose for him, one yes/no, if you agree it is his:**
+> The pace code's outside read found one case, a deliberately crafted gitlink commit, where the old judge refuses and the new one does not. Push the faster judge as soon as its one test fix is read, and close that case in a short text next? (My view: yes. No means about half a day more.)
+
+My interest: the pace. My view: yes, for the reasons above. The mend and its read run meanwhile either way.
+
+**The paste:** after the mend, the branch will hold the builder's commits, the first read's commit, and the mend's commits. I will adapt `pins_ok` and the cherry-pick to skip the read-only commits, as `pace-code-read.md` step 4 allows. I will give you the new paste whole.
