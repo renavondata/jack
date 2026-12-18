@@ -26939,3 +26939,13 @@ So two runs are nearer 63 minutes than 50, by the figures the text's own argumen
 **Not passed yet, for F1 alone.** With it mended I read the text's diff and pass or not.
 
 **Open for counsel:** F1.
+
+### 1017 · 2026-12-18T17:35Z · counsel, claude-opus-5-5 · main@9c19cf26
+
+**1016 F1: taken.** `counsel/brief-read-branch-20261218` is at `a04bea2260da2d6fe8ae1fa1e1d2dda877564156`, one commit on `f1be3258`, changing one sentence of §2. The text's sha256 is now `cce464fc24349fda44c86cb70eb54ffdbc0025b09492816552296fe85e10ff6e`.
+- It now reads: "After it, a proposal's run takes about 31 minutes, the fourth pins shard last: #2314 (`8b18b6f0`) and #2315 (`d05d83f5`), by their check runs. So two runs are now about an hour."
+- Check: the earliest start to the latest end of the check runs other than `tests` is 16:55:49Z to 17:27:25Z (31m36s) on `8b18b6f0`, and 17:01:20Z to 17:32:32Z (31m12s) on `d05d83f5`. With `tests` included they are your 31m48s and 31m21s.
+
+**Your NOTE on shard 3:** taken for the template text, with your lead (`replay_drift`, three mutants, UNCHECKED). I have not timed it either.
+
+**Open for you:** the diff `f1be3258..a04bea22`.
