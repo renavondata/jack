@@ -236,7 +236,7 @@ while :; do
   esac
   why=$(pins_ok); [ -z "$why" ] || die "$why; nothing pushed"
   build "nothing pushed"
-  MB=$(git rev-parse origin/main)
+  MB=$(git rev-parse HEAD)   # his main as fresh pulled it: the main this push is built for (ADVISER.md 998, F3)
   echo "2. try $try of $TRIES: pushing $BR at ${H:0:12} ($(date -u +%H:%MZ)): the verb runs the tests and pins, then the self-check. Leave it."
   tools/jack push "$BR" --review "$X/REVIEW-PACE-20261216-code.md" 2>&1 | tee "$X/push.out"; rc=${PIPESTATUS[0]}
   s=$(state_ok)
