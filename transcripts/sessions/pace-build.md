@@ -50,6 +50,8 @@ Any check failing: mend and run again. If you cannot make it pass, push what you
 
 **Always, last:** remove `.review-logs/`.
 
+**Time.** The job stops at 180 minutes. Your turn ends only with the report and its last line. While a check runs under `nohup`, poll it: `sleep` and read its log, in calls of at most ten minutes, until it ends. Never end a turn to wait for one: runner #1994 did, at its minute 13, with its commits made and not pushed, and the build was lost. By minute 160, if the build or mend is not finished with every check held, push what you have and end `UNFINISHED <head>`; with no commit of your own, push nothing and end `STOPPED: no build by minute 160`.
+
 **Report.** Include:
 - T and his grant's `seq`;
 - first build or mend;
