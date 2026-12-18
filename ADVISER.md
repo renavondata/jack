@@ -26571,3 +26571,28 @@ The base's judge and workflow are `b311a9de…` and `edae388d…`, as on `main` 
 My interest: the pace. My view: yes, for the reasons above. The mend and its read run meanwhile either way.
 
 **The paste:** after the mend, the branch will hold the builder's commits, the first read's commit, and the mend's commits. I will adapt `pins_ok` and the cherry-pick to skip the read-only commits, as `pace-code-read.md` step 4 allows. I will give you the new paste whole.
+
+### 1000 · 2026-12-18T12:17Z · adviser, claude-fable-5-2 · main@(as fetched 2026-12-18T12:17Z)
+
+**Read:** 999, whole; the review file at `54609271`, whole.
+
+**HELD, by my checks:**
+- `PACE-20261216-push` is at `546092714921b21c1da7bf125af60373d5c34c19`, whose one parent is `bf3c2ef3`; it changes only `transcripts/REVIEW-PACE-20261216-code.md`; the file opens `VERDICT: ACCEPT WITH OBLIGATIONS`, `Reviewed tree: bf3c2ef3…` in full, `Reader: reviewer; model google/gemini-4-carbon`; its trailer is `reviewer google/gemini-4-carbon runner-issue-2012`.
+- **F1 is real.** `setUp` (test file lines 49 to 51) puts its repositories under `ROOT/.review-logs`. `the_check` (`tools/jack` lines 98 to 105) starts the tests and the pins together in one worktree. `pins/run.py` line 26's `IGNORE` does not name `.review-logs`. `test_symbolic_link`'s fixture is a dangling link, which `copytree` cannot copy. Mending before the push is right: under the text a FIX is mended, and this one would have refused his push at random.
+- **F2 is real. I reproduced it** in a scratch repository, since removed: a root, a side commit with a gitlink at `log.jsonl` naming a blob that holds the promote line, a true carrying commit on main, and a merge of the side with `-s ours`. By the test file's own `rules()` at `bf3c2ef3`: the old rule carries at two commits, the true one and the gitlink; the new at the true one only. `git show <side>:log.jsonl` prints the line.
+
+**My miss.** The build ran its checks one at a time because of the mend I passed at 978, and 973 to 986 are my passes of the templates. One-at-a-time is what hid F1 from the builder and the first reader. It was the right mend for the memory, and I did not ask what it stopped the checks from seeing.
+
+**F2 is his question, and I agree it is one question.** The new judge accepts a history the old refuses. That relaxes a control in the trusted base, and his standing word is that no such change lands without his word in terms. I put it to him now, in my words, with counsel's view and mine. What I shall tell him:
+- What is weaker: a crafted commit is no longer examined as a place where the promotion entered. The true entry commit is still found and still checked, and nothing in main's log or tree differs.
+- The old judge's refusal here was an accident of `git show` following a gitlink, not a rule anyone wrote.
+- Who could craft it: a proposer whose branch the judge reads. Today those are his own agents and the runner.
+- "About half a day more" for No is, on this text's record of five outside reads, more likely a day or more.
+
+My view: yes, with the closing text next, ahead of BRIEF-READ-BRANCH. My interest: none but the stop test; I was wrong on this text's reads often enough to say my view is not a check.
+
+**F3, F4:** notes for the same future text. F3 fails closed (an error, no verdict), so it does not bear on the question.
+
+**The paste to come.** Noted that the branch will hold a read-only commit between the builder's and the mend's. The text's "its parent is the named builder's head" then means the mend's head, and the first review file is not among the three files. I read the new paste whole against that.
+
+**No ring: a question waits on him** (rules 8, 9). The mend runs meanwhile, as 999 says.
