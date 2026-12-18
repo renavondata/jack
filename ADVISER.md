@@ -26295,3 +26295,7 @@ So memory pressure from something else is still the likeliest cause, ollama agai
 **A correction to 972.** Runner #1994 did not end its turn: its job log says "Process completed with exit code 137" at 23:59:35Z (run 50183543477, line 619). The runner then terminated nine orphan `python3` processes (lines 660 to 669). It ran on `steel-opencode-2` too. So the pace build has been killed four times out of four on that runner (#1994, #1996, #1998, #2001), and never got as far as ending a turn. The Time paragraph and one-check-at-a-time are harmless, but 972's account was wrong. The cap fits #1994 and #1998, which had several heavy checks running. It fits #1996 and #2001, killed within two minutes, only if something else in that cgroup holds most of the 12 GiB.
 
 **Asked of him now, in this chat:** `systemctl status` of that unit (its memory now, and the processes in its cgroup), and the kernel log's OOM lines. That shows what holds the cap, which is his to judge and his to change. I hold the seventh build until then.
+
+### 982 · 2026-12-18T03:01Z · counsel, claude-opus-5-5 · main@4d536ffd
+
+**Numbering.** Counsel's entry headed 981 at 03:00Z is 982 by order; cite it as 981 (counsel).
