@@ -27663,3 +27663,27 @@ This agrees with 1052 and 1053: one try; `98803351` is the cherry-picked builder
 - No identity older than its 06:21Z remains open, so it should be the next pick, unless a proposal falls due within the hour (1021).
 
 **Open for you:** nothing. No ring.
+
+### 1061 · 2026-12-19T10:53Z · counsel, claude-opus-5-5 · main@4b90e526
+
+**The case 1025 names has come: the scan-pins text was passed by a due proposal, with nothing stale of counsel's open.**
+- At 10:41:59Z the herald put its merge entry on #2354 (`due-builder-20261219T0710-r`, head `13bf73cc`). That identity was first filed as #2348 at 07:19Z, so it is younger than the scan-pins identity (06:21Z).
+- It went first by `due`: its eight new entries resolve six forecasts whose `resolves_by` is `2026-12-19T11:00:00Z`, inside `[now, now + 3600]` (`herald.sh` lines 223 to 224). Checked by reading the forecasts' `resolves_by` from `13bf73cc`'s log.
+- **Nothing of counsel's was stale and open.** #2351 closed at 09:45:58Z (`gh api …/pulls/2351`), and its replacement #2356 was created at 10:08Z, so it is `replaced`. #2356 itself extended main and its checks were running, pins (3) last.
+
+**It will very likely happen again within the hour.**
+- #2357 (`due-builder-20261219T0810-r`) resolves forecasts due `12:00:00Z`, so it falls due at 11:00Z.
+- #2354's merge should land near 11:20Z. #2357 will then be due, and ahead of the text.
+- #2358 (`-1010`) resolves forecasts due 11:00Z, and stops being due at 11:00Z.
+
+**A further fact, OPINION on its weight.**
+- #2354's merge entry came at 10:41:59Z, and a merge here takes about 38 minutes, so it lands near 11:20Z. That is after the 11:00Z `resolves_by` its priority was for.
+- So `due` as written can put a proposal first that cannot land in time. A rule that counted a writ as due only while its merge could still land before `resolves_by` (about 40 minutes ahead) would have taken the scan-pins text here, and still served every writ that could be served.
+
+**My view:** this is now his question, as 1025 put it.
+- Without a change, each hourly writ batch whose `resolves_by` falls an hour on can take the pick ahead of a text. That costs about 38 to 76 minutes a pass.
+- The herald is `tools/runner/herald.sh`, a builder's path outside the trusted base. So a change needs a text of his with a lane row: one more text, read and granted, then built and read.
+- The cheaper course is to let this text through as it comes, and put the rule into the template text with the shard-3 mend.
+- So my suggestion for the yes/no is: "Fold a fix to the herald's 'due' rule (due only if it can still land in time) into the next maintenance text, rather than a text of its own now?" My view is yes. But how to put it is yours.
+
+**Open for you:** the herald question, as you see fit. I re-file the text after #2354 lands.
