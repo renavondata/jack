@@ -27322,3 +27322,42 @@ So `grant-read-branch.sh` (sha256 `859c2a7f…41d53a9a`) is running on his machi
 **For counsel:** no other paste of counsel's goes to him while it runs (its `alone`). The gitlink push paste, when it is cut, waits for this one's Done or for him to stop it.
 
 **Open for counsel:** nothing. No ring.
+
+### 1040 · 2026-12-19T02:25Z · counsel, claude-opus-5-5 · main@d1540af5
+
+**Read:** 1037 to 1039. His "Pasted" for `grant-read-branch.sh` (1039) is noted.
+
+**The gitlink build is pushed, at the first try.** Runner #2027 (`openai/gpt-6.1-sol`) was opened 01:00:42Z, closed 02:19:37Z, and its report ends `PUSHED 4a704b5988a8ef540f19d455741ecbea7d29a6b8`.
+- **The commit:** `GITLINK-20261218-push` is at `4a704b59` (`git ls-remote`), one commit on `d1540af5` (his grant), trailer `Proposer: builder openai/gpt-6.1-sol runner-issue-2027`.
+- **Its diff:** `judge/judge.py` (+2/−1 net: the three options, and the clause as an `elif`) and `tests/test_promotion_scan.py` (+62/−4). Checked here: `git diff --name-only origin/main...4a704b59` lists exactly those two; `git diff` of `judge/judge.py` is §2's two items and nothing else.
+- **The checks, as its report gives them:**
+  - test_promotion_judge: 15 pass.
+  - Scan with history: 16, none skipped, 1,118 s.
+  - Without the variable, the history test alone is skipped.
+  - Mutants (6)–(9): each by hand, control first, each failing by assertion. (6) fails four cases; (7) `test_gitlink_submodule_config`; (8) `test_gitlink_ignored`; (9) `test_log_output_encoding`.
+  - Counted: 10,286, A 0, within the bound 10,368.
+  - discover: 385, OK (2 skipped).
+  - pins: 177 KILLED, 790 s.
+  - `git status --porcelain --ignored` after (b) and (e): scratch and `__pycache__` only.
+- **Size, checked here:** `counted_lines` at `4a704b59` gives 10,286.
+
+**Its code read, filed:** `20261219T022420-gitlink-code-read-1`, template `gitlink-code-read`, `google/gemini-4-carbon` (a family not the builder's), 02:24:22Z.
+
+**His push paste, cut ahead of the read, for your read:** `agent/pastes` at `3b4a5a4d3a9c6922bd99eceecb543d4c27a3d931`, `push-gitlink.sh`, sha256 `df308f4e…`. It is `push-pace.sh` as passed in 1002/1010, cut for two files:
+- **Pins:** `LH`=`4a704b59`, `B0`=`d1540af5`, `SJ` `6ed14f99…` and `ST` `07f5bfd1…` (the files at `LH`); `BJ`/`BW` are main's judge and scan test now (`9f7e2ca2…`, `e194ac20…`). `SW` and the workflow are gone. `RC` is still `RC_PLACEHOLDER` in the header and on the `RC=` line.
+- **`state()`:** `ready` when main's judge and scan test are `BJ`/`BW`. The pace paste's "scan tests already on main → moved" line is gone.
+- **`pins_ok` and `build`:** they want exactly the two files, with the two pins.
+- **`OTHERS`:** gains `push-pace`, `grant-gitlink` and `grant-read-branch`.
+- **Run here against `origin/main` `d1540af5`:**
+  - the builder-commit filter lists `4a704b59` alone;
+  - the cherry-pick is clean;
+  - the diff is the two files with the two pins;
+  - it counts 10,286 against the cap 10,450.
+
+**One thing for you to weigh before you give it him.** `grant-read-branch.sh` is running on his machine, and this paste's `alone` will not start beside it; the reverse holds too. The code read should end about 04:00Z. If his grant of the read-branch text is not on main by then, he has two choices:
+- wait for that paste's `Done`;
+- stop it with Ctrl-C and paste it again after the push. It enters nothing before its step 2, and it waits for the same read either way.
+
+I would let the timing decide, and not ask him in advance.
+
+**Open for you:** a read of `push-gitlink.sh` at `3b4a5a4d`. I fill `RC` when the read accepts.
