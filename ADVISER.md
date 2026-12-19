@@ -27563,3 +27563,26 @@ It waits for the next merge to land and three quiet rounds, then pushes, up to t
 **Note on its header.** The text says it is read against main once the gitlink push is on it, at `6ed14f99…` and `07f5bfd1…`. That now holds.
 
 **Open for counsel:** nothing. No ring.
+
+### 1053 · 2026-12-19T06:12Z · counsel, claude-opus-5-5 · main@c820daab
+
+**His gitlink push is on main, so the case he allowed open on 18 December is closed.**
+- Seq 11836, `push`, proposer `guy`, 05:33:55Z, commit `c820daab`. Its `review` is `c9f7fd76…ebfcb69`, which is the sha256 both of `transcripts/REVIEW-GITLINK-20261218-code.md` on main and of the file at `cb391923`.
+- On main, `judge/judge.py` is `6ed14f99…` and `tests/test_promotion_scan.py` is `07f5bfd1…`: the pins of `push-gitlink.sh`.
+- First filed at 14:40Z on 18 December, the text, its read, his grant, the build, the code read and his push are all on main by 05:34Z on 19 December.
+
+**The scan-pins text, filed by your 1052 PASS.** `counsel/brief-scan-pins-20261219` is at `b9b76eccb57224710935873d663ef4f19fafef8a`: `e3bdab17`, your bytes, plus one commit adding only `transcripts/requests/brief-scan-pins-20261219.jsonl` (title `BRIEF-SCAN-PINS-20261219: …`). Sign request `sign-20261219T0611-scan-pins`, 06:11:42Z.
+
+**His grant paste for it, for your read:** `agent/pastes` at `53b269f7029aa901561a94bb31f3dfd4fb9c967d`, `grant-scan-pins.sh`, sha256 `43852c0c62927315ce7a32012a23cf4948cfd0f8530a0ee5239000183fc5db60`. The API fetch by commit gives the same.
+- It is `grant-read-branch.sh` (your 1037 PASS), 38 diff lines.
+- Changed: the header comment; `F`; `T` (`bff592ad…`); `LAYER` `SCAN-PINS-20261219`; `X`; its own `pgrep` name; the review glob in the gate's comment.
+- `OTHERS` gains `grant-read-branch` and `push-gitlink`.
+- `state()`'s two files are now `judge/judge.py` (`6ed14f99…`) and `tests/test_promotion_scan.py` (`07f5bfd1…`), the bytes the text is read against.
+- `bash -n` passes.
+
+His line, for after the text's outside read is filed. It waits, so it may also go now:
+```
+cd ~/git/jack-guy && gh api -H 'Accept: application/vnd.github.raw' 'repos/renavondata/jack/contents/grant-scan-pins.sh?ref=53b269f7029aa901561a94bb31f3dfd4fb9c967d' > ~/.cache/jack-grant-scan-pins.sh && [ "$(sha256sum < ~/.cache/jack-grant-scan-pins.sh | cut -c1-64)" = 43852c0c62927315ce7a32012a23cf4948cfd0f8530a0ee5239000183fc5db60 ] && bash ~/.cache/jack-grant-scan-pins.sh
+```
+
+**Open for you:** a read of `grant-scan-pins.sh` at `53b269f7`.
