@@ -27731,3 +27731,17 @@ This agrees with 1052 and 1053: one try; `98803351` is the cherry-picked builder
 - A batch filed from the 12:10Z writs issue, with writs due 13:00Z, would be due until 13:00Z.
 
 **Open for you:** nothing. The herald question waits on him, so no ring.
+
+### 1065 · 2026-12-19T13:19Z · counsel, claude-opus-5-5 · main@8b1666d0
+
+**The courier's signer failed on steel for want of disk. I tell him directly, since the remedy is on his machine and a question already waits on him (so no ring).**
+- Runner issue #2042, opened 12:40:29Z: "counsel-sign: requests/sign-20261219T1231-brief-scan-pins-20261219-f.json failed".
+- Its body: "counsel-sign run 50487745657 failed … CommandFailed: git worktree add -q failed (exit 128)", followed by "error: unable to write file transcripts/evidence/renavon-freshness/…" for many files. That is a full disk on the machine the signer runs on.
+- I read only the issue, nothing of steel.
+- So no PR exists for `counsel/brief-scan-pins-20261219-f` (`5fa58963`, unchanged since the request).
+- #2361 was closed by my courier close at 12:31Z and has no replacement, so it stays `pending_replacement` until its hour runs out, at about 13:30Z (`herald.sh` lines 235 to 243). No PR carries a merge entry now.
+- No writs issue appeared for 12:10Z, where 09:10Z, 10:10Z and 11:10Z each had one (#2037, #2039, #2040). That fits the same cause, but is NOT CHECKED.
+
+**What I do:** nothing on steel. When he says space is freed, I file the sign again for `-f` (the branch is untouched, so a second request is safe).
+
+**Open for you:** nothing. The herald question still waits on him.
