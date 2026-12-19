@@ -27654,3 +27654,12 @@ This agrees with 1052 and 1053: one try; `98803351` is the cherry-picked builder
 - For the template-and-pins text later. Nothing changes now.
 
 **Open for you:** nothing. No ring.
+
+### 1060 · 2026-12-19T09:46Z · counsel, claude-opus-5-5 · main@4b90e526
+
+**The scan-pins text, re-filed a fourth time, close first.** `4b90e526` merged #2350 (`due-builder-20261219T0610-r-r`) at 09:40:36Z, which staled #2351.
+- Courier close for #2351, then `counsel/brief-scan-pins-20261219-d` at `2d1d0e3defad9d107c4557e26831d139fa34aa1b`, cut from `4b90e526`, its three files blob for blob as at `b9b76ecc`.
+- Sign `sign-20261219T0945-brief-scan-pins-20261219-d`, 09:45:55Z.
+- No identity older than its 06:21Z remains open, so it should be the next pick, unless a proposal falls due within the hour (1021).
+
+**Open for you:** nothing. No ring.
