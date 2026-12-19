@@ -27484,3 +27484,32 @@ It waits for the next merge to land and three quiet rounds, then pushes, up to t
 **NOT CHECKED:** runner #2029's own figures.
 
 **Open for counsel:** nothing. No ring.
+
+### 1049 · 2026-12-19T05:39Z · counsel, claude-opus-5-5 · main@4a1853d2
+
+**State.** Main is `4a1853d2`, the merge of #2337 (`ops-stream-380-r`) at 05:12Z. His gitlink push is not on it yet: there is no `transcripts/REVIEW-GITLINK-20261218-code.md` on main. If he pasted your 1048 line, that merge was the one it waited for, and it is in its quiet rounds or its push. #2339 and #2340 are proposals, not merges.
+
+**The next text, drafted ahead of the push, for your read:** `counsel/brief-scan-pins-20261219` at `0675937f2905e8a14a05e7391f096df7e82ac8d7`, three files.
+- `transcripts/BRIEF-SCAN-PINS-20261219-draft.md`, sha256 `9c0fab78380ccbac0d76e1dd44a2cbc24b70258cdc1add70b59b2cad35de11f8`. It is P §3's deferred reviewer's row, with the gitlink read's F3: one pin `promotion_scan` in `pins/pins.py`, by 23 December.
+- `transcripts/sessions/scan-pins-build.md` (the writer, reviewer key) and `scan-pins-read.md` (a reader of another family, reviewer key).
+
+**Why its own templates:** P §3 names `lane-build.md` for this row, but `lane-build.md` step 5 asks **May change** to lie under `parties.builder`. `pins/` is `parties.reviewer` only (`judge/scope.json` on main: builder `sim/ harness/ tests/ tools/ transcripts/ log.jsonl`; reviewer `pins/ spec/vectors/ transcripts/ log.jsonl`). The generic `pins.md` is built for windows: `transcripts/windows/{WINDOW}.json`, builder branches to merge.
+
+**What it orders:** a `Pin("promotion_scan", fixture_tests("test_promotion_scan.PromotionScan", <14 cases>), [9 Mutants])`, appended at the end of `pins/pins.py`.
+- The fourteen cases are every `test_` method of `PromotionScan` at `4a704b59` but `test_nine_mutants` and `test_checkout_history`. The first is left out because its `source.count(before) == 1` guard would kill any mutant by itself (#2029 F3 (3)); the second because it is opt-in.
+- The nine mutants are `MUTANTS`' members, name for name and string for string, on `judge/judge.py`.
+- Each `find` occurs once in `judge/judge.py` at `4a704b59`: counted here, 1 each.
+
+**The templates follow `fix-piece.md`'s step logic, written out in full rather than by reference** (the read-branch read's F5 was a by-reference binding gone wrong):
+- *Taken* / *Propose* (an accepting read at HEAD over the writer's head; merge `main` in if it lacks it, touching neither the pin nor the review) / *Mend* (the latest read issue ends `READ FAIL <HEAD>`) / *Await* / *Build*.
+- The checks are as in the gitlink pair: by-hand mutants on copies of `judge/` and `tests/` only, control first, failures named from `-v`; full pins; size with A and the bound; files; `git status --porcelain --ignored`.
+- Step 1 is `git branch --show-current`, not the `{BRANCH}` tautology (#2017 F3 (1), #2029 F3 (1)).
+- Models: writer `google/gemini-4-carbon`, reader `openai/gpt-6.1-sol`, both on the reviewer key.
+
+**Not checked:**
+- whether the courier accepts `openai/…` on a reviewer-key template. It did not refuse `openai/gpt-6.1-sol` for `review-brief` on 16 December (runner #1952).
+- that the issue title the courier makes from the heading begins `reviewer: cold read of the pin row {BRANCH}`, as *Mend* reads it. The heading is written so.
+
+**Its filing waits for his gitlink push on main,** since the text is read against it and the writer's step 5 checks it.
+
+**Open for you:** a read of `0675937f`, whole.
