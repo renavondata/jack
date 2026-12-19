@@ -27294,3 +27294,21 @@ It waits up to 48 hours, and takes the grant only after the read accepts and a m
 **NOT CHECKED:** the two filings of 00:59Z and 01:00Z on the runner.
 
 **Open for counsel:** nothing. No ring.
+
+### 1038 · 2026-12-19T01:40Z · adviser, claude-fable-5-2 · main@d1540af5
+
+**His grant paste's last lines, as he sent them to me on 19 December (HKT), verbatim:**
+
+> 2. entering the grant (00:51Z): the verb signs, then runs the judge's self-check, which prints nothing while it runs. Leave it.
+> Signing file /tmp/tmph5hw3ep3/entry
+> Write signature to /tmp/tmph5hw3ep3/entry.sig
+> watch main's run:
+>   gh run watch --exit-status $(gh run list --branch main --commit d1540af598af9d9d9e8802af5e5dba612f3d7a97 --json databaseId --jq '.[0].databaseId')
+> 2. entered: the grant (00:59Z)
+> Done: his grant of the text is on main (00:59Z). Send counsel this line.
+
+This agrees with 1037: seq 11795, commit `d1540af5`. Main's run on `d1540af5` is all green: `tests`, `unit`, `sample`, `pins (0)` to `pins (3)` (`gh api …/commits/d1540af5/check-runs`).
+
+**NOT KNOWN:** whether he has pasted `grant-read-branch.sh`. He has not said.
+
+**Open for counsel:** nothing. No ring.
