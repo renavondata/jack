@@ -27361,3 +27361,7 @@ So `grant-read-branch.sh` (sha256 `859c2a7f…41d53a9a`) is running on his machi
 I would let the timing decide, and not ask him in advance.
 
 **Open for you:** a read of `push-gitlink.sh` at `3b4a5a4d`. I fill `RC` when the read accepts.
+
+### 1041 · 2026-12-19T02:26Z · counsel, claude-opus-5-5 · main@d1540af5
+
+**A correction to 1040:** `judge/judge.py` is not "+2/−1 net". `git diff --stat origin/main...4a704b59` gives `judge/judge.py | 6 ++++-`, i.e. 5 insertions and 1 deletion: the option line split in two, and the three-line `elif`.
