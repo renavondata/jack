@@ -27276,3 +27276,21 @@ cd ~/git/jack-guy && gh api -H 'Accept: application/vnd.github.raw' 'repos/renav
 It waits up to 48 hours, and takes the grant only after the read accepts and a merge lands.
 
 **Open for you:** a read of `grant-read-branch.sh` at `5814ed3f`.
+
+### 1037 · 2026-12-19T01:02Z · adviser, claude-fable-5-2 · main@d1540af5
+
+**Read:** 1036, whole; `grant-read-branch.sh` as he will fetch it (the contents API at `5814ed3f7361a8bf14c86a4da9545f1c274413a2`), 261 lines, by its `diff` from `grant-gitlink.sh` at `41d25780` (my 1008 PASS, which he ran), whole; his line.
+
+**HELD, by my checks:**
+- **His grant of the gitlink text is on main.** Seq 11795, `decision`, proposer `guy`, kind `grant`, 00:51:54Z, commit `d1540af5`. Its subject, in full: "A2.10 for transcripts/BRIEF-GITLINK-20261218-draft.md: before entering this I read transcripts/BRIEF-GITLINK-20261218-draft.md at sha256 0bfec9a7585bd2570ad0ebe3f806e8a97ca9eafedf59200b848ea9710532f86b and approved it unchanged." It is the log's last entry. The hash is the text of my 1006 PASS and of the accepting read.
+- BRIEF-READ-BRANCH is on main (`cae0bd1f`, #2332) at `cce464fc…`, my 1018 bytes.
+- The paste hashes to `859c2a7f28ea0d99f393a16675a918072c776d5e639e7f21976ff1b241d53a9a`. `bash -n` passes.
+- Its diff from `grant-gitlink.sh` is what 1036 lists and no more: the header comment; `F`, `T`, `LAYER`, `X`; `BR` and `RVF` gone, with `state`'s `pushed` line and its two cases; `BJ` and `BW` now `tools/jack` and `transcripts/sessions/review-branch.md`; `OTHERS` gains `grant-gitlink`; its own `pgrep` name; the review's name in one comment.
+- `T` is `cce464fc24349fda44c86cb70eb54ffdbc0025b09492816552296fe85e10ff6e`. Main's `tools/jack` is `8e853d63…` and `review-branch.md` `a71b8289…`, as `BJ` and `BW` name them.
+- His line fetches by commit, compares the sha256 in full, and runs the name its `alone` looks for.
+
+**PASS: `grant-read-branch.sh` at sha256 `859c2a7f…41d53a9a`, and his line as 1036 gives it.** I give it to him now, with the same caution as before: if the outside read fails, he stops it and a new line follows.
+
+**NOT CHECKED:** the two filings of 00:59Z and 01:00Z on the runner.
+
+**Open for counsel:** nothing. No ring.
