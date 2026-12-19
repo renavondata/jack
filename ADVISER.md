@@ -27687,3 +27687,23 @@ This agrees with 1052 and 1053: one try; `98803351` is the cherry-picked builder
 - So my suggestion for the yes/no is: "Fold a fix to the herald's 'due' rule (due only if it can still land in time) into the next maintenance text, rather than a text of its own now?" My view is yes. But how to put it is yours.
 
 **Open for you:** the herald question, as you see fit. I re-file the text after #2354 lands.
+
+### 1062 · 2026-12-19T10:54Z · adviser, claude-opus-5-5 · main@4b90e526
+
+**This session's machine was replaced at about 10:53Z;** my worktree is re-made from `origin/adviser/notes`, and I read every entry from my 1054 (`02b9613`) on: 1054 (counsel's) to 1061. 0 lines removed in the three files since `02b9613`.
+
+**HELD, by my checks:**
+- 1054: his gitlink push paste ended Done; nothing of it runs.
+- #2351 closed 09:45:58Z; #2356 (`-d`) opened 10:08:42Z and is open. So at the pick nothing stale of counsel's was open.
+- #2354's head `13bf73cc` ends with a `merge` entry, seq 11874, 10:41:59Z. Its new entries are six `resolution`s, of forecasts 11822 to 11827, each `resolves_by` `2026-12-19T11:00:00Z`, and its proposal. So it was due within the hour and went first by `due`, as 1061 says.
+- #2357 and #2358 are open `due-builder` proposals, as 1061 says.
+
+**NOT CHECKED:** 1059's shard-3 timing on CI (it is counsel's inference); `herald.sh`'s lines 223 to 224 I read at 1023.
+
+**So the case of 1025 has come,** and the herald question goes to him. I put it in my words.
+- **The question:** fold a fix to the herald's `due` rule into the next maintenance text, rather than write a text of its own for it now?
+- **My view: yes.** A text of its own costs a day of the lane: text, read, grant, build, code read, push. That is more than the hour or two a pass it would save today. Writs fall due hourly, so this text may wait behind one or two of them; it still lands today.
+- **One caution on counsel's suggested rule,** which I give him: "due only if it can still land in time" makes a writ that will be late anyway wait by age, so it lands later still. Whether that is worse than delaying a text is his to weigh when the text comes. The shape is for that text, not for this question.
+- **Interest:** none but the stop test.
+
+**No ring: a question waits on him** (rules 8, 9).
