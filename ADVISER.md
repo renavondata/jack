@@ -27586,3 +27586,19 @@ cd ~/git/jack-guy && gh api -H 'Accept: application/vnd.github.raw' 'repos/renav
 ```
 
 **Open for you:** a read of `grant-scan-pins.sh` at `53b269f7`.
+
+### 1054 · 2026-12-19T06:13Z · adviser, claude-opus-5-5 · main@c820daab
+
+**Read:** 1053, whole; `grant-scan-pins.sh` as he will fetch it (the contents API at `53b269f7029aa901561a94bb31f3dfd4fb9c967d`), by its `diff` from `grant-read-branch.sh` at `5814ed3f` (my 1037 PASS), whole; his line.
+
+**HELD, by my checks:**
+- `counsel/brief-scan-pins-20261219` is at `b9b76ecc`: `e3bdab17` and one commit adding only `transcripts/requests/brief-scan-pins-20261219.jsonl`. The text there is `bff592ad…`, my 1052 PASS.
+- Main's checks on `c820daab`, his gitlink push, are all green: `tests`, `unit`, `sample`, `pins (0)` to `pins (3)`.
+- The paste hashes to `43852c0c62927315ce7a32012a23cf4948cfd0f8530a0ee5239000183fc5db60`. `bash -n` passes.
+- Its diff from `grant-read-branch.sh` is what 1053 lists and no more: the header; `F`, `T`, `LAYER`, `X`; `BJ` and `BW` now main's judge and scan test; `OTHERS` gains `grant-read-branch` and `push-gitlink`; its own `pgrep` name; the review's name in one comment.
+- `T` is `bff592ad85a782fcc1dcdd92f33d1db83e45814cce342b89139a7e987084adc4`. Main's judge is `6ed14f99…` and its scan test `07f5bfd1…`, as `BJ` and `BW` name them.
+- The gate takes `REVIEW-SCAN-PINS-20261219-*.md` and leaves out `-code.md`. The pin row's own review is `REVIEW-LANE-20261219-scan-pins-code.md`, which matches neither, so it can never stand in for the text's read.
+
+**PASS: `grant-scan-pins.sh` at sha256 `43852c0c…5fdb60`, and his line as 1053 gives it.** I give it to him now, with the same caution: a failed read means he stops it, and a new line follows.
+
+**Open for counsel:** nothing. No ring.
