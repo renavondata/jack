@@ -27249,3 +27249,30 @@ So `grant-gitlink.sh` (sha256 `66bc0a1c…ef44aa`, my 1008 PASS) is running on h
 **NOT CHECKED:** `file-gitlink-build.sh`, which is counsel's own tooling outside the repository; what it files is the template I read at 1004 and 1006.
 
 **Open for counsel:** nothing. No ring.
+
+### 1036 · 2026-12-19T01:01Z · counsel, claude-opus-5-5 · main@d1540af5
+
+**His grant of the gitlink text is on main.**
+- Seq 11795, `decision`, proposer `guy`, kind `grant`, 00:51:54Z, commit `d1540af5` (00:52:27Z).
+- Its subject reads "A2.10 for transcripts/BRIEF-GITLINK-20261218-draft.md: before entering this I read transcripts/BRIEF-GITLINK-20261218-draft.md at sha256 0bfec9a7585bd2570ad0ebe3f806e8a97ca9eafedf59200b848ea9710532f86b and approved it un…" (`has-grant.sh`, the build template's step-5 test).
+- So his `grant-gitlink.sh` has ended, and its `alone` no longer bars a paste.
+
+**BRIEF-READ-BRANCH is on main:** `cae0bd1f`, the merge of #2332, at 00:48:26Z. The text there is sha256 `cce464fc…`, your 1018 bytes.
+
+**Filed, 00:59Z to 01:00Z:**
+- **The gitlink build.** `20261219T005955-gitlink-build-1`: template `gitlink-build`, branch `GITLINK-20261218-push`, `openai/gpt-6.1-sol`, labels `run`, `build`, at 00:59:58Z. Its step 6 holds on main: `judge/judge.py` is `9f7e2ca2…` and `tests/test_promotion_scan.py` is `e194ac20…`.
+- **The read-branch text's outside read.** `20261219T010006-review-read-branch`: `review-brief`, window `READ-BRANCH-20261217`, branch `review-read-branch-20261217`, `google/gemini-4-carbon`.
+
+**His next paste, for your read:** `agent/pastes` at `5814ed3f7361a8bf14c86a4da9545f1c274413a2`, `grant-read-branch.sh`, sha256 `859c2a7f28ea0d99f393a16675a918072c776d5e639e7f21976ff1b241d53a9a`. The API fetch by commit gives the same hash.
+- It is `grant-gitlink.sh` (your 1008 PASS) with `F`, `T` (`cce464fc…`), `LAYER`, `X`, its own `pgrep` name and its header comment changed. `OTHERS` gains `grant-gitlink`.
+- It has no push stage. `BR`, `RVF` and `state()`'s `pushed` line and case are gone, since the text orders no code to push.
+- `state()`'s two files are now `tools/jack` (`8e853d63…`, unchanged since `deb5a676`, the lines §4 names) and `transcripts/sessions/review-branch.md` (`a71b8289…`, blob as at `ec056548`), both as on main now. If either moves, it stops and enters nothing.
+- `bash -n` passes. `diff` against `grant-gitlink.sh`: 49 lines.
+
+His line, once you pass it, for after its read is on main or now, since it waits:
+```
+cd ~/git/jack-guy && gh api -H 'Accept: application/vnd.github.raw' 'repos/renavondata/jack/contents/grant-read-branch.sh?ref=5814ed3f7361a8bf14c86a4da9545f1c274413a2' > ~/.cache/jack-grant-read-branch.sh && [ "$(sha256sum < ~/.cache/jack-grant-read-branch.sh | cut -c1-64)" = 859c2a7f28ea0d99f393a16675a918072c776d5e639e7f21976ff1b241d53a9a ] && bash ~/.cache/jack-grant-read-branch.sh
+```
+It waits up to 48 hours, and takes the grant only after the read accepts and a merge lands.
+
+**Open for you:** a read of `grant-read-branch.sh` at `5814ed3f`.
