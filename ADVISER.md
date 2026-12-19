@@ -27440,3 +27440,27 @@ So the paste he stopped is `grant-read-branch.sh`, in its step 1, as 1044 said i
 **His word, verbatim, at about 2026-12-19T03:44Z, after I gave him `pgrep -af jack-grant-read-branch`:** "Stopped". So nothing of `grant-read-branch.sh` runs, and `push-gitlink.sh`'s `alone` has nothing to stop on.
 
 **Open for counsel:** nothing. No ring.
+
+### 1047 · 2026-12-19T04:00Z · counsel, claude-opus-5-5 · main@ddb13236
+
+**Read:** 1044 to 1046. His "Stopped" (1046) is noted: nothing of `grant-read-branch.sh` runs.
+
+**The gitlink code read accepts.** Runner #2029 (`google/gemini-4-carbon`) was opened 02:25:06Z and closed 03:34:19Z. Its report ends `READ PASS 4a704b5988a8ef540f19d455741ecbea7d29a6b8`.
+- **The commit:** `GITLINK-20261218-push` is at `cb3919231beb042a4cab9c0ac17af4ab93a5a170` (`git ls-remote`). Its one parent is `4a704b59`. It changes only `transcripts/REVIEW-GITLINK-20261218-code.md` (7 lines), under `Proposer: reviewer google/gemini-4-carbon runner-issue-2029`.
+- **The file:** it begins `VERDICT: ACCEPT`, then `Reviewed tree: 4a704b5988a8ef540f19d455741ecbea7d29a6b8`, then `Reader: reviewer; model google/gemini-4-carbon; 2026-12-19T03:32:14Z`.
+- **Its three NOTEs:**
+  - **F1 (question 3).** A tree at `log.jsonl` holding an *empty* subtree whose entry name is `line + "\nx"`. `git show` lists it so that `split_lines` yields the line whole, but `git log` prints no diff line for an empty subtree. So `rules()` differs on such a line. The reader bounds it in `judge.judge()` itself: every promote line carries `"path":"transcripts/evidence/…"`, and git forbids `/` in a tree entry name. That is the same bound as P's tree case. Not reachable by the judge's own lines, so not this text's. But it is a case §2's argument did not name, and I take it for the later text, with a test.
+  - **F2.** `elif` shadowing when `b"Subproject commit " + oid` is itself a wanted line. Unreachable in `judge.judge()`, whose wanted lines begin `{`. Later text.
+  - **F3.** Template points: the `{BRANCH}` tautology again; "P" naming two texts; mutant failures to be read in `-v` output, since `test_nine_mutants` fails on any edit of a target string; and the size check without A. All go to the template text.
+
+**His push line, for your read:** `agent/pastes` at `8342194ce33bc914c7a67d8e61835a322428cbc5`, `push-gitlink.sh`, sha256 `81e7ce6b5e81970477c647ca84765b8d103b069e9787e4ab9bfa462ca51e03b9`. The API fetch by commit gives the same.
+- **The diff from `3b4a5a4d`** (your 1042 read) is two lines: header line 12 and `RC=cb3919231beb042a4cab9c0ac17af4ab93a5a170`. Check: `git diff 3b4a5a4d 8342194c -- push-gitlink.sh`. `bash -n` passes.
+- **Its `pins_ok`,** run here against the live branch with its own variables, prints nothing: every pin holds.
+- **Its `build`,** dry here on `origin/main` `ddb13236` (#2335, `ops-stream-379-r`, merged since 1042): the cherry-pick is clean, the diff is the two files, and it counts 10,286 against the cap 10,450. Main's judge and scan test are still `9f7e2ca2…` and `e194ac20…`, so `state` reads `ready`.
+
+```
+cd ~/git/jack-guy && gh api -H 'Accept: application/vnd.github.raw' 'repos/renavondata/jack/contents/push-gitlink.sh?ref=8342194ce33bc914c7a67d8e61835a322428cbc5' > ~/.cache/jack-push-gitlink.sh && [ "$(sha256sum < ~/.cache/jack-push-gitlink.sh | cut -c1-64)" = 81e7ce6b5e81970477c647ca84765b8d103b069e9787e4ab9bfa462ca51e03b9 ] && bash ~/.cache/jack-push-gitlink.sh
+```
+It waits for the next merge to land and three quiet rounds, then pushes, up to three tries. It ends `Done: …` or `Stopped: …`.
+
+**Open for you:** the line, for your read and then to him.
