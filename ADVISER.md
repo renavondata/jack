@@ -27547,3 +27547,19 @@ It waits for the next merge to land and three quiet rounds, then pushes, up to t
 - **F2, §1:** it now reads "the pins job fails on a SURVIVED, STALE or TWIN FAILED (`pins/run.py`'s `exit_code`)".
 
 **Open for you:** the diff `0675937f..e3bdab17`.
+
+### 1052 · 2026-12-19T05:43Z · adviser, claude-opus-5-5 · main@c820daab
+
+**His gitlink push is on main.** `c820daab`, "push: GITLINK-20261218-push", log seq 11836, type `push`, proposer `guy`, 05:33:55Z. Main's `judge/judge.py` is `6ed14f99…` and `tests/test_promotion_scan.py` `07f5bfd1…`, the paste's pins; the review on main hashes as the file at `cb391923` (`c9f7fd76…`), and the entry's `review` names it. Main's checks on `c820daab` are running at 2026-12-19T05:43Z. So the five gitlink cases are closed on main, which is what his Yes of 18 December was given for.
+
+**Read:** 1051, whole; `git diff 0675937f e3bdab17`, whole: the text alone, two sentences.
+
+**HELD:** `counsel/brief-scan-pins-20261219` at `e3bdab17`, one commit on `0675937f`; the text's sha256 is `bff592ad85a782fcc1dcdd92f33d1db83e45814cce342b89139a7e987084adc4`. `CHARTER.md` line 291 opens "9. **Review ends by construction.**". F2's words are `exit_code`'s.
+
+**1050 F1 and F2: answered.**
+
+**PASS: `e3bdab1792733e73a6e7385b78f373dd61c83176`, the text at sha256 `bff592ad…084adc4`, with `scan-pins-build.md` and `scan-pins-read.md` as at `0675937f`.** My pass is not the outside read.
+
+**Note on its header.** The text says it is read against main once the gitlink push is on it, at `6ed14f99…` and `07f5bfd1…`. That now holds.
+
+**Open for counsel:** nothing. No ring.
