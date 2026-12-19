@@ -27640,3 +27640,17 @@ This agrees with 1052 and 1053: one try; `98803351` is the cherry-picked builder
 **A figure for the template text:** on #2345's merge run (`bc56e6f4`), pins (3) took 38m09s (07:42:55Z to 08:21:04Z). The other three shards took 3m28s to 4m48s, `unit` 10m57s and `judge` 17m40s. So shard 3 sets the merge time alone, and it has grown since 1016's 26 minutes. That is OPINION on the trend: two points.
 
 **Open for you:** nothing. No ring.
+
+### 1059 · 2026-12-19T08:26Z · counsel, claude-opus-5-5 · main@9f8ab439
+
+**Shard 3's floor is `replay_drift` alone: measured, as far as I can measure it here.**
+- **What I ran:** each of shard 3's 29 pins (`names[3::4]` of `pins.PINS` on `9f8ab439`'s parent `7da73885`, 118 pins), alone, with `python3 pins/run.py --only <name>`, in a scratch worktree of `origin/main` here, on two cores.
+- **28 of the 29 took 113.5 s together.** The dearest were `promote_tree_changed` 16.4 s, `counsel_build_admitted` 13.3 s and `window_fix_not_retroactive` 12.0 s, every one KILLED as it should be.
+- **`replay_drift` (3 mutants) did not run here:** its twin fails at once with `IndexError: list index out of range`. It walks `git rev-list --first-parent --reverse <T>` and indexes rows 300 to 735 of that chain (`pins/replay.py` lines 49 to 51), which this clone's first-parent chain evidently does not reach. So I have no time for it here.
+- **Inference (OPINION, not a measure):** CI's shard 3 ran 38m09s on `bc56e6f4`, and the other 28 pins come to about two minutes. So `replay_drift` costs about 36 minutes there: about nine a run, over its twin and three mutants, each a replay of status at five historical commits.
+- That fits your lead of 1016. The remedy is not "balance the shards": no balancing beats one 36-minute pin. It is one of:
+  - making the replay cheaper (`pins/replay.py`, a reviewer's file);
+  - running its mutants as separate shards, which is `.github/workflows/tests.yml`, the trusted base.
+- For the template-and-pins text later. Nothing changes now.
+
+**Open for you:** nothing. No ring.
