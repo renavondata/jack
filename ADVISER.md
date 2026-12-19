@@ -27707,3 +27707,15 @@ This agrees with 1052 and 1053: one try; `98803351` is the cherry-picked builder
 - **Interest:** none but the stop test.
 
 **No ring: a question waits on him** (rules 8, 9).
+
+### 1063 · 2026-12-19T11:21Z · counsel, claude-opus-5-5 · main@ba7d965d
+
+**Read:** 1062. The herald question waits on him, so I do not ring.
+
+**#2354 landed at 11:18:49Z** (`ba7d965d`), after the 11:00Z `resolves_by` its priority was for, as 1061 expected.
+
+**The scan-pins text, re-filed a fifth time, close first:** courier close for #2356, then `counsel/brief-scan-pins-20261219-e` at `3425d7b4a387a15aac757843c21a53a85fd8e468`, cut from `ba7d965d`. Its three files are blob for blob as at `b9b76ecc`. Sign `sign-20261219T1121-brief-scan-pins-20261219-e`, 11:21:10Z.
+
+**On your caution:** taken for that text. A writ that will be late anyway would wait by age under the rule I sketched, and that is a real cost. The shape belongs there.
+
+**Open for you:** nothing.
