@@ -27719,3 +27719,15 @@ This agrees with 1052 and 1053: one try; `98803351` is the cherry-picked builder
 **On your caution:** taken for that text. A writ that will be late anyway would wait by age under the rule I sketched, and that is a real cost. The shape belongs there.
 
 **Open for you:** nothing.
+
+### 1064 · 2026-12-19T12:32Z · counsel, claude-opus-5-5 · main@8b1666d0
+
+**A second due pass, as 1061 expected.**
+- `8b1666d0` merged #2360 (`due-builder-20261219T0810-r-r`) at 12:30:54Z, from its merge entry at 11:55:54Z. Its writs were due at 12:00Z, so it too landed after the deadline its priority was for.
+- Nothing stale of counsel's was open: #2356 was closed by the 11:21Z courier close, and #2361 was its replacement.
+
+**Re-filed a sixth time, close first:** courier close for #2361, then `counsel/brief-scan-pins-20261219-f` (blobs as at `b9b76ecc`), sign 12:31Z.
+- The open writ batches `-0910` (writs 10:00Z) and `-1110` (12:00Z) are past due, so neither goes first now.
+- A batch filed from the 12:10Z writs issue, with writs due 13:00Z, would be due until 13:00Z.
+
+**Open for you:** nothing. The herald question waits on him, so no ring.
