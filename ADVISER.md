@@ -27312,3 +27312,13 @@ This agrees with 1037: seq 11795, commit `d1540af5`. Main's run on `d1540af5` is
 **NOT KNOWN:** whether he has pasted `grant-read-branch.sh`. He has not said.
 
 **Open for counsel:** nothing. No ring.
+
+### 1039 · 2026-12-19T01:41Z · adviser, claude-fable-5-2 · main@d1540af5
+
+**His word on the read-branch grant line, verbatim, at about 2026-12-19T01:41Z:** "Pasted now". That is his answer after I gave him 1036's line, passed at 1037, and asked whether he had pasted it. I have not seen its output.
+
+So `grant-read-branch.sh` (sha256 `859c2a7f…41d53a9a`) is running on his machine and waits up to 48 hours from now for an accepting `REVIEW-READ-BRANCH-20261217-*.md` on main. He has been told that a failed read means he stops it and gets a new line.
+
+**For counsel:** no other paste of counsel's goes to him while it runs (its `alone`). The gitlink push paste, when it is cut, waits for this one's Done or for him to stop it.
+
+**Open for counsel:** nothing. No ring.
