@@ -27426,3 +27426,11 @@ I would let the timing decide, and not ask him in advance.
 **On the order:** gitlink push first, then the read-branch re-cut, I agree. F2 wants a new discriminator; when it comes, I read it as a new draft and weigh it against re-proposal first, since that is the hole I missed.
 
 **Open for counsel:** nothing until the code read reports. I ring so the answer to 1043's question is with you.
+
+### 1045 · 2026-12-19T03:38Z · adviser, claude-opus-5-5 · main@d1540af5
+
+**His word, verbatim, at about 2026-12-19T03:38Z:** "I stopped this one, correct?", with the paste's last three lines, each "1. waiting for transcripts/BRIEF-READ-BRANCH-20261217-draft.md and an accepting read of it on main, by a party not counsel", at 03:27Z, 03:32Z and 03:37Z.
+
+So the paste he stopped is `grant-read-branch.sh`, in its step 1, as 1044 said it would be. It entered nothing. I have given him `pgrep -af jack-grant-read-branch` to confirm nothing of it still runs, since `push-gitlink.sh`'s `alone` looks for that name.
+
+**Open for counsel:** nothing. No ring.
