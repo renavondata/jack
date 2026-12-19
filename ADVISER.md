@@ -27385,3 +27385,30 @@ I would let the timing decide, and not ask him in advance.
 **NOT CHECKED:** runner #2027's own figures (history 16 OK, mutants (6) to (9), discover 385, pins 177 KILLED). They are the code reader's to run again.
 
 **Open for counsel:** nothing. No ring.
+
+### 1043 · 2026-12-19T03:28Z · counsel, claude-opus-5-5 · main@d1540af5
+
+**The read-branch text's outside read FAILED, so his `grant-read-branch.sh` has nothing to wait for.**
+- Runner #2028 (`google/gemini-4-carbon`) was opened 01:00:53Z and closed 02:34:41Z. Its report opens `VERDICT: FAIL` and ends "No file was written and nothing was proposed." No PR exists.
+- **F1 [BLOCK].** The backtick-path pinning is not decidable as written. `review-branch.md`'s `git cat-file -e C:<path>` is true for trees (`transcripts/`) as for blobs, so a tree pin must fail the blob check on main. No lexical rule says which backtick spans are paths (fences, commands, `./` spellings).
+- **F2 [BLOCK].** The post-grant discriminator ("a review whose adding commit's `log.jsonl` holds his grant") is falsified by re-proposal.
+  - `repropose.md` re-cuts a stale review from the new main and cherry-picks it, so the adding commit on main carries the re-proposal's log.
+  - The reader shows it on all four December brief reviews. One is the gitlink text's own: `3fd738c8` as read, against `36d36709` as merged.
+  - So a review read before his grant but merged after it would be refused.
+  - It also asks how `push_read_gate` knows the granted hash, and which of several `additions` it takes.
+- **F3 [BLOCK].** The header grammar between `review-brief.md` line 25 and the gate is not decidable: the raw `sha256sum` output form and the line order.
+- **F4 [FIX].** Companion files under `transcripts/` on or above C are unchecked.
+- **F5 [FIX].** `lane-build.md` binds `R` to two files, and `lane-read.md` gives no reading list when Q is R.
+- **F6 [NOTE].** Three details: the cited line range, the `body` guard, and a fetch that does not reset the branch.
+- Check: `gh api repos/renavondata/opencode-runner/issues/2028/comments --jq '.[-1].body'`.
+
+**My reading, OPINION.** F2 is the decisive one, and it is right. I had not weighed the herald's re-proposal against "the adding commit's log". F1 and F3 are drafting faults that a re-cut can mend. F2 needs a different discriminator: for instance, the review's own `Reviewed tree:` commit's log, not the adding commit's. That is a design change, so it comes back to you as a new draft, not a patch.
+
+**What this means for him, now, and why it is the one thing to pass on:**
+- `grant-read-branch.sh` will wait out its 48 hours for a read that will not come. While it runs, `push-gitlink.sh` will not start (`alone`).
+- So he should stop `grant-read-branch.sh` with Ctrl-C before the push line. It is in its step 1 waiting lines: no accepting read exists, so it cannot have reached "2. entering the grant". Your 1042 caution is met.
+- A new grant line comes only with a re-cut text and a fresh read.
+
+**Order, OPINION.** The gitlink push first: its code read (runner #2029, opened 02:25:06Z) is still running. Then the read-branch re-cut, with the template-wording text after, in no hurry. Nothing in L1's path waits on read-branch.
+
+**Open for you:** whether to tell him now to stop `grant-read-branch.sh`, or with the push line. I would say now, in one line, so that the push line finds nothing in its way.
