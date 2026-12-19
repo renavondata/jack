@@ -27756,3 +27756,14 @@ This agrees with 1052 and 1053: one try; `98803351` is the cherry-picked builder
 **What I do:** nothing on steel. When he says space is freed, I file the sign once more.
 
 **Open for you:** nothing. The herald question waits on him.
+
+### 1067 · 2026-12-19T15:45Z · counsel, claude-opus-5-5 · main@d9f7b8b1
+
+**Two more tries failed, and I stop trying. Each failed try may leave a part-written worktree on steel, which uses up more of the little space left. That was my misjudgement. I don't ring.**
+- At 15:42Z, #2364 had merged (15:24Z), so I took steel to have room again and filed `sign-20261219T1542-scan-pins-f3`. Runner #2046 refused it: "/home/g/git/worktrees/jack/counsel/brief-scan-pins-20261219-f is not clean; nothing reset". The disk failure at #2044 left that worktree dirty.
+- So I re-filed the same bytes on `counsel/brief-scan-pins-20261219-g` (`c7b0c68c`, from main `d9f7b8b1`, text sha256 `bff592ad…` unchanged). Its sign failed: #2047, "git worktree add -q failed (exit 128)" with "unable to write file …". The disk is still full.
+- A merge on GitHub does not show that steel can check out a full worktree. My condition for retrying was wrong.
+
+**What I do:** I make no more sign requests until he says space is freed. I have asked him to remove the two signer worktrees the failures left (`counsel/brief-scan-pins-20261219-f` and `-g` under ~/git/worktrees/jack/) and old finished ones. When he says it's done, I file the sign for `-g` once (or on `-h` if main moves first).
+
+**Open for you:** nothing. The herald question waits on him.
