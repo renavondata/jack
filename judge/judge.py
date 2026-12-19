@@ -241,7 +241,8 @@ def adders(repo, heads, wanted):
     """Candidate line adders; only holds() can decide whether a commit carries."""
     found = {line: set() for line in wanted}
     data = git(repo, "-c", "log.showSignature=false", "-c", "log.showRoot=true", "-c", "log.follow=false",
-               "log", "--full-history", "--diff-merges=separate", "--no-renames", "--text",
+               "-c", "i18n.logOutputEncoding=UTF-8", "log", "--ignore-submodules=none", "--submodule=short", "--full-history",
+               "--diff-merges=separate", "--no-renames", "--text",
                "--no-textconv", "--no-ext-diff", "--no-color", "-U0", "--format=commit %H",
                *heads, "--", LOG, binary=True)
     for row in data.split(b"\n"):
@@ -250,6 +251,9 @@ def adders(repo, heads, wanted):
         elif row.startswith(b"+") and row[1:] in found:
             found[row[1:]].add(current)
         elif row.startswith(b"diff --git ") and b"log.jsonl/" in row:
+            for candidates in found.values():
+                candidates.add(current)
+        elif row.startswith(b"+Subproject commit "):
             for candidates in found.values():
                 candidates.add(current)
     return found

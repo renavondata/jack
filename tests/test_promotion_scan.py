@@ -21,10 +21,21 @@ MUTANTS = (
     ('tree', 'and b"log.jsonl/" in row:', 'and False:', 'tree'),
     ('binary', '"--text",', '', 'nul'),
     ('no-additions', 'found[row[1:]].add(current)', 'pass', 'move'),
+    ('gitlink', 'elif row.startswith(b"+Subproject commit "):', 'elif False:', 'gitlink'),
+    ('submodule', '"--submodule=short", ', '', 'gitlink-config'),
+    ('ignored', '"--ignore-submodules=none", ', '', 'gitlink-ignored'),
+    ('encoding', '"-c", "i18n.logOutputEncoding=UTF-8", ', '', 'encoding'),
 )
 
 
 def rules(repo, heads, wanted, module=j):
+    try:
+        return carrying_rules(repo, heads, wanted, module)
+    except Exception as error:
+        raise AssertionError(f'carrying rule raised {type(error).__name__}: {error}') from error
+
+
+def carrying_rules(repo, heads, wanted, module):
     """Keep rev-list order and the old holds predicate, including tree/symlink show."""
     parents = dict((p[0], p[1:]) for row in j.git(repo, 'rev-list', '--parents', *heads).splitlines()
                    if (p := row.split()))
@@ -83,7 +94,31 @@ class PromotionScan(unittest.TestCase):
             self.commit(repo, line + b'\n')
         else:
             root = self.commit(repo, b'other\n')
-            if kind in ('parents', 'merge'):
+            if kind.startswith('gitlink'):
+                (repo / 'log.jsonl').unlink()
+                def link(oid):
+                    self.git(repo, 'update-index', '--add', '--cacheinfo', '160000,' + oid + ',log.jsonl')
+                    self.git(repo, 'commit', '-qm', 'gitlink', '--no-gpg-sign')
+                if kind == 'gitlink-ignored':
+                    (repo / '.gitmodules').write_text('[submodule "log"]\npath = log.jsonl\nignore = all\n')
+                    self.git(repo, 'add', '.gitmodules')
+                    link(self.git(repo, 'rev-parse', root + ':log.jsonl'))
+                else:
+                    self.git(repo, 'checkout', '-qb', 'side')
+                if kind == 'gitlink-tag':
+                    self.git(repo, '-c', 'tag.gpgSign=false', 'tag', '-a', 'carrying', '-m', line.decode(), root)
+                    oid = self.git(repo, 'rev-parse', 'refs/tags/carrying')
+                else:
+                    oid = subprocess.check_output(['git', '-C', str(repo), 'hash-object', '-w', '--stdin'],
+                                                  input=line + b'\n').decode().strip()
+                link(oid)
+                if kind != 'gitlink-ignored':
+                    self.git(repo, 'checkout', '-qb', 'left', root)
+                    self.commit(repo, line + b'\n')
+                    self.git(repo, 'merge', '-s', 'ours', '--no-edit', 'side')
+                if kind == 'gitlink-config':
+                    self.git(repo, 'config', 'diff.submodule', 'log')
+            elif kind in ('parents', 'merge'):
                 self.git(repo, 'checkout', '-qb', 'side')
                 side = self.commit(repo, line + b'\n')
                 self.git(repo, 'checkout', '-qb', 'left', root)
@@ -116,6 +151,8 @@ class PromotionScan(unittest.TestCase):
                     self.commit(repo, b'other\n' + line + b'\n')
                     self.commit(repo, b'other\n')
                     self.commit(repo, line + b'\nother\n')
+            if kind == 'encoding':
+                self.git(repo, 'config', 'i18n.logOutputEncoding', 'UTF-16')
         return str(repo), ['HEAD'], wanted
 
     def agree(self, kind):
@@ -151,7 +188,22 @@ class PromotionScan(unittest.TestCase):
     def test_nul(self):
         self.agree('nul')
 
-    def test_five_mutants(self):
+    def test_gitlink_blob(self):
+        self.agree('gitlink')
+
+    def test_gitlink_submodule_config(self):
+        self.agree('gitlink-config')
+
+    def test_gitlink_ignored(self):
+        self.agree('gitlink-ignored')
+
+    def test_gitlink_tag(self):
+        self.agree('gitlink-tag')
+
+    def test_log_output_encoding(self):
+        self.agree('encoding')
+
+    def test_nine_mutants(self):
         source = SOURCE.read_text()
         for name, before, after, kind in MUTANTS:
             with self.subTest(mutant=name):
@@ -164,7 +216,11 @@ class PromotionScan(unittest.TestCase):
                 repo, heads, wanted = self.fixture(kind)
                 old, control = rules(repo, heads, wanted)
                 self.assertEqual(old, control)
-                self.assertNotEqual(*rules(repo, heads, wanted, module), 'mutant must miss a carrying commit')
+                try:
+                    result = rules(repo, heads, wanted, module)
+                except AssertionError:
+                    continue  # Raising, as well as disagreement, kills a mutant.
+                self.assertNotEqual(*result, 'mutant must miss a carrying commit')
 
     @unittest.skipUnless(os.environ.get('JACK_SCAN_HISTORY') == '1',
                          'full-history scan is opt-in: set JACK_SCAN_HISTORY=1')
