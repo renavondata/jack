@@ -9,7 +9,7 @@
 #   its base on main     d1540af598af9d9d9e8802af5e5dba612f3d7a97
 #   judge/judge.py               sha256 6ed14f994fbeda2d15bc7bfc078370b65384d5f4477be0fc6a2491e7b8b63b2b
 #   tests/test_promotion_scan.py sha256 07f5bfd1f02e1a03fb665d498c504a661591d0ef43d840930d7586e2bf80b642
-#   the review commit    RC_PLACEHOLDER (the code read, a family not the builder's)
+#   the review commit    cb3919231beb042a4cab9c0ac17af4ab93a5a170 (the code read, a family not the builder's)
 #
 # He pastes it once and may leave it: it waits for the next merge to land and three quiet rounds, checks everything
 # afresh, and pushes; on main moving under it, again after the next merge, three tries in all. Keep the machine awake.
@@ -21,7 +21,7 @@ BR=GITLINK-20261218-push
 RVF=transcripts/REVIEW-GITLINK-20261218-code.md
 LH=4a704b5988a8ef540f19d455741ecbea7d29a6b8
 B0=d1540af598af9d9d9e8802af5e5dba612f3d7a97
-RC=RC_PLACEHOLDER
+RC=cb3919231beb042a4cab9c0ac17af4ab93a5a170
 SJ=6ed14f994fbeda2d15bc7bfc078370b65384d5f4477be0fc6a2491e7b8b63b2b
 ST=07f5bfd1f02e1a03fb665d498c504a661591d0ef43d840930d7586e2bf80b642
 BJ=9f7e2ca2882538c0ef8bad3d62bd4d8dad4fba832b1c5fb72a5b50f77b467d81   # judge/judge.py on main before the push (his pace push's)
