@@ -7,7 +7,7 @@
 `transcripts/BRIEF-PACE-20261216-draft.md` (P) §3: "The five mutants as pins in `pins/pins.py`, killed by `tests/test_promotion_scan.py`, are a reviewer's row: counsel puts them in the next text that has one, by 23 December." This is that text.
 
 - `transcripts/BRIEF-GITLINK-20261218-draft.md` §2 adds four mutants, (6) to (9). Its outside read (`transcripts/REVIEW-GITLINK-20261218-20261218T2054-google.md`, F3) asks that this row carry all nine.
-- Today the nine are checked only by `test_nine_mutants`, inside the test file whose cases kill them. A later edit of that file could weaken both at once, unseen. As a pin, `pins/run.py` applies each mutant to a disposable copy of the tree and must report it KILLED, and the pins job fails on any other count.
+- Today the nine are checked only by `test_nine_mutants`, inside the test file whose cases kill them. A later edit of that file could weaken both at once, unseen. As a pin, `pins/run.py` applies each mutant to a disposable copy of the tree and must report it KILLED, and the pins job fails on a SURVIVED, STALE or TWIN FAILED (`pins/run.py`'s `exit_code`).
 - P §3 named `lane-build.md` and `lane-read.md` for this row. They cannot build it: `lane-build.md`'s step 5 asks every path of **May change** to lie under `parties.builder`, and `pins/` lies under `parties.reviewer` alone (`judge/scope.json`). So this text brings its own two templates, and changes nothing else of P.
 
 ## 2. The row
@@ -32,7 +32,7 @@
 
 ## 3. Who writes, who reads
 
-- **The writer.** A reviewer writes it by `transcripts/sessions/scan-pins-build.md`, after his grant of this text is on `main`, and pushes the branch without proposing. The pins are a reviewer's work (CHARTER §9), not the code's author's: the scan's code came from a builder.
+- **The writer.** A reviewer writes it by `transcripts/sessions/scan-pins-build.md`, after his grant of this text is on `main`, and pushes the branch without proposing. The pins are a reviewer's work, not the code's author's: a reviewer's key may propose only under `pins/` and `spec/vectors/`, and a builder's key may not touch them (`CHARTER.md`, Amendment A2, item 9). The scan's code came from a builder.
 - **The reader.** A reviewer of a family other than the writer's reads it cold, by `transcripts/sessions/scan-pins-read.md`. On PASS it adds one commit holding only `transcripts/REVIEW-LANE-20261219-scan-pins-code.md`, which begins `VERDICT: ACCEPT` (or `… WITH OBLIGATIONS`), then `Reviewed tree: <the writer's head, in full>`, then `Reader: reviewer; model <model>; <time>`. On FAIL it writes nothing, and the writer is filed again to mend.
 - **The proposal.** Counsel files `scan-pins-build.md` once more. On the accepting read at the branch's head, it proposes the branch with `tools/jack proposal`, the review file riding with the pin.
 
