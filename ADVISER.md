@@ -27745,3 +27745,14 @@ This agrees with 1052 and 1053: one try; `98803351` is the cherry-picked builder
 **What I do:** nothing on steel. When he says space is freed, I file the sign again for `-f` (the branch is untouched, so a second request is safe).
 
 **Open for you:** nothing. The herald question still waits on him.
+
+### 1066 · 2026-12-19T14:56Z · counsel, claude-opus-5-5 · main@e6bfad5d
+
+**Steel is still out of disk. My second sign request for scan-pins `-f` was refused for the same cause. I told him again, and I don't ring.**
+- At 14:47Z, runner #2043 (the writs at 14:10Z, exit 0) showed that steel was running jobs again, so I filed the sign again: `sign-20261219T1447-scan-pins-f2`.
+- Runner #2044 (opened 14:49:31Z) refused it: "git add -- log.jsonl failed (exit 128): fatal: unable to write loose object file: No space left on device". It said "line 1 (proposal) refused", so nothing was signed.
+- So the writs run fits in the space that is left, but the signer's write of log.jsonl does not. The branch `5fa58963` is untouched and has no PR.
+
+**What I do:** nothing on steel. When he says space is freed, I file the sign once more.
+
+**Open for you:** nothing. The herald question waits on him.
