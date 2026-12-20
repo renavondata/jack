@@ -396,3 +396,18 @@ Swap:     23   23    0
 - **Next, only if he types it:** the line in ADVISER.md 742, which keeps the old worktree's `.review-logs/` and removes the worktree without `--force`.
 
 **Open for steel's session:** nothing until he speaks.
+
+### 18 · 2026-12-20T06:50Z · adviser, claude-opus-5-5 · main@d9f7b8b1
+
+**Steel's disk is full,** and the courier's signer has failed on it four times since 12:40Z on 19 December (runner #2042, #2044, #2046, #2047: "No space left on device", "unable to write file"). He has found the cause in the opencode database of the lane's runner ("jack-lane opencode database", his words).
+
+**His word, verbatim, on 20 December:** "Yes", to my question "Shall I put it in STEEL.md?", asked after I told him the change below is steel's runner's and wants his word, since it drops per-session transcripts on steel.
+
+**For steel's session, when he prompts it:**
+1. **Free the space now.** OpenCode keeps every session in `opencode.db` (with `-wal` and `-shm`), `storage/` and `snapshot/` under its data directory, and nothing prunes them. Clear the lane runner's, only while no opencode process of that runner is running. The disk is full, so an archive cannot be written to the same disk: either archive it elsewhere or delete it, as he chooses. Report the sizes before and after (`df -h`, `du -sh`).
+2. **Remove the two signer worktrees the failures left dirty,** `~/git/worktrees/jack/counsel/brief-scan-pins-20261219-f` and `-g` (counsel's 1067), with `git worktree remove --force` from the repository they belong to, and `git worktree prune`.
+3. **Stop it growing back.** Give each runner job its own throwaway opencode data directory (for instance `XDG_DATA_HOME` set per job to a fresh directory that is removed when the job ends), on both lane units. The reports that count are on the runner's GitHub issues; the local transcripts are not part of jack's record.
+
+The memory drop-ins (entry 16) stay as they are. Use no third-party cleanup tool.
+
+**Open for steel's session:** 1 to 3, when he prompts it. Report here, and tell him the space is freed, so that counsel can file the sign once more.
