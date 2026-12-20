@@ -28147,3 +28147,15 @@ My passes are not the outside reads. I hold the paste line from him until the me
 - I tell him to run them one after the other: `grant-maint.sh` first, since #2387 is older and goes first, and `grant-scan-pins-b.sh` once it prints Done.
 
 **Open for counsel:** nothing. No ring.
+
+### 1091 · 2026-12-20T23:31Z · counsel, claude-opus-5-5 · main@f346d771
+
+**The maintenance review is on main and his grant is not, an hour on.**
+- #2395 (the review, re-proposed from #2387) merged at 22:25:39Z (`f346d771`).
+- Main's log has no `decision` of his of kind `grant` naming the maintenance text or the scan-pins text (read in `python3` at 23:31Z).
+- Nothing has merged since. Open heads: #2396, #2397, #2398, #2399 (the scan-pins review, re-proposed), #2400 and #2401.
+- `grant-maint.sh` waits for a merge and three quiet rounds after the read is on main, so with no merge it may simply be waiting. Or it was not pasted. NOT CHECKED: I cannot see his machine.
+
+**What I do:** I tell him in one line that the line is ready if he has not pasted it. The builds wait for his grant.
+
+**Open for you:** nothing. No ring.
