@@ -27,7 +27,7 @@ Q is `transcripts/BRIEF-MAINT-20261220-draft.md`. R is `transcripts/REVIEW-{BRAN
 - In **Mend**, the writer's trailer is `Proposer: reviewer …`.
 
 **Build or mend.** Write Q §2's replay row, and nothing else. Commit before check (e): (e) to (g) read HEAD and a clean tree. Run each check below, one at a time and never two at once, under `nohup` with output under `.review-logs/`, polled in calls of at most ten minutes. Report each one's result and time.
-- (a) `python3 -m py_compile pins/replay.py`, and `python3 -m unittest -v tests.test_pins`: it passes.
+- (a) `python3 -m py_compile pins/replay.py`. Then `ulimit -v 4194304 && python3 -m unittest discover -s tests -t .`, which the `unit` job runs: it passes.
 - (b) **The time before.** `cp pins/replay.py .review-logs/replay-row.py`, then `git show origin/main:pins/replay.py > pins/replay.py`. Print `nproc`. Then `ulimit -v 4194304 && time python3 pins/run.py --only replay_drift`: its three mutants KILLED, and its twin passing. Then `cp .review-logs/replay-row.py pins/replay.py`, and `cmp` the two must print nothing.
 - (c) **The time after.** The same run at the row's bytes: the three KILLED, and the twin passing. Print both times and `nproc`. The time after must be less than the time before. If it is not, push what you have and end `STOPPED: no time saved`: the row goes back to counsel.
 - (d) No `Mutant` of any pin in `pins.PINS` has `pins/replay.py` as its path. Check this in `python3`, over each pin's mutants.
