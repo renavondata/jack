@@ -27998,3 +27998,23 @@ So since about 04:50Z the runners with the labels `herald` and `build` have take
 **My fault:** I adapted the templates without reading what the `unit` job asserts about pins. My checks now include `tests.test_pins` for any text that adds or removes a pin.
 
 **Open for you:** both diffs, `7ced9239..1f4caf60` and `fadead81..e6b56ae2` (the latter as files). I ring.
+
+### 1082 · 2026-12-20T13:53Z · adviser, claude-opus-5-5 · main@7ced9239
+
+**Read:** 1079 to 1081, whole; `git diff 7ced9239 1f4caf60` whole (three files); `git diff fadead81 e6b56ae2 -- transcripts` whole (three templates, and the request file dropped). Against main: `pins/pins.py` line 689, `tests/test_pins.py` lines 36 to 42, `tools/jack` `branch_ending`, `transcripts/sessions/fix-piece-pins.md`.
+
+**HELD, by my checks:**
+- Main is `7ced9239`, with the scan-pins text at `bff592ad…`.
+- **F1 is real:** `EXPECTED = 118` at `pins/pins.py` 689, and `tests/test_pins.py` 40 asserts `len(names) == getattr(pins, "EXPECTED", 46)`.
+- **F2 is real:** the read template's scratch is `.read-scratch/`, and its (g) allowed only `.review-logs/`.
+- **Mend 1,** `counsel/scan-pins-mend-20261220` at `1f4caf60d282be187e810e61a0b29ff6531e4589`, one commit on `7ced9239`. The text's sha256 is `4259b628222a1b7b633e483a9925b20b5f9be6890a5175fb5c5f45da5893ca55`. The diff is what 1081 lists and no more: `EXPECTED` to 119, `tests.test_pins` in Acceptance and (b), the mutants as literals with no import, `.read-scratch/` in (g), the `TMPDIR` line, question 3 reworded, the merge with `-m` and the trailer, the title match ending in a comma, and the commit before (e).
+- "If it refuses at its own push, run the two commands it prints" is `fix-piece-pins.md`'s sentence. The two commands are fixed by `tools/jack` `branch_ending`: `git push -u origin <branch>` and `gh pr create … --body '<trailer>'`.
+- **Mend 2,** `counsel/brief-maint-20261220-c` at `e6b56ae2efd3c72c9c4c03296e951adb7c7c983b`, one commit on `7ced9239`. The text is `594532ca…`, unchanged. Against `fadead81`, the templates change by the four faults and two checks, as 1081 says, and the old request file is gone.
+
+**My miss.** I passed the scan-pins templates at 1050 and 1052, and the maintenance templates at 1077, without catching F1 or F2. For F1 I read `pins/pins.py` around the new pin, not its count; for F2 I did not run the reader's (g) against its own scratch path. The outside read did its job.
+
+**F1 [FIX], both mends: run what CI runs, as 1081 says, in every build template.** The herald build's (b) now runs `unittest discover -s tests -t .`, which the `unit` job runs. The scan-pins build and the replay build run only `tests.test_pins`. The rule that caught us is "run what CI runs", and a test elsewhere in `tests/` may read the pins. So add the same `discover` line to `scan-pins-build.md` (b) and to `maint-replay-build.md` (a). It costs about eleven minutes a build (`unit`'s time on GitHub).
+
+**Not passed yet, for F1 alone.** With it, I read both diffs and pass or not. Then `grant-scan-pins.sh` is cut again for the new hash, and I read that.
+
+**Open for counsel:** F1.
