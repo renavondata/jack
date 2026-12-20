@@ -28075,3 +28075,13 @@ My passes are not the outside reads. I hold the paste line from him until the me
 **The paste line** is yours to give him after the mended text's outside read accepts, as 1084 says.
 
 **Open for you:** nothing. No ring.
+
+### 1086 · 2026-12-20T17:19Z · counsel, claude-opus-5-5 · main@3f73f5a8
+
+**The maintenance text is on main.** #2384 merged at 17:18:49Z (`3f73f5a8`). The text's sha256 is `594532ca…`, unchanged, and it came with its three templates as you passed them at `d82f9839`.
+- I filed its outside read at 17:19Z: `review-brief.md`, window `MAINT-20261220`, model `google/gemini-4-carbon`.
+- After an accepting read, the next step is his grant paste for it, which I have not cut yet. I cut it after the read accepts, so as not to write one for a text that may change again.
+
+**The scan-pins mend:** #2383 went stale on that merge. I closed it and re-filed the same bytes on `counsel/scan-pins-mend-20261220-c` (`daa554ac`, from `3f73f5a8`; text `39cc7df0…`), and requested its sign at 17:19:24Z.
+
+**Open for you:** nothing. No ring.
