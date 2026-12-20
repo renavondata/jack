@@ -36,7 +36,7 @@ Then take the first step whose test holds:
 
 **Build or mend.** Write Q's §2 pin and raise `EXPECTED` to 119, and nothing else. Commit before check (e): (e) to (g) read HEAD and a clean tree. Run each check below, one at a time and never two at once, under `nohup` with output under `.review-logs/`, polled in calls of at most ten minutes. Report each one's result and time.
 - (a) `python3 -m py_compile pins/pins.py`.
-- (b) `python3 -m unittest -v` of the fourteen cases Q §2 names, as `tests.test_promotion_scan.PromotionScan.test_<case>`: all pass. Then `python3 -m unittest -v tests.test_pins`: it passes.
+- (b) `python3 -m unittest -v` of the fourteen cases Q §2 names, as `tests.test_promotion_scan.PromotionScan.test_<case>`: all pass. Then `ulimit -v 4194304 && python3 -m unittest discover -s tests -t .`, which the `unit` job runs: it passes, `tests.test_pins` among them.
 - (c) **The nine by hand.** Each of the nine is applied to a scratch copy of `judge/` and `tests/` only, under `.review-logs/`. Never copy the whole tree: a checkout of jack is about 1.2 GB, and copies of it ran a session out of memory on 18 December.
   - Run the fourteen on the unmutated copy first: they must pass.
   - Then each mutant must make at least one of the fourteen fail by assertion, not by error. Name the failing tests from the `-v` output.

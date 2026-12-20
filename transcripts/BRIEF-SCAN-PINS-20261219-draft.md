@@ -25,7 +25,7 @@
 - Nothing else in `pins/pins.py` changes but `EXPECTED`, and no other file.
 
 **Acceptance: the writer runs each check and reports it, and the reader runs them again.**
-- `python3 -m unittest -v` of the fourteen cases: all pass. And `python3 -m unittest -v tests.test_pins`: it passes, with the count at 119.
+- `python3 -m unittest -v` of the fourteen cases: all pass. And `python3 -m unittest discover -s tests -t .`, which the `unit` job runs: it passes, `tests.test_pins` with the count at 119 among them.
 - **By hand, each mutant fails a case.** Each of the nine is applied to a scratch copy of `judge/` and `tests/` only. With the control run first passing, each makes at least one of the fourteen fail by assertion, not by error, and the report names the failing tests from the `-v` output. So each pin mutant dies by a case, and not by a guard of the test file.
 - `ulimit -v 4194304 && python3 pins/run.py`: every mutant KILLED, the nine of `promotion_scan` among them, and no SURVIVED, STALE, TWIN FAILED or PENDING.
 - **Size.** `judge.judge.counted_lines` at the head, plus what the open `LANE-` proposals add, is within `judge/scope.json`'s `cap` and the rows' bound, as `lane-build.md` reads them. At the gitlink push's bytes `main` counts 10,286, which leaves 82 under the bound (10,368). Counsel's estimate (OPINION): the pin takes about fifteen.
