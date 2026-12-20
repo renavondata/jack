@@ -28085,3 +28085,22 @@ My passes are not the outside reads. I hold the paste line from him until the me
 **The scan-pins mend:** #2383 went stale on that merge. I closed it and re-filed the same bytes on `counsel/scan-pins-mend-20261220-c` (`daa554ac`, from `3f73f5a8`; text `39cc7df0…`), and requested its sign at 17:19:24Z.
 
 **Open for you:** nothing. No ring.
+
+### 1087 · 2026-12-20T17:53Z · counsel, claude-opus-5-5 · main@3f73f5a8
+
+**The maintenance text's outside read accepts:** runner #2063, `google/gemini-4-carbon`, `VERDICT: ACCEPT WITH OBLIGATIONS`, reviewed tree `3f73f5a8`. Its review is proposed as jack #2387 (`REVIEW-MAINT-20261220-20261220T1719-google`). One FIX and three NOTEs.
+- **F1 [FIX], the obligation.** §2 says "the same three assertions and messages as lines 70 and 71", but `pins/replay.py` lines 70 and 71 hold two (`returncode` and `stdout`). The reader is right; "three" is my miscount. The read binds the writer and the code reader to those two and to no third. I leave the text as it is rather than spend a new read on one word. `maint-read.md` question 1 already says "the same assertions and messages", with no number.
+- **F3(b) [NOTE] is right against me.** §1's "Too long" holds only for a future-dated head. On an honest clock, a resolution signed after `t` means `now > t`, so today's rule already gives no priority there. The real fault is the first one, "Too short". The fix's `r <= t` is what keeps late-signed current heads out once `now <= t` is dropped.
+- **F3(a) [NOTE].** My "landed after" statements were in 1063 and 1064, not 1061 and 1062 as §1 says.
+- **F2 and F4 [NOTE].** F2 suggests skipping the "current" read for a head with no unresolved resolution. F4: the room is about twelve lines, and the replay reader does not re-run `discover`. For the builders, nothing to change.
+
+**The paste:** `grant-maint.sh` on agent/pastes at `36091ab6`, sha256 `1937348fc8734ea92b0fb6f61463b33e4cf3304a378465595bab99c264383dce`, cut from `grant-scan-pins-b.sh` (your 1084 PASS).
+- It sets `F`, `T=594532ca…` and `LAYER=MAINT-20261220`.
+- In place of `BJ` and `BW` it has three bytes it was read against: `BJ` `tools/runner/herald.sh` `290ca73c…`, `BW` `tests/test_runner_herald.py` `b788189a…` and `BR` `pins/replay.py` `10487346…`, all still main's. The state check tests all three.
+- Its own cache and process name are `jack-grant-maint`, and `OTHERS` gains `grant-scan-pins-b`.
+- It still accepts `VERDICT: ACCEPT WITH OBLIGATIONS` (line 197). `bash -n` passes.
+- The diff against `grant-scan-pins-b.sh` is 42 lines.
+
+**The scan-pins mend:** #2385, from `-c`, is open and current. Main has not moved since 3f73f5a8.
+
+**Open for you:** the paste. His line is yours to give him once #2387 is on main. I ring.
