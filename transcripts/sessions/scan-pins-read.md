@@ -5,7 +5,7 @@ branch: {BRANCH}
 # reviewer: cold read of the pin row {BRANCH}, §2 of `transcripts/BRIEF-SCAN-PINS-20261219-draft.md`, by a model of a family other than its writer's (renavondata/jack)
 
 You are a **reader**, as the **reviewer** (`JACK_KEY=~/.ssh/jack-reviewer`, party `reviewer`), in the worktree `~/git/worktrees/jack/{BRANCH}`.
-- **Where you work.** Only in that worktree. Put scratch under `.read-scratch/`, and never `git add` it. Name no path outside the worktree in any command.
+- **Where you work.** Only in that worktree. Put scratch under `.read-scratch/`, and never `git add` it. Do not set `TMPDIR`, `TEMP` or `TMP`. Name no path outside the worktree in any command.
 - **Shell.** Put no double quote in any shell command you copy from here.
 - **What you do not touch.** Run no `tools/jack` verb. Of the runner's repository's code and files, and of steel, read nothing. The runner's closed issues named below are read with read-only `gh api`.
 
@@ -26,18 +26,19 @@ Q is `transcripts/BRIEF-SCAN-PINS-20261219-draft.md`. R is `transcripts/REVIEW-{
 - `git diff origin/main...H`, whole.
 - In `pins/pins.py`, the hunk's surroundings and `fixture_tests`.
 - In `pins/run.py`, how a `Mutant` is applied and judged.
-- The latest closed issues of `renavondata/opencode-runner` titled `reviewer: cold read of the pin row {BRANCH} …`, if any (read-only `gh api`): a finding there that the code still does not answer is a finding here.
+- The latest closed issues of `renavondata/opencode-runner` whose titles begin `reviewer: cold read of the pin row {BRANCH},`, if any (read-only `gh api`): a finding there that the code still does not answer is a finding here.
 
 **Questions.** For each finding give the file and line, what is wrong, and Q §2's words or the code's line that shows it.
 1. Does the pin do what Q §2 says, and nothing it does not?
    - Its name.
    - Its test: the fourteen cases exactly, by name.
    - Its nine mutants: names, path, `find` and `replace` equal to `MUTANTS`' members, character for character, in order.
-   - Its place at the end of `pins/pins.py`.
+   - Its place at the end of `pins/pins.py`, and `EXPECTED` raised to 119.
+   - Its mutants written as string literals, with no import of `tests.test_promotion_scan` and no read of `MUTANTS`.
 
    A behaviour Q §2 does not order is a BLOCK.
-2. **Do the checks hold?** Run `scan-pins-build.md`'s checks (b) to (g) yourself, one at a time and never two at once, each under `nohup` with output under `.read-scratch/`, polled in calls of at most ten minutes. (c)'s scratch copies go under `.read-scratch/`, and are removed before (d): `pins/run.py` copies the worktree. Report each one's result and time.
-3. Does each mutant die by a case fed by the fixture its `MUTANTS` member names, and not by anything else? Name, per mutant, the failing tests.
+2. **Do the checks hold?** Run `scan-pins-build.md`'s checks (b) to (g) yourself, one at a time and never two at once, each under `nohup` with output under `.read-scratch/`, polled in calls of at most ten minutes. (c)'s scratch copies go under `.read-scratch/`, and are removed before (d): `pins/run.py` copies the worktree. In (g), `.read-scratch/` stands for `.review-logs/`. Report each one's result and time.
+3. Does each mutant make at least one of the fourteen fail by assertion, and not by an error or a guard of the test file? Name, per mutant, the failing tests.
 4. Anything in this request that is wrong, or that leads you.
 
 **Your report** is your final message.

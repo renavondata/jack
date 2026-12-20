@@ -1,4 +1,4 @@
-<!-- Counsel's text, 19 December 2026. It binds nothing until his `decision grant` names its SHA-256 (A2.10). Read against `main` once his push of the gitlink text is on it: `judge/judge.py` sha256 `6ed14f994fbeda2d15bc7bfc078370b65384d5f4477be0fc6a2491e7b8b63b2b` and `tests/test_promotion_scan.py` sha256 `07f5bfd1f02e1a03fb665d498c504a661591d0ef43d840930d7586e2bf80b642`, the bytes of `GITLINK-20261218-push` at `4a704b5988a8ef540f19d455741ecbea7d29a6b8`. -->
+<!-- Counsel's text, 19 December 2026, mended on 20 December for its outside read (runner #2060). It binds nothing until his `decision grant` names its SHA-256 (A2.10). Read against `main` once his push of the gitlink text is on it: `judge/judge.py` sha256 `6ed14f994fbeda2d15bc7bfc078370b65384d5f4477be0fc6a2491e7b8b63b2b` and `tests/test_promotion_scan.py` sha256 `07f5bfd1f02e1a03fb665d498c504a661591d0ef43d840930d7586e2bf80b642`, the bytes of `GITLINK-20261218-push` at `4a704b5988a8ef540f19d455741ecbea7d29a6b8`. -->
 
 # The scan's nine mutants as a pin
 
@@ -16,15 +16,16 @@
 |---|---|---|
 | The pin `promotion_scan` in `pins/pins.py`, as below | `LANE-20261219-scan-pins` | `pins/pins.py` |
 
-**The pin**, appended at the end of `pins/pins.py` as `PINS += [Pin("promotion_scan", …)]`:
+**The pin**, appended at the end of `pins/pins.py` as `PINS += [Pin("promotion_scan", …)]`, with `EXPECTED` (line 689) raised from 118 to 119, since `tests/test_pins.py` asserts that count (runner #2060, F1):
 - **Its test** runs, through `pins/pins.py`'s `fixture_tests`, fourteen cases of `tests.test_promotion_scan.PromotionScan`. These are `root`, `moved_removed_readded`, `two_promotions`, `two_parents`, `merge_adds_line`, `tree`, `symbolic_link`, `carriage_return`, `nul`, `gitlink_blob`, `gitlink_submodule_config`, `gitlink_ignored`, `gitlink_tag` and `log_output_encoding`: every `test_` method but `test_nine_mutants` and `test_checkout_history`.
   - Not `test_nine_mutants`: under any of these mutants its own target count fails, so it would kill each one whatever the cases do (runner #2029, F3 (3)).
   - Not the history test: it is opt-in, and reads the checkout's history.
 - **Its mutants** are the nine members of `MUTANTS` in `tests/test_promotion_scan.py` on `main`, in that order. Each is a `Mutant` whose name is the member's first element, whose path is `judge/judge.py`, and whose `find` and `replace` are its second and third, character for character. Each `find` occurs exactly once in `judge/judge.py` on `main` (counted by counsel at `4a704b59`).
-- Nothing else in `pins/pins.py` changes, and no other file.
+  - They are written in `pins/pins.py` as string literals. `pins/pins.py` neither imports `tests.test_promotion_scan` nor reads `MUTANTS` from it, so a later edit of that file cannot change the pin's mutants (runner #2060, F3).
+- Nothing else in `pins/pins.py` changes but `EXPECTED`, and no other file.
 
 **Acceptance: the writer runs each check and reports it, and the reader runs them again.**
-- `python3 -m unittest -v` of the fourteen cases: all pass.
+- `python3 -m unittest -v` of the fourteen cases: all pass. And `python3 -m unittest -v tests.test_pins`: it passes, with the count at 119.
 - **By hand, each mutant fails a case.** Each of the nine is applied to a scratch copy of `judge/` and `tests/` only. With the control run first passing, each makes at least one of the fourteen fail by assertion, not by error, and the report names the failing tests from the `-v` output. So each pin mutant dies by a case, and not by a guard of the test file.
 - `ulimit -v 4194304 && python3 pins/run.py`: every mutant KILLED, the nine of `promotion_scan` among them, and no SURVIVED, STALE, TWIN FAILED or PENDING.
 - **Size.** `judge.judge.counted_lines` at the head, plus what the open `LANE-` proposals add, is within `judge/scope.json`'s `cap` and the rows' bound, as `lane-build.md` reads them. At the gitlink push's bytes `main` counts 10,286, which leaves 82 under the bound (10,368). Counsel's estimate (OPINION): the pin takes about fifteen.

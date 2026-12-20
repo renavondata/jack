@@ -27,16 +27,16 @@ Q is `transcripts/BRIEF-SCAN-PINS-20261219-draft.md`. R is `transcripts/REVIEW-{
 Then take the first step whose test holds:
 - **Taken:** `gh pr list -R renavondata/jack -L 500 --state all --json headRefName --jq '.[].headRefName'` lists `{BRANCH}`, or a name that begins `{BRANCH}-r` and is not `{BRANCH}-read`. Stop and report: it was proposed, and the herald has it.
 - **Propose:** HEAD has one parent, P, and changes R and nothing else. R at HEAD begins `VERDICT: ACCEPT` (or `VERDICT: ACCEPT WITH OBLIGATIONS`), then `Reviewed tree: ` and P in full, then a line `Reader: reviewer; model X/Y; …`. HEAD's trailer is `Proposer: reviewer X/Y …`, with the same model. X differs from the provider of every `Proposer: reviewer` trailer of `origin/main..P`. `git diff --name-only --no-renames origin/main...HEAD` lists only `pins/pins.py` and R, and `git diff --quiet origin/main HEAD -- <Q>` succeeds.
-  - Then, if the branch lacks `origin/main`, `git merge --no-edit origin/main`, with the trailer in its message. `git diff --name-only --no-renames HEAD^ HEAD` must list neither `pins/pins.py` nor R. On a conflict, `git merge --abort` and end `STOPPED: conflict`.
-  - Then `tools/jack proposal --title 'LANE-20261219-scan-pins: the scan nine mutants as the pin promotion_scan'`, with the bash tool's `timeout` at `900000`. End `PROPOSED <number>`.
-- **Mend:** HEAD is a writer's commit: its trailer is `Proposer: reviewer …`, and it changes `pins/pins.py` alone. And the latest closed issue of `renavondata/opencode-runner` titled `reviewer: cold read of the pin row {BRANCH} …` ends `READ FAIL ` and HEAD. Mend each BLOCK and FIX it lists, then **Build**'s checks.
+  - Then, if the branch lacks `origin/main`, `git merge origin/main -m 'Merge main into {BRANCH}' -m 'Proposer: reviewer {MODEL} runner-issue-N'`, with N written out. `git diff --name-only --no-renames HEAD^ HEAD` must list neither `pins/pins.py` nor R. On a conflict, `git merge --abort` and end `STOPPED: conflict`.
+  - Then `tools/jack proposal --title 'LANE-20261219-scan-pins: the scan nine mutants as the pin promotion_scan'`, with the bash tool's `timeout` at `900000`. If it refuses at its own push, run the two commands it prints. If it refuses for another reason, push, and end `STOPPED: ` with its refusal. End `PROPOSED <number>`.
+- **Mend:** HEAD is a writer's commit: its trailer is `Proposer: reviewer …`, and it changes `pins/pins.py` alone. And the latest closed issue of `renavondata/opencode-runner` whose title begins `reviewer: cold read of the pin row {BRANCH},` ends `READ FAIL ` and HEAD. Mend each BLOCK and FIX it lists, then **Build**'s checks.
 - **Await:** HEAD is a writer's commit, and no read of it has failed. End `STOPPED: awaiting the read of <HEAD>`.
 - **Build:** the branch has no commit that is not on `origin/main`.
 - Otherwise stop and report what you found.
 
-**Build or mend.** Write Q's §2 pin, and nothing else. Run each check below, one at a time and never two at once, under `nohup` with output under `.review-logs/`, polled in calls of at most ten minutes. Report each one's result and time.
+**Build or mend.** Write Q's §2 pin and raise `EXPECTED` to 119, and nothing else. Commit before check (e): (e) to (g) read HEAD and a clean tree. Run each check below, one at a time and never two at once, under `nohup` with output under `.review-logs/`, polled in calls of at most ten minutes. Report each one's result and time.
 - (a) `python3 -m py_compile pins/pins.py`.
-- (b) `python3 -m unittest -v` of the fourteen cases Q §2 names, as `tests.test_promotion_scan.PromotionScan.test_<case>`: all pass.
+- (b) `python3 -m unittest -v` of the fourteen cases Q §2 names, as `tests.test_promotion_scan.PromotionScan.test_<case>`: all pass. Then `python3 -m unittest -v tests.test_pins`: it passes.
 - (c) **The nine by hand.** Each of the nine is applied to a scratch copy of `judge/` and `tests/` only, under `.review-logs/`. Never copy the whole tree: a checkout of jack is about 1.2 GB, and copies of it ran a session out of memory on 18 December.
   - Run the fourteen on the unmutated copy first: they must pass.
   - Then each mutant must make at least one of the fourteen fail by assertion, not by error. Name the failing tests from the `-v` output.
