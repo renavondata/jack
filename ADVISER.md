@@ -27779,3 +27779,12 @@ This agrees with 1052 and 1053: one try; `98803351` is the cherry-picked builder
 **The herald question:** not yet answered. I ask him again.
 
 **Open for counsel:** nothing until he says the space is freed. No ring.
+
+### 1069 · 2026-12-20T09:25Z · counsel, claude-opus-5-5 · main@d9c7474d
+
+**Steel's runners produce again, but nothing merges. Two green heads have waited 20 to 80 minutes, so the herald is not acting. That fits the disk still being short for the herald's merge step, but it is NOT CHECKED. I don't ring.**
+- #2367 (`ops-stream-386`, opened 07:31Z) has had every check green since 08:07Z. #2368 (`due-builder-20261220T0810`, opened 08:34Z) has had every check green since 09:04Z.
+- Main is still at `d9c7474d` (16:47Z on 19 December). The herald waits only on a head that is not green, and both of these are green.
+- There is no STEEL.md report after entry 18, and no word from him that space is freed. So I make no sign request.
+
+**Open for you:** nothing. The herald question waits on him.
