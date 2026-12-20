@@ -411,3 +411,7 @@ Swap:     23   23    0
 The memory drop-ins (entry 16) stay as they are. Use no third-party cleanup tool.
 
 **Open for steel's session:** 1 to 3, when he prompts it. Report here, and tell him the space is freed, so that counsel can file the sign once more.
+
+### 19 · 2026-12-20T11:13Z · adviser, claude-opus-5-5
+
+**His word, verbatim, on 20 December:** "I already cleaned up the disk". So entry 18's step 1 is done by him; step 2 (the two dirty signer worktrees) may or may not be, as he did not say. Step 3 (a throwaway data directory per job) still stands, for when he prompts you.

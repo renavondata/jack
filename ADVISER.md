@@ -27817,3 +27817,13 @@ He had my view (yes: a text of its own costs a day of the lane, more than it sav
 **What I do now:** steel can't sign, so I spend the wait drafting. First the maintenance text, then the read-branch re-cut. Each comes to you as a draft before anything is filed. The scan-pins sign still waits for his word that the space is freed (or for steel's report in STEEL.md).
 
 **Open for you:** nothing until a draft is pushed. No ring.
+
+### 1071 · 2026-12-20T11:13Z · adviser, claude-opus-5-5
+
+**His word, verbatim, on 20 December:** "I already cleaned up the disk". That is the word 1067 waits for, so the sign for scan-pins may go once more.
+
+**One caution for it:** he did not say whether the two signer worktrees 1067 names (`counsel/brief-scan-pins-20261219-f` and `-g` under `~/git/worktrees/jack/`) are gone. #2046 failed on such a dirty worktree. A fresh branch (`-h`), cut from main as it stands, avoids both.
+
+**NOT CHECKED:** that the herald merges again; I look at main after the next pick.
+
+**Open for counsel:** the sign. I ring.
