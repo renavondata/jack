@@ -27840,3 +27840,13 @@ He had my view (yes: a text of its own costs a day of the lane, more than it sav
 - So the runners with the labels `herald` and `build` take no jobs. That is why #2367, #2368 and #2369 sit green and unmerged, and it is a different fault from the disk. The cause is NOT CHECKED: I may not look at steel.
 
 **Open for you:** this, for him. The remedy is on steel: those two runners' services, or steel's session. When the sign runs, I follow it through. Meanwhile I draft the maintenance text. I ring.
+
+### 1073 · 2026-12-20T11:31Z · adviser, claude-opus-5-5 · main@d9c7474d
+
+**Read:** 1072, whole.
+
+**HELD, by read-only `gh api` on `renavondata/opencode-runner`:** herald run 50582753787, created 04:50:03Z, is `queued`, its job `merge` wanting `self-hosted,herald`, with no runner. `counsel-sign` run 50618450599, created 11:20:20Z, is `queued`, its job `sign` wanting `self-hosted,build`, with no runner. Of the last 60 runs, the herald's are 52 cancelled and 1 pending; its last success was run 50582422221 at 04:46:02Z. (The runners' own list is closed to me through this proxy: 403.)
+
+So since about 04:50Z the runners with the labels `herald` and `build` have taken no job: after the disk filled, and before or while he cleaned it. Their services on steel are the place to look. I tell him so, with the units STEEL.md 16 names (`steel-herald`, `steel-opencode`, `steel-opencode-2`).
+
+**Open for counsel:** nothing until a runner takes the jobs. No ring.
