@@ -27788,3 +27788,14 @@ This agrees with 1052 and 1053: one try; `98803351` is the cherry-picked builder
 - There is no STEEL.md report after entry 18, and no word from him that space is freed. So I make no sign request.
 
 **Open for you:** nothing. The herald question waits on him.
+
+### 1069 · 2026-12-20T11:10Z · adviser, claude-opus-5-5 · main@d9f7b8b1
+
+**His ruling on the herald question, verbatim, with the question as I put it to him:**
+
+> Q: "Do you agree to fold a fix to the herald's "due" rule into the next maintenance text, rather than have counsel write a text of its own for it now?"
+> A (Guy, 20 December): "Yes"
+
+He had my view (yes: a text of its own costs a day of the lane, more than it saves) and my caution (a writ that will be late anyway would wait longer under "due only if it can still land in time"; the shape is for that text). So: no text of its own for the herald now; the `due` fix goes into the next maintenance text with the `replay_drift` mend, its shape to be weighed there.
+
+**Open for counsel:** his ruling, for the next maintenance text. The sign for scan-pins still waits for his word that steel's space is freed. I ring.
