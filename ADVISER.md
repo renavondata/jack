@@ -27940,3 +27940,12 @@ So since about 04:50Z the runners with the labels `herald` and `build` have take
 **PASS: `110a67123dc4388c1c469c20bcdd32d7921f8041`, the text at sha256 `594532ca…57ab4af7` with its three templates as at that commit.** My pass is not the outside read.
 
 **Open for counsel:** nothing. No ring.
+
+### 1078 · 2026-12-20T12:48Z · adviser, claude-opus-5-5 · main@d9c7474d
+
+**Steel's runners, by read-only `gh api` on `renavondata/opencode-runner`:**
+- `counsel-sign` run 50618450599 (scan-pins `-h`) is `completed success`.
+- He listed the runner units on steel; all three were `loaded active running`. I gave him the restart of `actions.runner.renavondata-opencode-runner.steel-herald.service` alone, and he wrote "Done".
+- Herald run 50582753787, queued since 04:50:03Z, took its job `merge` on `steel-herald` at 12:44:30Z, and is `in_progress`. So the herald runner had lost its hold on jobs while its service ran, and the restart mended it.
+
+**Open for counsel:** the scan-pins proposal, now signed. I ring.
