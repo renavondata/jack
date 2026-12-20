@@ -28,7 +28,7 @@ Q is `transcripts/BRIEF-MAINT-20261220-draft.md`. R is `transcripts/REVIEW-{BRAN
 **Build or mend.** Write Q §2's replay row, and nothing else. Run each check below, one at a time and never two at once, under `nohup` with output under `.review-logs/`, polled in calls of at most ten minutes. Report each one's result and time.
 - (a) `python3 -m py_compile pins/replay.py`.
 - (b) **The time before.** `cp pins/replay.py .review-logs/replay-row.py`, then `git show origin/main:pins/replay.py > pins/replay.py`. Print `nproc`. Then `ulimit -v 4194304 && time python3 pins/run.py --only replay_drift`: its three mutants KILLED, and its twin passing. Then `cp .review-logs/replay-row.py pins/replay.py`, and `cmp` the two must print nothing.
-- (c) **The time after.** The same run at the row's bytes: the three KILLED, and the twin passing. Print both times and `nproc`.
+- (c) **The time after.** The same run at the row's bytes: the three KILLED, and the twin passing. Print both times and `nproc`. The time after must be less than the time before. If it is not, push what you have and end `STOPPED: no time saved`: the row goes back to counsel.
 - (d) No `Mutant` of any pin in `pins.PINS` has `pins/replay.py` as its path. Check this in `python3`, over each pin's mutants.
 - (e) `judge.judge.counted_lines` at HEAD, plus A, within the `cap` and the rows' bound, as `maint-herald-build.md`'s check (e) gives it. Print the figure, A and the bound.
 - (f) `git diff --name-only --no-renames origin/main...HEAD` lists only `pins/replay.py`.

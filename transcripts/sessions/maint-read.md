@@ -35,12 +35,12 @@ Any other branch: stop.
 
 **Questions.** For each finding give the file and line, what is wrong, and the row's words in Q §2 or the code's line that shows it.
 1. Does the code do what the row's words say, and nothing they do not?
-   - For the herald row: the resolution's `ts` kept; the record's new name in the cache, the rest of the cache unmoved; the two branches of the priority, current and not, and the test for current; the one changed assertion; the four cases.
-   - For the replay row: the bound on runs at once; each run's own clone and files; `argv`, flags and `cwd` unchanged; the results checked in the order of `rows`, with the same assertions and messages; the checks after them unchanged.
+   - For the herald row: the resolution's `ts` kept; the record's new name in the cache, the rest of the cache unmoved; the two branches of the priority, current and not, and the test for current; the one changed assertion; the one new method, its three cases, and its 30 lines at most.
+   - For the replay row: the bound on runs at once, started in order; each run's own clone and files; `argv`, flags and `cwd` unchanged; the results checked in the order of `rows`, with the same assertions and messages; the runs still going stopped at the first failure; the checks after them unchanged.
 
    A behaviour the row's words do not order is a BLOCK.
 2. **Do the checks hold?** Run B's checks (b) to (g) yourself, one at a time and never two at once, each under `nohup` with output under `.read-scratch/` in place of `.review-logs/`, polled in calls of at most ten minutes. Leave the tree as you found it after each, and check that with `cmp` where B does. Report each one's result and time.
-3. For the herald row: do cases (1) to (4) test what Q §2 says they test, and not something easier? For the replay row: does each of the pin's three mutants die at the same assertion as at `main`'s `pins/replay.py`? Name it, per mutant, from the code.
+3. For the herald row: do cases (1) to (3) test what Q §2 says they test, and not something easier? For the replay row: does each of the pin's three mutants die at the same assertion as at `main`'s `pins/replay.py`? Name it, per mutant, from the code.
 4. Anything in this request that is wrong, or that leads you.
 
 **Your report** is your final message.

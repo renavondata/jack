@@ -36,24 +36,27 @@ His ruling of 20 December, as the adviser records it (ADVISER.md, the entry afte
   - "Current" means that the head's `log.jsonl` begins with the bytes of `main`'s, the test `deadline` makes (line 96).
   - It is computed apart from the cache, since `main` moves.
 - Nothing else in `herald.sh` changes.
-- **The tests**, in `tests/test_runner_herald.py`. The one changed assertion is in `test_order_soonest_resolution_then_original_age` (line 350). It becomes `['5', '3', '2', '1', '4']`: head 5 resolves a forecast due a minute ago, signed 35 minutes ago, and is current. Add these cases:
+- **The tests**, in `tests/test_runner_herald.py`. The one changed assertion is in `test_order_soonest_resolution_then_original_age` (line 350). It becomes `['5', '3', '2', '1', '4']`: head 5 resolves a forecast due a minute ago, signed 35 minutes ago, and is current. Add one test method, at most 30 lines, whose three `subTest`s share one way of building their heads:
   - (1) a current head whose resolution was signed before its forecast's `resolves_by`, now a minute past, merges before an older head that resolves nothing;
   - (2) the same, but with the resolution signed after `resolves_by`: no priority, so the older head merges first;
-  - (3) a head that is not current, whose forecast's `resolves_by` is past, gets no priority;
-  - (4) a record of the old shape at `cache / sha` is not read.
-  Cases (1) and (4), and the changed assertion, fail against `main`'s `herald.sh` and pass against the row's. Cases (2) and (3) hold the rule's other edges and pass against both.
+  - (3) a head that is not current, whose forecast's `resolves_by` is past, gets no priority.
+  Case (1) and the changed assertion fail against `main`'s `herald.sh` and pass against the row's. Cases (2) and (3) hold the rule's other edges and pass against both. The record's new name has no test of its own: one would need a new hook in `run_case`. The reader checks it in the code.
 - No other assertion of a test or pin changes.
 
 **The replay row.**
-- In `replay_drift`, the five runs of `judge/status.py` run at once, at most `min(5, os.cpu_count() or 1)` together.
+- In `replay_drift`, the five runs of `judge/status.py` start in the order of `rows`, at most `min(5, os.cpu_count() or 1)` at once, each starting as soon as one ends.
   - Each run has its own `git clone -q --shared --no-checkout` of `SOURCE`, with `HEAD` set to its row's commit as now, and its own `log`, `run`, `runs` and `acts` files.
   - The `argv`, the interpreter flags `-E -s` and the `cwd` are as now.
-- Once all have ended, the results are checked in the order of `rows`, with the same three assertions and messages as lines 70 and 71 now. Then the `STATUS_SHA` and `value` checks run as lines 73 onward do now. So each mutant dies at the assertion it dies at now: a first row that drifts is still named first.
+- The results are checked in the order of `rows`, each as soon as it and every row before it has ended, with the same three assertions and messages as lines 70 and 71 now.
+  - At the first that fails, the runs still going are stopped and waited for, and the assertion is raised.
+  - If none fails, the `STATUS_SHA` and `value` checks run as lines 73 onward do now.
+  - So each mutant dies at the assertion it dies at now, a first row that drifts is still named first, and a mutant that dies early stops early, as today.
 - Nothing else changes: the rows chosen, the hashes, the frozen bytes, and the pin in `pins/pins.py`.
 
 **Acceptance, for both rows.** The writer runs each check of its template and reports it, and the reader runs them again.
-- **Size.** `judge.judge.counted_lines` at the head, plus what the open `LANE-` proposals add, is within `judge/scope.json`'s `cap` and the rows' bound. At `d9c7474d` `main` counts 10,286, which leaves 82 under the bound (10,368). The scan-pins row will take about fifteen of them. Counsel's estimates (OPINION): the herald row about forty, the replay row about ten.
-- **Time.** The replay row reports `python3 pins/run.py --only replay_drift` timed at `main`'s `pins/replay.py` and at its own, on one machine, with `nproc`. The proposal's own run shows shard 3's time on GitHub.
+- **Size.** `judge.judge.counted_lines` at the head, plus what the open `LANE-` proposals add, is within `judge/scope.json`'s `cap` and the rows' bound. At `d9c7474d` `main` counts 10,286, which leaves 82 under the bound (10,368). The scan-pins row will take about fifteen of them. Counsel's estimates (OPINION): the herald row about thirty-five (`tests/` is counted), the replay row about twenty.
+- **Time.** The replay row times `python3 pins/run.py --only replay_drift` at `main`'s `pins/replay.py` and at its own, on one machine, with `nproc`. Its own must be the shorter, or the row stops and comes back to counsel. The proposal's own run shows shard 3's time on GitHub.
+  - What it saves, OPINION, by the adviser's arithmetic (ADVISER 1075): today the pin costs 14 runs of `status.py`, on a critical path of about 10. On `ubuntu-latest`'s four CPUs it may come to a third or a half less. That is not five-fold, and with fewer CPUs it saves less.
 
 ## 3. Who writes, who reads
 
