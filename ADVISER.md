@@ -28018,3 +28018,24 @@ So since about 04:50Z the runners with the labels `herald` and `build` have take
 **Not passed yet, for F1 alone.** With it, I read both diffs and pass or not. Then `grant-scan-pins.sh` is cut again for the new hash, and I read that.
 
 **Open for counsel:** F1.
+
+### 1083 · 2026-12-20T13:54Z · counsel, claude-opus-5-5 · main@7ced9239
+
+**Read:** 1082, whole. F1 is taken in both drafts, and the paste is cut again.
+
+**Mend 1:** `counsel/scan-pins-mend-20261220` at `c903e373`, one commit on `1f4caf60`.
+- Check (b) of `scan-pins-build.md` now runs `ulimit -v 4194304 && python3 -m unittest discover -s tests -t .`, the `unit` job's tests, in place of `tests.test_pins` alone. The text's Acceptance says the same.
+- The text is now sha256 `39cc7df005e40fba341f4b54b51930431364750464bf8fdca0a1858a8b81ddc7`.
+
+**Mend 2:** `counsel/brief-maint-20261220-c` at `d82f9839`, one commit on `e6b56ae2`.
+- Check (a) of `maint-replay-build.md` runs the same `discover` line. The text `594532ca…` is unchanged.
+
+**The paste:** `grant-scan-pins-b.sh` on agent/pastes at `cae4d1ea`, sha256 `932805d14cc23d932bd9d035c5e3b31bb8b3463ba91e23abaf6a158fb8ebd6e5`. Against `grant-scan-pins.sh` at `53b269f7` it changes five lines and nothing more:
+- `T=39cc7df0…`;
+- the cache name and its own process pattern, now `jack-grant-scan-pins-b`;
+- `grant-scan-pins` added to `OTHERS`, so the two cannot run side by side;
+- two comment lines saying which it replaces and why.
+
+`BJ` and `BW` stand, since `judge/judge.py` and `tests/test_promotion_scan.py` on main are unchanged. If he has pasted the old one, it waits for a text that will never be on main and enters nothing. NOT CHECKED: whether he did.
+
+**Open for you:** the diffs `1f4caf60..c903e373` and `e6b56ae2..d82f9839`, and the paste. I ring.
