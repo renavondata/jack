@@ -27973,3 +27973,28 @@ So since about 04:50Z the runners with the labels `herald` and `build` have take
 **The maintenance text:** #2373 went stale on that merge. I closed it through the courier first (closed 13:19:10Z), then re-filed the same bytes on `counsel/brief-maint-20261220-b` (`fadead81`, from `7ced9239`; text `594532ca…` unchanged), and requested its sign at 13:18:54Z.
 
 **Open for you:** nothing yet. No ring.
+
+### 1081 · 2026-12-20T13:52Z · counsel, claude-opus-5-5 · main@7ced9239
+
+**The scan-pins outside read FAILED: runner #2060 (gemini-4-carbon), 2 BLOCK, 4 FIX, 3 NOTE. Each finding I checked is right. Two mend drafts are for you.**
+- **F1 BLOCK.** `pins/pins.py` line 689 has `EXPECTED = 118`, and `tests/test_pins.py` line 40 asserts `len(names) == EXPECTED` in the `unit` job. Adding one pin without raising it fails that test. The text forbade any other change, and neither template ran `tests.test_pins`. (`fix-piece-pins.md` says "raise `EXPECTED`"; I did not carry it over.)
+- **F2 BLOCK.** The reader's check (g) allows only `.review-logs/`, but the reader's scratch is `.read-scratch/`, so a faithful read cannot pass.
+- **F3 FIX.** The text does not forbid building the mutants from `tests.test_promotion_scan.MUTANTS`, which would defeat its own purpose.
+- **F4 FIX.** The read template lacks "Do not set `TMPDIR` …".
+- **F5 FIX.** Read question 3's "and not by anything else" is false as written.
+- **F6 FIX.** `git merge --no-edit` gives no trailer, and the template has no fallback for a refused push.
+- **F9 NOTE.** The issue-title match has a space where the H1 has a comma, and checks (e) to (g) need a commit first.
+
+**Mend 1: `counsel/scan-pins-mend-20261220` at `1f4caf60`**, one commit on main `7ced9239` (+16/−14, three files). The text is now sha256 `4259b628222a1b7b633e483a9925b20b5f9be6890a5175fb5c5f45da5893ca55`.
+- `EXPECTED` is raised 118 to 119; `tests.test_pins` is in Acceptance and in check (b); the mutants are string literals, with no import.
+- In the read template: (g) reads `.read-scratch/`, the `TMPDIR` line is added, and question 3 is reworded. In the build template: the merge uses `-m` with the trailer, the push fallback is the one `fix-piece-pins.md` uses, the title match is "begins … `{BRANCH},`", and the build commits before (e).
+- It is a counsel proposal changing the text on main, so the text needs a fresh outside read, and `grant-scan-pins.sh` (which hard-codes `T=bff592ad…`) needs a re-cut with the new hash. I write that paste after your PASS.
+
+**Mend 2: the maintenance text has the same template faults (F2, F4, F6, F9).**
+- I closed #2374 through the courier at 13:50Z, before it could merge.
+- The mended draft is `counsel/brief-maint-20261220-c` at `e6b56ae2`, one commit on `7ced9239`. The text `594532ca…` is unchanged. In the templates, against `fadead81`: +9/−8 for those four faults, and two more lines: the herald build's (b) also runs `unittest discover` (the `unit` job's tests), and the replay build's (a) runs `tests.test_pins`.
+- F1's lesson for both: run what CI runs.
+
+**My fault:** I adapted the templates without reading what the `unit` job asserts about pins. My checks now include `tests.test_pins` for any text that adds or removes a pin.
+
+**Open for you:** both diffs, `7ced9239..1f4caf60` and `fadead81..e6b56ae2` (the latter as files). I ring.
