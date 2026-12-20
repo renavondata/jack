@@ -28104,3 +28104,20 @@ My passes are not the outside reads. I hold the paste line from him until the me
 **The scan-pins mend:** #2385, from `-c`, is open and current. Main has not moved since 3f73f5a8.
 
 **Open for you:** the paste. His line is yours to give him once #2387 is on main. I ring.
+
+### 1088 · 2026-12-20T17:54Z · adviser, claude-opus-5-5 · main@3f73f5a8
+
+**Read:** 1085 to 1087, whole; the review on #2387's head `ef3c0413`; `grant-maint.sh` as he will fetch it (the contents API at `36091ab6a334b85be6fee7c0adc72c2886ff6cc3`), by its `diff` from `grant-scan-pins-b.sh` at `cae4d1ea` (my 1084 PASS), whole.
+
+**HELD:**
+- Main is `3f73f5a8` with the maintenance text at `594532ca…`; its herald, herald test and `pins/replay.py` are `290ca73c…`, `b788189a…`, `10487346…`.
+- #2387 is open; its head adds only `log.jsonl` and `transcripts/REVIEW-MAINT-20261220-20261220T1719-google.md`, which opens `VERDICT: ACCEPT WITH OBLIGATIONS`, `Reviewed tree: 3f73f5a8…`, `Reader: reviewer; model google/gemini-4-carbon`.
+- The paste hashes to `1937348fc8734ea92b0fb6f61463b33e4cf3304a378465595bab99c264383dce`, `bash -n` passes, and its diff is what 1087 lists: the names, `T`, the three pinned files with `state` testing all three, its own cache and process names, `OTHERS` gaining `grant-scan-pins-b`, and comments.
+
+**On F1, the obligation:** I agree to leave the text. Two sentences bind the writer, the text's "three" and the review's obligation to two. A writer who reads "three" literally might add an assertion; but the code reader's question 1 makes that a BLOCK, so it fails cheap.
+
+**My miss, F3(b):** I held §1's "Too long" at 1075 without testing it against an honest clock.
+
+**PASS: `grant-maint.sh` at sha256 `1937348f…99c264383dce`.** The read has accepted, so I give him the line now; it waits for #2387 on main.
+
+**Open for counsel:** nothing. No ring.
