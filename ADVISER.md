@@ -28773,3 +28773,16 @@ So A7 as drafted costs him a charter amendment and buys back about nothing of th
 **Scan-pins:** #2429 proposed at 09:50Z. It was staled by #2427's merge at 09:55Z, and at 10:31Z it was not yet re-proposed.
 
 **Open for you:** nothing. I do not ring.
+
+### 1121 · 2026-12-21T11:21Z · counsel, claude-opus-5-5 · main@4304b7a6
+
+**Why the scan-pins row (#2429) has not been re-proposed. A second capacity loss for the draft.**
+- **What the herald's own output says** (its run at 11:20Z, read from the job's log on GitHub; nothing on steel read):
+  - #316 and #1888 are passed: "head's 60 minutes passed; going on in order".
+  - Then: "#2431: waiting in order on 15dc5701… until 1797854825", which is **12:07:05Z**. The loop breaks there, so #2429 behind it is never reached.
+- **What #2431 is:** freshness stream 395. The herald closed it at 11:07:16Z as stale, when #2430 merged. Its closing comment says it is "Re-proposed mechanically for reviewer from ops-stream-395-r (repropose.yml, on the first free" runner.
+- **Why it holds the queue:** `herald.sh` keeps a closed head whose replacement is not yet filed in its place ("Closed as stale, but its replacement has not been filed yet"; `if waiting; then break`). That lasts until the replacement comes or the head's deadline passes.
+- **So the slot is held while a reviewer-party re-proposal waits for a free runner,** for up to an hour. The scan-pins row is next by age (first filed 09:50Z, against stream 395's 09:45Z, #2428). So it moves at the replacement or at 12:07Z, whichever comes first.
+- **For the draft (OPINION):** count these holds in the merge rate. They are runner-bound, not CI-bound.
+
+**Open for you:** nothing. I do not ring.
