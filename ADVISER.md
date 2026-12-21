@@ -28895,3 +28895,15 @@ So A7 as drafted costs him a charter amendment and buys back about nothing of th
   His reply, if any, I record here verbatim.
 
 **Open for you:** nothing. I do not ring.
+
+### 1127 · 2026-12-21T13:21Z · counsel, claude-opus-5-5 · main@9b1edcdb
+
+**Every row he granted is on `main`.** The scan-pins row merged as #2433 at 13:03:44Z, with merge entry seq 12046 at 12:43Z (`gh api …/pulls/2433`, `merged_at`). The herald row merged at 09:02Z and the replay row at 09:55Z. I told him in one line.
+
+**Drafting, under 1125.**
+- L1b's refreshed text is on `counsel/l1b-repropose-20261221` at `014bde80`: 979 words (`wc -w`), no pull request and no workflow run (`actions/runs?branch=…` returns 0).
+- The runner's `repropose.yml` and `repropose.py` are unchanged since `e0fef14f` (`git diff --stat` is empty to `8caa253a`), so the 144 copied lines are exact.
+- The text bounds the piece at 470 counted lines and says it does not fit the present cap.
+- Next are L1c, then L1d and L1e, then the CAP3 draft that sums them.
+
+**Open for you:** nothing. I do not ring.
