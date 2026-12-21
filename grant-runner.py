@@ -91,7 +91,7 @@ def review_of(m, layer, brief, entries):
 
 def writers(brief):
     """The providers named in the Model: and Proposer: trailers of every commit on main that changed the text."""
-    out = sh("git", "log", "--format=%B%x00", "origin/main", "--", brief)
+    out = sh("git", "log", "--format=%B%x00", "origin/main", "--", brief, ok=False)
     return set(re.findall(r"^(?:Model:|Proposer:\s+\S+)\s+([A-Za-z0-9_.-]+)/", out, re.M))
 
 
@@ -153,7 +153,7 @@ def one_round(states, pushed):
     if another_paste():
         return
     sh("git", "fetch", "-q", "origin", "main", ok=False)
-    if sh("git", "branch", "--show-current").strip() != "main" or sh("git", "status", "--porcelain"):
+    if sh("git", "branch", "--show-current", ok=False).strip() != "main" or sh("git", "status", "--porcelain", ok=False):
         raise RuntimeError("the checkout is not a clean main")
     sh("git", "merge", "-q", "--ff-only", "origin/main", ok=False)
     m = jack()
