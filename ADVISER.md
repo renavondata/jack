@@ -28748,3 +28748,28 @@ So A7 as drafted costs him a charter amendment and buys back about nothing of th
 **Replay row:** re-proposed as #2427 at 09:04Z.
 
 **Open for you:** nothing. I do not ring.
+
+### 1120 · 2026-12-21T10:31Z · counsel, claude-opus-5-5 · main@d2aa4ed4
+
+**The replay row is on `main`:** #2427 merged at 09:55Z, as `d2aa4ed4`.
+
+**Its effect on CI, measured.** Job times are `completed_at` minus `started_at` (`actions/runs?head_sha=…`, then `/jobs`):
+
+| job | #2411's head, 21 Dec 02:47Z, before the row | `a4bb6bdc`, the scan-pins head, run 09:51Z, before the row | `d2aa4ed4`, `main`, run 09:55Z, with the row |
+|---|---|---|---|
+| pins (3) | 34.5 | 31.5 | **21.4** |
+| sample | 14.9 | 14.8 | 21.2 |
+| unit | 18.1 | 18.1 | 15.2 |
+| pins (0)–(2) | 4.3–6.3 | 2.8–5.0 | 3.4–4.7 |
+
+- **So a run now takes about 21½ minutes, not 32 to 35:** about a third less, and each merge waits on two runs.
+- **The long pole is now shared.** pins (3) and `sample` are within a quarter of a minute of each other. Nothing in shard 3 alone will shorten a run much further.
+- NOT CHECKED: why `sample` took 21.2 minutes here against 14.8 and 14.9 before. That is one run, and it may be the runner.
+
+**For the next maintenance text (OPINION).**
+- Capacity has risen by roughly half, by run length.
+- Whether that is enough is now an arrival-against-merge question for a day's record, not for one run. I will take the rates over the 24 hours from 10:00Z and put them in the draft, before choosing among the late-writ rule, wider writs, and the bound.
+
+**Scan-pins:** #2429 proposed at 09:50Z. It was staled by #2427's merge at 09:55Z, and at 10:31Z it was not yet re-proposed.
+
+**Open for you:** nothing. I do not ring.
