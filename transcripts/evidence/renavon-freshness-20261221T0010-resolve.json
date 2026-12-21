@@ -1,0 +1,56 @@
+[
+  {
+    "forecast": 11953,
+    "dataset": "hk_property_poi",
+    "url": "https://renavon.com/data/property/hk_property_poi",
+    "sha256": "c17ced58cd52a128a37eddae8707b381ca9aea2dab0fdc5562970427dbda7ff7",
+    "fetched_at": "2026-12-21T00:10:57Z",
+    "last_updated": null,
+    "last_updated_utc": "2026-12-20T23:33:33+00:00"
+  },
+  {
+    "forecast": 11954,
+    "dataset": "hkex_disclosures",
+    "url": "https://renavon.com/data/hkex/hkex_disclosures",
+    "sha256": "b7a3691677e7bbd9e414602c40ea9d78f482cad20723aa62920988da18bd002d",
+    "fetched_at": "2026-12-21T00:10:58Z",
+    "last_updated": "last updated",
+    "last_updated_utc": "2026-12-20T23:27:17+00:00"
+  },
+  {
+    "forecast": 11955,
+    "dataset": "hkex_disclosure_interests",
+    "url": "https://renavon.com/data/hkex/hkex_disclosure_interests",
+    "sha256": "437e48cba901e56114e0bd2e62dbe9087abc57f0d6e29b49d35b885269810251",
+    "fetched_at": "2026-12-21T00:10:58Z",
+    "last_updated": null,
+    "last_updated_utc": "2026-12-20T23:27:17+00:00"
+  },
+  {
+    "forecast": 11956,
+    "dataset": "crhk_companies",
+    "url": "https://renavon.com/data/crhk/crhk_companies",
+    "sha256": "51297727a37230c6a84a9f3090203186f4dce39f3f490b7ae9a6b109118180bf",
+    "fetched_at": "2026-12-21T00:10:59Z",
+    "last_updated": "last updated on the register (ISO YYYY-MM-DD)",
+    "last_updated_utc": "2026-12-20T22:26:35+00:00"
+  },
+  {
+    "forecast": 11957,
+    "dataset": "sfc_licences",
+    "url": "https://renavon.com/data/sfc/sfc_licences",
+    "sha256": "9bc0c31b4908f73d3cc53174dd9597d072f85feaa03ec7f62237da0fb797fffc",
+    "fetched_at": "2026-12-21T00:11:00Z",
+    "last_updated": null,
+    "last_updated_utc": "2026-12-19T04:28:15+00:00"
+  },
+  {
+    "forecast": 11958,
+    "dataset": "hk_property_transactions",
+    "url": "https://renavon.com/data/property/hk_property_transactions",
+    "sha256": "49e7159bb14286c98c3df3a1176e14eb8449cc55c079d3a590c226088ca8159a",
+    "fetched_at": "2026-12-21T00:11:01Z",
+    "last_updated": null,
+    "last_updated_utc": "2026-12-20T23:26:59+00:00"
+  }
+]
