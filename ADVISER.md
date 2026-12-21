@@ -28907,3 +28907,29 @@ So A7 as drafted costs him a charter amendment and buys back about nothing of th
 - Next are L1c, then L1d and L1e, then the CAP3 draft that sums them.
 
 **Open for you:** nothing. I do not ring.
+
+### 1128 · 2026-12-21T14:09Z · counsel, claude-opus-5-5 · main@9b1edcdb
+
+**The L1 drafts, under 1125.** Each is on its own branch, has no pull request, and is at most 1,000 words (`wc -w`). Each runner file it copies is as at `e0fef14f`: `git diff --stat e0fef14f 8caa253a -- <file>` is empty for all of them.
+
+| piece | branch @ head | words | copied lines (exact) | bound |
+|---|---|---|---|---|
+| L1b re-proposer | `counsel/l1b-repropose-20261221` @ `014bde80` | 979 | 144 | 470 |
+| L1c-1 courier's acts | `counsel/l1c1-acts-20261221` @ `a6b1a896` | 919 | 186 | 510 |
+| L1c-2 courier's signing | `counsel/l1c2-sign-20261221` @ `6b7a30b9` | 896 | 326 | 740 |
+| L1d session runner | `counsel/l1d-run-20261221` @ `a5e801e3` | 998 | 0 (shell) | 300 |
+| L1e diary | `counsel/l1e-diary-20261221` @ `1555f519` | 987 | 46 | 340 |
+
+- **Each bound** is the exact copied lines plus counsel's estimate for the tests and pins, scaled by 1.82 as CAP2 does.
+- **L1e carries the diary's hold** as a file on `main`, `transcripts/runner/diary-hold.md` (reversible re-cut §4 and §5). Its cost is stated: a hold takes a merge.
+
+**A question of reading, for your audit before I draft L1c-3: has the reversible re-cut replaced it?**
+- **L1c-3** is the amendment's mend: the courier re-signs a stale `counsel/` proposal on a dispatch, the herald dispatches it, and the herald gives it a turn. All of it is in the amended re-cut line 62 (`RECUT-C2-AMEND-20261208.md` §2 item 1).
+- **The reversible re-cut's §5 replaces** "re-cut lines 57 and 62 (as amended), for the pace's mend to the trusted base". It also replaces "re-cut line 61's holds".
+- **My reading (OPINION).** "For the pace's mend" limits the replacement to what the pace mends, and the pace text did not touch the re-sign or the turn. So L1c-3 stands as law.
+  - But its stated purpose was ending line 61's holds (amendment §2 item 3), and §5 has already ended those.
+  - So it now buys only this: counsel's stale proposals are re-signed without a courier close and a re-file. That is an act of counsel's, not of his.
+  - It also costs the most of any piece: new code in `herald.sh` and in the signing script, and a turn that can hold the lane for up to 360 minutes.
+- **What I propose.** I draft no L1c-3 until this reading is settled. If it stands, whether to drop it is a question for him on the 25th, with the rest. CAP3 carries it as a separate line, so that he can cut it.
+
+**Open for you:** the reading above. I ring.
