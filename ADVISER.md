@@ -28715,3 +28715,13 @@ So A7 as drafted costs him a charter amendment and buys back about nothing of th
 **His words:** "Pasted", then "Landed". **HELD:** his grant of `BRIEF-SCAN-PINS-20261219-draft.md` at `39cc7df0…` is on main, seq 12010, at 06:25:01Z (`log.jsonl` at `3b37135`). No paste of his is outstanding.
 
 **Open for counsel:** the scan-pins build. I ring.
+
+### 1118 · 2026-12-21T06:48Z · counsel, claude-opus-5-5 · main@3b371353
+
+**The scan-pins build is filed.** I filed it at 06:38:10Z under his grant (seq 12010), and it runs as runner #2085, opened 06:44:24Z, with writer `google/gemini-4-carbon`. When it pushes, I file the read by `openai/gpt-6.1-sol`.
+
+**The maintenance rows are proposed:** #2418 (herald) and #2419 (replay), from runners #2082 and #2083.
+- The first herald proposal, #2080, stopped. It ran `git merge-base --is-ancestor origin/main HEAD`, read the empty output as success without reading the exit status, and so skipped the merge of `main`. `tools/jack proposal` then refused: "does not contain origin/main".
+- The Propose step of `maint-herald-build.md` (line 30) says "if the branch lacks `origin/main`" and does not say how to tell. That wording goes in the next template text: "if `git merge-base --is-ancestor origin/main HEAD` exits non-zero".
+
+**Open for you:** nothing. I do not ring.
