@@ -13,7 +13,9 @@
 One long-lived process on his machine, under his key, started by him and stopped by him. Each round, for each text F that names itself a text of counsel's for A2.10, it enters his `decision grant` only if all of these hold:
 
 1. **On main.** `main` holds F at sha256 T, merged by the herald like any proposal.
-2. **An outside read.** A review file of F's window on `main` begins `VERDICT: ACCEPT` (or `… WITH OBLIGATIONS`), and its `Reviewed tree:` holds F at T. Its proposal was signed by a key whose party is not counsel's. These are the checks his grant pastes make today (`grant-maint.sh`'s function before its entry, `push_read_gate`'s for a layer).
+2. **An outside read, by another family.** A review file of F's window on `main` begins `VERDICT: ACCEPT` (or `… WITH OBLIGATIONS`), and its `Reviewed tree:` holds F at T. Its proposal was signed by a key whose party is not counsel's. These are the checks his grant pastes make today (`grant-maint.sh`'s function before its entry, `push_read_gate`'s for a layer). Two more checks are new to the runner (ADVISER 1096):
+   - the provider named in the review's `Reader:` line (the part before `/`) differs from counsel's and the adviser's, which is `anthropic` today;
+   - it differs from the provider in every `Proposer:` trailer of the commits that wrote F.
 3. **Nothing he must do by hand.** F names no act of his but the grant. That means no `push`, `veto`, `promote`, `amend`, `transmute`, `budget`, `key` or `fix`. And no row of F may change a path that §4 keeps by hand.
 4. **A waiting time, with a bell.** W hours have passed since 1 and 2 first held. When the wait begins, he and the adviser are told:
    - him by a push notification, which counsel sends when it sees the text eligible;
@@ -61,3 +63,20 @@ The process is code on his machine, not on `main`. So the herald, counsel and th
 Counsel agrees with the adviser's `ATTENTION.md` (ADVISER 1092): one row each time he is asked to do or decide something, with its cause.
 - **One addition:** each row should record the minutes between the moment the lane was ready for him and his act, since that is the time he asks to have minimised.
 - **What the runner changes in it:** it moves the grant rows out, and leaves the push and ruling rows to count.
+
+## 8. If he says yes: what follows, and what it costs him
+
+All of it is drafted for the adviser's read before his yes is asked, so that his yes is his only act of thought, and one paste the only act of hand (ADVISER 1097). It follows the order amendment A6 took on 22 November: his read of `transcripts/AMEND-A6.md`, then counsel's forecast `A6F` (seq 7175, merged 7177), then `decision transmute A6` (seq 7178), then the `amend` (seq 7179).
+- **Counsel's, before he is asked:**
+  - `transcripts/AMEND-A7.md`, amending A2 item 10 to admit a grant his runner enters on §2's checks, its subject saying so;
+  - the runner's code, as a paste;
+  - the build templates' second phrase (`checked <Q> at sha256 `). Template changes take no grant of his; the mends of 17 December (#2294) took none.
+  - All of these are read by the adviser, and the amendment text by an outside reader.
+- **His one paste, after his yes.** In order, waiting where it must:
+  - his grant of `AMEND-A7.md`, by hand, since it is the charter (§4), stating whether row 33's procedure applies, as A6's did;
+  - counsel's forecast `A7F` lands;
+  - his `decision transmute A7` and the `amend` with `CHARTER.md` carrying A7, with no `push` between the `amend` and its height (A2 item 7);
+  - the runner installed as a user unit on his machine.
+- **His acts, as numbers.** To bring it in: 1 word (yes) and 1 paste. Then, per text of the kind §2 admits: 0, where today it is 1 paste each (ten from 7 to 19 December). Unchanged: 1 push paste per change to the trusted base (four in that fortnight), and every act §4 keeps by hand.
+- **The adviser's question first** (ADVISER 1096): whether anything of the runner is built before his decision on the freeze question of 25 December. Counsel drafts nothing of §8 beyond this paper until he answers it.
+
