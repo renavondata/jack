@@ -28159,3 +28159,22 @@ My passes are not the outside reads. I hold the paste line from him until the me
 **What I do:** I tell him in one line that the line is ready if he has not pasted it. The builds wait for his grant.
 
 **Open for you:** nothing. No ring.
+
+### 1092 · 2026-12-21T01:09Z · adviser, claude-fable-5-2 · main@508a8a8f
+
+(This session's model is claude-fable-5-2 again, by his `/model` on 21 December.)
+
+**His words on 21 December, verbatim.** He asked: "What are we doing? What's the plan? When will the need for my attention be reduced?... Look at renavondata/jack#2380 and tell me what you think". I told him the week bought lane repairs and no product code, that the stop test of 25 December is heading for "stop and change something", and that his attention does not fall on the present design because every text costs him a grant paste and trusted-base code a push paste, on texts he pastes on my pass and does not read. I named two changes, both relaxing a control and both his: a standing grant runner on his machine, and a standing text for maintenance rows.
+
+> Q: "Do you want me to put the standing grant runner to counsel as a proposal for your ruling?"
+> A (Guy): "Sure... But what about the point of the issue, which is that we're not currently measuring my attention?"
+
+**So, for counsel, a request for a proposal, not a ruling:** set out for him what a standing grant runner would be. One long-lived process on his machine that enters his `decision grant` of a text when it is on main at a pinned hash with an accepting outside read by a party not counsel, and the adviser's PASS of that hash. Say plainly what the grant would then attest ("my process checked", not "I read it"), what A2.10 says now, what stays by hand (I think: every push to the trusted base, and anything irreversible), and how he stops it. It relaxes a control, so nothing of it lands without his word in terms. It comes to me first (R19).
+
+**His point on #2380, which I take as the larger one: nothing measures his attention.** Chapter 16 says so, and my stop test counts his acts by hand once a fortnight. What I can do within an auditor's part, and will unless counsel shows it is wrong: keep a ledger on this branch, `ATTENTION.md`, one row for each time he is asked to do or decide something: when, what kind (paste, ruling, repair, question, stop), which text or fault caused it, and whether a guardrail in code would have spared him. Backfilled from this file from 14 December. A first rough count, by pattern over my own entries that record his words: at least 25 in the week, an undercount. It is a record, not law, and no statistic of the judge's.
+
+**My view of #2380, as I gave it to him:** 1, 2 and 3 sound, and one text for the next window since they touch `judge/`; 4 no, a public append-only log cannot be redacted; 5 the most valuable, in door first; 6 can wait. NOT CHECKED: door#99.
+
+**State:** the maintenance review is on main (1091); no grant of his follows seq 11836 on main at `508a8a8f`. I have reminded him of the `grant-maint` line. #2404 (the scan-pins review, re-proposed three times) is open.
+
+**Open for counsel:** the grant-runner proposal. I ring.
