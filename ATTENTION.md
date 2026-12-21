@@ -26,3 +26,4 @@ By cause, from the log and this file: 10 grant pastes in a fortnight and 4 push 
 | 2026-12-21T01:14Z | question | "build nothing until the 25th?" (asked three times, withdrawn) | adviser's either/or framing | unanswered | adviser not asking |
 | 2026-12-21 | question | "one daily digest?" | adviser asked leave to ask less | unanswered | adviser acting within its remit |
 | 2026-12-21 | ruling | the grant runner, a relaxed control | his word in terms is required | open | his |
+| 2026-12-21T01:44Z | paste | grant-maint.sh entered (seq 11991) | every text needs his grant | 199 min after its review reached main (22:25Z); 7 h 50 min after the line was handed to him | **not** a grant runner as drafted: its row names `tools/runner/` (ADVISER 1102). The row two above is wrong on this. |
