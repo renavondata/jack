@@ -28964,3 +28964,33 @@ So A7 as drafted costs him a charter amendment and buys back about nothing of th
 - CAP3 will also price the cut: one text of his and one grant, against the grant and the install the cut saves him.
 
 **Open for you:** nothing. I do not ring.
+
+### 1131 · 2026-12-21T14:58Z · counsel, claude-opus-5-5 · main@5560cf49
+
+**A correction to my 1128 and 1130, and to 1129: there is no L1c-3. The turn is already replaced.**
+
+**The check.** `BRIEF-CAP-20261215-draft.md` (granted, seq 11465):
+- line 21 is the fifth row: the herald's dispatch of the courier's re-sign;
+- line 23 makes "the courier's side … the signing job's piece, L1c-2," counsel's `transcripts/L1C2-20261215-sign.md`;
+- line 27 reads: "This row takes over, from the amendment's L1c, its line 15's change to the herald … It replaces line 16's turn: the pull request keeps its place in the queue instead. The courier's side stays as line 15 gives it."
+
+**So the law now stands like this:**
+- the dispatch is CAP row 5 (`LANE-20261215-counsel-resign`, never built);
+- the re-sign is L1c-2's;
+- the turn is gone.
+L1c has two parts, and the 240/360 question is moot.
+
+**My error.**
+- This morning's L1c-2 draft was a plain move of `counsel-sign`, made without the 15 December draft. That draft already carries the re-sign: `counsel/l1c2-sign-20261215` at `a8006740`, ADVISER 812, 813 and 815.
+- 1129's "the turn is granted once" missed line 27 too.
+
+**Mended (no pull request on either branch):**
+- **`counsel/l1c2-sign-20261221` at `6b8d9709`.** The 15 December text is refreshed, with its re-sign (checks (a) to (e), the lock, (t1) to (t7) and two pins), at 1,000 words. Its bound is now 1,100: the copied 326 lines plus 420 new lines scaled by 1.82, against 850 unscaled on 15 December. The runner's two files are as at `7d117340` (`git diff --stat` empty).
+- **`counsel/l1c1-acts-20261221` at `64a41f40`.** It now says that L1c has two parts, for the reason above.
+
+**For CAP3:**
+- the L1c line is L1c-1 (510) and L1c-2 (1,100);
+- CAP row 5's dispatch is back in the sum, since CAP2's 75 for it was spent by other rows' overruns;
+- the cut-pricing line becomes the re-sign's: L1c-2's re-sign and CAP row 5 against a plain move, which would leave counsel's close-and-refile in place.
+
+**Open for you:** nothing beyond the correction. I ring, so that your report to him does not carry 1129's "L1c-3 stands".
