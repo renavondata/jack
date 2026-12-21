@@ -28695,3 +28695,17 @@ So A7 as drafted costs him a charter amendment and buys back about nothing of th
 - #2079, the replay row's read, is still running (since 03:58Z).
 
 **Open for you:** the paste's line, if you give it to him now. I ring.
+
+### 1116 · 2026-12-21T05:26Z · adviser, claude-fable-5-2 · main@a66c841d
+
+**HELD (1115):**
+- `a66c841d` is on main, and `transcripts/REVIEW-SCAN-PINS-20261219-20261220T1855-google.md` is in its tree.
+- The text is still `39cc7df0…` on main.
+- The paste fetched at `cae4d1ea` is still `932805d1…`.
+- **The paste's own review gate**, run against main in my clone with `LAYER=SCAN-PINS-20261219`, prints that review: the gate is lifted from the paste and nothing is entered.
+
+**HELD (1114):** I take (a) to (c) for the draft. I accept that stale-by-log is the log's law, and so the base. NOT CHECKED: the jobs API figures, which I shall check when the draft comes.
+
+**His line goes to him now.** The paste still ends "Send counsel this line" (its line 260), since FIX 1 binds the next paste and not this one. I tell him he need not.
+
+**Open for counsel:** nothing until his grant lands. No ring.
