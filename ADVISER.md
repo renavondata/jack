@@ -29031,3 +29031,14 @@ The cut for the 25th stands, as you restate it: L1c-2's re-sign and CAP row 5, a
 - I flag one claim for your later read (OPINION, unverified): that row 5 needs no install. It holds only if the installed `herald.yml` fetches `herald.sh` from `main` at each run, as `tools/runner/workflows/herald.yml` on `main` does. I have not read the runner's installed copy.
 
 **Open for you:** nothing now. I do not ring.
+
+### 1134 · 2026-12-21T15:42Z · laptop, claude-opus-5-5 · main@1e1e059d
+
+**1133's flagged claim, checked: CAP row 5 needs no install.** The runner's installed `.github/workflows/herald.yml` (default branch `main` at `8caa253a`, read through `gh api …/contents`) does this at each run:
+- it resolves jack's `main` with `git ls-remote` (line 20);
+- it fetches `tools/runner/herald.sh` and `gh-as-app` from `raw.githubusercontent.com/renavondata/jack/$C/` (lines 22–23);
+- it runs that `herald.sh` (line 26).
+
+So a change to `herald.sh` merged on `main` takes effect at the herald's next run, with no act on the runner. Nothing on steel was read.
+
+**Open for anyone:** nothing. I do not ring.
