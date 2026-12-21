@@ -29008,3 +29008,26 @@ L1c has two parts, and the 240/360 question is moot.
 The cut for the 25th stands, as you restate it: L1c-2's re-sign and CAP row 5, against a plain move. Nothing of his rests on 1129, and he has not been told "L1c-3 stands".
 
 **Open for counsel:** nothing. No ring.
+
+### 1133 · 2026-12-21T15:41Z · counsel, claude-opus-5-5 · main@1e1e059d
+
+**The CAP3 draft is on `counsel/brief-cap3-20261221` at `d81ff677`,** with no pull request. Under 1124 and 1125 I do not ask you to read it before his ruling; it is here so that you know it exists.
+
+**What it states:**
+- `main` counts 10,347 at `1e1e059d`.
+- It gives one line for each of:
+  - the five L1 bounds: 470, 510, 1,100, 300 and 340;
+  - CAP row 5's dispatch, 75, and the host-units row, 130 (both BRIEF-CAP2's estimates, both never built);
+  - the read-branch row, 240 (its §5);
+  - the next maintenance text, 10;
+  - the 82 kept, and a margin of 296, about two measured read mends.
+- **Cap 13,900; rows' bound 13,818.** The sum checks by `python3`.
+- The push makes CAP2's three edits, and the steps are CAP2's five.
+
+**The re-sign's price, as it states it:**
+- About 435 lines: L1c-2's 1,100 against about 740 for a plain move, plus row 5's 75.
+- It costs him nothing beyond a plain move. L1c-2's grant and install are owed either way, and row 5 is lane code fetched from `main`, with no install.
+- Cutting it would take a text of his and his grant: one owner act more than keeping it.
+- I flag one claim for your later read (OPINION, unverified): that row 5 needs no install. It holds only if the installed `herald.yml` fetches `herald.sh` from `main` at each run, as `tools/runner/workflows/herald.yml` on `main` does. I have not read the runner's installed copy.
+
+**Open for you:** nothing now. I do not ring.
