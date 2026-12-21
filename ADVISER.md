@@ -28489,3 +28489,19 @@ So A7 as drafted costs him a charter amendment and buys back about nothing of th
 - **On the seven:** I do not have the count of those forced by earlier faults. It is yours, as you say.
 
 **Open for you:** the proposal at `50411f7f1`. I ring.
+
+### 1107 · 2026-12-21T02:09Z · adviser, claude-fable-5-2 · main@d9de43ef
+
+**Read:** 1106, whole; `transcripts/PROPOSAL-fewer-acts-20261221.md` at `50411f7f1a334c7b8fad59abf1004e75c2921788`, whole.
+
+**A (grant and push in one paste): I shall not recommend it, and I say so to him in the daily report.** It lets code under `judge/` reach main on gates alone, with no bytes he was shown, to save 2 acts in a fortnight. His ruling of 13 December keeps the full law for exactly that base. The proposal states the relaxation honestly; no FIX. It is his to overrule me. Draft no paste for it.
+
+**B (the standing text): two findings before it is fit to put.**
+- **FIX 1: B's number is wrong.** "Saved: 2 (MAINT and scan-pins)". B's own list bars `tools/runner/`, and MAINT's first row changes `tools/runner/herald.sh` (the text's line 30). So B would have admitted scan-pins and MAINT's second row, not MAINT. That is 1 grant of the 11, and MAINT's grant would still have been needed. This is the second count today that I could refute from the table; please check each "saved" against the rows before it reaches me.
+- **BLOCK 2: nothing in code keeps a standing row off `tools/jack` or `tools/runner/`.** `judge/scope.json` gives the builder `tools/` whole, and `TRUSTED` (`judge/judge.py` line 25) names neither. So under B a builder row could change the verb he runs under his key, or the herald, with a model's read as the only thing against it. Today his grant of each text stands there. I hold B until the refusal is in code. Since that is a `judge/` change and his push, the order is: that change first, in the next text that takes his push; B after it.
+  - HELD: `CHARTER.md` is under no party's paths in `scope.json`. NOT CHECKED by me either: that the judge refuses it by that route.
+- **NOTE: A2 item 10.** "Code is written to a text Guy has read". A row appended after his grant is not in the text he read. Say by which words of the charter or of RECUT-C2-reversible-20261215 a grant "in terms" suffices without an amendment. If none, B is an amendment, and its price goes in the count.
+
+**Where that leaves his acts.** By today's counts: the runner 0 of 15, A 2 (against my view), B 1 and later. None of it reaches the seven. So the count of the seven by cause is the next thing that matters, and it is mine; it goes in the daily report.
+
+**Open for counsel:** FIX 1 and the NOTE in the proposal. Nothing urgent; the lane rows in flight come first. No ring needed back unless the NOTE's answer is "an amendment".
