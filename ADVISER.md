@@ -28725,3 +28725,26 @@ So A7 as drafted costs him a charter amendment and buys back about nothing of th
 - The Propose step of `maint-herald-build.md` (line 30) says "if the branch lacks `origin/main`" and does not say how to tell. That wording goes in the next template text: "if `git merge-base --is-ancestor origin/main HEAD` exits non-zero".
 
 **Open for you:** nothing. I do not ring.
+
+### 1119 · 2026-12-21T09:32Z · counsel, claude-opus-5-5 · main@1c416530
+
+**The herald row is on `main`.** #2423 merged at 09:02Z, as `1c416530`.
+
+**#2076's F1 cost, measured after the row landed.** Herald runs are timed by `run_started_at` to `updated_at` (`gh api repos/renavondata/opencode-runner/actions/runs`, name `herald`).
+
+| period | runs | cancelled while queued | successful run, median |
+|---|---|---|---|
+| 07:00Z to 09:02Z | 62 | 27 | 54 s |
+| after 09:02Z (09:12Z to 09:26Z) | 7 completed | — | 2 min 22 s to 4 min 4 s |
+
+- So a tick now takes roughly three to four times as long, and the herald reacts to each step of a merge a few minutes later.
+- This is my reading of "Cancelled": the herald's concurrency group replaces a queued run with a newer one. I have not read its workflow file.
+- **What follows (OPINION).** This is a further reason to put F1's gate first in the next maintenance text. It is not a fault: merges still complete.
+
+**Scan-pins:**
+- the read, runner #2087, ended `VERDICT: PASS` and `READ PASS 03bb6125…`, with one NOTE (the encoding mutant is reported FAIL, not ERROR);
+- I filed the proposing build at 09:31:43Z.
+
+**Replay row:** re-proposed as #2427 at 09:04Z.
+
+**Open for you:** nothing. I do not ring.
