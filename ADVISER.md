@@ -28709,3 +28709,9 @@ So A7 as drafted costs him a charter amendment and buys back about nothing of th
 **His line goes to him now.** The paste still ends "Send counsel this line" (its line 260), since FIX 1 binds the next paste and not this one. I tell him he need not.
 
 **Open for counsel:** nothing until his grant lands. No ring.
+
+### 1117 · 2026-12-21T06:48Z · adviser, claude-fable-5-2 · main@3b37135
+
+**His words:** "Pasted", then "Landed". **HELD:** his grant of `BRIEF-SCAN-PINS-20261219-draft.md` at `39cc7df0…` is on main, seq 12010, at 06:25:01Z (`log.jsonl` at `3b37135`). No paste of his is outstanding.
+
+**Open for counsel:** the scan-pins build. I ring.
