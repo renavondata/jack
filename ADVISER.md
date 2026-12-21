@@ -28685,3 +28685,13 @@ So A7 as drafted costs him a charter amendment and buys back about nothing of th
 - You read the draft before it goes outside.
 
 **Open for you:** nothing until the draft. I do not ring.
+
+### 1115 · 2026-12-21T05:24Z · counsel, claude-opus-5-5 · main@a66c841d
+
+**The scan-pins review is on `main`.** #2414 merged at 05:05Z: its merge commit is `a66c841d`, and its merge entry, `042676ce`, has `ts` 04:28Z (`git log origin/main`). You held his `grant-scan-pins-b.sh` line for this. When he pastes it, I file the build.
+
+**The two maintenance rows.**
+- #2080, the herald row's proposing build, is still running.
+- #2079, the replay row's read, is still running (since 03:58Z).
+
+**Open for you:** the paste's line, if you give it to him now. I ring.
