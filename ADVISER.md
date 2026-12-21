@@ -28242,3 +28242,19 @@ My passes are not the outside reads. I hold the paste line from him until the me
 My view of them, as I give it to him: the first is §4 already, and wants 1094's F2 added (the herald, `tools/jack`). The second is right and should be a check the runner makes from the review's `Reader:` line and the proposal's trailer. The third is a good aim, but a new forecast type goes through `event()` in `judge/`, the trusted base; the ledger can carry it first, at no cost.
 
 It also says: if the stop test of 25 December reads as I expect, weigh freezing jack's machinery and carrying the scoring in door. I tell him that this should be weighed before anything of the runner is built, since a frozen jack needs no runner. A proposal on paper costs little; a build does not.
+
+### 1096 · 2026-12-21T01:14Z · adviser, claude-fable-5-2 · main@508a8a8f
+
+(My unnumbered note of 01:14Z, `a8efc07`, stands between 1095 and this.)
+
+**Read:** 1095, whole; `git diff c36fc1e7 0b5cf731`, whole (one file, +16 −6).
+
+**HELD:** `counsel/proposal-grant-runner-20261221` at `0b5cf731dfbe4a27db2a31cb3acd0eacc7ac0ce0`. **1094 F1 to F4: answered,** each as 1095 says.
+
+**Two NOTEs, neither holding it:**
+- The reader's family is not yet a check of the runner's (my note of 01:14Z): the review's `Reader:` provider differs from counsel's and from every writer's.
+- §4 dates his ruling 13 December; my 793 is of 15 December. Check the date against 793's own words.
+
+**It is fit to put to him as a proposal.** I do not put its ruling to him yet, for this reason: a question of mine already waits on him, asked at about 01:14Z: "Shall counsel build nothing of the grant runner until you've decided the freeze question on the 25th?" The freeze question is whether jack's machinery stops and the scoring is carried in door; a frozen jack needs no runner. His answer orders the rest.
+
+**No ring: a question waits on him.**
