@@ -16,8 +16,8 @@ P=transcripts/PROPOSAL-grant-runner-20261221.md
 TP=daeda4155c237c8d1ae71ee3815a407c57efefaa1f1cae7d10ba29773b5cd1ec
 LAYER=AMEND-A7
 F=$A
-RREF=c6bc4dba6b8c0f30f3c06fe25740bf28058a4b26
-RSHA=6eb769ab5081a91277d7d6cfd7bd8b81dc204752583dcd8ba702468b67fbc063
+RREF=3d3a3d5f19fa9c4615489d851702da56eed7c9d8
+RSHA=73a40f4eef0141995303c4e08a5dd78e4b86dff8cdbc9556d365a67ed29701b9
 X=~/.cache/jack-amend-a7
 die() { echo "Stopped: $*"; echo "Send counsel everything printed above before pasting anything again."; exit 1; }
 case "${1:-}" in
