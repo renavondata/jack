@@ -124,7 +124,7 @@ cache.mkdir(exist_ok=True)
 def facts(sha, number):
     if not re.fullmatch('[0-9a-f]{40}', sha):
         raise ValueError('invalid head SHA')
-    path = cache / sha
+    path = cache / ('facts-v2-' + sha)
     if path.exists():
         return json.loads(path.read_text())
     lines = head_log(sha, number).splitlines()
@@ -171,7 +171,7 @@ def facts(sha, number):
     # The displayed PR title/body never supplies a signer's identity or title.
     identity = [blob.hex(), proposal['proposer'], proposal['body']['title'].split(':', 1)[0]]
     fs = {e['seq']: e for e in entries if e['type'] == 'forecast'}
-    resolutions = [(e['body']['forecast'], instant(fs[e['body']['forecast']]['body']['resolves_by'])) for e in entries
+    resolutions = [(e['body']['forecast'], instant(fs[e['body']['forecast']]['body']['resolves_by']), instant(e['ts'])) for e in entries
                    if e['type'] == 'resolution']
     result = [identity, resolutions, proposal['sig']]
     scratch = path.with_suffix('.' + str(os.getpid()))
@@ -220,8 +220,9 @@ for pr in pulls:
         identity, resolutions, proposal_signature = fact
         if not pr['merged_at'] and proposal_signature in landed_proposals:
             continue
-        due = [t for forecast, t in resolutions if forecast not in resolved]
-        due = min((t for t in due if now <= t <= now + 3600), default=float('inf'))
+        current = head_log(pr['head']['sha'], pr['number']).startswith(pathlib.Path('log.jsonl').read_bytes())
+        due = min((t for forecast, t, r in resolutions if forecast not in resolved
+                   and (r if current else now) <= t <= now + 3600), default=float('inf'))
         records.append((tuple(identity), pr, due))
     except (Refuse, ValueError, KeyError, IndexError, TypeError, AttributeError, subprocess.CalledProcessError) as error:
         print('Skipping invalid/unavailable PR #' + str(pr.get('number')) + ': ' + type(error).__name__, file=sys.stderr)
