@@ -1,10 +1,12 @@
 """SPEC's frozen replay samples and accepted evaluator bytes, using runner history."""
 import hashlib
 import json
+import os
 from pathlib import Path
 import subprocess
 import sys
 import tempfile
+from concurrent.futures import FIRST_COMPLETED, ThreadPoolExecutor, wait
 
 SOURCE = Path(__file__).resolve().parents[1]
 PARENT = "2d99d2427296df1174a55f41459058d5f6b65a8f"
@@ -51,24 +53,52 @@ def replay_drift(root):
         assert all(source["rows"][i]["commit"] == chain[i] for i in indexes)
     with tempfile.TemporaryDirectory(prefix="promotion-replay-") as tmp:
         tmp = Path(tmp)
-        tree = tmp / "tree"
-        git("clone", "-q", "--shared", "--no-checkout", str(SOURCE), str(tree))
-        for row, index, lines in rows:
+        def start(position):
+            row, index, lines = rows[position]
+            directory = tmp / str(position)
+            directory.mkdir()
+            tree = directory / "tree"
+            git("clone", "-q", "--shared", "--no-checkout", str(SOURCE), str(tree))
             git("update-ref", "--no-deref", "HEAD", row["commit"], cwd=tree)
-            (tmp / "log").write_bytes(git("show", row["commit"] + ":log.jsonl"))
+            (directory / "log").write_bytes(git("show", row["commit"] + ":log.jsonl"))
             files = {"log": None, "run": json.dumps(row["run"]), "runs": "[]",
                      "acts": "repo,time_hkt,class,kind,ref,note\n"}
             replacements = {"<root>": str(tree)}
             for name, data in files.items():
                 if data is not None:
-                    (tmp / name).write_text(data)
-                replacements[f"<{name}>"] = str(tmp / name)
-            result = subprocess.run([sys.executable, "-E", "-s", str(Path(root) / "judge/status.py"),
+                    (directory / name).write_text(data)
+                replacements[f"<{name}>"] = str(directory / name)
+            return subprocess.Popen([sys.executable, "-E", "-s", str(Path(root) / "judge/status.py"),
                                      *(replacements.get(a, a) for a in row["argv"])],
-                                    cwd=root, capture_output=True)
-            expected = ("\n".join(lines) + ("\n" if lines else "")).encode()
-            assert result.returncode == row["exit"], (index, result.returncode, result.stderr)
-            assert result.stdout == expected, f"row {index}: output drift\n{result.stdout.decode()}"
+                                    cwd=root, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+        limit = min(5, os.cpu_count() or 1)
+        with ThreadPoolExecutor(max_workers=limit) as pool:
+            processes, pending, results = [], {}, {}
+            launched = checked = 0
+            try:
+                while checked < len(rows):
+                    while launched < len(rows) and len(pending) < limit:
+                        process = start(launched)
+                        processes.append(process)
+                        pending[pool.submit(process.communicate)] = (launched, process)
+                        launched += 1
+                    done, _ = wait(pending, return_when=FIRST_COMPLETED)
+                    for future in done:
+                        position, process = pending.pop(future)
+                        results[position] = (process, *future.result())
+                    while checked in results:
+                        process, stdout, stderr = results.pop(checked)
+                        row, index, lines = rows[checked]
+                        expected = ("\n".join(lines) + ("\n" if lines else "")).encode()
+                        assert process.returncode == row["exit"], (index, process.returncode, stderr)
+                        assert stdout == expected, f"row {index}: output drift\n{stdout.decode()}"
+                        checked += 1
+            finally:
+                for process in processes:
+                    if process.poll() is None:
+                        process.kill()
+                for process in processes:
+                    process.wait()
     # Output mutants must die above; a no-output edit can only die at this check.
     assert hashlib.sha256((Path(root) / "judge/status.py").read_bytes()).hexdigest() == STATUS_SHA, "status: accepted bytes differ"
     frozen = git("show", f"{PARENT}:tools/value.py")
