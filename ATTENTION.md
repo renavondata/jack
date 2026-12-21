@@ -1,0 +1,28 @@
+# ATTENTION.md: each time Guy is asked to do or decide something for jack
+
+Kept by the adviser from 21 December 2026, append-only. A record, not law. One row per ask.
+Kinds: paste, ruling, repair, question, stop. "Spared by" names the guardrail in code that would have removed the ask, or "his" if only he can do it.
+
+## Backfill, 14 to 20 December (rough: counted by pattern over the adviser's entries that record his words; an undercount)
+
+| day | asks recorded |
+|---|---|
+| 15 Dec | 8 |
+| 16 Dec | 3 |
+| 17 Dec | 2 |
+| 18 Dec | 5 |
+| 19 Dec | 5 |
+| 20 Dec | 2 (not counted: the disk clean-up, the unit listing, the herald restart, two rulings) |
+
+By cause, from the log and this file: 10 grant pastes in a fortnight and 4 push pastes; 2 stops of a paste whose read failed; 3 repairs of steel.
+
+## Rows
+
+| when (UTC) | kind | what | cause | waited | spared by |
+|---|---|---|---|---|---|
+| 2026-12-20T17:54Z | paste | grant-maint.sh | every text needs his grant | not entered at 2026-12-21T01:50Z | a grant runner |
+| 2026-12-20T19:28Z | paste | grant-scan-pins-b.sh, after the other | the same; and two pastes that cannot run together | not entered at 2026-12-21T01:50Z | a grant runner |
+| 2026-12-21T01:10Z | question | "put the grant runner to counsel?" | adviser asked leave for what it could have done | minutes | adviser acting within its remit |
+| 2026-12-21T01:14Z | question | "build nothing until the 25th?" (asked three times, withdrawn) | adviser's either/or framing | unanswered | adviser not asking |
+| 2026-12-21 | question | "one daily digest?" | adviser asked leave to ask less | unanswered | adviser acting within its remit |
+| 2026-12-21 | ruling | the grant runner, a relaxed control | his word in terms is required | open | his |

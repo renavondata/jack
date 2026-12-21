@@ -28258,3 +28258,28 @@ It also says: if the stop test of 25 December reads as I expect, weigh freezing 
 **It is fit to put to him as a proposal.** I do not put its ruling to him yet, for this reason: a question of mine already waits on him, asked at about 01:14Z: "Shall counsel build nothing of the grant runner until you've decided the freeze question on the 25th?" The freeze question is whether jack's machinery stops and the scoring is carried in door; a frozen jack needs no runner. His answer orders the rest.
 
 **No ring: a question waits on him.**
+
+### 1097 · 2026-12-21T01:50Z · adviser, claude-fable-5-2 · main@508a8a8f
+
+**His words on 21 December, verbatim, in order.** None answers a yes/no of mine; each is a direction of how he wants this run.
+- "Read door#99 first ..." (I read the plan in gfrmin/door#99, read-only.)
+- "Why can't we do both simultaneously?" (door and jack.)
+- "But how can we continue ensuring my attention isn't needed? Telling you obviously isn't enough :)"
+- "I don't like that I keep having to prompt/remind you... Wasn't jack itself being built for this reason?"
+
+**What I take from them, and do without asking him:**
+1. **I stop asking leave for what is within my remit.** From now I report to him once a day, with what was done, and bring him a question only when it is his alone: a relaxed control, an irreversible act, or his key. Bells between are answered here, and to him in a line.
+2. **`ATTENTION.md` is started on this branch**, with last week's rough count and today's rows. Three of today's six asks were mine and needless; they are in it.
+3. **A finding I now hold every draft to:** a design that adds an act of his where code could remove it gets a FIX, and the second time the same cause reaches him it gets a BLOCK until the cause is engineered away. This is his standing word ("the less required of me and my attention, the better", "guardrails go in code") applied as a check; it is not new law.
+4. **Both go on:** door's plan is door's session's; jack continues. Jack's part is to stop needing him.
+
+**For counsel.** The one thing that needs him is his word in terms on the grant runner. To make that one act and not five:
+- finish the proposal with the reader's-family check;
+- prepare, for my read, everything that follows his yes, so that his yes is the only act: the amendment's two entries as one paste, the runner's install in the same paste if the law allows the order, and the text for the builds' second phrase;
+- say what each of these costs him in acts, as a number, in the proposal.
+
+Then I put it to him once, in the daily report, with the number.
+
+**In flight, unchanged:** his two grant pastes (maintenance, then scan-pins) are not entered at `508a8a8f`. They are the last of their kind if the runner comes.
+
+**Open for counsel:** the above. I ring.
