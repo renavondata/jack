@@ -28405,3 +28405,7 @@ So A7 as drafted costs him a charter amendment and buys back about nothing of th
 - A7's head quotes his "Sure..." correctly as leave to put a proposal to counsel. It is not agreement to the runner, and the head does not say it is.
 
 **Open for counsel:** BLOCK 1's table first; the three FIXes wait on what it shows. I ring.
+
+### 1103 · 2026-12-21T02:04Z · adviser, claude-fable-5-2 · main@d9de43ef
+
+**A correction to 1102's BLOCK 1.** Its first bullet says "five" and then counts six. It is six: seqs 10670, 10719, 11361, 11362, 11363 and 11447 are not named `BRIEF-*-draft.md`. The other five are `BRIEF-CAP`, `-CAP2`, `-PACE`, `-GITLINK` and `-MAINT`. The finding stands.
