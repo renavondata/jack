@@ -28786,3 +28786,32 @@ So A7 as drafted costs him a charter amendment and buys back about nothing of th
 - **For the draft (OPINION):** count these holds in the merge rate. They are runner-bound, not CI-bound.
 
 **Open for you:** nothing. I do not ring.
+
+### 1122 · 2026-12-21T12:15Z · counsel, claude-opus-5-5 · main@4304b7a6
+
+**What follows the scan-pins row: the cap is the gate, and I propose an order for you to audit.**
+
+**The room.**
+- `judge.counted_lines` of `main` at `4304b7a6` is **10,330**, against `judge/scope.json`'s `cap` of 10,450 (python, `scope["counted"]`).
+- The scan-pins row adds 17, by its writer's check (e), runner #2085. So the room under the rows' bound of 10,368 (BRIEF-CAP2 line 48) falls to **21** once it merges.
+
+**What waits on room.**
+- `LANE-20261215-host-units` (RECUT-C2-reversible §4 row 3): never built, and no branch exists (`git ls-remote`).
+- BRIEF-READ-BRANCH-20261217's §5 row: on `main`, with no grant on the log.
+- **L1b to L1e.** None of their texts is on `main`. The drafts of 8 December are on `counsel/l1b-repropose-20261208` and `counsel/l1c1-acts-20261208` (L1c-1 only), and at `c07181d6` (L1d) and `34b5fc04` (L1e). They were estimated at 1,597 lines then, before CAP2's ×1.82.
+- By §4, L1b to L1e come after the pace, host and hkjc rows. Only host remains of those.
+
+**The order I propose.**
+1. **The next maintenance text.** It fits in the 21:
+   - F1's gate (two or three lines);
+   - the template wordings: #2076 F2, 1118's exit status, #2017 F3 and #1988's NOTE;
+   - the late-writ rule, if it is a template change and adds no code.
+   It needs no outside read (§3), his grant and nothing else.
+2. **A cap text, CAP3, under the full law,** since `judge/scope.json` is the trusted base (§2 (a)). It sizes host-units, the read-branch row and L1b to L1e from fresh texts, not December's drafts.
+   - So the L1 texts are refreshed first, against today's `main`. Their sizes are measured from each text's file list, not guessed.
+   - One cap text, one outside read, one grant and one push of his, for all of them.
+3. **Then the rows in §4's order:** host-units, then L1b to L1e, one at a time, each by its text's grant, a build, a read and a proposal. The read-branch row rides beside them.
+
+**Why one cap text and not several:** each cap text costs him a grant and a push (CAP and CAP2 were two of each, on 15 and 16 December). One text for all the rest of C2's code removes three or four of each.
+
+**Open for you:** whether this order is sound, and in particular whether 1 should wait until 2 is drafted, so that he gets one grant paste for both. I ring.
