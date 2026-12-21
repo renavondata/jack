@@ -686,7 +686,7 @@ BUILDER_LIST = '"builder": ["sim/", "harness/", "tests/", "tools/", "transcripts
 REVIEWER_LIST = '\n             "reviewer": ["pins/", "spec/vectors/", "transcripts/", "log.jsonl"],'
 COUNSEL_LIST = (',\n             "counsel": ["REPORT.md", "BRIEF-C1.md", "LAW.md", "README.md", "RUNBOOK.md",'
                 '\n                         "transcripts/", "sim/runs/", "log.jsonl"]')
-EXPECTED = 118
+EXPECTED = 119
 PINS = [
     Pin("pins_worker_lost", t_pins_worker_lost, [
         Mutant("broken_pool_unreported", "pins/run.py", "raise WorkerLost(message) from broken", "raise broken"),
@@ -1248,3 +1248,20 @@ PINS += [Pin("replay_drift", replay.replay_drift, [
 from pins import lane
 
 PINS += lane.lane_pins(Pin, Mutant)
+
+PINS += [Pin("promotion_scan", fixture_tests(
+    "test_promotion_scan.PromotionScan",
+    "root", "moved_removed_readded", "two_promotions", "two_parents", "merge_adds_line",
+    "tree", "symbolic_link", "carriage_return", "nul", "gitlink_blob",
+    "gitlink_submodule_config", "gitlink_ignored", "gitlink_tag", "log_output_encoding",
+), [
+    Mutant("merge-diffs", "judge/judge.py", '"--diff-merges=separate", ', ""),
+    Mutant("first-parent", "judge/judge.py", '"--full-history"', '"--first-parent"'),
+    Mutant("tree", "judge/judge.py", 'and b"log.jsonl/" in row:', "and False:"),
+    Mutant("binary", "judge/judge.py", '"--text",', ""),
+    Mutant("no-additions", "judge/judge.py", "found[row[1:]].add(current)", "pass"),
+    Mutant("gitlink", "judge/judge.py", 'elif row.startswith(b"+Subproject commit "):', "elif False:"),
+    Mutant("submodule", "judge/judge.py", '"--submodule=short", ', ""),
+    Mutant("ignored", "judge/judge.py", '"--ignore-submodules=none", ', ""),
+    Mutant("encoding", "judge/judge.py", '"-c", "i18n.logOutputEncoding=UTF-8", ', ""),
+])]
