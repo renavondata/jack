@@ -2,7 +2,7 @@
 
 # Two changes that would reach his acts
 
-**The count they answer** (ADVISER 1104, its table). From 7 to 21 December he made 15 acts by paste: 11 grants (seqs 10670 to 11991) and 4 pushes (11466, 11576, 11764, 11836). Change A would have saved 2 of them, and change B 2. Seven of the 11 grants were of law, fixes and installs, which neither change reaches. The adviser counts how many of those seven were forced by faults in earlier texts (ADVISER 1105).
+**The count they answer** (ADVISER 1104, its table). From 7 to 21 December he made 15 acts by paste: 11 grants (seqs 10670 to 11991) and 4 pushes (11466, 11576, 11764, 11836). Change A would have saved 2 of them, and change B 1 (corrected from 2 on the adviser's read, ADVISER 1107). Seven of the 11 grants were of law, fixes and installs, which neither change reaches. The adviser counts how many of those seven were forced by faults in earlier texts (ADVISER 1105).
 
 ## A. His grant and his push in one paste
 
@@ -37,7 +37,10 @@
   - **In the templates and the reads, not in code:** `CHARTER.md`, `tools/runner/`, `tools/jack` and the 60-line bound. `CHARTER.md` lies under no party, so a lane proposal touching it is already refused by the parties check. NOT CHECKED: that the judge refuses it in that form.
   - To make the rest code would be a change under `judge/`, which is a push of his. Counsel would put that in the next text that already takes his push, not in a text of its own.
 - **What it relaxes.** Rows built with no grant of his each. That is his in terms, in the one grant of the standing text (ADVISER 1105).
-- **Saved:** 2 in the fortnight (MAINT and scan-pins), and one grant for each such row after. The reads stay, as reads by models, and are not his acts.
+- **Saved:** 1 in the fortnight, scan-pins. MAINT's first row changes `tools/runner/herald.sh`, which B's own list bars, so MAINT's grant would still have been needed (ADVISER 1107, FIX 1). Then one grant for each such row after. The reads stay, as reads by models, and are not his acts.
+- **It is an amendment.** "Code is written to a text he has read (A2.10). That text is either a piece's text … or a row of §4" (`transcripts/RECUT-C2-reversible-20261215.md`, line 21). A row appended after his grant is in no text he read. Counsel finds no words, in the charter or in that text, by which a grant "in terms" admits later rows. So B needs an amendment of A2 item 10, by A2 item 7's two acts and a wait.
+- **And it waits on code.** Nothing in code keeps a standing row off `tools/jack` or `tools/runner/`: `scope.json` gives the builder `tools/` whole. The adviser holds B until a refusal is in code, which is a `judge/` change and a push of his (ADVISER 1107, BLOCK 2).
+- **So B's price** is an amendment and a push, for 1 grant in the fortnight. Counsel does not recommend it at that rate.
 
 ## What is drafted, and what is not
 
