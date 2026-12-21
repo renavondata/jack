@@ -347,7 +347,21 @@ class HeraldTests(unittest.TestCase):
                  4: dict(age=30, checks=['success', 'success'], resolutions=resolution(12)),
                  5: dict(age=35, checks=['success', 'success'], resolutions=resolution(13))}
         merges, _, _ = self.run_case(heads, order=[4, 2, 1, 5, 3], forecasts=forecasts, repeat=2)
-        self.assertEqual(merges, ['3', '2', '1', '5', '4'])
+        self.assertEqual(merges, ['5', '3', '2', '1', '4'])
+
+    def test_order_past_due_depends_on_current_head_and_resolution_time(self):
+        now = datetime.datetime.now(datetime.timezone.utc)
+        forecasts = [dict(type='forecast', seq=10,
+                          body={'resolves_by': (now - datetime.timedelta(minutes=1)).isoformat()})]
+        for case, age, main_age, expected in [(1, 10, None, ['2', '1']),
+                                              (2, 0, None, ['1', '2']),
+                                              (3, 10, 1, ['1'])]:
+            with self.subTest(case=case):
+                heads = {1: dict(age=20, fresh_main=True, checks=['success', 'success']),
+                         2: dict(age=age, checks=['success', 'success'],
+                                 resolutions=[dict(body={'forecast': 10})])}
+                merges, _, _ = self.run_case(heads, forecasts=forecasts, main_age=main_age)
+                self.assertEqual(merges, expected)
 
     def test_order_uses_signed_title_and_signer_and_resets_after_merge(self):
         now = datetime.datetime.now(datetime.timezone.utc)
