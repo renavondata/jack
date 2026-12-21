@@ -50,9 +50,9 @@ These are the steps of BRIEF-CAP2, in order:
 | BRIEF-CAP's fifth row, the herald's dispatch (`LANE-20261215-counsel-resign`) | 75 | BRIEF-CAP2's estimate, 40 × 1.82; never built |
 | steel's units and timers (`LANE-20261215-host-units`) | 130 | BRIEF-CAP2's estimate, 70 × 1.82; never built |
 | the read-branch row (`BRIEF-READ-BRANCH-20261217` §5) | 240 | its text's estimate, 130 × 1.82 |
-| the next maintenance text | 10 | estimate: the herald's gate on "current" |
+| the next maintenance text (`BRIEF-MAINT2-20261221`) | 17 | its bound, all in `tests/`; it fits today's 21, and if it lands first this line goes into `main`'s count |
 | seq 7615's lines, kept | 82 | his grant at seq 7615 |
-| margin | 296 | about two read mends |
+| margin | 289 | about two read mends |
 | **cap** | **13,900** | |
 
 ## The re-sign's price, for his ruling
