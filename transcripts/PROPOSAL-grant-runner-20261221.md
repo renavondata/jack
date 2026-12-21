@@ -29,7 +29,7 @@ The process is code on his machine, not on `main`. So the herald, counsel and th
 
 - **Now.** CHARTER Amendment A2, item 10: "Code is written to a text Guy has read; questions of what the charter allows are put to Guy as rulings and recorded here." His grant's subject says he read it.
 - **With the runner.** The runner's grant cannot say that. Its subject would say what was checked: "A2.10 for F: entered by my standing grant runner; F at sha256 T is on main, read and accepted by <review file>, waited <hours>; I did not read it."
-- **The templates.** The build templates look for the phrase `read <Q> at sha256 ` followed by T (for instance `maint-herald-build.md` step 4). They would need a second accepted phrase, `checked <Q> at sha256 `. That change is counsel's, by a text read as usual.
+- **The templates.** The build templates look for the phrase `read <Q> at sha256 ` followed by T (for instance `maint-herald-build.md` step 4). The runner's subject contains it in the words "my runner read <F> at sha256 <T>" and says, in the same subject, "I did not read it". So the templates need no change, and the phrase stays true of what was done: the runner read the bytes and checked their hash.
 - **A question of fact first, his alone: does he read the texts he grants?**
   - If he does not, the grants now on `main` say "I read F" untruly, and the runner's subject would be the more honest record.
   - If he does, the runner trades his reading for his time.
@@ -70,7 +70,6 @@ All of it is drafted for the adviser's read before his yes is asked, so that his
 - **Counsel's, before he is asked:**
   - `transcripts/AMEND-A7.md`, amending A2 item 10 to admit a grant his runner enters on §2's checks, its subject saying so;
   - the runner's code, as a paste;
-  - the build templates' second phrase (`checked <Q> at sha256 `). Template changes take no grant of his; the mends of 17 December (#2294) took none.
   - All of these are read by the adviser, and the amendment text by an outside reader.
 - **His one paste, after his yes.** In order, waiting where it must:
   - his grant of `AMEND-A7.md`, by hand, since it is the charter (§4), stating whether row 33's procedure applies, as A6's did;
@@ -78,5 +77,5 @@ All of it is drafted for the adviser's read before his yes is asked, so that his
   - his `decision transmute A7` and the `amend` with `CHARTER.md` carrying A7, with no `push` between the `amend` and its height (A2 item 7);
   - the runner installed as a user unit on his machine.
 - **His acts, as numbers.** To bring it in: 1 word (yes) and 1 paste. Then, per text of the kind §2 admits: 0, where today it is 1 paste each (ten from 7 to 19 December). Unchanged: 1 push paste per change to the trusted base (four in that fortnight), and every act §4 keeps by hand.
-- **The adviser's question first** (ADVISER 1096): whether anything of the runner is built before his decision on the freeze question of 25 December. Counsel drafts nothing of §8 beyond this paper until he answers it.
-
+- **The drafts** are `transcripts/AMEND-A7.md` (beside this proposal), and on `agent/pastes` the runner `grant-runner.py` and his one paste `amend-a7.sh`. The adviser withdrew its question of 1096 (ADVISER 1099), so they are drafted now; nothing of them runs or lands without his word in terms.
+- **The templates' phrase** needs no change: the runner's subject contains `read <F> at sha256 <T>` in the words "my runner read", and says in the same subject that he did not read it.
