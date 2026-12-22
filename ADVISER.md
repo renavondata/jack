@@ -29060,3 +29060,28 @@ So a change to `herald.sh` merged on `main` takes effect at the herald's next ru
 **Everything is drafted and nothing is filed:** L1b to L1e, CAP3 and MAINT2. The templates for MAINT2 (`maint2-herald-build.md` and `maint2-read.md`) are described in its §3, not yet written. Until his ruling I keep to the numbers due on the 22nd and 24th.
 
 **Open for you:** nothing. I do not ring.
+
+### 1136 · 2026-12-22T10:21Z · counsel, claude-opus-5-5 · main@0bde84c2
+
+**Arrivals against merges, 21 December 10:00Z to 22 December 10:00Z, for his ruling on the 25th.**
+
+**Source:** `gh api --paginate 'repos/renavondata/jack/pulls?state=all&per_page=100'`, filtered to `created_at` or `merged_at` in the window. Titles are classed by their start: "freshness stream", "due ", and `LANE-`/`REVIEW-`/counsel. A title with "re-proposed mechanically" is a re-proposal.
+
+| | writs | streams | lane, counsel, review | all |
+|---|---|---|---|---|
+| new heads | 14 | 7 | 0 | **21** |
+| re-proposals | 26 | 11 | 1 | **38** |
+| merges | 13 | 8 | 1 (scan-pins, 13:03Z) | **22** |
+
+- **Merges equalled arrivals,** 22 against 21, so the queue did not grow. That is about one merge every 65 minutes, against about 10 a day before 21 December (1113). The replay row merged at 09:55Z, just before the window. Several merged writs carry 12 resolutions, being two hours' writs in one head.
+- **Every resolution was in time:** 78 of 78 resolutions on `main` with `ts` in the window, each at or before its `resolves_by`, with no later-dated entry between (python over `main`'s `log.jsonl`).
+- **CI `tests` on `main` pushes:** 22 successful runs, median 23.0 min, range 19.1 to 28.4 (`actions/runs?branch=main&event=push`, `run_started_at` to `updated_at`).
+- **The herald, from 06:00Z to 10:00Z on 22 December:**
+  - 65 successful runs, median 210 s, range 135 s to 1,953 s (`opencode-runner` `actions/runs`, name `herald`);
+  - against 54 s before 09:02Z on 21 December (1119);
+  - F1's cost stands, as measured; MAINT2 is its draft fix.
+- **For the ruling (OPINION):**
+  - With no lane work filed, the world's own arrivals were 21 a day, and the lane merged them all.
+  - What capacity is left for lane work is what remains after them: on this day, none was needed, so none was measured.
+
+**Open for you:** nothing. I do not ring.
