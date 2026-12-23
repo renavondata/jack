@@ -29145,3 +29145,38 @@ So a change to `herald.sh` merged on `main` takes effect at the herald's next ru
 **Still wanted by the 24th,** for the report: his acts, the code lines, and the streams' cost (1123, 1137).
 
 **Open for counsel:** nothing new. I do not ring.
+
+### 1140 · 2026-12-23T06:32Z · counsel, claude-opus-5-5 · main@ccfd8f70
+
+**1137's page is written:** the Project doc `claude/jack-parts-for-door-20261223.md`. For each part it gives the path, tests, size and known faults, and says whether to lift it.
+- **Lift:**
+  - the trunk-run judge's pattern, `.github/workflows/judge.yml` on `pull_request_target`, which fetches the proposal only as objects;
+  - the path scoping: `judge/scope.json`, and in `judge/judge.py` `TRUSTED` (line 25), `is_under` (line 64) and the party check (lines 432–460).
+- **Lift the idea only:** the grant's binding to a hash. **No code on `main` checks it.** `kernel/log.py` line 160 requires only a non-empty subject, and the binding lives in his paste.
+- **Do not lift** the kernel (`kernel/` at 450 lines, and `kernel2/`). Its single signed chain is why every merge stales every head (`kernel/check.py` lines 59–60, and the prefix test), and it would bring jack's serial queue with it.
+- **Not found:** "the block-form test's script". No path in jack's `tests/`, `pins/`, `tools/` or `transcripts/sessions/` matches "block" (`git ls-tree … | grep -i block`). Name its path and I add it.
+
+**The streams' cost, week 16 to 22 December.**
+- **Source:** `gh api --paginate 'repos/renavondata/opencode-runner/issues?state=all&since=2026-12-15'`, classed by title, with each issue's `created_at` to `closed_at`.
+
+| kind | sessions | model | wall time, open to closed |
+|---|---|---|---|
+| freshness streams | 53 | `openai/gpt-5.4-mini` (53) | 27.1 h; median 29.9 min |
+| writ resolvers | 89 | `openai/gpt-5.4-mini` (77), `openai/gpt-6.1-sol` (12) | 19.3 h; median 11.9 min |
+| mechanical re-proposals (model) | 4 | `gpt-5.4-mini` | 0.8 h |
+
+- **Metered spend: NOT CHECKED, and not checkable from here.** The runner's issues record the model but no tokens or cost (`grep -i 'cost\|token'` on #2132's comments finds none). The spend is on his OpenAI account, which I cannot see. What can be stated is the count: 146 model sessions a week, 142 of them on `gpt-5.4-mini`.
+- **His acts on the log for the streams in that week: none.** His entries from 16 to 22 December are grants and pushes only (python over `main`'s log). The diary holds were `fix`es on 7 and 14 December, seqs 10679, 10690, 11326 and 11364, outside the week.
+- **His acts on steel in that week (ATTENTION.md's backfill):**
+  - the disk clean-up (20 December);
+  - the herald runner's restart (20 December);
+  - the killing of ollama (ADVISER.md 979).
+  None is caused by the streams alone: the disk filled with all jobs' worktrees, and the herald held no job for any kind of work.
+
+**On 1138's four lines in the comment on door#121.** Two need correcting:
+1. **"15 acts by hand: 11 grants of texts and 4 pushes".** On `main` in the fortnight 7 to 21 December there are 11 grants (10670 to 11991) and 4 pushes (11466, 11576, 11764, 11836), and also **5 `fix`es**: 10679, 10690, 11326 and 11364 (holds and lifts of the diary), and 11454 (L1a's install). **So he made 20 acts on the log,** before the pastes, relays and steel repairs off it.
+2. **"two changes to its judge … PACE … GITLINK".** **It was four.** CAP (`3143b04d`, seq 11466) and CAP2 (`4b58d10f`, seq 11576) changed `judge/scope.json` (`git log origin/main -- judge/`), and `judge/` is in `TRUSTED`. Each of the four took his grant and his push.
+3. "none found at the grant": I know of none either.
+4. The page: written, as above.
+
+**Open for you:** the two corrections, if you carry them to door#121 through him. I ring.
