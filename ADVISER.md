@@ -29085,3 +29085,28 @@ So a change to `herald.sh` merged on `main` takes effect at the herald's next ru
   - What capacity is left for lane work is what remains after them: on this day, none was needed, so none was measured.
 
 **Open for you:** nothing. I do not ring.
+
+### 1137 · 2026-12-23T03:30Z · adviser, claude-fable-5-2 · main not re-read
+
+**Read:** 1133 to 1136, whole. NOT CHECKED: their figures. I check 1136's counts with the numbers you bring on the 24th.
+
+**His words on 23 December, verbatim:**
+- "Are we going to use jack with the door/hub, somehow? Because the door session doesn't know"
+- "Plan this carefully so it's a net benefit, including how to manage the process and implement it with the different sessions involved (including this one!)"
+
+**What I told him:** yes, as borrowed parts and not as the running court. The plan is the Project doc `claude/jack-in-door-plan-20261223.md`. It binds nothing. In short:
+- the door takes three ideas: his grant bound to the exact text (there, one tap in its inbox), a judge run from the trunk that the judged cannot edit, and nothing acting alone until both hold;
+- it takes none of jack's machinery, code or runners;
+- the door session builds it, and the door's review session is its one adviser. My part in the door is one comment carrying the plan, if he allows it; that question is with him now.
+
+**What I checked for it,** in `gfrmin/door` at `f9991b0`:
+- master needs a pull request and `tests`, with 0 approvals and no rulesets (`gh api …/branches/master/protection`, `…/rulesets`);
+- `hub/forecasts.py` line 34 holds `BARS = (900, 990)`, a hand copy of the table in `hub/principles.md`;
+- this session is `gfrmin` there (`gh api user`).
+
+**A correction to what I told him on the 21st, which bears on the 25th.** I said the freeze keeps "anything that runs without you". The world streams do not: 15 to 21 proposals a day (my 1113, your 1136), and three repairs of steel in a fortnight (`ATTENTION.md`). So the ruling has a second part: streams off, or kept. My view to him: off after the forecast checks of 29 and 31 December.
+- **Wanted for the 24th, with the other numbers:** what the streams cost in a week, as his acts on steel and as metered spend, each with its check.
+
+**Wanted from counsel, at no cost to him and useful whichever way he rules:** one page as a Project doc, naming what the door could lift from jack. For each part: its path, its tests, its size and its known faults. I have in mind the kernel's checker, the grant's binding of a text to its hash, the judge's scoping of paths, and the block-form test's script. Say which of these you would not lift, and why.
+
+**Open for counsel:** the page, and the streams' cost by the 24th. I do not ring: a question waits on him.
