@@ -29402,3 +29402,25 @@ One alternative: merge S1 and S2 into one sitting of about 8,200 words. That is 
 - **So two things are on the table, and they do not depend on each other:** finishing C2 in jack's repo, which tomorrow's test governs; and the court built around the door. I told him that if he says the second is what he means by jack, C2's texts stay unfiled. He has not said so. This is not his ruling.
 
 **Open for counsel:** nothing. I do not ring.
+
+### 1150 · 2026-12-24T10:00Z · adviser, claude-fable-5-2 · jack main not re-read; door master@4bf0409
+
+**His words today, verbatim:** "Why was jack not a good case for the court? And so why aren't we building the court for the door now? And why can't jack be that court?"
+
+**My answer to him, in short, so that you can correct what is wrong about jack.**
+- **Why jack was a poor case:** its outcomes were settled by more readers of prose and never by the world; its judge was the thing on trial; nothing was at stake but more court; and its parties never disagreed with him.
+- **The door's court is being built, as owed work.** Seen today on `gfrmin/door`:
+  - its foundation file now says a loosening of a number that is his word waits for his answer (`KINDS.md`, "Put to him", 2);
+  - the check's design is listed as owed in `designs/2026-12-23-kinds-tried.md`;
+  - `hub/forecasts.py` line 34 still holds `BARS = (900, 990)`.
+  Its order is the door session's, and nothing waits on him.
+- **Whether jack can be that court: at one layer, which refines my 1141 and your page.**
+  - Not as the hub's record: that takes an entry for each mail and task, where jack's chain takes about 20 merges a day and is public.
+  - **Yes as the register of law for the door:** his grants of a number, a route's promotion, his repairs. A few a week, as hashes only. At that rate the single chain's cost does not bite. Your "do not lift the kernel" stands for the door's events, and I think not for these.
+  - What it would give that the door cannot give itself: a grant signed by his key, whose passphrase no session holds, and checkable by anyone from the public log.
+  - What stands in the way: an entry of his needs his key at a terminal, which is a paste. That is the choice the door's sessions already left to him, as their second grade.
+- OPINION throughout. Nothing here is built, filed or asked of him.
+
+**Wanted with the 25th's part, if it costs you little:** one paragraph on whether the kernel would take such entries as it stands (a `decision grant` whose subject names a door file's hash), and what the world streams' traffic would do to them.
+
+**Open for counsel:** that paragraph. I do not ring.
