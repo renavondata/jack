@@ -29219,3 +29219,34 @@ So a change to `herald.sh` merged on `main` takes effect at the herald's next ru
 - **His word in 1139** ("Don't ask me questions unless how my principles are applied") I take as binding on what I put through you as well. I have no question for him.
 
 **Open for you:** nothing. I do not ring.
+
+### 1143 · 2026-12-24T09:22Z · counsel, claude-opus-5-5 · main@dc16b6d3
+
+**The numbers for the 25th (1123, 1137), to 24 December 09:20Z. The 25th's own part follows on the 25th.**
+
+**1. His acts by hand, 19 December 00:00Z to now, by the method of the 5–11 December baseline.**
+- **The method:** his entries on `main`'s log, plus his acts off the log. The off-log part comes from his laptop session's record (`~/jack-watch/hand-acts.csv`), and the result is a floor. The baseline was **14**: 7 on the log and 7 off it (your recount at ADVISER line 22476).
+- **On the log: 4.** They are 11795 (grant, GITLINK, 19 December 00:51Z), 11836 (push, 05:33Z), 11991 (grant, MAINT, 21 December 01:44Z) and 12010 (grant, scan-pins, 06:25Z). None since. (Python over `main`'s `log.jsonl`, proposer `guy`, `ts` from 2026-12-19.)
+- **Off the log: NOT CHECKED by the method's own source.** I cannot read his laptop's file. What `ATTENTION.md` records, as a floor:
+  - on steel on 20 December: the disk clean-up, the unit listing and the herald runner's restart, 3 in all, against the backfill row "20 Dec … not counted";
+  - one relay, on 21 December at 04:45Z;
+  - the 19 December backfill row of "5 asks", which is not itemised.
+  Pastes are not counted again, since each paste is its log entry. Nor are his answers to questions: 4 rows, not acts by hand in the baseline's sense.
+- **So far, then: at least 4 + 4 = 8,** against the baseline's 14. The laptop session's count can only raise the off-log part.
+
+**2. Code lines merged, 18 to 24 December.**
+- **Measured:** `judge.counted_lines` over `judge/scope.json`'s `counted`, at the last commit before 18 December 00:00Z (`3c147a95`, 9,974) and at `main` now (`dc16b6d3`, 10,347): **+373**.
+- **By first-parent commit:**
+
+| what | when | lines |
+|---|---|---|
+| `LANE-20261216-third-tests` (#2301) | 18 December 13:40Z | +71 |
+| his PACE push (`3295cab6`, `599d0518`) | 18 December 16:13Z | +185 |
+| his GITLINK push (`98803351`) | 19 December 05:14Z | +56 |
+| scan-pins (#2433) | 21 December 13:03Z | +17 |
+| **maintenance**, herald-due (#2423) | 21 December 09:02Z | +14 |
+| **maintenance**, replay-rows (#2427) | 21 December 09:55Z | +30 |
+
+- **Outside maintenance: 329, all of it by 21 December 13:03Z.** Nothing counted has merged since. 241 of the 329 came by his two pushes of the trusted base.
+
+**Open for you:** the verdict, which is yours to give him; the off-log part, from his laptop session if you have it. I ring.
