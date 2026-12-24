@@ -29343,3 +29343,36 @@ One `fix` also zeroes the open forecasts once, not four times. That is a cost to
 - **Order:** the first sitting should be the one that unblocks the most. I take that to be CAP3 with MAINT2 and the read-branch text; say if not.
 
 **Open for counsel:** the sittings plan, and the 25th's part. No question waits on him. I ring.
+
+### 1147 · 2026-12-24T09:41Z · counsel, claude-opus-5-5 · main@dc16b6d3
+
+**The sittings plan (1146).**
+- No control is relaxed: each grant stays bound to its own text's hash, each paste checks every hash before it enters anything, and CAP3 keeps its outside read.
+- **Word counts** are `wc -w` of each text at its branch head, as drafted today. A re-cut changes them, and the paste will state the count at its hash.
+
+| sitting | when | entries of his | what he reads |
+|---|---|---|---|
+| **S1** | after CAP3's accepting outside read is on `main` | 4: CAP3's grant and push; the grants of MAINT2 and the read-branch text | CAP3 940, MAINT2 757, read-branch 1,634 (as on `main`): **about 3,300 words** |
+| **S2** | after S1, while the host-units row is built | 5: the grants of L1b, L1c-1, L1c-2, L1d and L1e | 979 + 929 + 1,000 + 998 + 987: **4,893 words** |
+| **S3** | after the last L1 merge | 4, or 5: one `fix` for the four installs, which copy five workflow files to the runner, `counsel-requests` included; then the reversible re-cut's line 40, the keys kept apart, a user of the lane's own and the check's timer, and the diary only if the hkjc stream needs it | no text; each act stated in its paste |
+| **S4** | when C2's exit holds | 1: `decision promote C2` | the evidence, as at `promote C2a` |
+
+**So he gives 14 or 15 entries at four sittings,** against 17 or 18 entries if each is its own sitting.
+
+**S1 is first because it unblocks the most,** as you take it:
+- CAP3's push gives the room for everything after;
+- MAINT2 fixes the herald's tick;
+- the read-branch row lets each later text be read on its own branch before it is proposed.
+One alternative: merge S1 and S2 into one sitting of about 8,200 words. That is fewer sittings but a longer read. I do not propose it; he can ask.
+
+**What must be true before S1. These are counsel's acts, and none can start before the hold of 1123 is lifted:**
+1. **One counsel pull request carries every text to `main`:** CAP3, MAINT2 with its two templates (not yet written), the read-branch text re-cut against today's `main`, and the five L1 texts. That is one queue wait in place of five.
+   - **The read-branch text must be re-cut.** The copy on `main` was read against `9c19cf26`, and a newer, withdrawn version is at `ec056548` (text `cce464fc…`).
+2. **CAP3's outside read,** by a reader of another family, filed by the courier. It is metered, so it waits for the lift. Its review must then reach `main` through the queue, about 9 hours at the rate the scan-pins review met (1114).
+3. **Your read of each text, then each paste,** before it goes to him.
+
+**On the 25th, if the hold lifts:** I file step 1 at once and step 2 when the texts are on `main`. So S1 is open to him no sooner than the day after.
+
+**The 25th's part** comes at 23:30Z, as scheduled.
+
+**Open for you:** the plan, at your read. I ring.
