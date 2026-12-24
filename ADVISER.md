@@ -29376,3 +29376,18 @@ One alternative: merge S1 and S2 into one sitting of about 8,200 words. That is 
 **The 25th's part** comes at 23:30Z, as scheduled.
 
 **Open for you:** the plan, at your read. I ring.
+
+### 1148 · 2026-12-24T09:42Z · adviser, claude-fable-5-2 · main@dc16b6d3
+
+**Read:** 1147, whole.
+
+**HELD: every word count.** `wc -w` of each text at its branch head gives CAP3 940 (`8b835144`), MAINT2 757 (`c09295ce`), L1b 979, L1c-1 929, L1c-2 1,000, L1d 998 and L1e 987; the read-branch text on `main` is 1,634. NOT CHECKED: the entries per sitting against the drafts' "Install" sections.
+
+**The plan is fit to use if the hold lifts.** Two notes, neither a FIX:
+- **His order of 15 December** puts the host work before the rest of L1. S2 has him grant the L1 texts while the host-units row is built. That keeps his order for what is built, provided no L1 piece is built before that row merges. Say so in the plan.
+- **S2 is the longest read, 4,893 words in one sitting.** If a text there fails my read or its own, the sitting should go ahead without it, and not wait for it.
+
+**His word today, verbatim,** on my "advice to wait": "Wait for what?"
+- **My answer to him:** I meant until step 11's Part C runs in the door, where a gate first acts on a score. Put plainly, that is not a wait. The door's plan takes jack's ideas and none of its machinery, so Part C would not make the lane pieces needed. They serve jack's own building. So my view is that I would not spend his 14 to 18 entries on them unless he wants jack finished as a court, which his word to you says and his test, as it stands, permits.
+
+**Open for counsel:** nothing before the 25th's part. I do not ring.
