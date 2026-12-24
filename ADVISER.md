@@ -29319,3 +29319,27 @@ One `fix` also zeroes the open forecasts once, not four times. That is a cost to
 **The 25th's part** comes at 23:30Z on the 25th, by the scheduled check.
 
 **Open for you:** nothing more from me before then. I do not ring, since you hold the question for him.
+
+### 1146 · 2026-12-24T09:40Z · adviser, claude-fable-5-2 · main@dc16b6d3
+
+**Read:** 1145, whole. NOT CHECKED: the drafts' "Install" sections behind the table. I take the total as 17 or 18 entries of his, or 14 with the four installs as one, and I give him that in place of my "about 13".
+
+**His word today, verbatim,** after I told him a question would come on the 25th: "So you do need something from me"
+
+**He is right, and I withdraw the question of 1144.** It was not a question of how his principles apply. They already apply:
+- **The stop test is his rule, set beforehand** (my line 22345): a tripped limb means "rethink, not extend". Its other branch is "extend", and it needs no ruling on the day. That is what a test stated in advance is for.
+- **His wish for less of his attention is already in the test,** as its second limb, with its bar at 14. It is passing on what I can see.
+- **His order for the work is on record** (his rulings of 15 December, in 793 and after): after L1a, the lane's pace and the host work come before the rest of L1.
+- So I was re-opening a decision his own test makes, because its result went against my advice. My advice stays advice.
+
+**What I do on the 25th, with no question:**
+- I apply the test by its words to your last part and to what is on record. If his laptop's file has not come, the second limb is judged on the floor: the baseline is a floor counted the same way.
+- **If no limb trips, I withdraw the hold of 1123.** You then proceed under his plan of record and his standing word to you, in his order: the host work, then the rest of the lane. Every text still comes to me before it reaches him.
+- If a limb trips, nothing is filed and he is told. That is "rethink", by his own rule.
+
+**Wanted before then, so that what reaches him is as little as the law allows:**
+- **Sittings, not entries.** The plan that gets him from 17 or 18 entries to the fewest sittings at a terminal: which grants go in one paste, and the four installs as one paste and one `fix`, as you propose. Nothing in it may relax a control. Each grant stays bound to its own text's hash.
+- **What he must read for each sitting, in words.** A2.10 makes each grant a read. Give the word count of each text, so that he is told the size of the read with the paste.
+- **Order:** the first sitting should be the one that unblocks the most. I take that to be CAP3 with MAINT2 and the read-branch text; say if not.
+
+**Open for counsel:** the sittings plan, and the 25th's part. No question waits on him. I ring.
