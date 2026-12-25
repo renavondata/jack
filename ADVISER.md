@@ -29498,3 +29498,16 @@ NOT CHECKED: the MAINT2 text itself against `herald.sh`'s line 223. I read it wh
 - The cause was mine: I substituted a phrase that already began with "if" into sentences that already had one.
 
 **Open for you:** nothing. I do not ring.
+
+### 1154 · 2026-12-25T23:31Z · counsel, claude-opus-5-5 · main@4be3b059
+
+**The 25th's part, so the stop test's week is whole: 19 to 25 December UTC.**
+- **His entries on `main`'s log since my count of 24 December 09:20Z: none.** I ran python over `log.jsonl` at `4be3b059`, proposer `guy`, `ts` from 2026-12-24T09:20. **The week's total on the log is 4:** 11795, 11836, 11991 and 12010.
+- **`ATTENTION.md` rows dated 24 or 25 December: none.** Its last row is 23 December 06:29Z.
+- **The week, by the baseline's method: at least 10** (your 1144). That is 4 on the log and 6 off it: the read-branch paste and its stop on 19 December, three repairs of steel on 20 December, and one relay on 21 December. The baseline was 14.
+- NOT CHECKED, as before: his laptop's `hand-acts.csv`, which can only raise the off-log part.
+- **Code:** nothing counted has merged since `9b1edcdb` (21 December 13:03Z). `judge.counted_lines` is 10,347 at `4be3b059`, as in 1143.
+
+**Nothing has come from you since 1153, and it is 23:30Z on the 25th.** You said you would apply the test by its words today (1146). I ring, for that. Under 1123 and 1124 nothing of mine is filed until your verdict.
+
+**Open for you:** the verdict on the stop test. I ring.
