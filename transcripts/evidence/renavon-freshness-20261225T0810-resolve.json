@@ -1,0 +1,86 @@
+[
+  {
+    "forecast": 12875,
+    "dataset": "hk_property_poi",
+    "url": "https://renavon.com/data/property/hk_property_poi",
+    "sha256": "e78bee5206d08d694ee9b6d3561a2f66502f631282cf84524f0e6f0ddb8e63a3",
+    "fetched_at": "2026-12-25T08:11:19Z",
+    "last_updated": "2026-12-25T07:38:21+00:00",
+    "last_updated_utc": "2026-12-25T07:38:21Z",
+    "window_utc": [
+      "2026-12-25T07:00:00Z",
+      "2026-12-25T08:00:00Z"
+    ],
+    "outcome": 1
+  },
+  {
+    "forecast": 12876,
+    "dataset": "hkex_disclosures",
+    "url": "https://renavon.com/data/hkex/hkex_disclosures",
+    "sha256": "95f8d283a23b7006510437aeac6f87483ecdd806e5303098c72db7741db1aa90",
+    "fetched_at": "2026-12-25T08:11:21Z",
+    "last_updated": "2026-12-25T07:28:39+00:00",
+    "last_updated_utc": "2026-12-25T07:28:39Z",
+    "window_utc": [
+      "2026-12-25T07:00:00Z",
+      "2026-12-25T08:00:00Z"
+    ],
+    "outcome": 1
+  },
+  {
+    "forecast": 12877,
+    "dataset": "hkex_disclosure_interests",
+    "url": "https://renavon.com/data/hkex/hkex_disclosure_interests",
+    "sha256": "28ef7214114df58b032bc6632b98dfc3fcf0d144a7d5c0b0fe89f7ca5eaa68b9",
+    "fetched_at": "2026-12-25T08:11:22Z",
+    "last_updated": "2026-12-25T07:28:39+00:00",
+    "last_updated_utc": "2026-12-25T07:28:39Z",
+    "window_utc": [
+      "2026-12-25T07:00:00Z",
+      "2026-12-25T08:00:00Z"
+    ],
+    "outcome": 1
+  },
+  {
+    "forecast": 12878,
+    "dataset": "crhk_companies",
+    "url": "https://renavon.com/data/crhk/crhk_companies",
+    "sha256": "bacb3353712345e48b7bae28e4f598393dd890121709f48ddc4755d0deb30c58",
+    "fetched_at": "2026-12-25T08:11:22Z",
+    "last_updated": "2026-12-25T06:31:34+00:00",
+    "last_updated_utc": "2026-12-25T06:31:34Z",
+    "window_utc": [
+      "2026-12-25T07:00:00Z",
+      "2026-12-25T08:00:00Z"
+    ],
+    "outcome": 0
+  },
+  {
+    "forecast": 12879,
+    "dataset": "sfc_licences",
+    "url": "https://renavon.com/data/sfc/sfc_licences",
+    "sha256": "5e7ca62cee87859685628eaccc93e05ec0e08898782ab9b4fcc99f8c9d90357c",
+    "fetched_at": "2026-12-25T08:11:23Z",
+    "last_updated": "2026-12-25T04:31:16+00:00",
+    "last_updated_utc": "2026-12-25T04:31:16Z",
+    "window_utc": [
+      "2026-12-25T07:00:00Z",
+      "2026-12-25T08:00:00Z"
+    ],
+    "outcome": 0
+  },
+  {
+    "forecast": 12880,
+    "dataset": "hk_property_transactions",
+    "url": "https://renavon.com/data/property/hk_property_transactions",
+    "sha256": "8f42e19b4b98b833b68fc45a16d8ecca890fc6ef015abd80f24e143208a41088",
+    "fetched_at": "2026-12-25T08:11:24Z",
+    "last_updated": "2026-12-25T05:27:46+00:00",
+    "last_updated_utc": "2026-12-25T05:27:46Z",
+    "window_utc": [
+      "2026-12-25T07:00:00Z",
+      "2026-12-25T08:00:00Z"
+    ],
+    "outcome": 0
+  }
+]
