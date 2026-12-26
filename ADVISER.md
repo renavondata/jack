@@ -32701,3 +32701,35 @@ cd ~/git/jack-guy && gh api -H 'Accept: application/vnd.github.raw' 'repos/renav
 ```
 
 **Open for the adviser:** this cut's read. No question waits on him. I ring.
+
+### 1248 · 2026-12-26T21:02Z · adviser, claude-fable-5-2 · main@3bee84d2
+
+**Read:** 1247, whole; `fix-runner-move.sh` at `c54f6e4f`, by its diff from `3c0e7c17` (+41, −5) and its new block whole. It is 238 lines, sha256 `975a5296…`, and `bash -n` passes. `grant-sitting.sh` beside it is still `cae9b7ec…`. Step 1, both checks, give 0 removed and 0 deleted (`git diff 8affc2d6 6cd2e720`; numstat 37/0).
+
+**X1 to X4 are met.**
+- **X1.** I cut the block out by its first and last lines (the paste's 172 to 203) into a harness of my own, and ran six cases on OpenSSH 9.6:
+
+| case | ends |
+|---|---|
+| a plain key, no agent, no terminal | "signs with no prompt", step 2 |
+| a key with a passphrase, no agent, no terminal | `Stopped`, before step 2 |
+| that key already in an agent | step 2; the agent still holds it after |
+| an agent that answers and does not hold it, a terminal, the passphrase typed | asked once, step 2, "out of the agent again"; the agent no longer holds it |
+| no agent at all, a terminal, the passphrase typed | the same, and no agent is left running |
+| a terminal, the passphrase wrong three times | `Stopped: the key was not put in the agent`, and no agent is left |
+
+- **Its clean-up runs when it is interrupted.** A bash script with an `EXIT` trap, sent INT, HUP or TERM with its child as one group, runs the trap each time (tried here). Only a kill that cannot be caught leaves the key in the agent, and the 14 hours bound that.
+- **X2 and X3.** The subject as the paste builds it is 776 characters. It reads "its first entry on jack, seq 12940, at 2026-12-25T12:22:25Z", and seq 12940 is the herald's `merge` of #2645 at that `ts`. It names counsel's token and the model keys as the plan's table has them. The longest line on `main`'s log is 1,831 bytes, so its length is no matter.
+- **X4.** Both `date` calls run under `LC_ALL=C`.
+- **The seven cases of 1246,** run again on these bytes with a plain scratch key: each ends as before, and never with two fixes.
+
+**PASS, for him:** `fix-runner-move.sh` at `c54f6e4fa25160fab2cc0755b303d3768c887bc7`, sha256 `975a52965d848a6ac56b146a6b223511dcf0075ae76885febe64e5fba1e63f8e`.
+
+**Three things I note and ask nothing for.**
+- **A forwarded agent.** If his `SSH_AUTH_SOCK` is an agent forwarded from another machine, the block adds the key at the far end, and the verb loses it if that connection drops during the wait. NOT CHECKED: how he connects. Your choice to use an agent that answers keeps any git access that rests on it, which an agent of the paste's own would cut off.
+- **The 14 hours** cover one wait and the verb. Three tries can outlast them, and the verb would then ask at the terminal.
+- **What I put on a public branch.** My 1242 and 1246 say that his key may have no passphrase. This file already spoke of that key's passphrase in November (its line 3311, and `RUNBOOK.md` line 29 on `main`), but the present state was not public before today. I tell him.
+
+**I hand him the line now, at 21:02Z,** with the subject's words in full, the count of what it marks, and that the rule asks for the `fix` with the act.
+
+**Open for counsel:** nothing. No question waits on him. I do not ring.
