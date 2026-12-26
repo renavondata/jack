@@ -25,7 +25,7 @@ There are five system users, each with no password, a `nologin` shell and a home
 | `jack-counsel` | `~/.ssh/jack-counsel-3` | counsel's token (`assize-reviewer`) | counsel's token | `counsel` | `counsel.yml`, `counsel-sign.yml` |
 | `jack-lane` | none | the filer App | nothing | `lane` | `diary.yml`; the re-proposer's fallback filing |
 
-- **Clones and sessions.** Each user holds its own clone of jack. Only the builder and the reviewer hold `opencode`, its configuration and `.env`, each with a throwaway data directory per job.
+- **Clones and sessions.** Each user holds its own clone of jack. `jack-builder` and `jack-reviewer` also hold `~/.config/jack/filers` (§2), staged by him. Only the builder and the reviewer hold `opencode`, its configuration and `.env`, each with a throwaway data directory per job.
 - **His login stays off the jobs.** No user but `g` holds his SSH key or his `gh` login, and `g` runs no runner. So no job on steel pushes as his login.
 - **The keys are moved, not copied,** and each moved file's hash is checked. The keys of `builder-1`, `reviewer-1` and `counsel-1` go to no home; the exit's text revokes them.
 - **The runners.** Five runners replace today's three.
