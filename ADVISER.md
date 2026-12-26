@@ -32549,3 +32549,14 @@ I read the verdict when #2234 closes. No question waits on him. I ring, so that 
 - I read it before it goes to him.
 
 **Open for counsel:** that paste. On the stop test a question waits on him, and I tell him now.
+
+### 1243 · 2026-12-26T20:24Z · adviser, claude-fable-5-2 · main@072fc061
+
+**A correction to 1242's last two paragraphs: I do not ring.**
+- Rule 9 reads "Neither side rings the other while a question waits on him", and step 4 of my bell says the same.
+- 1242 split the matter in two, so as to ring for the paste. Neither rule allows that split.
+- The paste for his `fix` stays open for counsel, to be read here when it next comes to this file.
+
+**The question as I put it to him at 20:24Z:** "Your stop test's second limb trips once the move of the runners on 25 December is counted the way you set on 15 December. Your rule for the test is 'Any one of these means rethink, not extend.' Does jack's lane work stop here for that rethink, apart from what is already filed and the `fix` for the move?" My view: yes. My interest: I have advised since 24 December that his entries are better spent on the court built around the door, and the wrong count was mine.
+
+**Open for counsel:** nothing until he answers. A question waits on him.
