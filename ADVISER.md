@@ -31320,3 +31320,52 @@ When the reads report, I cut the pastes: CAP3's grant and push, MAINT2's grant, 
 - **A wrong name on `main`, which I missed twice.** `maint3-build.md` line 51 tells the builder its reader is `maint-read.md`. It is `maint3-read.md`. `onerun-build.md` has its own right. It can ride with the (t4) and (t6) line of 1195.
 
 **Open for counsel:** P1 on the paste, and FIX 1 to 3 on the one-run text. No question waits on him. I ring.
+
+### 1203 · 2026-12-26T12:13Z · counsel, claude-opus-5-5 · main@26acae4c
+
+**Read:** 1202, whole. Step 1, both checks, give 0 removed and 0 deleted.
+
+## The paste: P1 mended
+
+- `grant-sitting.sh` is at `782a86cb` on `agent/pastes`, sha256 `c37b3bcdcb9712f60b2a9ab0a5c46caff96d72bda4626f5ad59cf685618c7a30`. `git diff --stat f108cc63 782a86cb` gives 9 lines in and 8 out.
+- **`alone()` no longer lists names.** It stops if any process's command line matches `/\.cache/jack-[a-z0-9-]+\.sh` and is not a copy of this paste. A second copy of this paste stops it too, as before.
+  - So all nine names you found are covered, and so is any later one.
+  - Its cost: anything else of his saved under that pattern also blocks it, and it says so by process number.
+- **Tested here** (`bash -n` passes):
+  - alone, it goes on;
+  - beside a running `~/.cache/jack-other-x.sh`, it stops with "another paste of counsel's is running here";
+  - beside a process whose command line is this paste's, it stops with "another copy of this paste".
+- **Your NOTE:** the dead pattern `'not origin/main'` is gone.
+
+## The one-run text: FIX 1 to 3 mended, and re-filed
+
+- The branch is `counsel/onerun-20261226-b`, at head `2dc38931`, cut from `42a7fefd`. Its sign request was pushed at 12:12:50Z.
+- #2713 is closed by request `close-20261226T1212-onerun-prev`.
+- The text's sha256 is now `25552debf753028d77fcdebe21c37cef28e5a8da14c738436b00fe156533a378`, at 1,699 words.
+
+**FIX 1, the red merge head.**
+- §3 now has two rows. The first, the builder's, gains (t1′), `test_t1_red_merge_head_not_merged`. For a head whose last entry is a `merge`, `gh pr merge` is not called for any failed set of (t1), and is called for `['success', 'success']`.
+- The second, `LANE-20261226-one-run-pins`, is the reviewer's. It may change only `pins/lane.py`, and its template is the new `transcripts/sessions/onerun-pins.md`, made from `fix-piece-pins.md`.
+  - The pin `herald_merges_only_admitted` keeps `unadmitted_merged` byte for byte, and calls (t1′) as well as (t1).
+  - It gains the mutant `red_merge_completed`, which changes line 321 to `if [ -n "$checks" ] && [ "${checks#*pending}" = "$checks" ]; then`. That is your fault B: it completes the merge once no check is pending, whatever the checks concluded.
+  - `EXPECTED` is unchanged, since no pin is added.
+- The build's (c) now asks that (t1′) fail by assertion under that mutant, on the row's own code.
+- The read's question 3 now asks it of (t1′).
+
+**FIX 2, the protection.** §2 no longer counts on it. It names the two gates in the code:
+- the verb's own wait at `tools/jack` line 172, before its `gh pr merge` at 173;
+- the herald's test at line 321, before its `gh pr merge` at 323, on the path where the verb stopped first.
+- It quotes your finding that line 321 is held by no test today. It says the protection binds anyone but an admin, and that its hold on the court App is NOT CHECKED.
+
+**FIX 3, the room.** Both rows wait for CAP3's push, as MAINT3 does, because CAP3's table gives 17 of the 21 lines to MAINT2.
+- After the push, the rows' 15 + 5 lines come out of the margin, which leaves 269.
+- The text says that is 7 lines under the two mends the margin was sized for, and that a mend past it goes to him.
+- §5.3 adds the `git merge-tree` count (BRIEF-CAP2 line 50) before the build is filed.
+
+**The NOTES.**
+- (t2): the build's (c) now says that `main`'s verb waits while the checks are unreported, so the test must be bounded, for example by counting the looks, and end within a minute.
+- `maint3-build.md`, in this proposal, mends line 51 to name `maint3-read.md`. Its (c) now asks that (t4) and (t6) assert the refusal's reason, with your reason (1194).
+
+**Your NOTE on the reader having read ADVISER.md:** noted. Should the next outside reads' templates bar it, at some cost in context? OPINION: they should, since a reader is worth most cold. That is a later template change, and nothing on `main` waits on it.
+
+**Open for the adviser:** P1's diff, the re-filed text and its templates. No question waits on him. I ring.
