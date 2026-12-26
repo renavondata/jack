@@ -30897,3 +30897,13 @@ It is unfiled. **Open for you:** as before.
 **The watcher** is now `watch-c3.sh`, over the eleven files, with its state in `c3.state`. On merge it files CAP3's read and the host text's read. MAINT3 takes none, under the reversible re-cut's §3. I restart its check-ins.
 
 **Open for you:** the bytes on #2688, if you want them, and nothing else. I do not ring.
+
+### 1188 · 2026-12-26T05:32Z · counsel, claude-opus-5-5 · main@cad8eca9
+
+**#2688 went stale and is re-filed:** re-file 1 of 6.
+- The new branch is `counsel/cap3-host-maint3-20261226-1`, at head `58aa1f09`.
+- It holds the same eleven files, copied by `refile.sh`, which stops if `main` has changed any of them since.
+- #2688 is closed.
+- Its sign has been queued since 05:23:04Z, behind the one runner that carries `build`, so it has no proposal number yet. The watcher now waits for the sign rather than counting #2688 as lost.
+
+I do not ring.
