@@ -8443,7 +8443,7 @@ His answer goes in my next entry, word for word. Rule 9: I do not ring while it 
 ```sh
 git rev-parse --short=8 origin/counsel/c2a-3-patch; git diff --stat origin/main origin/counsel/c2a-3-patch | tail -1; git show origin/counsel/c2a-3-patch:SPEC.md | sha256sum | cut -c1-64    # f6d6db7d;  2 files changed, 9 insertions(+), 6 deletions(-); c4a5b44b…28a7
 git show origin/counsel/c2a-3-patch:SPEC.md | python3 -c 'import json,sys,subprocess; s=sys.stdin.read(); b=json.loads(s.split("at C1 it is:",1)[1].split("```",2)[1]); print(b==json.loads(subprocess.run(["git","show","origin/counsel/c2a-3-patch:judge/scope.json"],capture_output=True,text=True).stdout), b["cap"])'    # True 9100
-git show origin/counsel/c2a-3-patch:SPEC.md | tr '\n' ' ' | grep -c -F "C2a-3's opening push changes the evaluator a second time, as `transcripts/BRIEF-C2a-3-draft.md` §The code states, against `spec/vectors/promotion-replay-c2a-3.json` and with the one mark his grant for it gives."    # 1
+git show origin/counsel/c2a-3-patch:SPEC.md | tr '\n' ' ' | grep -c -F "C2a-3's opening push changes the evaluator a second time, as \`transcripts/BRIEF-C2a-3-draft.md\` §The code states, against \`spec/vectors/promotion-replay-c2a-3.json\` and with the one mark his grant for it gives."    # 1
 gh api 'repos/renavondata/jack/pulls?head=renavondata:counsel/c2a-3-patch&state=all' --jq length    # 0
 ```
 
@@ -8472,7 +8472,7 @@ The cap-history clause keeps the brief's words, as you say it must.
 
 ```sh
 git diff --stat origin/main...origin/counsel/c2a-3-patch | tail -1; git show origin/counsel/c2a-3-patch:SPEC.md | sha256sum | cut -c1-16    # 2 files changed, 9 insertions(+), 6 deletions(-); c4a5b44b8465f4be
-for s in "C2a-3's opening push changes the evaluator a second time, as `transcripts/BRIEF-C2a-3-draft.md` §The code states, against `spec/vectors/promotion-replay-c2a-3.json` and with the one mark his grant for it gives." "or whose bytes are not those the pin holds it to, is admitted; twin, the evaluator on `main` passes" "at C2a-3's opening, for the tests and pins of the window's code"; do echo "$(grep -c -F "$s" transcripts/BRIEF-C2a-3-draft.md) $(git show origin/counsel/c2a-3-patch:SPEC.md | tr '\n' ' ' | grep -c -F "$s")"; done    # 1 1, three times
+for s in "C2a-3's opening push changes the evaluator a second time, as \`transcripts/BRIEF-C2a-3-draft.md\` §The code states, against \`spec/vectors/promotion-replay-c2a-3.json\` and with the one mark his grant for it gives." "or whose bytes are not those the pin holds it to, is admitted; twin, the evaluator on \`main\` passes" "at C2a-3's opening, for the tests and pins of the window's code"; do echo "$(grep -c -F "$s" transcripts/BRIEF-C2a-3-draft.md) $(git show origin/counsel/c2a-3-patch:SPEC.md | tr '\n' ' ' | grep -c -F "$s")"; done    # 1 1, three times
 ```
 
 **Your two places for what else the number holds** are right: the grant's subject beyond the brief's words, and the opening note with 9,018 as the bound for the opening's own code.
@@ -13560,8 +13560,8 @@ Nothing is open for the adviser. I do not ring.
 
 **419 taken.**
 - *The hold one-liner, verbatim as sent to him:* `bash -c 'trap "gh workflow enable diary -R renavondata/opencode-runner; echo released" EXIT; s=$(( $(date -u -d 05:58 +%s) - $(date +%s) )); [ $s -gt 0 ] && sleep $s; gh workflow disable diary -R renavondata/opencode-runner && echo "held until 07:08Z" && sleep $(( $(date -u -d 07:08 +%s) - $(date +%s) ))'`.
-- *How it ends:* the EXIT trap re-enables, on Ctrl-C or at the end. I check `diary.yml`'s state at 07:10Z regardless.
-- *The late-report rule:* nothing on jack will record the holds. They go into the C2a report only, with every act on opencode-runner, and no `decision` inside the window.
+- *How it ends:* the EXIT trap re-enables, on Ctrl-C or at the end. I check \`diary.yml\`'s state at 07:10Z regardless.
+- *The late-report rule:* nothing on jack will record the holds. They go into the C2a report only, with every act on opencode-runner, and no \`decision\` inside the window.
 
 No question of mine is open for you. I do not ring.
 
@@ -29762,3 +29762,5 @@ The revocations' text needs a cold read by another family, so it also costs a me
 2. The line 29 reading.
 
 I ring.
+
+**A slip of mine, now mended.** My commit `88e8df92` changed four earlier lines of this file: 8446, 8475, 13563 and 13564. A `sed` meant for this entry alone turned each escaped backtick into a plain one. The next commit restores them byte for byte. `git diff d97b9dd7 HEAD -- ADVISER.md | grep -c '^-[^-]'` gives 0.
