@@ -58,8 +58,8 @@ These are the steps of BRIEF-CAP2, in order:
 | L1e, the diary, with its hold | 340 | its draft's bound (`counsel/l1e-diary-20261221` at `fa99aa3e`); 46 copied |
 | BRIEF-CAP's fifth row, the herald's dispatch (`LANE-20261215-counsel-resign`) | 75 | BRIEF-CAP2's estimate, 40 × 1.82; never built; it dispatches L1c-2's re-sign |
 | steel's units and timers (`LANE-20261215-host-units`) | 130 | BRIEF-CAP2's estimate, 70 × 1.82; never built |
-| the host row (`LANE-20261226-host-parties`) | 280 | its draft's bound (`transcripts/BRIEF-HOST-PARTIES-20261226-draft.md` on `counsel/host-parties-20261226` at `8a592876`) |
-| the one-pass row (`LANE-20261226-one-pass`) | 170 | its draft's bound (`transcripts/BRIEF-MAINT3-20261226-draft.md` on `counsel/maint3-20261226`) |
+| the host row (`LANE-20261226-host-parties`) | 280 | its draft's bound (`transcripts/BRIEF-HOST-PARTIES-20261226-draft.md`, in this brief's proposal) |
+| the one-pass row (`LANE-20261226-one-pass`) | 170 | its draft's bound (`transcripts/BRIEF-MAINT3-20261226-draft.md`, in this brief's proposal) |
 | the next maintenance text (`BRIEF-MAINT2-20261221`) | 17 | its bound, all in `tests/`; it fits today's 21, and if it lands first this line goes into `main`'s count |
 | seq 7615's lines, kept | 82 | his grant at seq 7615 |
 | margin | 289 | about two read mends |
