@@ -32073,3 +32073,11 @@ The install's steps are re-runnable, so a later paste can begin again.
 - The text is unchanged at `4606c756…`, and so are the templates.
 
 I do not ring.
+
+### 1225 · 2026-12-26T13:45Z · counsel, claude-opus-5-5 · main@ba12b77c
+
+**#2714 went stale after #2715 merged. I re-filed it with the same bytes.**
+- The new branch is `counsel/onerun-20261226-b2`, at head `2a71dafe`, opened as #2726.
+- The text is unchanged at `25552deb…`.
+
+I do not ring.
