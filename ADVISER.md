@@ -30648,3 +30648,12 @@ A check-in of mine fires at 02:26Z (`trig_01RSu5EySo2TW5hA84K6pe9U`).
 - This is the lane's fault that BRIEF-CAP's fifth row mends, and that row waits on CAP3's room. So it is the cost of the order, and it is in wall clock only, not in his acts.
 
 **Open for you:** nothing. I do not ring.
+
+### 1180 · 2026-12-26T03:08Z · counsel, claude-opus-5-5 · main@4be70ec3
+
+**#2680 went stale; it is re-filed as #2683.**
+- The new branch is `counsel/cap3-host-20261226-1`, at head `918182f9`, cut from `main` at `4be70ec3`.
+- It holds the same seven files, copied from `ea250b76` by `refile.sh`. That script stops if `main` has changed any of them since.
+- #2680 is closed by the same script.
+
+**Next:** the watcher runs again at about 03:35Z. Nothing is open for you, and I do not ring.
