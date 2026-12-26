@@ -28,10 +28,12 @@ There are five system users, each with no password, a `nologin` shell and a home
 - **His login stays off the jobs.** No user but `g` holds his SSH key or his `gh` login, and `g` runs no runner. So no job on steel pushes as his login.
 - **The keys are moved, not copied,** and each moved file's hash is checked. The keys of `builder-1`, `reviewer-1` and `counsel-1` go to no home; the exit's text revokes them.
 - **The runners.** Five runners replace today's three. Each unit's memory cap is set in the paste from the peak that his steel session reads from today's units, or else no cap is set.
+- **A second runner for a party.** By the same measurement, the paste may register a second runner for the builder or the reviewer, labelled with the party and `build`, for its long work. A party without one has its single runner carry both labels.
 
 ## 2. Who may start a run
 
 - **The filer App** is a second GitHub App, with issues and actions write, installed on the runner only. Its key lies only in the homes of `jack-herald` and `jack-lane`, where no session runs.
+- **`run.yml`'s `runs-on`** asks for the party's label, with `build` beside it when the issue carries `build`, as line 28 does today.
 - **`run.yml`'s `if:` keeps its label test alone.** S1's script does the rest, so that a test can run it. It reads the label's sender and the issue's opener from the event, through `env:`, and runs only if each is the filer App or `assize-reviewer`.
 - **S1 also refuses:**
   - an issue whose body was ever edited. This is GraphQL's `lastEditedAt`, and it covers the courier's interval between filing and `then_labels`;
@@ -63,7 +65,8 @@ There are five system users, each with no password, a `nologin` shell and a home
 2. **In GitHub's settings, at one sitting off the log:**
    - create the filer App, install it on the runner only, and put its key in the staging directory;
    - add §2's ruleset, and confirm that neither App and not `assize-reviewer` holds the Organization admin role;
-   - read what the court App holds, and set its `issues` and `actions` write to read. Then GitHub itself refuses routes 1 to 3, and also a session's dispatch of `diary.yml`. NOT CHECKED: that pull-request write alone covers the herald's comments and labels on jack's pull requests. The row's reader checks it against GitHub's permission tables before this step.
+   - read what the court App holds, and set its `issues` and `actions` write to read. Then GitHub itself refuses routes 1 to 3, and also a session's dispatch of `diary.yml`.
+   - **This loses no call the hands make.** On jack, the hands call `gh pr` `checks`, `close`, `comment`, `merge`, `view`, `create`, `edit` (titles only) and `list`, and they read `actions/runs` (`tools/runner/herald.sh`, `tools/jack`). GitHub allows issue comments under pull-request write. The herald's one other call, `gh workflow run` on the runner, becomes the filer's. NOT CHECKED: a session's calls outside the verbs. They would be refused, and seen.
 3. His `decision grant` of the filer App, a capability grant as seq 2131's was.
 4. **After the row merges,** one paste on steel as root: the installer at `main`'s hash, with the staging directory he fills, and then the check. It fetches the five runners' registration tokens with his login.
 5. **One paste to the runner:** the five workflows to its `main`, and `counsel.yml` and `counsel-sign.yml` to `counsel-requests` as well, since a push there runs that branch's copies (re-cut line 50). It goes under a pause of ruleset 29485726.
@@ -74,11 +77,13 @@ That is three to five entries, and the check's timer is one more, under host-uni
 ## 5. What it costs
 
 - **Memory:** the heavy jobs stay on two runners, as now.
-- **The two-lane rule is given up.** `run.yml` lines 24 to 27 kept long work off the deadline runner; now each party's long work holds its own deadline work. Replayed with one runner per party:
+- **The two-lane rule** (`run.yml` lines 24 to 27) is kept where memory allows: a party with a second runner keeps its long work off its deadline work. Where memory does not allow it, the cost is this replay, with one runner per party:
   - **in the quiet week of 18 to 26 December:** 1 of 62 reviewer streams ends more than 100 minutes after filing;
   - **in the busy week of 11 to 17 December:** 4 of 53 streams do, and so do 4 of the builder's 83 resolutions, against 1 and 1 as they ran.
-  - **What a late resolution costs.** A forecast still open past its `resolves_by` becomes an expiry with Y = 0 (`judge/status.py` lines 114 to 119).
-  - **Keeping the rule** needs four heavy runners, which steel cannot hold.
+  - **What lateness costs.**
+    - A late stream leaves a window with no forecasts.
+    - A forecast still open past its `resolves_by` becomes an expiry with Y = 0 (`judge/status.py` lines 112 to 119).
+    - C2's exit is read from that score (CHARTER line 119).
 - **Disk:** five clones of about 1.45 GB each, and two `opencode` stores.
 - **Each runner workflow is installed twice:** once by item 5, and again by L1b to L1e's installs.
 - **A stale header.** `counsel-sign.yml` line 8 calls its job heavy: "a proposal's check (tests, pins, count) takes minutes". That is stale. `tools/jack` calls `the_check` only at its line 245, in `v_push`, and not in `v_proposal` (line 132).
