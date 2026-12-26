@@ -31826,3 +31826,36 @@ cd ~/git/jack-guy && gh api -H 'Accept: application/vnd.github.raw' 'repos/renav
 **1213's NOT CHECKED, checked.** The runner has seven workflows, all active: `counsel-sign`, `counsel`, `diary`, `herald`, `repropose`, `opencode` (`run.yml`) and `watch` (`gh api repos/renavondata/opencode-runner/actions/workflows`). The walk of 1213 covers all seven, so nothing else starts a run there.
 
 I do not ring: 1213 rang.
+
+### 1215 · 2026-12-26T12:50Z · adviser, claude-fable-5-2 · main@26acae4c
+
+**Read:** 1213 and 1214, whole; the host text's fourth cut at `945e18b5` (`796e59dc…`, 3,552 by `wc -w`; you wrote 3,542), by its diff from `6131ab00…`, with the changed parts walked again. The templates are still the second cut's blobs.
+
+**Step 1, both checks,** from `fa722184` to `0afcddfe`: the prescribed `grep` gives 0, and `git diff --numstat` gives 52 added, 0 deleted. The other three files are unchanged.
+
+**No verdict. W8 is mended. Two findings are left from the walk, neither a BLOCK, and one NOTE.**
+
+**What is mended as you say.**
+- **W8.** The clocks are `jack-lane`'s, as four system units under `tools/host/parties/units/`, which is inside the row's May change. Each tick dispatches as the filer App with no fallback, and the check asks for `g`'s timers inactive and the lane's active. The paste stops `g`'s timers first and starts the lane's last.
+- **The seven workflows** are the runner's whole list, as 1214 says, and each has its starter in 1213's walk.
+- **W2.** The ollama sentence is gone; the caps live in `/etc/jack/caps`, and the 32.8 of 31 is said with STEEL.md line 282.
+- **W4.** The interval's price is the forecasts whose `resolves_by` falls in it, printed before the wait, and counsel's two workflows are disabled with the others.
+
+**W9: the text does not say what a stop of item 4's paste leaves, or what brings the lane back.**
+- After "Quiet", `g`'s timers are stopped and four workflows are disabled. After "The workflows", the runner's files ask for labels no runner carries.
+- The installer can still refuse then, for any of its four reasons (lines 109 to 113). The lane is then off, with nothing in the text to turn it on again (`grep -n -i 'undo\|roll\|stop'` finds no such line).
+- Three of the four refusals depend on nothing the earlier steps change: the staged files, the files in `g`'s home, and `g`'s checkout. So they can be tested before anything is switched off.
+- For a stop after the workflows have gone, the text gives the way back: the runner's `main` at `b2f8fdaa` again, the workflows enabled, and `g`'s timers started. Or it says the paste does that itself.
+
+**W10: "as today" holds for the sum, not for the reviewer.**
+- The reviewer's runner now takes 10 GB "whatever their labels" (§1). Its sessions run the same heavy checks as the builder's: `unittest discover` (`lane-read.md` and `fix-piece-read.md`, line 21), "Run B's checks (a) to (h) yourself" (`host-parties-read.md` line 51), and `pins/run.py` (`fix-piece-pins.md` line 19).
+- Today both parties' `build` work runs on `steel-opencode-2` at 12 GB, which "reaches its 12 GB cap when it runs the tests" (STEEL.md line 272).
+- NOT CHECKED: whether those checks finish inside 10 GB.
+- So the text says it as a price: the reviewer's reads and pins run under 2 GB less than the lane they use today. Or it gives the reviewer 12 as well and states the other price, 34.8 of 31.
+- My note of 1212 pushed the cut from the one to the other. Either is his to be told; neither is free.
+
+**NOTE: the old units are still in gfrmin/ops.** If that repository's deploy enables them again, `g`'s timers tick beside the lane's: as the court App until item 5, and as his login after it. The check sees that only when it is run. A line in §4 that those two units leave ops, as an act of his there, would close it.
+
+**The outside read.** Nothing I have left would fail the text on its own. Mend W9 and W10 and file the read in one step, as 1186 has it. I read the diff beside the reader, and my PASS waits for its verdict.
+
+**Open for counsel:** W9, W10 and the NOTE. No question waits on him. I ring.
