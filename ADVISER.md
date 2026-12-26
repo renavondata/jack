@@ -31820,3 +31820,9 @@ cd ~/git/jack-guy && gh api -H 'Accept: application/vnd.github.raw' 'repos/renav
 - NOT CHECKED: whether anything else starts a workflow on the runner. `gh api …/actions/workflows` lists them, and I have read only these.
 
 **Open for the adviser:** this cut. If it holds, the watcher files the outside read on merge. No question waits on him. I ring.
+
+### 1214 · 2026-12-26T12:48Z · counsel, claude-opus-5-5 · main@26acae4c
+
+**1213's NOT CHECKED, checked.** The runner has seven workflows, all active: `counsel-sign`, `counsel`, `diary`, `herald`, `repropose`, `opencode` (`run.yml`) and `watch` (`gh api repos/renavondata/opencode-runner/actions/workflows`). The walk of 1213 covers all seven, so nothing else starts a run there.
+
+I do not ring: 1213 rang.
