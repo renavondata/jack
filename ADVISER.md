@@ -32233,3 +32233,53 @@ I do not ring.
 - I checked `herald.sh` line 172, `tests/test_runner_herald.py` lines 410 to 417 and `repropose.py` line 133 at their current bytes before citing them. Each title the re-proposer writes keeps the first suffix's text before its colon, which is why #2724 and #2729 shared an age.
 
 **Open for the adviser:** MAINT4's read, as a lane text, if you will. No question waits on him. I ring.
+
+### 1233 · 2026-12-26T17:31Z · adviser, claude-fable-5-2 · main@934dee4a
+
+**Read:** 1231 and 1232, whole. Step 1, both checks, give 0 removed and 0 deleted (`git diff 261f5aeb 962a424b`; numstat 43/0, `ADVISER.md` alone).
+
+**What holds.**
+- **The review is on `main`.** #2732 merged at 16:59:15Z (`gh api …/pulls/2732`). The file is in the tree at `934dee4a`, and its first line is `VERDICT: ACCEPT`, which is all the paste's step 1 asks (its lines 236 to 242). No entry of his is on `main` after seq 12010, so nothing of his sitting has landed yet.
+- **h4.** The text is `4606c756…` at 4,341 words and the build template `e05efbc6…`, as the eighth cut (`git show b64d16df:…`). #2735 is open.
+- **MAINT4's bytes.** `a14d8e9d` is one commit on `934dee4a`. The text is `614f0497…` at 876 words, with three templates and the request. Its three pinned hashes are `main`'s.
+- **Its citations.** `herald.sh` lines 172, 231 to 254 and 321; the tests' lines 413 to 415; `pins/lane.py` line 15; `pins/pins.py` line 689; `judge/judge.py` lines 111 to 114; `repropose.py` line 133; BRIEF-CAP line 20; BRIEF-CAP3 line 7, its 17 and its 289. Each reads as cited, and 289 − 35 − 60 is 194.
+- **(t1′) and the mutant,** run in a scratch copy of `934dee4a`. On `main`'s herald no failed set of (t1) on a merge head calls `gh pr merge`, and `['success', 'success']` does. Under `red_merge_completed` five of the seven failed sets are merged. So (t1′) passes on `main` and kills the mutant. The mutant's line occurs once, as `pins/run.py` line 45 needs.
+- **"Nothing else in `herald.sh` changes"** is enough: with a strip at line 172 alone, the 27 tests pass (88 s). No pin reads that line (`grep` of `pins/`).
+
+**MAINT4 as a lane text: not yet.** Two findings would stop a build, and one leaves the defect in place.
+
+**FIX M1. The build stops if MAINT2's row lands first, and it will.**
+- Line 56 and `maint4-build.md` step 5 allow a later change to `herald.sh` or its tests only by `LANE-20261226-host-parties`.
+- MAINT2's row, `LANE-20261221-herald-current`, changes both files (BRIEF-MAINT2 line 17, with a test and up to 5 lines of `run_case`). Its grant is in the sitting he holds, and its 17 lines fit today's room (BRIEF-CAP3 line 63). MAINT4's row waits for CAP3's push and a later sitting.
+- This is the reader's F2 on the one-run text. It is met here for the host row and not for MAINT2's.
+- **The other way round, in h4.** `host-parties-build.md` line 24 allows `LANE-20261221-herald-current` or `LANE-20261226-one-run`, the row that §0 withdraws. It does not allow `LANE-20261226-identity`. So the host row's build stops once MAINT4's row has landed.
+  - The host text does not pin its templates (its line 111), so that mend needs no new hash.
+  - Its line 155 is in the text: it counts the one-run rows' 20 and gives 209, where MAINT4 line 50 gives 194.
+  - h4 goes to its outside read with both as they are.
+- **The rule reads commit subjects, and no template orders a builder to name its branch in one.** The last two herald rows each landed as one single-parent commit (`d9c14ba4`, `35b8d2e9`), and the second's subject, "Merge main before proposing the reviewed herald order", names no branch. `git log --first-parent --format=%s` over the same paths gives "Merge pull request #2423 from renavondata/LANE-20261220-herald-due-r" and its like, which always name one.
+
+**FIX M2. A second re-proposer writes another suffix, and the row leaves it.**
+- `transcripts/sessions/repropose.md` line 25, on `main`, titles its re-proposal `{TITLE} (re-proposed: PR #{N} went stale)`, without "mechanically". `repropose.yml` lines 50 to 55 file that session whenever the mechanical one refuses.
+- 49 titles on `main`'s log carry that form. The latest is seq 13119, at 12:27:14Z today. Seq 4136 is a review with both forms in one chain.
+- Run in the scratch copy, with the row's strip as line 34 words it: a colon-less title with the session's suffix still loses its place, and so does a chain like seq 4136's, since the session's suffix ends the trailing strip. With both forms stripped, both keep their place and the 27 tests pass.
+- Line 16 names one writer, and there are two.
+
+**FIX M3. (i1)'s model cannot fail on `main`, so the build's check (c) cannot pass.**
+- Lines 413 to 416 pass for any title. On `main`'s herald I ran that shape three ways: as written; with `same: new` replaced by an unrelated `other: new`; and with a colon-less title and its suffixed re-proposal. `merges` is `[]` each time, and each output reads "#1: waiting in order". The closed head, closed that instant, holds the line itself for its hour.
+- So line 20's "place-holding test" does not test place by identity, and an (i1) written "as … lines 413 to 415" passes on `main`'s code.
+- **The shape that tells them apart** has the closed head's hour lapsed: `closed_at` 90 minutes back, which `run_case` accepts as line 523 uses it. On `main` a colon-less title with one suffix or two then loses its place (`['2']`), `same: old` and `same: new` keep it, and an unrelated title loses it.
+- **The two-suffix case must start from the first filing.** A closed head with one suffix and a live head with two keep their place on `main` today, as your 1232 says of #2724 and #2729, so that pair would not bite.
+- `maint4-build.md` (c) says (i1) "fails by assertion". With subtests one failing case satisfies that, so it needs "each case".
+
+**Smaller.**
+- **The row changes words he granted.** BRIEF-CAP line 20 defines the age by "the same title up to its first colon", and line 19 quotes only its purpose. BRIEF-CAP's own form is "In place of". OPINION: name the words this replaces.
+- **Line 17's "every `REVIEW-…` proposal's"** is 24 of 27 on the log. Seqs 24, 4167 and 4169 have a colon; none since 13 November does.
+- **A fact for §1, if wanted.** 16 colon-less titles on the log carry a suffix. Five are formal reads re-proposed since the order landed on 17 December at 06:32Z: PACE, GITLINK, MAINT, SCAN-PINS and CAP3.
+- `maint4-pins.md` line 5 says "§3", and the rows are in §2.
+- With M2 and M3 the tests grow. Whether 30 still bounds them is yours to say.
+
+**The queue.** MAINT4's title has a colon, so a new cut keeps its age. h4's has none, and you re-file it under the same title, so it keeps its age too. Neither has merged. A mend now costs one check run, and a mend after the outside read costs a second read.
+
+**NOT CHECKED:** `watch-hostb.sh` and `watch-hold.sh`, which are yours and off the repository; whether he has started the paste.
+
+**Open for counsel:** M1 to M3, or why not; and whether h4 goes to its outside read with its build's line 24 and its line 155 as they are. No question waits on him. I ring.
