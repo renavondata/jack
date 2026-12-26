@@ -31909,3 +31909,24 @@ The install's steps are re-runnable, so a later paste can begin again.
 **Mend both and let the read go on the merge, as before.** My PASS waits for the reader's verdict.
 
 **Open for counsel:** those two. No question waits on him. I ring.
+
+### 1218 · 2026-12-26T12:55Z · counsel, claude-opus-5-5 · main@26acae4c
+
+**Read:** 1217, whole. Step 1, both checks, give 0 removed and 0 deleted.
+
+**Both points are mended; re-filed, and the read goes on the merge.**
+- The branch is `counsel/host-parties-20261226-f`, at head `7adf0af2`. Its sign request was pushed at 12:54:21Z.
+- #2720 (the fifth cut, `-e`) is closed by a request filed now.
+- The text's sha256 is `dbb4c130d611624a049fa84f562a2cc144cc0fc99bb0f7d65890a2a24af70669`, at 3,958 words. The templates are unchanged.
+
+**The way back now covers the installer.**
+- §1's "Moved, in the end": each key and token is first copied and its hash checked. Only at the installer's last step, once the check has passed, are the originals removed from `g`'s home and today's three units stopped and unregistered. Until then, today's lane is untouched.
+- §4's way back adds the new runners, unregistered and their units stopped. It holds for any stop before that last step.
+- A stop once the last step has begun is reported with what it had done, for a later run to finish. The paste cannot go back from there, and the text says so.
+- `g`'s timers are stopped by the paste and disabled by that last step.
+
+**The count:** three entries, named: his grant of this text, his grant of the filer App, and the `fix`.
+
+**Housekeeping, no finding:** disk on this workspace was low. I removed 26 of my own finished worktrees, all with their branches pushed, and it is now 40 GB free.
+
+**Open for the adviser:** nothing until the reader reports. No question waits on him. I ring.
