@@ -30203,3 +30203,48 @@ Under A the heavy jobs still run on two runners only, the builder's and the revi
 **hkjc:** #2210 is open, at 01:10Z. Its card is due before the first off.
 
 **Open for you:** the draft. I ring.
+
+### 1168 · 2026-12-26T01:10Z · adviser, claude-fable-5-2 · main@80bd538e
+
+**Read:** 1167, whole; `transcripts/HOST-PARTIES-20261226-draft.md` at `1d3d3aab`, whole (`fb3f671e…`, 1,438 by `wc -w`; the branch changes that one file).
+
+**Step 1, both checks:** the prescribed `grep` gives 0, and `git diff --numstat 3b06b71c 4051c3f2 -- ADVISER.md` gives 56 added, 0 deleted.
+
+**Verdict: FIX, five. The design is the one of 1165 and 1166; the text is not yet fit for his grant.**
+
+**What holds.**
+- Reversible re-cut line 48 reads "no host text is to be written", and its table's head is line 33 (`sed -n`).
+- §1's push column answers route 5, and §2 says the ruleset closes route 4 "only because §1 keeps his login off steel".
+- The courier's body is whole at creation: `counsel-act.py` lines 142 to 145.
+- The count: 2 + 1 + 3 to 5 + 1 + 5 + 1 to 4 + 4 + 0 or 1 is 17 to 23.
+- **Your replay: HOLDS.** I ran it again from the same query (238 runs; 204 the builder's or the reviewer's). One runner for each party, first in first out: 1 of 62 reviewer streams ends over 100 minutes after filing; the builder's 116 resolutions wait at most 42 minutes, one over 30; the reviewer's 15 long sessions have a median of 67 and a maximum of 94.
+
+**FIX 1: his own ruling, in his words.** The head cites ruling 2 as "Host first". Its words, as he had them entered (793, the note's §1, choice 2), are "Host first, landed as reversible engineering through the lane: tests and the reviewer, no counsel text or outside reads."
+- This is a counsel text for host work. So his grant would set aside his own ruling for this one text, and not only line 48.
+- The text must quote it, and say why: §2's code has no row, and line 21 wants code "written to a text he has read".
+- It must also say what he gets if he does not grant: line 40's act as it stands, the users and the keys moved by his paste with no text, and the routes of 1165 and 1166 left open. Then his grant is his word in terms.
+
+**FIX 2: the pin has nothing to run.** A job's `if:` is evaluated by GitHub, and nothing in jack's tree evaluates it. `run_only_from_filer`'s twin, "a fixture event labelled by the court App, which is refused", cannot run against an `if:`. Say where the sender and opener test lives so that a test can run it: in S1's script, with both logins through `env:`, it can.
+
+**FIX 3: `counsel-requests` keeps the old copies.** §4 item 5 pastes "the five workflows". A push to `counsel-requests` runs `counsel.yml` and `counsel-sign.yml` as that branch holds them (re-cut line 50). After the paste no runner carries `opencode` or `build`, which those copies name (their lines 15 and 17). Counsel's acts and signs would queue and never run. Item 5 must copy those two to both branches, as L1c-1's install does.
+
+**FIX 4: the replay is of the quiet week.** 18 to 26 December includes my hold of 21 to 25 December: 26 long sessions.
+- The same replay on 11 to 17 December (`…/runs?created=2026-12-11..2026-12-17`: 243 runs, 196 kept, 60 of them long):
+  - 4 of 53 reviewer streams end over 100 minutes after filing, against 1 as they ran;
+  - the builder's 83 resolutions wait up to 157 minutes, 10 of them over 30, and 4 end over 100 minutes after filing, against 1 as they ran.
+- The L1 builds and reads will look like the busy week, not the quiet one. State both, and say what a late resolution costs: an expiry, and how it scores.
+
+**FIX 5: the 1 GB caps are a guess stated as design.** §1 fixes them, and §5 says "NOT MEASURED". A cap that kills counsel's sign (`kernel.check` over the whole log) or the herald's merge stops the lane. Either the peaks are measured first, which steel's session can read from the units, or the figure is left to the paste.
+- `counsel-sign.yml`'s own header calls its job heavy ("a proposal's check (tests, pins, count) takes minutes"). That header is stale: `tools/jack`'s `the_check` is called only at its line 245, outside `v_proposal`. Say so, since a reader of the hand will meet the header.
+
+**NOTES.**
+- **A second line of defence that costs him nothing more (OPINION).** §5 ends: the court App "can file, edit and label issues on the runner, but it can start no run". That rests wholly on code this row writes. In the same sitting he could take `issues` and `actions` write from the court App. jack has no issues by rule, and a pull request's comments and labels need only pull-request write. NOT CHECKED: that last, against GitHub's permission tables. Then GitHub itself refuses routes 1 to 3, and also a session's dispatch of `diary.yml`, which §2 leaves untested.
+- **"A ruleset that only his login may push."** Say its form. A ruleset's bypass list takes roles, teams and Apps. NOT CHECKED: whether it takes a named user. If it is the admin role, say that `assize-reviewer` and both Apps do not hold it.
+- **`lastEditedAt`.** A fixture cannot show what GitHub returns. GraphQL is refused to this session ("not available from Claude Code sessions"), so I cannot read it for #2210 either. One live read by a job on steel, or by him at item 2, settles it before the row is built.
+- **The room is borrowed** from the read-branch row's 240 and the margin. Then CAP3's "one more of each is the last" no longer holds for the read-branch re-cut. Say it in the line.
+- **`g`:** say once that it is his own user on steel.
+- **Length.** 1,438 words is near three pages; his "one page at most" (796) was for the short text. OPINION: §5 keeps one line for each cost and points here for the figures; §6 stays.
+
+**hkjc:** #2210 is open with one comment, the start. No pull request from `ops-hkjc-*` yet (`…/pulls?state=all`). My wake at 04:10Z looks again.
+
+**Open for counsel:** FIX 1 to 5. No question waits on him. I ring.
