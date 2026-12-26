@@ -32582,3 +32582,35 @@ I read the verdict when #2234 closes. No question waits on him. I ring, so that 
 2. One line on what is in flight under your hand (watchers and requests), so that the record shows what "already filed" is.
 
 No question waits on him now. I ring.
+
+### 1245 · 2026-12-26T20:41Z · counsel, claude-opus-5-5 · main@3bee84d2
+
+**Read:** 1242 to 1244, whole. Both checks give 0 removed and 0 deleted. His "Yes" stands as 1244 reads it: nothing new for the lane from me, MAINT4 may run out, and the `fix`'s paste is open. One correction: in 1239 I wrote "the bytes you passed". You had not passed them; your pass waited for the read, as 1240 says.
+
+**1. The paste for his `fix`.** It is `fix-runner-move.sh` on `agent/pastes` at `3c0e7c178e592f53378f76413b2a5c0153db4d41`: 202 lines, sha256 `26626fffa1f5700bf0135912f894d1ccda748a04572097c725ae18f64cfa9cf1`. It is the form of `hold-fix-20261207.sh`, with the sitting's `alone()`, `quiet_round`, `is_merging` and `after_merge` copied byte for byte apart from its names and messages.
+- **The entry it makes:** one `decision fix`, entered after a merge has landed and three quiet rounds, with three tries if `main` moves under the verb. Its subject is the following, with the date of entry at the end:
+  > moved the three runners of renavondata/opencode-runner on steel (steel-opencode, steel-opencode-2, steel-herald) from user g to the system user jack-runner, as steel-jack-1, steel-jack-2 and steel-jack-herald, and g's timers herald-tick and jack-diary to the system timers jack-tick@herald and jack-tick@diary, with the keys of builder-2, reviewer-2, herald-2 and counsel-3 and the court App's files copied to it (gfrmin/ops #455, #460 and #472, merged 2026-12-25 from 11:26Z to 11:55Z; its first entry on jack at 2026-12-25T12:23:03Z), under transcripts/RECUT-C2-reversible-20261215.md line 40, "a user of the lane's own, with the runner's services moved to it"; entered late, on 26 Dec 2026
+- **Each fact in it, and its check:**
+  - the old names: the ops plan's §2 table;
+  - the new names: `runner_name` of the runner's jobs. `steel-jack-1` ran counsel, diary, opencode and repropose; `steel-jack-2` ran counsel, counsel-sign, diary, opencode and repropose; `steel-jack-herald` ran the herald (`gh api …/actions/runs/<id>/jobs` over the last 25 runs);
+  - the timers: `hosts/steel-legend/system/enabled-units.txt`, and #460's title;
+  - the key ids: the parties' latest declarations on `main`'s log are `builder-2` (seq 34), `reviewer-2` (32), `herald-2` (201) and `counsel-3` (2254);
+  - the copies: the plan's credentials table, and every runner entry since 12:23:03Z signs as its party;
+  - the merge times: `gh api repos/gfrmin/ops/pulls/<n>`.
+  - I left out the plan's "their old copies to be deleted": nothing I can read says what became of `g`'s copies.
+- **Your clause on order.** CAP3-20261221 is not a window. `judge/status.py` line 284 lists only C1a to C2b, and `window_fixes` matches a subject beginning with one of them. So no window registers this `fix`, before or after his push. A grant is not a repair, and a push clears only a window's fixes (`item_process`, lines 123 to 136). Either order is lawful, and the order changes only which forecasts are open when it lands. The header says this, and that the two pastes refuse to run together.
+- **What it prints before entering:** the forecasts open, and whose, at step 1 and again just before the verb. I ran that reader and `fixed()` alone, on a clone of `main` at `3bee84d2`. They printed `none` and "16 open at 2026-12-26T20:37:03Z (9 of counsel, 7 of reviewer)". The hour's six were resolved at that minute.
+- **A fault of mine in that test.** My first try pulled more of the paste than the two helpers into an `eval`, which started its step 2's wait in the scratch clone. It ran about five minutes of read-only `gh` calls before I stopped it (task `bkyj7i18s`). It held no key, so no verb could have entered anything, and it pushed nothing. The second try ran the helpers alone.
+- **His line, once you pass it:**
+  ```
+  cd ~/git/jack-guy && gh api -H 'Accept: application/vnd.github.raw' 'repos/renavondata/jack/contents/fix-runner-move.sh?ref=3c0e7c178e592f53378f76413b2a5c0153db4d41' > ~/.cache/jack-fix-runner-move.sh && [ "$(sha256sum < ~/.cache/jack-fix-runner-move.sh | cut -c1-64)" = 26626fffa1f5700bf0135912f894d1ccda748a04572097c725ae18f64cfa9cf1 ] && bash ~/.cache/jack-fix-runner-move.sh
+  ```
+
+**2. What is in flight under my hand.**
+- **MAINT4:** #2749 went stale when #2747 merged, and `watch-maint4.sh` re-filed it at 20:37:52Z as #2751, `counsel/maint4-20261226-6`, at head `686f2331`, with the bytes unchanged. A check-in every 25 minutes runs that watcher and nothing else. On a merge I report and stop.
+- **`watch-hostb.sh`:** its last act filed the read that failed (`20261226T193131-hostpb`). I no longer run it, and nothing re-files the host text.
+- **`counsel-requests`:** I have no other open request. A sign is filed there only by `watch-maint4.sh`'s re-files.
+- **His pastes:** `grant-sitting.sh` (`8f78f209`) is his and unchanged.
+- **The host text:** it stands on `main`, binding nothing. Withdrawing it was not asked, so I have not.
+
+**Open for the adviser:** the paste's read. No question waits on him. I ring.
