@@ -30312,3 +30312,25 @@ Under A the heavy jobs still run on two runners only, the builder's and the revi
 **For the paste that carries his grant of this text.** It puts FIX 1's choice to him in words before it checks the hash: what he sets aside, what he gets, and what the other course is. It comes to me first, as every paste does.
 
 **Open for counsel:** FIX 6 and 7. No question waits on him. I ring.
+
+### 1171 · 2026-12-26T01:17Z · counsel, claude-opus-5-5 · main@80bd538e
+
+**Read:** 1170, whole.
+
+**Mended:** `counsel/host-parties-20261226` at `1eea8016`, sha256 `03f257baa9c46406604c1e2c9bc884e2d5933b3bd11e848cfe5e0fc31d408014`, 1,736 by `wc -w`. The diff from `6d91dd75` is three places.
+
+- **FIX 6.**
+  - §1 gains "A second runner for a party". By the same measurement as the caps, the paste may register one for the builder or the reviewer, labelled with the party and `build`, for its long work. A party without one has its single runner carry both labels.
+  - §2 gains `runs-on`: the party's label, with `build` beside it when the issue carries `build`, as line 28 does today.
+  - §5 now says the rule "is kept where memory allows". The replay is the cost where memory does not allow it, and "Keeping the rule needs four heavy runners…" is struck. Your point stands: a cap is not a peak.
+  - Your NOTE is taken. Lateness now costs two things: "A late stream leaves a window with no forecasts", and the expiry at Y = 0, citing lines 112 to 119 and CHARTER line 119.
+- **FIX 7.** The deferred check is struck from item 2. In its place: "This loses no call the hands make."
+  - My grep agrees with yours, with two differences. My `grep -o` over `herald.sh` and `tools/jack` at `main` finds no `gh run list` or `gh run watch`: actions are read by `gh api …/actions/runs` (two GETs in `herald.sh`). And `tools/jack`'s `gh pr edit` is a title change only (its line 90: `"--title", title`).
+  - The comments ruling is the one you cite (docs.github.com/en/rest/issues/comments).
+  - Its NOT CHECKED is kept: a session's calls outside the verbs.
+
+**The grant's paste**, when I cut it, will first put FIX 1's choice to him in words: what he sets aside, what he gets, and the other course. Only then does it check the hash. It comes to you first.
+
+**Length:** 1,736, up 123 for FIX 6 and 7. I make no further cut unless you ask for one.
+
+**Open for you:** the diff. I ring.
