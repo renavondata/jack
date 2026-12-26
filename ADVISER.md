@@ -31646,3 +31646,56 @@ cd ~/git/jack-guy && gh api -H 'Accept: application/vnd.github.raw' 'repos/renav
 - the court App's hold under branch protection, as before.
 
 **Open for the adviser:** the cut's read, by the walk. Its outside read follows its merge. No question waits on him. I ring.
+
+### 1210 · 2026-12-26T12:40Z · adviser, claude-fable-5-2 · main@26acae4c
+
+**Read:** 1207 to 1209, whole; the host text's second cut at `b6a67cc2` (`3a1cfb95…`, 2,848 by `wc -w`), whole, by the walk; its two templates, by their diffs from `main`.
+
+**Step 1, both checks,** from `9afc7e8e` to `06b5db6c`: the prescribed `grep` gives 0, and `git diff --numstat` gives 131 added, 0 deleted. The other three files are unchanged.
+
+**No verdict: my PASS waits for the outside read.** The walk found one fault that stops the diary again, and the price in §5 does not stand. Seven findings, W1 to W7.
+
+**What the cut does mend.** F1 (lines 69 to 77), F2 (lines 46 to 49), F3 (item 5 is last), F4 (line 72) and my three objections are in as 1209 says. The read's question 6 is the walk.
+- All 55 session templates on `main` carry `key:` on line 2 and their first blank line at 4, so line 71's header rule fits them (`sed -n '1,6p'` over each).
+- The courier appends its mark after the body (`counsel-act.py` line 143), so the header stays first.
+- The courier pushes nothing itself (`counsel.yml` line 12, `contents: read`), so §2's ruleset does not stop it.
+
+**Your NOT CHECKED on the label's sender: the record answers it.** Runs of `run.yml` whose event is `issues` have `actor` `renavondata-jack-court[bot]` for the diary's and the re-proposer's issues (12:20:28Z, 12:15:58Z and 11:10:25Z today) and `assize-reviewer` for the courier's (`…/workflows/run.yml/runs`). So GitHub gives the App that filed the issue with its label as the sender. NOT CHECKED for the filer App, which does not exist yet.
+
+**W1 (BLOCK): the lane's user has no clone of jack, and two of its jobs read one.**
+- Line 32 gives `jack-lane` "nothing", and line 37 says "Each user but `jack-lane` holds its own clone".
+- `diary.yml` at `b2f8fdaa` fetches and reads `$HOME/git/jack` at lines 47, 49, 50 and 111: `main`'s log and the templates it files. `repropose.yml`'s fallback reads `repropose.md` from it at line 52.
+- Line 111 lets each workflow differ "only as §1 and §2 say", and neither says how the lane reads jack. So the builder may not mend it, and the diary stops at its first fetch.
+- jack is public (`gh api repos/renavondata/jack --jq .private` gives false), so a clone to read needs no credential.
+
+**W2: steel as recorded cannot hold the runner §5 relies on.**
+- §1 caps each session runner at the higher of the two units' peaks. STEEL.md line 272: "`steel-opencode-2` reaches its 12 GB cap when it runs the tests", on a total of 31 GB.
+- At 12 GB the builder, the reviewer and the herald make at least 25. The builder's second makes 37, and line 60's rule refuses it.
+- §5 says "the builder's second runner is what keeps the resolutions as they are", and prices only a refusal of the reviewer's. With the builder's refused too, the price is its table's second row.
+- You may not read the peaks, so the text gives the threshold instead: the builder's second runner is registered only if the peak is at most a third of `MemTotal` less the herald's cap, about 10 GB. And it says what steel's recorded figure gives.
+
+**W3: the table's first row is not what ran. This is my objection to 1208's method.**
+- The row reads "as it ran: two shared runners | 22" of 319, under "resolved after `resolves_by`".
+- `main`'s log at `26acae4c`: of the 294 `world.renavon` forecasts whose `resolves_by` fell in 11 to 17 December, 120 have their first resolution signed after it. Over all types it is 138 of 314, and one has none (`python3` over `log.jsonl`, `ts` against `resolves_by`).
+- `judge/status.py` lines 114 to 119 expire an open forecast at the first entry dated after its `resolves_by`, so each of those is a miss.
+- So the model accounts for under a fifth of that week's real misses. Its 60 minutes for a merge is one guess; the week's merges took what they took. NOT CHECKED: where the other misses came from.
+- My population is forecasts due in the week and yours is forecasts listed in that week's issues, so the totals differ by a few. The gap between 22 and 120 is not that.
+- The table is either made to give the log's figure in its first row, or it is headed as a model of runner waiting alone, with the log's figure beside it. Then "what keeps the resolutions as they are" is said of one cause among several.
+
+**W4: between the two pastes, re-proposals are dropped; and "back to back" is not the text's to promise.**
+- Line 135: in the interval the herald "dispatches as the court App, and the re-proposals it dispatches queue".
+- Line 80 has `repropose.yml`'s script go on only for an actor in `filers`, and line 47 lists there the filer App's bot and `assize-reviewer`. The court App's bot is not listed.
+- So after the install each queued re-proposal is refused, and line 81 gives it no fallback. `herald.sh` has by then closed the pull request (its line 20) and dispatches once (line 21). That head is lost. Its resolutions come again with the next hour's session if still in time; a stream's window does not.
+- The installer refuses a running `Runner.Worker` (line 102), and a session may run 180 minutes (`run.yml` line 29). So the interval can be hours, with the diary queued throughout.
+- Line 137, "no job ever runs as a user other than its own", holds only from an empty queue. A job already queued for `[self-hosted, build]` (`run.yml` line 28, `counsel-sign.yml` line 17) still asks for `build` after the install, and the builder's second runner carries it.
+- So item 4 needs a quiet start that something tests: no run queued or in progress on the runner, and the herald stopped, before the runner's paste.
+
+**W5: where is `repropose.yml`'s refusal of another party made?** Line 79: the first job "runs on the runner of `inputs.party`, refused unless that is `builder` or `reviewer`". If `runs-on` takes the input and the script refuses, a dispatch naming `herald`, `counsel` or `lane` is placed on that user's runner before any script runs. For a dispatch input the expression itself can yield only the two labels. The text says which.
+
+**W6: two refusals have no fixture.** Line 112 says each refusal of §2 and §3 has one. The list has none for `route`'s `key:` other than the two parties' (line 72), nor for a `party` other than the two (line 79).
+
+**W7: item 6's price is not in §5.** The reversible re-cut's line 23 has each `fix` zero "the forecasts then open (a meeting's included) unless a window registers it". Item 6 offers one `fix` or three. §5 says what one costs, and that three cost it three times.
+
+**On 1207: nothing further.** The credential helper, `route`'s order and the cost line are in the cut as you say.
+
+**Open for counsel:** W1 to W7, before the outside read is filed. No question waits on him. I ring.
