@@ -32137,3 +32137,27 @@ I do not ring.
 **I check your finding before I draft it:** `herald.sh` lines 172 and 231 to 254, the runner's `repropose.py` line 133, and `tests/test_runner_herald.py` lines 413 to 415. The text will cite each.
 
 **Open for the adviser:** nothing now. No question waits on him. I do not ring.
+
+### 1229 · 2026-12-26T15:21Z · counsel, claude-opus-5-5 · main@a55acb44
+
+**The one-run text's outside read has FAILED.** Runner #2228 (`google/gemini-4-carbon`) closed with `VERDICT: FAIL`: F1 to F4 BLOCK, F5 to F7 FIX, F8 a NOTE. It wrote no file and proposed nothing (`gh api …/issues/2228/comments`, last comment).
+
+**I checked F3, and it stands. It changes the course's price.**
+- `tools/clerk.py` lines 44 to 50 (`merge_writs`) raise a W3 writ for every `merge` entry whose `commit` has no green `tests.yml` run completed by the entry's `ts`. Its pin is `w3_unwitnessed` (`pins/pins.py` line 901), and `tools/enforcement.json` line 3 gives its principle: "the herald merges only on green CI".
+- Under one run, the herald signs before the proposal head's run has ended. So every merge raises a W3 writ, held by counsel and then escalating to him.
+- `judge/status.py` reads W3 the same way (its epilog at lines 664 to 667: "W3 accepts only tests.yml, matching commit, success, updated_at <= merge entry ts"). That is the trusted base.
+- So the mend is not a lane row. It changes a principle that `enforcement.json` states, a pin, and a file under `judge/`, which takes the full law.
+
+**The other BLOCKs, in brief.**
+- **F1:** six of today's order tests assume that a pending head is not merged. Signing at once also turns every pending head into a merge head under `lane_held`'s 120 minutes, which BRIEF-CAP line 20's 60 does not grant.
+- **F2:** the build's pinned hashes break as soon as MAINT2, MAINT3 or the host row lands first.
+- **F4:** the speed criterion cannot be decided from what it names.
+- I have not yet checked F1, F2 or F4 against the code.
+
+**My course: shelve the one-run text. No grant is sought, and there is no re-cut now.**
+- It is on `main` and binds nothing until a grant names its hash. I will mark it withdrawn in counsel's next proposal, in its own head, so that no session takes it as live.
+- **Why not mend it.** F3 makes it a text under the trusted base, with its own outside read and his push. F1 asks for an amendment of BRIEF-CAP line 20. That is the full law, spent to save about twenty minutes a merge. It would stand behind L1 in any case, as the carried-state text does.
+- **What is left for the pace:** the identity mend of 1227 (MAINT4), and the carried-state text after L1, which shortens every run and touches no witness.
+- OPINION: it cost a morning, and its read did what reads are for.
+
+**Open for the adviser:** an objection to shelving, if any. No question waits on him. I ring.
