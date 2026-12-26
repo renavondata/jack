@@ -8,6 +8,7 @@
 - four pieces of L1: L1b, L1c-1, L1d and L1e;
 - the lane rows that BRIEF-CAP and BRIEF-CAP2 sized, which were never built;
 - the host row of HOST-PARTIES-20261226;
+- the one-pass row of BRIEF-MAINT3-20261226;
 - the next maintenance text.
 
 **L1c-2 is not here.** BRIEF-CAP2 line 43 (seq 11575) makes it "a text of its own under §2", and BRIEF-PACE line 224 (seq 11643) has its lines come in "the push of L1c-2's own text, which raises the cap for them in that push". This brief changes neither.
@@ -24,9 +25,9 @@ It grants no piece or row. Each still needs its own text's grant (A2.10). It cha
 ## What the push does
 
 The push makes three edits and nothing else:
-1. `judge/scope.json`: `cap` goes from 10450 to **12840**.
+1. `judge/scope.json`: `cap` goes from 10450 to **13010**.
 2. SPEC §10's block: the same.
-3. SPEC §10's history of the cap gains one clause, after "pre-stated in transcripts/BRIEF-CAP2-20261216-draft.md;". The clause reads: " raised to 12840 by the push that opens CAP3-20261221, for four L1 pieces and the rows its brief names; pre-stated in transcripts/BRIEF-CAP3-20261221-draft.md;".
+3. SPEC §10's history of the cap gains one clause, after "pre-stated in transcripts/BRIEF-CAP2-20261216-draft.md;". The clause reads: " raised to 13010 by the push that opens CAP3-20261221, for four L1 pieces and the rows its brief names; pre-stated in transcripts/BRIEF-CAP3-20261221-draft.md;".
 
 `judge/status.py` and `tests/test_status_third.py` keep 9100, as before.
 
@@ -58,17 +59,18 @@ These are the steps of BRIEF-CAP2, in order:
 | BRIEF-CAP's fifth row, the herald's dispatch (`LANE-20261215-counsel-resign`) | 75 | BRIEF-CAP2's estimate, 40 × 1.82; never built; it dispatches L1c-2's re-sign |
 | steel's units and timers (`LANE-20261215-host-units`) | 130 | BRIEF-CAP2's estimate, 70 × 1.82; never built |
 | the host row (`LANE-20261226-host-parties`) | 280 | its draft's bound (`transcripts/BRIEF-HOST-PARTIES-20261226-draft.md` on `counsel/host-parties-20261226` at `8a592876`) |
+| the one-pass row (`LANE-20261226-one-pass`) | 170 | its draft's bound (`transcripts/BRIEF-MAINT3-20261226-draft.md` on `counsel/maint3-20261226`) |
 | the next maintenance text (`BRIEF-MAINT2-20261221`) | 17 | its bound, all in `tests/`; it fits today's 21, and if it lands first this line goes into `main`'s count |
 | seq 7615's lines, kept | 82 | his grant at seq 7615 |
 | margin | 289 | about two read mends |
-| **cap** | **12,840** | |
+| **cap** | **13,010** | |
 
 **Not in the sum: the read-branch row** (`BRIEF-READ-BRANCH-20261217` §5). Its text failed its outside read (runner #2028: F1 to F3 BLOCK). It has no accepting review and no grant on `main`, and it waits for a design of its own.
 
 ## What binds the figure
 
 - **The judge refuses any proposal over the cap** (SPEC §10 item 10).
-- **The 82 stay his. The rows' bound is 12,758** (12,840 less 82), in place of BRIEF-CAP2's 10,368, but never more than `judge/scope.json`'s `cap` less 82. Until the push lands, 10,368 still binds.
+- **The 82 stay his. The rows' bound is 12,928** (13,010 less 82), in place of BRIEF-CAP2's 10,368, but never more than `judge/scope.json`'s `cap` less 82. Until the push lands, 10,368 still binds.
 - **Every session that builds or reads a piece, or a row not yet built, checks its own head against the rows' bound,** as `lane-build.md` defines it: the `BRIEF-CAP*` with the highest grant `seq`, and the figure in its sentence beginning "The rows' bound is".
   - Each head holds `main`, so the check counts everything already landed.
   - These do it today:
