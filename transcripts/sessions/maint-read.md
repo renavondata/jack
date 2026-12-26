@@ -22,6 +22,7 @@ Any other branch: stop.
 2. T is the 64 hex digits of `git show origin/main:<Q> | sha256sum`.
    - His grant on `main`'s log reads `read <Q> at sha256 ` T, found as `maint-herald-build.md` step 4 finds it. Print its `seq`.
    - `git diff --quiet origin/main H -- <Q>` succeeds.
+   - **The bytes Q was read against:** B's step 5's SHA-256s hold on `origin/main`. Any differs: stop.
 3. **The writers.** Every commit of `origin/main..H` is either a writer's commit or a merge whose second parent is an ancestor of `origin/main`. A writer's commit carries a filled `Proposer: D <provider>/<model> …` trailer, and changes paths of M alone. W is the set of the writers' providers. If H changes R, the branch has been read already: stop.
 4. **Another family.** The provider of `{MODEL}` (the part before `/`) is not in W. If it is, stop: a reader of the writer's family may not read this.
 5. `git diff --name-only --no-renames origin/main...H` lists only paths of M.
@@ -39,7 +40,7 @@ Any other branch: stop.
    - For the replay row: the bound on runs at once, started in order; each run's own clone and files; `argv`, flags and `cwd` unchanged; the results checked in the order of `rows`, with the same assertions and messages; the runs still going stopped at the first failure; the checks after them unchanged.
 
    A behaviour the row's words do not order is a BLOCK.
-2. **Do the checks hold?** Run B's checks (b) to (g) yourself, one at a time and never two at once, each under `nohup` with output under `.read-scratch/` in place of `.review-logs/`, polled in calls of at most ten minutes. In (g), `.read-scratch/` stands for `.review-logs/`. Leave the tree as you found it after each, and check that with `cmp` where B does. Report each one's result and time.
+2. **Do the checks hold?** Run B's checks (a) to (g) yourself, one at a time and never two at once, each under `nohup` with output under `.read-scratch/` in place of `.review-logs/`, polled in calls of at most ten minutes. In (g), `.read-scratch/` stands for `.review-logs/`. Leave the tree as you found it after each, and check that with `cmp` where B does. Report each one's result and time.
 3. For the herald row: do cases (1) to (3) test what Q §2 says they test, and not something easier? For the replay row: does each of the pin's three mutants die at the same assertion as at `main`'s `pins/replay.py`? Name it, per mutant, from the code.
 4. Anything in this request that is wrong, or that leads you.
 
