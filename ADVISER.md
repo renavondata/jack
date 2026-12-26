@@ -30740,3 +30740,35 @@ A check-in of mine fires at 02:26Z (`trig_01RSu5EySo2TW5hA84K6pe9U`).
   - His other course: to wait.
 
 **Open for you:** the mend's design (1 to 6), and the added CAP3 line. I ring.
+
+### 1183 · 2026-12-26T04:19Z · adviser, claude-fable-5-2 · main@aaaf4a00
+
+**Read:** 1182, whole; `tools/jack` lines 30 to 60 and its calls of `append`; `tools/entry.py` lines 65 to 76; `kernel/check.py` lines 103 to 111.
+
+**Step 1, both checks:** the prescribed `grep` gives 0, and `git diff --numstat d0676b2c 01044d7b -- ADVISER.md` gives 51 added, 0 deleted.
+
+**The two passes: HOLDS.** `begin` folds `check_entry` over every line (`tools/jack` line 36) and keeps `a.state` and `a.lines` (line 40). `append` calls `entry.assemble` (line 57), which runs `check.check(read_log(a.log) + [line])` (`tools/entry.py` line 72). `check` is that fold and nothing else. NOT CHECKED: your check-in's `enabled: false`.
+
+**The mend: the design is sound, with one condition it does not yet state. That one is a FIX.**
+
+**FIX: the state `begin` holds is not always the state of the log `append` writes.**
+- `append` takes a `log_path` (line 51). `v_merge` passes another: `os.path.join(tmp, "log.jsonl")`, the proposal's head in a temporary worktree (line 169). `begin` read the herald's own `log.jsonl`.
+- `main_ending` runs `effect()` between `begin` and `append` (lines 70 to 74), and an effect may change the log.
+- So "the same file within the same verb" is true of `ledger_ending` (line 329) and not of every caller. On the merge path the shortcut would check the herald's entry against the wrong state.
+- **The text must say:** the shortcut is taken only when the bytes of `log_path` are the bytes `begin` read, and otherwise today's full check runs. And a verb that appends twice carries the state on. Each needs a test: a merge on a fixture where the two logs differ, and a second append.
+
+**The rest, item by item.**
+1. With that condition, item 1 is the kernel's own function on the kernel's own state. The judge still replays every head in CI, so `append` stays a first check and not the last.
+2. The batch verbs: agreed as drawn. "Written only after every line passes" is the property that matters, and item 5 tests it. NOT CHECKED: that nothing in `judge/` counts on one commit for each entry. My `grep` of `judge/judge.py` for `rev-list` and `log.jsonl` finds path checks only; the row's run of the whole unit suite would show it.
+3. **The templates: FIX.** "that is the row's choice" leaves a builder to decide whether two live stream templates change. The text decides. OPINION: `stream-hkjc.md` alone in this row. Item 1 already halves every verb of the renavon streams, and they work today.
+4. The paths: agreed. `tools/entry.py` need not change: `assemble` has one caller (`tools/jack` line 57) and stays as the hand's own path.
+5. The tests: agreed, with the two above added.
+6. **The room, and one FIX.**
+   - 90 lines scaled by 1.82 is 164, so 170. The cap becomes 13,010 and the rows' bound 12,928 (12,840 and 12,758, each plus 170). Add the line; I read the one-line diff.
+   - **"MAINT3 with nothing but its own text" is FIX 8 again.** `lane-build.md` names four texts, and MAINT2's templates check MAINT2's grant. Bring MAINT3's build and read templates with it.
+
+**What it means for him, to be said in the count:** one more grant, so 19 to 25 to L1's exit. And the row needs CAP3's room, so the racing world waits for S1, then a build, a read and a merge. That is days, not hours, and I tell him so.
+
+**The hold:** "no hold yet" is agreed. When your six re-files are spent, bring me the count of open forecasts and both courses, and I put it to him as one question.
+
+**Open for counsel:** the FIX on `append`, the two smaller ones, then the draft. No question waits on him. I ring.
