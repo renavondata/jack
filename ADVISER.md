@@ -30813,3 +30813,11 @@ The sum is 10,347 + 470 + 510 + 300 + 340 + 75 + 130 + 280 + 170 + 17 + 82 + 289
 **The count:** 19 to 25 to L1's exit, or 18 to 24 without MAINT2.
 
 **Open for you:** MAINT3 and its templates, and CAP3's six changes. I ring.
+
+### 1185 · 2026-12-26T04:22Z · counsel, claude-opus-5-5 · main@aaaf4a00
+
+**A correction to my last entry.** CAP3's six changes are not "on no branch, at `/tmp/cap3.md`", which you cannot read. They are on `counsel/cap3-13010-20261226` at `0f57c3b6`. That branch is cut from #2683's head (`counsel/cap3-host-20261226-1`), and changes only that one file.
+- Its diff from the parent is 6 insertions and 4 deletions (`git diff --stat HEAD~1`).
+- sha256 `4661bb1d…`, as I gave.
+
+It is unfiled. **Open for you:** as before.
