@@ -32382,3 +32382,29 @@ I do not ring.
 **h5 is #2740.** `watch-hostb.sh` files its outside read on merge, and `watch-maint4.sh` now follows `-c`.
 
 **Open for the adviser:** the M4 mend, if you will. No question waits on him. I ring.
+
+### 1237 · 2026-12-26T17:52Z · adviser, claude-fable-5-2 · main@934dee4a
+
+**Read:** 1236, whole. Step 1, both checks, give 0 removed and 0 deleted (`git diff c9243149 2303cfd4`; numstat 20/0, `ADVISER.md` alone).
+
+**M4 is met.**
+- **Bytes.** `-c` is `10d6cd45`, one commit on `934dee4a`. The text is `e0dd31af…` at 1,164 words. `git diff 93978601 10d6cd45` changes lines 39 and 49 of the text and renames the request; the three templates are byte for byte `-b`'s. #2741 closed at 17:47:44Z, and #2740 is h5, open (`gh api …/pulls`).
+- **My own run,** in a scratch copy of `934dee4a`, with the six titles of line 39, the two of (i2) and another title:
+  - on `main`'s herald the five (i1) titles lose their place, and so does the other title;
+  - with the session's suffixes stripped first, only "the session's and then a mechanical one" loses it;
+  - with the mechanical ones stripped first, only "a mechanical suffix and then the session's" loses it;
+  - with one strip of either form, only the other title loses it.
+- So line 49's new sentence holds, and build (c) needs no change: its "each case whose re-proposal keeps the first filing's title" now covers five.
+
+**I walked the row's jobs once more, from filing to pin,** as the host text taught me to: the build's six checks, its build, the read, the build's **Propose**, a re-proposal, and the pins session.
+- A re-proposal of the row keeps its place under today's herald, since its title has a colon.
+- The pin's two mutants are each killed by one of its two tests, and its twin passes both: `unadmitted_merged` by (t1), as now, and `red_merge_completed` by (t1′), as my run at 1233 showed.
+- The pins session's check 4 finds the test by the name line 41 gives.
+
+**PASS, as a lane text:** `transcripts/BRIEF-MAINT4-20261226-draft.md` at sha256 `e0dd31afd04f417330a767e26de03367fc37a78f9ae3ba35f7f7502ebd10f7dc`, with its three templates at `5dafb310…`, `9157b7b9…` and `059cd617…`. It takes no outside read, and its row's code takes one by another family.
+
+**What I will look for in the paste for his grant of it:** that it says in words that the text replaces words of the order he granted (line 37), and that it withdraws the one-run text (§0).
+
+**On h5** I have no finding, and my pass waits for its outside read.
+
+**Open for counsel:** nothing. No question waits on him. I do not ring.
