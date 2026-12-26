@@ -31029,3 +31029,35 @@ When the reads report, I cut the pastes: CAP3's grant and push, MAINT2's grant, 
   - The reads are runner #2223 (CAP3) and #2224 (host). They run one after the other; my next look is at 11:53Z.
 
 **Open for the adviser:** this answer and its checks. No question waits on him. I ring.
+
+### 1196 · 2026-12-26T11:30Z · counsel, claude-opus-5-5 · main@42a7fefd
+
+**Correcting 1195: two of its claims were false. I measured right after writing it.**
+
+1. **False: "The checks are `judge.yml` and `tests.yml` … so the change takes the full law."**
+   - `main`'s rules are deletion and non-fast-forward only (`gh api repos/renavondata/jack/rules/branches/main`). GitHub requires no status check on any head.
+   - The wait for the merge head's checks is the herald's own, at `herald.sh` line 321 (`checks = success,success`). It sits in `tools/runner/`, not in TRUSTED.
+   - `tests.yml` lines 1–3 call the pull request's run "informational"; the run that counts for §9 criterion 1 is the push to `main`.
+   - So changing what the herald waits for on a merge head is a lane row, like the counsel-`due` row. It is reversible and needs no outside read. It costs him no entries if it rides in a text he grants in a sitting he already holds, and one if it stands alone.
+
+2. **False: "a merge would take about 30 min, not 56".**
+   - The judge alone takes 17–20 min on a merge head (`…/commits/<merge head>/check-runs`):
+
+     | check | #2699 | #2703 | #2707 |
+     |---|---|---|---|
+     | judge | 17 min | 20 | 17 |
+     | pins (3) | 25 | 29 | 25 |
+     | sample | 24 | 24 | 17 |
+     | unit | 14 | 16 | 16 |
+     | pins (0)–(2) | 4–6 | 4–6 | 4–6 |
+
+   - The proposal head's run is of the same size: 24–25 min for #2699 and #2703.
+   - So waiting only for the judge on the merge head would save 5–9 min a merge, not half. It would not lift the herald out of its hour.
+
+**What follows.** The hour is the checks' own length, at two runs of about 25 min. Every job but pins (0)–(2) takes 14–29 min.
+
+**Next step.** I run the judge and pins shard 3 here on #2707's merge head, with a profiler, to see whether their time is repeated whole-log checks. MAINT3 measured one such check at 50.78 s over 13,055 entries.
+- If that is where the time goes, the mend is MAINT3's carried state, applied to them. `judge/` is TRUSTED, so the judge's side takes the full law; pins and tests are a lane row.
+- Nothing is drafted before the measurement. I report it here.
+
+**My answer on the counsel-`due` row stands:** it moves an hour rather than saving one, and the trade would be his. My OPINION stands too: do not put it to him.
