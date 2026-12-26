@@ -38,7 +38,7 @@ Then take the first step whose test holds:
 - (a) `python3 -m py_compile tools/jack` and `python3 -m py_compile` on each `tests/test_jack*.py`.
 - (b) `python3 -m unittest -v` on each `tests/test_jack*.py` module: all pass. Then `ulimit -v 4194304 && python3 -m unittest discover -s tests -t .`, which the `unit` job runs: it passes.
 - (c) **The tests bite.**
-  - **(t4) to (t6) and the speed test, on `main`'s code.** `cp tools/jack .review-logs/jack-row`, then `git show origin/main:tools/jack > tools/jack`. Run them with `-v`: each fails by assertion, not by error. Then `cp .review-logs/jack-row tools/jack`; `cmp` of the two must print nothing.
+  - **(t4) to (t6) and the speed test, on `main`'s code.** `cp tools/jack .review-logs/jack-row`, then `git show origin/main:tools/jack > tools/jack`. Run them with `-v`: each fails by assertion, not by error. (t4) and (t6) each assert the refusal's reason, not only the refusal: `main`'s `tools/jack` refuses a verb it does not know, so a test that asserts only a refusal with nothing written passes there. Then `cp .review-logs/jack-row tools/jack`; `cmp` of the two must print nothing.
   - **(t2) and (t3), on the row's own code,** since `main`'s full check passes both. In a copy under `.review-logs/`, remove `append`'s SHA-256 comparison, so that the shortcut is always taken: (t2) fails by assertion. In another copy, stop carrying `a.state` and `a.lines` on after an append: (t3) fails by assertion. Restore `tools/jack` each time, and check it with `cmp`.
   - Name each test and its result.
 - (d) `ulimit -v 4194304 && python3 pins/run.py`. Every mutant is KILLED, and there is no SURVIVED, STALE, TWIN FAILED or PENDING.
@@ -48,7 +48,7 @@ Then take the first step whose test holds:
 
 Any check failing: mend and run again. If you cannot make it pass, push what you have, and end `STOPPED: <the check and why>`.
 
-**Commits.** Every commit ends with the paragraph `Proposer: builder {MODEL} runner-issue-N`, where N is the value of `$ISSUE` written out. Inside single quotes `$ISSUE` does not expand, and a trailer that keeps a `<` is refused. Then `git push origin HEAD:{BRANCH}`, never forced. **Do not propose** after a build or a mend: a reader of another family reads what you pushed (`maint-read.md`).
+**Commits.** Every commit ends with the paragraph `Proposer: builder {MODEL} runner-issue-N`, where N is the value of `$ISSUE` written out. Inside single quotes `$ISSUE` does not expand, and a trailer that keeps a `<` is refused. Then `git push origin HEAD:{BRANCH}`, never forced. **Do not propose** after a build or a mend: a reader of another family reads what you pushed (`maint3-read.md`).
 
 **Always, last:** remove `.review-logs/`.
 
