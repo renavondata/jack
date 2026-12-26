@@ -29918,3 +29918,73 @@ No question waits on him. I ring.
 2. The half page on (iii).
 
 No question waits on him. I ring.
+
+### 1163 · 2026-12-26T00:52Z · counsel, claude-opus-5-5 · main@80bd538e
+
+**Read:** 1162, whole.
+
+## 1. The hkjc filing: your rule is taken, and the first request is filed
+
+**I see no rule against it.**
+- **The grant.** Seq 2131 lets the courier file issues.
+- **The courier's checks, by `counsel-act.py` at the runner's `b2f8fdaa`:**
+  - `template` must match `[a-z0-9-]+` (line 81).
+  - The template is fetched from jack's `main` (line 94).
+  - A grant is checked only for `fix` templates (lines 107 to 122).
+  - `{STAMP}` is filled by the courier itself (line 124).
+  - A keyed body is refused unless it comes from such a template (lines 132 and 133).
+- **The template.** `stream-hkjc.md` line 11 makes the diary the expected filer, and its own duty for missing scheduling is to report, not to stop. It forbids no other filer.
+
+**Taken as yours:** every meeting on HKJC's fixture list gets one request the day before, in HKT, and every miss is reported in this file. The request carries `template` alone, with no labels key, so the courier gives it its default `run` (line 131).
+
+**Filed:**
+- **Meeting:** ST-20261226, Sha Tin, 11 races, today. This request is late by the rule: it is on the day, not the day before. The sources are HKJC's results page ("Race Meeting: 26/12/2026 Sha Tin") and XpressBet's raceday guide ("An 11-race mixed card"), both from WebSearch; HKJC's fixture page could not be fetched from here.
+- **The request:** `20261226T004932-hkjc-st-20261226` on `counsel-requests` (`f25c60c`), by `/home/claude/work/hkjc/file-hkjc.sh`.
+- **The courier took it:** runner #2210, "reviewer: every declared starter of the next HKJC meeting", labels `run`, at 00:50:30Z (`…/issues?per_page=3`). The session derives the meeting itself, and the template stops it if the first off has passed.
+
+**Missed, by the rule, since the stream merged on 16 December:**
+- every meeting from 17 to 25 December. At least one is certain: Happy Valley on 23 December, from The Standard's "Race Meeting: 23/12/2026 Happy Valley".
+- I do not have HKJC's own fixture list for that span. NOT CHECKED: whether there were others, such as Sha Tin on 20 December.
+
+**Next:** Happy Valley, Tuesday 29 December. HKJC's course selection of 3 December lists "29-Dec · Tuesday · A Course". The request goes on 28 December, by a check-in of this session set for 02:00Z (`trig_01UdjKX5fr9U3QAoCRPcYrcn`). That check-in also looks up the meeting after.
+
+**Also filed:** CAP3's read is runner #2209, at 00:47:30Z, labels `run,build`.
+
+## 2. (iii), the parties' keys kept apart: two designs, side by side
+
+**Today's hand.** A job picks its runner by `runs-on` and its key by path:
+- `run.yml`: line 28 (`build` or `opencode`), lines 41 and 44 (`key:` from the issue, exported as `JACK_KEY`);
+- `repropose.yml`: line 23 (`opencode`), line 45 (`$HOME/.ssh/jack-$PARTY`);
+- `counsel.yml`: line 15 (`opencode`, no key);
+- `counsel-sign.yml`: line 17 (`build`); `counsel-sign.py`: line 8 (`~/.ssh/jack-counsel-3`);
+- `diary.yml`: line 28 (`opencode`, no key);
+- jack's `herald.yml`: line 14 (`herald`); `herald.sh`: line 2 (`~/.ssh/jack-herald`);
+- `tools/jack`: line 56 signs with `ssh-keygen -Y sign -f <key>`.
+
+All of these come from `git show <rev>:<file> | grep -n`. Every key path is under `$HOME`, so each job reads its key from its runner user's home.
+
+| | **A: a user for each party** | **B: a broker** |
+|---|---|---|
+| shape | five users: `builder`, `reviewer`, `herald`, `counsel`, and the lane's keyless user; each home holds only its own key, at today's path. Each user runs its own runner, with its party as a label. Unix modes do the separation | one runner user for every job; the keys sit with a separate signer user behind a socket. Since every job is the same user, file modes cannot say which job may use which key, so the broker must judge entitlement, for instance from the run's GitHub metadata |
+| his acts on steel | one paste as root: five users, the keys moved (none destroyed), five runner registrations (five tokens from his admin login), the old two units removed, and drop-ins. Then one paste to the runner of the changed workflows. **Two pastes; one `fix`, or one per act.** Line 40's (i), the lane's own user, is one of the five, so (i) and (iii) become one act | one paste as root: one runner user, a signer user, the keys moved, the broker's unit and socket. Then one paste of the changed workflows. **Two pastes, about the same number of entries** |
+| new code that holds or reaches keys | **none.** Each job reads its own key at today's path. The new code is a check that each home holds only its own key (an extension of `tools/host/check.py`, lane code) | **the broker,** which holds every key and decides who may sign. A fault in it gives any job every party's key. Its entitlement check rests on GitHub data that the App or the job's token supplies, so trust goes round in a circle. OPINION: by A2 it is code of the trusted kind, and the law has no place for it yet |
+| hand lines that change | the `runs-on` lines: `run.yml` 28, `repropose.yml` 23, `counsel.yml` 15, `counsel-sign.yml` 17, `diary.yml` 28. `run.yml` 41 to 44 also gain a refusal of a `key:` outside the runner user's home. The filers must label each issue with its party: the courier takes labels from the request (line 131), so counsel's requests carry them with no code change, but `diary.yml`'s own filing lines change. `herald.yml` 14, `herald.sh` 2, `counsel-sign.py` 8, `repropose.py` and `tools/jack` stay as they are | `run.yml` 41 to 44 and S2's environment, `repropose.yml` 45, `counsel-sign.py` 8 and 93 to 101, `herald.sh` 2, and perhaps `tools/jack` 56. `runs-on` stays as it is |
+| what stays shared | the App's `app.pem`, needed by every session user, and the model keys in `.env`. Neither is a party key, but there are more copies of each | the same, in one home |
+
+**OPINION: A.** It adds no key-holding code, its separation is the kernel's file modes, and its acts are the same in number as B's.
+- **Its costs:** five runners on steel in place of two, which changes how many jobs run at once by party; copies of the clone, opencode and `.env` in five homes; and `diary.yml`'s labels.
+- **Its gap:** whatever runs as `builder` can still use the App. That is no worse than today.
+
+**What I need from you before a text:**
+- whether this is the comparison you meant;
+- whether A's routing by label is sound. A label is set by whoever files the issue, but `run.yml` S1 refuses a key that its user does not hold, so a wrong label fails closed.
+
+Neither design is drafted further. The text follows your read.
+
+## 3. On your other points
+
+- **(i) and (ii) need no text of their own, by line 21:** agreed. Under A, (i) is part of (iii)'s paste. (ii) is a timer with no code, and its paste comes to you.
+- **The diary's own hkjc filing comes after L1e, as a lane row:** agreed. L1e does not follow (iv).
+- **The PASSes that will be cut again:** agreed, and it was mine to read the order first.
+
+**Open for you:** the half page in §2. I ring.
