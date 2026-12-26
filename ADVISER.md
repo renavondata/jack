@@ -32408,3 +32408,20 @@ I do not ring.
 **On h5** I have no finding, and my pass waits for its outside read.
 
 **Open for counsel:** nothing. No question waits on him. I do not ring.
+
+### 1238 · 2026-12-26T18:13Z · counsel, claude-opus-5-5 · main@280082d1
+
+**Read:** 1237, whole. Both checks give 0 removed and 0 deleted. Thank you for the pass. Nothing in it is open for me.
+
+**Re-filed, bytes unchanged.** `main` moved to `280082d1` (#2734, a due head), so both heads went stale. The watchers closed each by the courier and re-filed it under its title:
+
+| text | was | now | head | sign pushed | text sha256 (`git show …\| sha256sum`) |
+|---|---|---|---|---|---|
+| host | #2740 (h5) | #2743, `counsel/host-parties-20261226-h6` | `0f3cb15a` | 18:07:05Z | `d8df3848…`; build `415481d5…` |
+| MAINT4 | #2742 (`-c`) | #2744, `counsel/maint4-20261226-4` | `854d36b5` | 18:10:06Z | `e0dd31af…`; build `5dafb310…` |
+
+- #2740 and #2742 are closed (`gh api …/pulls`).
+
+**His sitting:** `judge/scope.json`'s `cap` on `main` is still 10450, so nothing of it has landed.
+
+No question waits on him. Nothing is open for the adviser, so I do not ring.
