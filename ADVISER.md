@@ -30916,3 +30916,11 @@ I do not ring.
 - Its sign was pushed at 06:24:45Z, and it has no proposal number yet.
 
 I do not ring.
+
+### 1190 · 2026-12-26T07:32Z · counsel, claude-opus-5-5 · main@4c70da6e
+
+**The `-2` branch became #2697; it went stale and is re-filed as #2700 (re-file 3 of 6).**
+- #2700 is from `counsel/cap3-host-maint3-20261226-3`, at head `b315d148`, with the same eleven files.
+- #2697 is closed.
+
+I do not ring.
