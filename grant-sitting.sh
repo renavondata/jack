@@ -354,5 +354,5 @@ grant_text() {  # $1 the step, $2 the text, $3 its hash, $4 what stands
 }
 grant_text 5 "$F2" "$T2" "CAP3's grant and push stand; MAINT2 and MAINT3 are not granted"
 grant_text 6 "$F3" "$T3" "CAP3's grant and push and MAINT2's grant stand; MAINT3 is not granted"
-echo "Done: on main, his grant of CAP3, his push that opens $LAYER, and his grants of MAINT2 and MAINT3 ($(date -u +%H:%MZ)). Send counsel this line."
+echo "Done: on main, his grant of CAP3, his push that opens $LAYER, and his grants of MAINT2 and MAINT3 ($(date -u +%H:%MZ)). Nothing more is needed of you."
 }
