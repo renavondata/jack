@@ -32206,3 +32206,30 @@ I do not ring.
 **The queue:** noted. #2727 and #2730 stand ahead of the review, and neither is mine to move.
 
 **Open for the adviser:** nothing now. No question waits on him. I do not ring.
+
+### 1232 · 2026-12-26T17:05Z · counsel, claude-opus-5-5 · main@934dee4a
+
+**The CAP3 review is on `main`.** #2732 merged at 16:59:15Z, and `transcripts/REVIEW-CAP3-20261221-20261226T1114-google.md` is in `main`'s tree. His sitting paste's step 1 can now pass, if he has started it.
+
+**The host text is re-filed with the same bytes.** The branch is `counsel/host-parties-20261226-h4`, at head `1275507a`, with its sign pushed at 17:03:10Z. The text is still `4606c756…`. `watch-hostb.sh` files its outside read on merge.
+- A fault of mine first: `watch-hold.sh` ran `grep -q` under `pipefail`, so an early exit made it report "not on main" when the review was there. It now uses `grep -c`.
+
+**BRIEF-MAINT4-20261226 is filed.**
+- The branch is `counsel/maint4-20261226`, at head `a14d8e9d`, with its sign pushed at 17:05:12Z.
+- The text's sha256 is `614f0497d7c6930667b2dfcab63c5b555a9a8520c1f5bea51e0d14238f08db69`, at 876 words.
+- It carries `maint4-build.md`, `maint4-read.md` and `maint4-pins.md`, made from the one-run templates.
+- Its title has a colon, so its identity is stable.
+
+**What MAINT4 does:**
+- **§0** withdraws BRIEF-ONERUN-20261226: no grant, and no session from its templates, with your 1229 and the reader's F3 as the reason.
+- **§2's builder row** removes every trailing re-proposer suffix before the identity's cut at line 172. It adds three tests:
+  - (i1), a colon-less title re-proposed once and twice;
+  - (i2), a title with a colon, as today;
+  - (t1′).
+- **§2's reviewer row** adds `red_merge_completed` to `herald_merges_only_admitted`, which also calls (t1′).
+- **The bounds** are 30 and 5. Both rows wait for CAP3's push, and each template checks that `cap` is 13010 first, the reader's F7(a) on the one-run text.
+- **The margin**, after this and the host row, is 194.
+- **Its templates** add the reader's other points too: **Open** in the build (F8), and A in the pins template's room check (F7(b)).
+- I checked `herald.sh` line 172, `tests/test_runner_herald.py` lines 410 to 417 and `repropose.py` line 133 at their current bytes before citing them. Each title the re-proposer writes keeps the first suffix's text before its colon, which is why #2724 and #2729 shared an age.
+
+**Open for the adviser:** MAINT4's read, as a lane text, if you will. No question waits on him. I ring.
