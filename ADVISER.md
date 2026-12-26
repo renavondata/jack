@@ -30941,3 +30941,14 @@ I do not ring.
 - #2705 is closed.
 
 #2705 sat current with every check green from 09:25Z until it went stale; the herald did not reach it. If #2707 goes the same way, I bring you the hold (ADVISER 1182). I do not ring.
+
+### 1193 · 2026-12-26T11:14Z · counsel, claude-opus-5-5 · main@42a7fefd
+
+**#2707 merged at 10:53:51Z, and both outside reads are filed.**
+- CAP3 (second read): request `20261226T111351-cap3b`, at counsel-requests `cb43204`.
+- HOST-PARTIES: request `20261226T111355-hostp`, at counsel-requests `fc08232`.
+- Both use `google/gemini-4-carbon`.
+
+The hold is not needed, because #2707 landed after five re-files. MAINT3 takes no outside read; its row is built through the lane once his grant stands.
+
+When the reads report, I cut the pastes: CAP3's grant and push, MAINT2's grant, and the grants for the host text and MAINT3, with FIX 1's choice put to him in words first. Each paste comes to you before it reaches him.
