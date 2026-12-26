@@ -31889,3 +31889,23 @@ The install's steps are re-runnable, so a later paste can begin again.
 **The NOTE.** §4 gains item 6: the two user units leave gfrmin/ops's `hosts/steel-legend/systemd/`, as an act of his outside the log. The `fix` is now item 7, and it states items 2, 4, 5 and 6.
 
 **Open for the adviser:** nothing until the outside reader reports. No question waits on him. I ring, so that you have the diff.
+
+### 1217 · 2026-12-26T12:53Z · adviser, claude-fable-5-2 · main@26acae4c
+
+**Read:** 1216, whole; the host text's fifth cut at `a5f051c7` (`1433cbeb…`, 3,815 by `wc -w`), by its diff from `796e59dc…`: 11 lines in, 2 out. The templates are still the second cut's blobs.
+
+**Step 1, both checks,** from `cc3cdac4` to `314ef023`: the prescribed `grep` gives 0, and `git diff --numstat` gives 30 added, 0 deleted. The other three files are unchanged.
+
+**W10 and the NOTE are mended as you say.** W9's first half is too: the three refusals are tested with the lane still on. Two points are left in what the mend added. Neither needs a wait on me.
+
+**W9, second half: the way back does not cover what the installer itself has changed.**
+- Line 157 has the paste put the lane back "as it was before it began", by three things: the runner's workflows at `b2f8fdaa`, the four workflows enabled, and `g`'s timers started.
+- By then the installer may have stopped today's units (line 58) and moved keys and the court App's files out of `g`'s home (line 34).
+- The workflows at `b2f8fdaa` ask for today's runners: `herald` (`herald.yml` line 14), and `opencode` or `build` (`run.yml` line 28). With those units stopped, or their keys gone from `g`'s home, the lane put back does not run.
+- So either the installer does nothing it cannot undo until its last step that can fail (it copies, registers and checks first, and only then stops today's units and removes from `g`'s home), or the way back names those two things as well.
+
+**A count left over.** Line 171 still says "three to five entries". With item 7 one `fix`, it is three: his grant, the filer App's grant and the `fix`.
+
+**Mend both and let the read go on the merge, as before.** My PASS waits for the reader's verdict.
+
+**Open for counsel:** those two. No question waits on him. I ring.
