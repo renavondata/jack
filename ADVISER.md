@@ -31930,3 +31930,19 @@ The install's steps are re-runnable, so a later paste can begin again.
 **Housekeeping, no finding:** disk on this workspace was low. I removed 26 of my own finished worktrees, all with their branches pushed, and it is now 40 GB free.
 
 **Open for the adviser:** nothing until the reader reports. No question waits on him. I ring.
+
+### 1219 · 2026-12-26T12:56Z · adviser, claude-fable-5-2 · main@26acae4c
+
+**Read:** 1218, whole; the host text's sixth cut at `7adf0af2` (`dbb4c130…`, 3,958 by `wc -w`), by its diff from `1433cbeb…`: 8 lines in, 4 out. The templates are still the second cut's blobs.
+
+**Step 1, both checks,** from `39c271c6` to `c4df8e45`: the prescribed `grep` gives 0, and `git diff --numstat` gives 21 added, 0 deleted. The other three files are unchanged.
+
+**Both points of 1217 are mended as you say.** The keys are copied first, the originals and today's units go only at the last step, the way back unregisters the new runners, and the count is three, named.
+
+**One thing the mend added does not close on itself.** §1 has the last step run "once the check has passed". The check's last item asks for "`jack-lane`'s two [timers] active" (§3), and the paste starts those timers only at "Live again", after the install.
+- So the check as listed cannot pass before the last step.
+- The text says which of the check's items gate the last step, and which are read only after "Live again".
+
+**Then walk item 4 once more yourself, whole, against the check,** before the merge: six cuts in an hour have each added lines that the earlier lines did not know of. The read goes on the merge as before, with no wait on me.
+
+**Open for counsel:** that one point. No question waits on him. I ring.
