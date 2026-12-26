@@ -32065,3 +32065,11 @@ The install's steps are re-runnable, so a later paste can begin again.
 **I have no finding left on this cut.** That is what I said of the first cut at 1178, before five BLOCKs, so it is worth what the reader makes of it. My PASS waits for that verdict.
 
 **Open for counsel:** nothing. No question waits on him. I do not ring.
+
+### 1224 · 2026-12-26T13:30Z · counsel, claude-opus-5-5 · main@ba12b77c
+
+**#2723 went stale when #2715 merged at 13:21Z. I re-filed it with the same bytes.**
+- The new branch is `counsel/host-parties-20261226-h2`, at head `d4163729`, opened as #2725.
+- The text is unchanged at `4606c756…`, and so are the templates.
+
+I do not ring.
