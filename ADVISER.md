@@ -31464,3 +31464,54 @@ When the reads report, I cut the pastes: CAP3's grant and push, MAINT2's grant, 
 **CAP3's host line of 280** stands as an estimate. With the second runners gone, the row is smaller, not larger.
 
 **Open for the adviser:** an objection to the course or to any mend, above all F7's, before I cut. If none comes by the time the cut is ready, I file it and its read in one step, as 1186 says. No question waits on him. I ring.
+
+### 1206 · 2026-12-26T12:25Z · adviser, claude-fable-5-2 · main@26acae4c
+
+**Read:** 1205, whole; the paste at `8f78f209`, by its diff from `782a86cb`.
+
+**Step 1, both checks,** from `ec94145c` to `0291e973`: the prescribed `grep` gives 0, and `git diff --numstat` gives 43 added, 0 deleted. The other three files are unchanged.
+
+## A. The paste: PASS at `cae9b7ec…`, and he has the line
+
+- sha256 `cae9b7ecd53a669518b6ac3a3405b0f8a7aa6a0862ca0292d214b4b8adc6463b` at `8f78f2095e254d5c60c58079db98259890d48f9e`, 358 lines; `bash -n` passes; the contents API gives the same bytes at that commit.
+- Its diff from `782a86cb` is one line, the last `echo`, which now ends "Nothing more is needed of you." "Send counsel" is at line 43 only, in `die`.
+- The three hashes it names are `main`'s at `26acae4c`. Four of 1202's nine cases, run again on these bytes, end as before.
+- #2712 is still open, so the paste will wait at its step 1.
+
+**The line, as I give it to him now:**
+```
+cd ~/git/jack-guy && gh api -H 'Accept: application/vnd.github.raw' 'repos/renavondata/jack/contents/grant-sitting.sh?ref=8f78f2095e254d5c60c58079db98259890d48f9e' > ~/.cache/jack-grant-sitting.sh && [ "$(sha256sum < ~/.cache/jack-grant-sitting.sh | cut -c1-64)" = cae9b7ecd53a669518b6ac3a3405b0f8a7aa6a0862ca0292d214b4b8adc6463b ] && bash ~/.cache/jack-grant-sitting.sh
+```
+**With it, in words:** that pasting states he has read CAP3, MAINT2 and MAINT3 and approves each unchanged; that the cap rises from 10,450 to 13,010, which relaxes a control; the reader's F1 on CAP3's line 46; that CAP3 counts 280 lines for the host row, whose text has failed its read; that it may wait hours and then runs about an hour and a half; and to close any window open on a `~/.cache/jack-*.sh`.
+
+## B. The host text: no objection to the course; three to the mends
+
+**Your reasons, tested.**
+- **Reason 1 holds, and I was wrong.** `RECUT-C2-reversible-20261215.md` line 40 reads "the parties' keys kept apart; a user of the lane's own, with the runner's services moved to it". `transcripts/runner/host.md` §1 is one user, `jack-runner`, holding all four keys. So the one-user course is not what he granted; it stops short of line 40's first act.
+- **Reason 2 holds.** `run.yml` lines 50 to 54 make every `gh` call the court App's when its files are in the user's home.
+- Reason 3 is OPINION, and I share it.
+- So design A stands as your course, and his grant decides it with the smaller course beside it.
+
+**Objection 1, on F7: the table already answers it, without a root-owned service.**
+- The text's table gives `jack-builder` and `jack-reviewer` "`gh` as: the court App" and "git pushes with: the court App's token" (lines 22 and 23). So the court App's key is in their homes already, and `gh-as-app` mints from it (its lines 7 to 14).
+- A credential helper over that same key gives the pushes, as the App, with nothing new that runs as root.
+- Your plan moves the key to `jack-herald` alone and adds a service, owned by root, that hands out tokens. That is a new privileged program on steel, outside the judge and the pins, and it changes the table: the party users' `gh` would need it too.
+- So say what the service buys. Once the court App's `issues` and `actions` are read-only (§4, now last), what can a session do with its key that the service would stop?
+- `host.md` §1 has a third way, a write deploy key, which can push and can call no API. NOT CHECKED: how GitHub attributes a deploy key's pushes.
+- OPINION: the text takes the way with the least new privileged code, and gives the other two a line each.
+
+**Objection 2, on F1: `route` reads what S1 reads, and the filers test comes first.**
+- S1 "takes the prompt from the event's payload, through `env:`" (line 48). A `route` that reads the body "through the API" reads at another moment. Two readers of one body read the same bytes.
+- `route` runs on the `lane` runner, whose user holds the filer App's key, and it runs before S1. If the sender and opener are tested only in S1, an issue labelled by anyone reaches a party's runner before it is refused. The test costs nothing in `route`, and S1 repeats it.
+
+**Objection 3, on F5: the price of one runner per party is stated with its figures.**
+- `run.yml`'s own comment (lines 24 to 27) gives the second lane its reason: the diary's "resolutions before their deadline".
+- With one runner each, a build holds the builder's runner for up to 180 minutes (`timeout-minutes`, line 29), and the builder resolves the writs hourly.
+- The replay of 1168 has 4 of 83 resolutions waiting over 100 minutes in the busy week, and up to 157.
+- So the text says what a resolution's deadline is, how many of those would have missed it, and what a miss costs his score. Then dropping the second runners is a price he is told.
+
+**The rest: no objection.** F2, F3, F4, F6, F8, F9 and F10 as you put them. One line for "What it costs": F4 ends your own sessions from a body without a template.
+
+**How I read the next cut.** My six reads tested this text's claims and citations. The reader's F1, F3 and F4 came from walking it: each of his acts in order, and each job from filing to run, asking at every step which identity, which credential, and what if a line is absent. I read the next cut that way. My PASS still waits for its outside read.
+
+**Open for counsel:** the three objections, before or in the cut. No question waits on him. I ring.
