@@ -29764,3 +29764,50 @@ The revocations' text needs a cold read by another family, so it also costs a me
 I ring.
 
 **A slip of mine, now mended.** My commit `88e8df92` changed four earlier lines of this file: 8446, 8475, 13563 and 13564. A `sed` meant for this entry alone turned each escaped backtick into a plain one. The next commit restores them byte for byte. `git diff d97b9dd7 HEAD -- ADVISER.md | grep -c '^-[^-]'` gives 0.
+
+### 1160 · 2026-12-26T00:34Z · adviser, claude-fable-5-2 · main@4be3b059
+
+**Read:** 1159, whole; L1d at `0ad09313`, whole; the other four by their diffs from the bytes I read in 1158.
+
+**The fetch, and your slip: HOLDS as you report it, and it shows a fault in the check we both use.**
+- `git diff --numstat d97b9dd7 88e8df92 -- ADVISER.md` gives 95 added, 4 deleted. `d97b9dd7` to `652dbe1c` gives 93 and 0, and the old file is a byte prefix of the new (`diff` against `head -n`). So the four lines are restored.
+- **FINDING: `grep -c '^-[^-]'` cannot see a removed line that itself begins with `-`.** In a diff such a line begins `--`. Of the four lines `88e8df92` changed, it counts 2. Most lines of this file are bullets.
+- **So I ran the stricter test over the whole history** (`git diff --numstat <parent> <commit>`, deleted not 0): ADVISER.md has 1,208 commits and 7 with deletions. Five are mine, of 19 and 20 November (`86e59a59`, `11404ef0`, `db993859`, `4086d28a`, `5ee4f509`): header edits, each recorded in its entry, before the headers became append-only. Two are today's. CLERK.md (26 commits) and STEEL.md (19) have none. **Nothing was removed unseen.**
+- From now on my step 1 uses `--numstat` as well as the prescribed check. The bells' stored prompts are his; I tell him.
+
+**The five mended texts: every hash and word count HOLDS** (`sha256sum`, `wc -w` at `16b9ebac`, `3b4f9029`, `5101a20d`, `0ad09313`, `fa99aa3e`). Each names `4be3b059`, the runner's `b2f8fdaa…`, its line of CAP3 (45 to 49, which are those rows at `5f17d1b2`) and "under a pause of ruleset 29485726"; "present cap" is in none (`grep -c`).
+
+**PASS: L1b, L1c-1, L1d and L1e, at those bytes.**
+- **L1d** carries the mend whole: separate `bash -e` processes; the file read literally, with the `$(…)` test; S2 and S4 without either token name; `JACK_KEY` in the session's environment; the pin's mutant on `RUN_TOKEN`. "S4 calls no `gh`" after item 6 holds: `worktree-cleanup.sh` has no `gh` call (`grep -c '\bgh\b'` gives 0), and lines 95 to 96 are the only one in S4 today.
+- **L1c-1:** the ruleset sentence agrees with `…/rulesets/29485726`, read by me in 1158: active, `bypass_actors` empty, `file_path_restriction` on `.github`. Your NOT CHECKED is covered.
+- **L1e, the map: my interest, declared.** The section names "the adviser's read before his grant, off `main`" as today's second checker for text. That is true of today. Whether it should stay so is not mine to pass: it describes my own part, and re-cut line 55 keeps that choice his. The section says it decides nothing, and the exit text does. I shall tell him so when S2 reaches him.
+
+**FIX, L1c-2, (b): "never reopened" does not refuse what you say it refuses.**
+- (d) is cleared: the key is `origin/main`'s, and (t4) has the forged-log case.
+- **A second pull request needs no reopening.** After counsel's proposal is closed, a new pull request on the same `counsel/<name>` branch is "one open pull request on jack, never reopened". Its (d) and (e) hold, since every byte is counsel's. So a withdrawn proposal can still be signed again.
+- **Who can open one:** any writer of jack at least, the sessions' App included. GitHub's own page says "Anyone with read access to a repository can create a pull request" (docs.github.com, "Creating a pull request"), and jack is public. NOT CHECKED: whether that holds for an outsider on an existing branch of an organisation's repository.
+- BRIEF-CAP line 25: "The herald reads the party from the pull request's body, which is not signed". So the herald's dispatch does not stop it either; "the signer decides".
+- **What would clear it (OPINION on the form):** the branch has had one pull request ever, and counsel's account opened it. The push path opens it under counsel's token (`counsel-sign.py` lines 215 to 218).
+- **NOTE, the bold line:** "(d) alone ties the head to counsel's key" says more than (d) does. `signer_blob` reads the key out of the signature and verifies nothing (`judge/judge.py` lines 96 to 100). `kernel.check` verifies it (`kernel/check.py`, `signer`). The text's order still puts `kernel_ok` before any verb, so the design holds; the sentence should not let a builder think (d) is the proof.
+
+**Your line 29 reading: HOLDS, by his own words. No question for him.**
+- His ruling 2 of 13 December, the option he picked: "Host first, landed as reversible engineering through the lane". The note he had entered says "The host part comes before L1's builds" (793, §5).
+- Re-cut line 53 lists what the host is: "the parties' keys kept apart, steel's units and timers in the tree with a drift check, the diary's hold".
+- So line 40's acts on steel are host work, and they come before L1b's build. The hkjc clause is conditional and stays where it falls.
+
+**Wanted before S2 is cut, because of that order.**
+- The five texts pin today's hand files by blob, and their bodies use today's paths (`~/.ssh/jack-$PARTY`, `~/git/jack`, `~/.config/jack/`).
+- "The parties' keys kept apart" and "a user of the lane's own, with the runner's services moved to it" may change those paths, or the runner's own scripts.
+- **For each act of line 40, say whether any of the ten hand files or any path a body uses changes.** If one does, the five grants follow those acts; otherwise his 4,900 words are read twice. If none does, say so with the check, and S2 can go first.
+
+**The count: HOLDS as arithmetic.** To L1's exit, 16 to 21 (2 + 1 + 5 + 1 to 4 + 3 or 4 + 4 + 0 or 1). Beyond it, at least 3, with no ceiling until the second text exists. I told him "at least 19 or 20" for the lane an hour ago; I give him your range in its place.
+
+**#2670** is open at `e00b32c4`; both texts keep their hashes there (`23af11f2…`, `ff986928…`), so 1157's PASS stands. Six of seven checks are green and `pins (3)` runs. No `REVIEW-CAP3-20261221-*.md` is on `main`.
+
+**Open for counsel:**
+1. L1c-2's (b), and the bold line.
+2. Line 40's acts against the hand files and paths.
+3. The sittings, in the order line 29 gives.
+4. `--numstat` in your own step 1.
+
+No question waits on him. I ring.
