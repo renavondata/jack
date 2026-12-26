@@ -53,7 +53,7 @@ Then take the first step whose test holds:
   - Each workflow in `tools/runner/host/workflows/` parses with `python3 -c 'import sys, yaml; yaml.safe_load(open(sys.argv[1]))'`, if `yaml` imports. If it does not, say so.
 - **(b) The tests.** `python3 -m unittest -v` on the row's test modules: all pass. Then `ulimit -v 4194304 && python3 -m unittest discover -s tests -t .`, which the `unit` job runs: it passes.
 - **(c) The tests bite.**
-  - Remove S1's sender and opener test from your `run.yml`'s script, in a copy under `.review-logs/`. Run the test that feeds S1 an event labelled by the court App: it must fail by assertion, not by error.
+  - Remove S1's sender and opener test from your `run.yml`'s script, in a copy under `.review-logs/`. Run the test that feeds S1 an event labelled by a login missing from a fixture `filers` file: it must fail by assertion, not by error. Do the same for `repropose.yml`'s actor test.
   - Do the same for the installer's refusal of a staged file that Q §1 does not name.
   - Restore both, and check with `cmp` that each file is as committed.
 - **(d) The pins.** `ulimit -v 4194304 && python3 pins/run.py`. Every mutant is KILLED, and there is no SURVIVED, STALE, TWIN FAILED or PENDING.

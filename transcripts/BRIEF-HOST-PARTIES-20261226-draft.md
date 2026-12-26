@@ -28,22 +28,25 @@ There are five system users, each with no password, a `nologin` shell and a home
 - **Clones and sessions.** Each user holds its own clone of jack. Only the builder and the reviewer hold `opencode`, its configuration and `.env`, each with a throwaway data directory per job.
 - **His login stays off the jobs.** No user but `g` holds his SSH key or his `gh` login, and `g` runs no runner. So no job on steel pushes as his login.
 - **The keys are moved, not copied,** and each moved file's hash is checked. The keys of `builder-1`, `reviewer-1` and `counsel-1` go to no home; the exit's text revokes them.
-- **The runners.** Five runners replace today's three. Each unit's memory cap is set in the paste from the peak that his steel session reads from today's units, or else no cap is set.
-- **A second runner for a party.** By the same measurement, the paste may register a second runner for the builder or the reviewer, labelled with the party and `build`, for its long work. A party without one has its single runner carry both labels.
+- **The runners.** Five runners replace today's three.
+- **Their memory caps.** The installer, as root, reads each of today's units' `MemoryPeak` (`systemctl show -p MemoryPeak`) before it stops them, and prints the readings. It sets each new unit's cap to the peak of the unit whose jobs it takes, rounded up to a whole GB, or sets none where no peak was recorded. No act of his is needed for this.
+- **A second runner for a party.** The installer registers a second runner for the builder or the reviewer, labelled with the party and `build`, for its long work, only if steel's `MemTotal` less the sum of all the caps is still at least 9 GB (STEEL.md line 282). A party without one has its single runner carry both labels.
 
 ## 2. Who may start a run
 
 - **The filer App** is a second GitHub App, with issues and actions write, installed on the runner only. Its key lies only in the homes of `jack-herald` and `jack-lane`, where no session runs.
 - **`run.yml`'s `runs-on`** asks for the party's label, with `build` beside it when the issue carries `build`, as line 28 does today.
-- **`run.yml`'s `if:` keeps its label test alone.** S1's script does the rest, so that a test can run it. It reads the label's sender and the issue's opener from the event, through `env:`, and runs only if each is the filer App or `assize-reviewer`.
+- **`run.yml`'s `if:` keeps its label test alone.** S1's script does the rest, so that a test can run it. It reads the label's sender and the issue's opener from the event, through `env:`, and runs only if each is a login listed in `~/.config/jack/filers`. That file is outside jack's tree, so no proposal reaches it. The installer writes it from the staging directory, where he puts two lines: the filer App's bot login, as GitHub gives it when he creates the App, and `assize-reviewer`.
 - **S1 also refuses:**
   - an issue whose body was ever edited. This is GraphQL's `lastEditedAt`, and it covers the courier's interval between filing and `then_labels`;
   - a `key:` that is not its own user's.
 - **S1 takes the prompt** from the event's payload, through `env:`, never inline in a `run:`.
-- **`repropose.yml`** runs only when its actor is the filer App. Its fallback filing moves to a second job on the `lane` runner.
+- **`repropose.yml`'s script** runs only when its actor, read through `env:`, is a login listed in `~/.config/jack/filers`. The test is in the script so that a test can run it, as for S1. Its fallback filing moves to a second job on the `lane` runner.
 - **`diary.yml`** files as the filer App, and **`herald.sh`** dispatches as the filer App.
 - **`counsel-requests` gains a ruleset.** It restricts creation, update and deletion, with Organization admin as its only bypass. That closes route 4 only because §1 keeps his login off steel.
-- **Left open:** a merged proposal that changes another party's template under `transcripts/`, which is in all three parties' paths. It is signed on `main`'s log, and so seen, but it is not refused.
+- **Left open:** two routes, each signed on `main`'s log, and so seen, but not refused.
+  - A merged proposal that changes another party's template under `transcripts/`, which is in all three parties' paths.
+  - A merged proposal that changes the filers' own code. That is `herald.sh` after this row, and the diary's body after L1e. It is lane code in a builder's path (`judge/scope.json`), so such a change can file a run as the filer.
 
 ## 3. The row
 
@@ -58,7 +61,7 @@ There are five system users, each with no password, a `nologin` shell and a home
   - a local branch of `g`'s checkout that is ahead of `origin`.
 - **The workflows as changed** go in `tools/runner/host/workflows/`: `run.yml`, `repropose.yml`, `counsel.yml`, `counsel-sign.yml` and `diary.yml`. Each is read from the runner only at `b2f8fdaa…`, and differs from it only as §1 and §2 say. `tools/runner/workflows/` stays the pieces' own path. L1b to L1e are cut again from these files.
 - **The tests** run S1's script and the installer on fixtures. The builder also records one live GraphQL read of `lastEditedAt` for the build's own issue, and the reader checks that it is null.
-- **The pin** is the reviewer's, in `pins/lane.py`: `run_only_from_filer`. Its mutant drops S1's sender test; its twin feeds S1 a fixture event labelled by the court App, which is refused.
+- **The pin** is the reviewer's, in `pins/lane.py`: `run_only_from_filer`. Its mutant drops S1's sender test; its twin feeds S1 a fixture event labelled by a login not in a fixture `filers` file, which is refused.
 - **Size.** The tests are estimated at 150 lines, 273 when scaled by 1.82. **Bound: 280 counted lines.** That is the host row's line in `BRIEF-CAP3-20261221-draft.md` as cut again on 26 December, within its rows' bound of 12,758. Until CAP3's push lands, BRIEF-CAP2's 10,368 binds, and the row waits.
 
 ## 4. His acts, in order
@@ -70,7 +73,7 @@ There are five system users, each with no password, a `nologin` shell and a home
    - read what the court App holds, and set its `issues` and `actions` write to read. Then GitHub itself refuses routes 1 to 3, and also a session's dispatch of `diary.yml`.
    - **This loses no call the hands make.** On jack, the hands call `gh pr` `checks`, `close`, `comment`, `merge`, `view`, `create`, `edit` (titles only) and `list`, and they read `actions/runs` (`tools/runner/herald.sh`, `tools/jack`). GitHub allows issue comments under pull-request write. The herald's one other call, `gh workflow run` on the runner, becomes the filer's. NOT CHECKED: a session's calls outside the verbs. They would be refused, and seen.
 3. His `decision grant` of the filer App, a capability grant as seq 2131's was.
-4. **After the row merges,** one paste on steel as root: the installer at `main`'s hash, with the staging directory he fills, and then the check. It fetches the five runners' registration tokens with his login.
+4. **After the row merges,** one paste on steel as root: the installer at `main`'s hash, with the staging directory he fills, and then the check. It fetches the runners' registration tokens with his login: five, or six or seven with §1's second runners.
 5. **One paste to the runner:** the five workflows to its `main`, and `counsel.yml` and `counsel-sign.yml` to `counsel-requests` as well, since a push there runs that branch's copies (re-cut line 50). It goes under a pause of ruleset 29485726.
 6. **One `fix`** stating items 2, 4 and 5, or one for each.
 

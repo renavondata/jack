@@ -32,11 +32,11 @@ Q is `transcripts/BRIEF-HOST-PARTIES-20261226-draft.md`. R is `transcripts/REVIE
 
 **Questions.** For each finding, give the file and line, what is wrong, and Q's sentence or the code's line that shows it.
 1. **Q §2: who may start a run.**
-   - Does S1's script refuse unless the label's sender and the issue's opener are each the filer App or `assize-reviewer`, both read from the event through `env:`?
+   - Does S1's script refuse unless the label's sender and the issue's opener are each listed in `~/.config/jack/filers`, both read from the event through `env:`?
    - Does it refuse an issue whose `lastEditedAt` is not null?
    - Does it take the prompt from the payload, through `env:`?
    - Does it refuse a `key:` that is not its own user's?
-   - Does `repropose.yml` run only for the filer App as its actor, with its fallback filing as a second job on the `lane` runner?
+   - Does `repropose.yml`'s script run only when its actor is listed in `~/.config/jack/filers`, with its fallback filing as a second job on the `lane` runner?
    - Do `diary.yml` and `herald.sh` act as the filer App?
    - Does any `${{ … }}` of the event reach a `run:` other than through `env:`? That is a BLOCK.
 2. **Q §1: the installer.**
