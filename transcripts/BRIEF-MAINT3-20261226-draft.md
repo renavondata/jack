@@ -36,18 +36,18 @@
 4. **Nothing else changes.** `tools/entry.py`, `kernel/`, `judge/` and every other template stay as they are.
 
 **Tests,** in `tests/test_jack*.py`, on fixture repositories as `tests/test_jack.py` makes them:
-- (t1) the single verbs' entries, and their commits but for `ts`, are byte for byte what they are today;
+- (t1) the single verbs' entries and their commits, but for `ts` and `sig`, are byte for byte what they are today;
 - (t2) `v_merge` on a fixture where the herald's log and the head's log differ runs the full check, and refuses an entry that the head's log does not admit;
 - (t3) a verb that appends twice checks its second entry against the state after the first;
 - (t4) a batch whose last line the kernel refuses writes nothing to `log.jsonl` and makes no commit;
-- (t5) a batch's entries equal, but for `ts`, the entries that the same lines give through single verbs;
+- (t5) a batch's entries equal, but for `ts` and `sig`, the entries that the same lines give through single verbs;
 - (t6) the master key's batch is refused.
 
-**The pin** is the reviewer's, in `pins/lane.py`: `append_checks_the_line`. Its mutant appends without the `check_entry` call; its twin is (t4)'s refusal. `EXPECTED` (`pins/pins.py` line 689) rises by one from its value on `main` when the build starts.
+**No pin.** The tests stand alone, as for MAINT2's row. No session of this row writes under `pins/`.
 
 **Acceptance.**
 - **Size.** About 90 new counted lines, 164 when scaled by 1.82. **Bound: 170 counted lines.** That is this row's line in `BRIEF-CAP3-20261221-draft.md`, within its rows' bound. Until CAP3's push lands, BRIEF-CAP2's 10,368 binds, and the row waits.
-- **Speed.** On a fixture log of 10,000 entries, `tools/jack forecasts` with 150 lines makes one whole pass, not 300. The test counts the calls of `check_entry`: at most 10,000 + 150.
+- **Speed.** On a fixture log of 200 entries, `tools/jack forecasts` with 20 lines makes one whole pass, not 40. The test counts the calls of `check_entry`: at most 200 + 20. The size costs seconds, and the property is the same at any size.
 
 ## 3. Its templates
 

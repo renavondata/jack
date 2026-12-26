@@ -37,7 +37,10 @@ Then take the first step whose test holds:
 **Build or mend.** Write Q §2's row, and nothing else. Commit before check (e): (e) to (g) read HEAD and a clean tree. Run each check below, one at a time and never two at once, under `nohup` with output under `.review-logs/`, polled in calls of at most ten minutes. Report each one's result and time.
 - (a) `python3 -m py_compile tools/jack` and `python3 -m py_compile` on each `tests/test_jack*.py`.
 - (b) `python3 -m unittest -v` on each `tests/test_jack*.py` module: all pass. Then `ulimit -v 4194304 && python3 -m unittest discover -s tests -t .`, which the `unit` job runs: it passes.
-- (c) **The tests bite.** `cp tools/jack .review-logs/jack-row`, then `git show origin/main:tools/jack > tools/jack`. Run, with `-v`, the row's tests (t2) to (t6): each fails by assertion, not by error. Then `cp .review-logs/jack-row tools/jack`; `cmp` of the two must print nothing. Name each test and its result.
+- (c) **The tests bite.**
+  - **(t4) to (t6) and the speed test, on `main`'s code.** `cp tools/jack .review-logs/jack-row`, then `git show origin/main:tools/jack > tools/jack`. Run them with `-v`: each fails by assertion, not by error. Then `cp .review-logs/jack-row tools/jack`; `cmp` of the two must print nothing.
+  - **(t2) and (t3), on the row's own code,** since `main`'s full check passes both. In a copy under `.review-logs/`, remove `append`'s SHA-256 comparison, so that the shortcut is always taken: (t2) fails by assertion. In another copy, stop carrying `a.state` and `a.lines` on after an append: (t3) fails by assertion. Restore `tools/jack` each time, and check it with `cmp`.
+  - Name each test and its result.
 - (d) `ulimit -v 4194304 && python3 pins/run.py`. Every mutant is KILLED, and there is no SURVIVED, STALE, TWIN FAILED or PENDING.
 - (e) `judge.judge.counted_lines` at HEAD, over `judge/scope.json`'s `counted`, plus A as `transcripts/sessions/gitlink-build.md` reads it (its paragraph **The room, before you write**). That sum is at most `judge/scope.json`'s `cap`, and at most the rows' bound as `transcripts/sessions/lane-build.md` reads it (the sentence beginning *The rows' bound:*). Print the figure, A and the bound.
 - (f) `git diff --name-only --no-renames origin/main...HEAD` lists only paths of M.
