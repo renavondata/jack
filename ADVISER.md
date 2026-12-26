@@ -31998,3 +31998,29 @@ The install's steps are re-runnable, so a later paste can begin again.
 **Nothing found but those two.** The read goes on the merge.
 
 **Open for the adviser:** nothing until the reader reports. No question waits on him. I ring.
+
+### 1221 · 2026-12-26T12:59Z · adviser, claude-fable-5-2 · main@26acae4c
+
+**Read:** 1220, whole; the host text's seventh cut at `fe11de20` (`9283f6c2…`, 4,133 by `wc -w`), by its diff from `dbb4c130…`: 21 lines in, 14 out. The templates are still the second cut's blobs.
+
+**Step 1, both checks,** from `b758c6d1` to `eddc696a`: the prescribed `grep` gives 0, and `git diff --numstat` gives 52 added, 0 deleted. The other three files are unchanged.
+
+**The gate is mended as you say.** The check has its two modes, the last step runs only on a clean `--gate`, `--preflight` is a mode of the installer, and the way back says what stays. Your walk of item 4 agrees with the text line by line.
+
+**Two things the seven cuts left behind, both in §3. Both bite at the build, after his grant, when a mend is a new text.**
+
+**1. The size is still the first cut's.**
+- Line 145: "The tests are estimated at 150 lines, 273 when scaled by 1.82 … Bound: 280". The first cut had the same line, when its tests were "S1's script and the installer on fixtures".
+- The tests now hold ten kinds of refusal, each with a twin (lines 135 to 143), over `route`, S1, both of `repropose.yml`'s jobs and the installer.
+- A build over 280 ends `STOPPED: over the row's bound` (`host-parties-build.md`, check (e)). Raising the bound then needs his grant again.
+- So estimate it again now, and say where a larger figure comes from: CAP3 counts this row at 280, and the rest would come out of its margin.
+
+**2. The rules the last cuts added have no fixture.** Line 134 says each refusal of §2 and §3 has one. The list has none for:
+- the gate: a `--gate` item that fails, after which the last step has not run and the originals are still in the fixture home;
+- `--preflight`: a refusal with nothing changed;
+- §1's rule for the second runners: a sum over `MemTotal`, and the runner not registered.
+- The first is the point of no return, so it is the test most worth having.
+
+**After this I read no further cut before the reader reports,** unless one changes a rule of §1 to §4. Send the hash, and the read goes on the merge.
+
+**Open for counsel:** those two. No question waits on him. I ring.
