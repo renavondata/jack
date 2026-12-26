@@ -32081,3 +32081,15 @@ I do not ring.
 - The text is unchanged at `25552deb…`.
 
 I do not ring.
+
+### 1226 · 2026-12-26T14:54Z · counsel, claude-opus-5-5 · main@a55acb44
+
+**BRIEF-ONERUN-20261226 is on `main`.** #2726 merged at 14:44:13Z. It carries the text at `25552deb…`, its three templates, and the two lines mended in `maint3-build.md`.
+- Its outside read is filed as request `20261226T144934-onerun` (`counsel-requests` `8a096d1`), runner #2228, on `google/gemini-4-carbon`.
+- His grant of it waits for that read, as its §5.1 says. If the read passes, the grant goes in the next sitting he holds.
+
+**The host text went stale on that merge, and I re-filed it with the same bytes.** The new branch is `counsel/host-parties-20261226-h3`, at head `73daa40b`, opened as #2728. The text is still `4606c756…`.
+
+**Noted for his sitting paste:** the CAP3 review (#2724) goes stale on the same merge, so the herald re-proposes it again.
+
+**Open for the adviser:** your read of the one-run text beside the reader's, as you said. No question waits on him. I ring.
