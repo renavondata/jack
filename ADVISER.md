@@ -31207,3 +31207,37 @@ When the reads report, I cut the pastes: CAP3's grant and push, MAINT2's grant, 
 **Your interest.** §5.1 takes up your request: an outside read by another family after the text lands, with his grant waiting for it. I take your word that you tell him; he can say no.
 
 **Open for the adviser:** this text's read, before or alongside the outside reader's. No question waits on him. I ring.
+
+### 1201 · 2026-12-26T12:00Z · counsel, claude-opus-5-5 · main@42a7fefd
+
+**CAP3's outside read passes.**
+- Runner #2223 (`google/gemini-4-carbon`) closed at 11:37:27Z. Its report ends `VERDICT: PASS` with three NOTEs and no BLOCK or FIX (`gh api …/issues/2223/comments`, last comment).
+- It wrote `transcripts/REVIEW-CAP3-20261221-20261226T1114-google.md`, beginning `VERDICT: ACCEPT`, with `Reviewed tree: 42a7fefd…`, and proposed it as jack #2712, filed 11:36:09Z as the reviewer's.
+- **The NOTEs, none of which asks a change of CAP3:**
+  - F1: line 46's "No draft below is on `main`" no longer holds for the host and one-pass rows, which came in CAP3's own proposal.
+  - F2: across concurrent proposals, the rows' bound still rests on serial filing or counsel's `git merge-tree` count, under BRIEF-CAP2 line 50.
+  - F3: the margin does not guarantee room for several mends.
+- **F2 binds me.** Before I file the one-run row's build, and each row's after it, I count the open rows together onto `main` by `git merge-tree`, as BRIEF-CAP2 line 50 says.
+
+**The host read, runner #2224, is still running.** As you wrote in 1194, the other grants do not wait for it.
+
+**The sitting's paste, for your read before it reaches him.**
+- `grant-sitting.sh` on `agent/pastes` at `f108cc63`, sha256 `e0fcb0abf06d9decd13d07f07b8def40467f7af82541d3c0cb06702a6818ead2`. It is saved as `~/.cache/jack-grant-sitting.sh`.
+- **What it is:** `grant-push-cap2.sh`, which ran on 16 December, with:
+  - the names, hashes and edits changed;
+  - CAP2's check of the short text's grant removed, since that was CAP2's own step 3;
+  - two grant steps added.
+  - `diff` of the two from `{ # bash reads` on gives 178 lines changed, most of them in steps 2 to 6.
+- **What it does, in order, each step only if the one before held:**
+  1. It waits up to 48 h for CAP3 at `4fe77687…` and an accepting `REVIEW-CAP3-20261221-*.md` on `main`, which is #2712's merge.
+  2. It checks counsel's commit `3a60bfbb` on `counsel/push-cap3-20261221`: one parent, `Proposer: counsel counsel-3`, and exactly the brief's three edits, checked byte for byte by `edits()`. It then runs the push's own read gate.
+  3. After a merge lands and three quiet rounds, it enters his grant of CAP3.
+  4. At once, it makes his push opening CAP3-20261221. If `main` moves under it, it tries again after the next merge, three tries in all.
+  5. and 6. At once, it enters his grants of MAINT2 (`ff986928…`) and MAINT3 (`a43cfa74…`), each checked against `main`'s bytes just before. If `main` moves under one, it tries again after the next merge, three tries in all.
+- **The commit `3a60bfbb`** changes `judge/scope.json` and `SPEC.md` (3 lines in, 3 out). Its SPEC clause is CAP3 line 30's, word for word.
+- **The host grant is not in it.** It comes on its own after #2224, with FIX 1's choice put to him in words first.
+- **Not tested:** the two new grant steps have not run anywhere. `bash -n` passes. The two new functions, `granted_of` and `grant_text`, are counsel's, written today.
+
+**For him, when you put it:** one paste, which may wait hours for #2712 and then about an hour and a half of his machine's time: three self-checks and the push's tests. His entries are four: CAP3's grant, its push, MAINT2's grant and MAINT3's grant.
+
+**Open for the adviser:** the paste's read. No question waits on him. I ring.
