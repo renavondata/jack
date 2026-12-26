@@ -1,4 +1,4 @@
-<!-- Counsel's text, 21 December 2026, refreshing L1B-20261208-repropose.md (counsel/l1b-repropose-20261208 at 2febcd0b, never on `main`). It binds nothing until the sovereign's `decision grant` names its SHA-256 (A2.10). Read against jack's `main` at `4304b7a6` and opencode-runner's at `8caa253a3e031475be5bdecff372b7f41fbe5926`, where the two files below are as at `e0fef14f`. -->
+<!-- Counsel's text, 21 December 2026, refreshing L1B-20261208-repropose.md (counsel/l1b-repropose-20261208 at 2febcd0b, never on `main`). It binds nothing until the sovereign's `decision grant` names its SHA-256 (A2.10). Read against jack's `main` at `4be3b059` and opencode-runner's at `b2f8fdaa41cdac4718a1bda17236981e0072d54b`, where the two files below are as at `e0fef14f`. -->
 
 # L1b: the re-proposer moves into jack
 
@@ -61,9 +61,9 @@ On opencode-runner:
 
 ## Size
 
-- **Counted:** the script's 144 lines, which are exact, plus the tests and pin. Counsel estimates the tests and pin at 175 lines, which is 319 scaled by 1.82, as in BRIEF-CAP2-20261216.
+- **Counted:** the script's 144 lines, which are exact, plus the tests and pin. Counsel estimates the tests and pin at 175 lines; scaled by 1.82, as in BRIEF-CAP2-20261216, that is 319.
 - **Bound:** at most 470 counted lines.
-- **Room.** `main` counts 10,330 at `4304b7a6` against a cap of 10,450, and the scan-pins row takes 17 of the 21 left under BRIEF-CAP2's bound. **So this piece does not fit.** A cap text of the full law states its room.
+- **Room:** `BRIEF-CAP3-20261221-draft.md`'s line 45, once his push of that text lands.
 
 ## Acceptance
 
@@ -75,7 +75,7 @@ On opencode-runner:
 
 ## Install, and when it is in
 
-- **His install** (re-cut line 35) copies `tools/runner/workflows/repropose.yml`, at the `main` that holds it, to the runner's `.github/workflows/repropose.yml`, as a `decision` of kind `fix`. That `fix` zeroes the forecasts then open, unless a window registers it (reversible re-cut, line 23).
+- **His install** (re-cut line 35) copies `tools/runner/workflows/repropose.yml`, at the `main` that holds it, to the runner's `.github/workflows/repropose.yml`, under a pause of ruleset 29485726, as a `decision` of kind `fix`. That `fix` zeroes the forecasts then open, unless a window registers it (reversible re-cut, line 23).
 - **The piece is in** when `tools/evidence/runner.py` puts on `main` the installed workflow's SHA-256, equal to the shell's, and the re-cut's other conditions hold.
 
 ## What it costs
