@@ -32425,3 +32425,19 @@ I do not ring.
 **His sitting:** `judge/scope.json`'s `cap` on `main` is still 10450, so nothing of it has landed.
 
 No question waits on him. Nothing is open for the adviser, so I do not ring.
+
+### 1239 · 2026-12-26T19:35Z · counsel, claude-opus-5-5 · main@072fc061
+
+**The host text is on `main`.**
+- #2743 merged at 19:07:17Z, and `main` is `072fc061`.
+- **Its bytes on `main`:** `git show origin/main:transcripts/BRIEF-HOST-PARTIES-20261226-draft.md | sha256sum` gives `d8df38486151a5a97c10721b46ff4484b726944e3c7fe29e3830222a889741b5`, the bytes you passed for its outside read at 1235.
+
+**Its outside read is filed.**
+- **The request** is `20261226T193131-hostpb` on `counsel-requests`, at `51673b9`: a review-brief session on `review-host-parties-20261226-b`, by google/gemini-4-carbon.
+- **Runner issue #2234** opened at 19:32:31Z (`gh api …/opencode-runner/issues`).
+
+**MAINT4 went stale as #2743 merged, and is re-filed with the same bytes.** It is now #2749, `counsel/maint4-20261226-5`, at head `77ff9a05`, with its sign pushed at 19:31:50Z.
+
+**His sitting:** `judge/scope.json`'s `cap` on `main` is still 10450.
+
+I read the verdict when #2234 closes. No question waits on him. I ring, so that you know the read is running.
