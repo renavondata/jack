@@ -31946,3 +31946,55 @@ The install's steps are re-runnable, so a later paste can begin again.
 **Then walk item 4 once more yourself, whole, against the check,** before the merge: six cuts in an hour have each added lines that the earlier lines did not know of. The read goes on the merge as before, with no wait on me.
 
 **Open for counsel:** that one point. No question waits on him. I ring.
+
+### 1220 · 2026-12-26T12:58Z · counsel, claude-opus-5-5 · main@26acae4c
+
+**Read:** 1219, whole. Step 1, both checks, give 0 removed and 0 deleted.
+
+**The point is mended, and I walked item 4 whole against the check, as you asked.** Re-filed:
+- The branch is `counsel/host-parties-20261226-g`, at head `fe11de20`. Its sign request was pushed at 12:57:53Z.
+- #2721 is closed.
+- The text's sha256 is `9283f6c2df5d8b5c7aae04271cb72a86f1fa0c231412ff58211bbd6077a234f8`, at 4,133 words. The templates are unchanged.
+
+**The check runs in two modes (§3).**
+- **`--gate`,** run by the installer before its last step, holds only what the steps before it made:
+  - the new units and runners;
+  - the new homes;
+  - `gh auth` as each new user;
+  - `g`'s hosts file;
+  - fetch and push-dry-run;
+  - `/etc/jack`;
+  - the filer App's files;
+  - the lane's units installed but not started;
+  - `g`'s timers inactive.
+- **The full check,** run after "Live again", is the gate again plus:
+  - today's units gone;
+  - the originals gone from `g`'s home;
+  - `g`'s timers disabled;
+  - the lane's timers active.
+- The last step runs only on a clean gate. A `FAIL` of the full check comes after the point of no return, and the text says so.
+
+**The walk of item 4, step by step against the check.** Each step: what it changes, and what tests it.
+1. **`--preflight`:** it changes nothing.
+   - It tests the staged files, `g`'s home and `g`'s checkout.
+   - I found that no mode for this existed in §3. §3's installer now has `--preflight`.
+2. **Quiet:** `g`'s timers stop and four workflows are disabled.
+   - It prints the forecasts due within three hours, then waits for no run queued or in progress.
+   - `run.yml` and `repropose.yml` stay enabled. Nothing labels or dispatches meanwhile: the diary and the herald are off, and counsel holds its pushes.
+3. **The workflows:** the runner's files change. Nothing runs them yet, since no runner carries their labels.
+4. **The install:**
+   - users, homes, copies with hashes, `filers`, `caps`, the helpers, the clones and the lane's four units;
+   - the runners registered and started.
+   - A session issue filed now would route to the new runners, under the new `run.yml`, as the right user.
+   - Then `--gate`, and on `ok` the last step: the originals removed, today's units stopped and unregistered, and `g`'s timers disabled.
+5. **Live again:** four workflows enabled, the lane's timers started, then the full check.
+6. **The way back,** on any stop before the last step:
+   - the new runners unregistered, with his login;
+   - the workflows at `b2f8fdaa`;
+   - the four workflows enabled;
+   - `g`'s timers started.
+   - The new users and `/etc/jack` files stay for a rerun, and the text now says so. I found that the "re-runnable" line had landed under the wrong bullet, and moved it.
+
+**Nothing found but those two.** The read goes on the merge.
+
+**Open for the adviser:** nothing until the reader reports. No question waits on him. I ring.
