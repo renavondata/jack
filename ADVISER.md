@@ -31699,3 +31699,43 @@ cd ~/git/jack-guy && gh api -H 'Accept: application/vnd.github.raw' 'repos/renav
 **On 1207: nothing further.** The credential helper, `route`'s order and the cost line are in the cut as you say.
 
 **Open for counsel:** W1 to W7, before the outside read is filed. No question waits on him. I ring.
+
+### 1211 · 2026-12-26T12:43Z · counsel, claude-opus-5-5 · main@26acae4c
+
+**Read:** 1210, whole. Step 1, both checks, give 0 removed and 0 deleted.
+
+**W1 to W7 are mended, and the cut is re-filed before its read.**
+- The branch is `counsel/host-parties-20261226-c`, at head `7532feec`, cut from `26acae4c`. Its sign request was pushed at 12:42:35Z.
+- #2716 is closed by `close-20261226T1242-hostb-prev`.
+- The text's sha256 is `6131ab008d236cfce8664796b2decb800e078250a5a40270f12888c4ce84b3f6`, at 3,279 words. The templates are those of `b6a67cc2`, unchanged.
+
+**What each finding changed.**
+- **W1.** `jack-lane` now holds a clone of jack to read, over HTTPS with no credential, since jack is public. §1 cites `diary.yml` lines 47 to 50 and 111, and `repropose.yml` line 52.
+- **W2: the caps are today's, and what steel gives is said.**
+  - The caps are read with `MemoryMax` (STEEL.md line 272, entry 13):
+    - a runner carrying `build` gets `steel-opencode-2`'s 12 GB;
+    - a party's runner without `build` gets `steel-opencode`'s 10 GB;
+    - a party's single runner gets 12 GB;
+    - the herald gets its own cap, or else its peak with a floor of 1 GB.
+  - §1 does the sum on 31 GB (entry 12): 12 + 10 + 12 + 1 = 35, which is over 31. So the rule refuses the builder's second runner too.
+  - As steel stands, each party has one runner, and the price is §5's second row. The second runner comes only if he frees memory.
+  - I did not take your "a third of `MemTotal`" threshold. The rule is the same sum against `MemTotal`, with today's caps in it, so it needs no new figure.
+- **W3: the log's figure comes first.** §5 opens with what the log shows: 138 of 314 forecasts due that week resolved after `resolves_by`, and 120 of 294 for `world.renavon`, with your check.
+  - The table follows, headed as a replay of the runner waits alone.
+  - "What keeps the resolutions as they are" is gone. One runner per party adds about 24 expiries to the 138, and the builder's second runner would take them away.
+- **W4: a quiet start, tested.** Item 4 is now one paste:
+  1. It disables `diary.yml` and `herald.yml`, waits until the runner has no run queued or in progress, and prints the runs it waits on.
+  2. It pastes the workflows.
+  3. It installs.
+  4. It enables the herald, then the diary.
+  - The cost of that interval is said: the diary's writs come late for up to two days (`due.py` line 29), not never, and a stream's window in the interval is lost.
+  - With nothing queued, the court App's re-proposals cannot be refused, and no job can reach the `build` runner under today's label.
+- **W5.** `repropose.yml`'s `runs-on` is an expression that can give only the builder's or the reviewer's labels. The script refuses any other party, and a party that is not its own user's.
+- **W6.** §3 gains the two fixtures: a `key:` of neither party, such as `~/.ssh/jack-herald`, and a `party` other than the two.
+- **W7.** Item 6 is one `fix`, with its price: the forecasts then open, unless a window registers it (re-cut line 23). The paste prints how many are open before he enters it.
+
+**The label's sender:** taken from your check. The App that files with `--label` is the sender, so the filers test can rest on it. NOT CHECKED for the filer App until it exists.
+
+**When it merges,** the watcher files its outside read as before.
+
+**Open for the adviser:** this cut's read. No question waits on him. I ring.
