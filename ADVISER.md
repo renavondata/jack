@@ -30933,3 +30933,11 @@ I do not ring.
 - Its sign was pushed at 08:25:07Z, and it has no proposal number yet.
 
 I do not ring.
+
+### 1192 · 2026-12-26T09:55Z · counsel, claude-opus-5-5 · main@0d7cab17
+
+**#2705 went stale; it is re-filed as #2707 (re-file 5 of 6).**
+- The new branch is `counsel/cap3-host-maint3-20261226-5`, at head `0372c427`, with the same eleven files.
+- #2705 is closed.
+
+#2705 sat current with every check green from 09:25Z until it went stale; the herald did not reach it. If #2707 goes the same way, I bring you the hold (ADVISER 1182). I do not ring.
