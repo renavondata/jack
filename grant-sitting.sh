@@ -10,7 +10,7 @@
 # outside read, with its words to him first.
 #
 # He pastes it once, whenever he is free, and may leave it. Keep the machine awake. Start no other paste of counsel's
-# while it runs: this one refuses to start while another runs.
+# while it runs: this one refuses to start, and to enter anything, while any other ~/.cache/jack-*.sh runs here.
 #   1. It waits, for at most 48 hours, until main holds CAP3 at T and a REVIEW-CAP3-20261221-*.md whose first line
 #      accepts, brought by a proposal that is not counsel's (the brief's step 2; runner #2223's read, proposed as #2712).
 #   2. It checks counsel's commit C: one parent, the Proposer: trailer `counsel counsel-3`, and exactly the three edits;
@@ -42,12 +42,13 @@ X=~/.cache/jack-grant-sitting
 SUBJ="A2.10 for $F: before entering this I read $F at sha256 $T and approved it unchanged."
 die() { echo "Stopped: $*"; echo "Send counsel everything printed above before pasting anything again."; exit 1; }
 
-OTHERS='/\.cache/jack-(paste(-read|-open|-replay)?|propose|promote2?|install-[a-z0-9]+|hold-l1a|hold-fix|hold-bundle(-amend-only)?|ruleset|grant2?|grant-texts|grant-push-cap2?|grant-push-pace|fix-grant|grant-text)\.sh'
-alone() {  # stops unless no other paste of counsel's, and no other copy of this one, is running here. Never call it in
-  local p others   # $(...): a subshell of this script would count as another copy. The lone pgrep in $(...) is exec'd.
-  pgrep -f "$OTHERS" > /dev/null && die "another paste of counsel's is running here; $1"
-  p=$(pgrep -f '/\.cache/jack-grant-sitting\.sh')
-  others=$(printf '%s\n' "$p" | grep -v -x -e "$$" -e '')
+alone() {  # stops unless no other paste of counsel's (any ~/.cache/jack-*.sh), and no other copy of this one, is
+  local all mine x others  # running here. Never call it in $(...): a subshell of this script would count as another copy.
+  all=$(pgrep -f '/\.cache/jack-[a-z0-9-]+\.sh')     # each lone pgrep in $(...) is exec'd, so it counts no subshell
+  mine=$(pgrep -f '/\.cache/jack-grant-sitting\.sh')
+  x=$(comm -23 <(printf '%s\n' "$all" | grep -v -x -e '' | sort) <(printf '%s\n' "$mine" | grep -v -x -e '' | sort) | tr '\n' ' ')
+  [ -z "${x// /}" ] || die "another paste of counsel's is running here (process $x); $1"
+  others=$(printf '%s\n' "$mine" | grep -v -x -e "$$" -e '')
   [ -z "$others" ] || die "another copy of this paste is running here (process $others); $1"
 }
 command -v pgrep > /dev/null || die "pgrep is not here, so this cannot tell whether another paste is running"
@@ -344,7 +345,7 @@ grant_text() {  # $1 the step, $2 the text, $3 its hash, $4 what stands
     [ "$s" = granted ] && { echo "$1. entered: the grant of $2 ($(date -u +%H:%MZ))"; return 0; }
     [ "$rc" = 0 ] && die "the verb reported success but the grant of $2 is not on main ($s); $4"
     [ "$s" = none ] || die "the grant verb failed, and main's log could not be read: whether the grant of $2 is on main is not known; $4"
-    grep -q -e 'rejected (not a fast-forward' -e 'main is not up to date' -e 'not origin/main' "$X/grant.out" || die "the grant of $2 was refused for a reason other than main moving (above); $4"
+    grep -q -e 'rejected (not a fast-forward' -e 'main is not up to date' "$X/grant.out" || die "the grant of $2 was refused for a reason other than main moving (above); $4"
     [ "$try" -ge "$TRIES" ] && die "the grant of $2 was refused $TRIES times as main moved; $4"
     echo "$1. main moved under the grant ($(date -u +%H:%MZ)). Waiting for the next merge to land."
     try=$((try+1))
