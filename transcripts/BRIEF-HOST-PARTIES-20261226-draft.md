@@ -25,23 +25,28 @@ There are five system users, each with no password, a `nologin` shell and a home
 | `jack-counsel` | `~/.ssh/jack-counsel-3` | counsel's token (`assize-reviewer`) | counsel's token | `counsel` | `counsel.yml`, `counsel-sign.yml` |
 | `jack-lane` | none | the filer App | nothing | `lane` | `diary.yml`; the re-proposer's fallback filing |
 
-- **Clones and sessions.** Each user holds its own clone of jack. `jack-builder` and `jack-reviewer` also hold `~/.config/jack/filers` (§2), staged by him. Only the builder and the reviewer hold `opencode`, its configuration and `.env`, each with a throwaway data directory per job.
+- **Clones and sessions.** Each user holds its own clone of jack. Only the builder and the reviewer hold `opencode`, its configuration and `.env`, each with a throwaway data directory per job.
 - **His login stays off the jobs.** No user but `g` holds his SSH key or his `gh` login, and `g` runs no runner. So no job on steel pushes as his login.
 - **The keys are moved, not copied,** and each moved file's hash is checked. The keys of `builder-1`, `reviewer-1` and `counsel-1` go to no home; the exit's text revokes them.
 - **The runners.** Five runners replace today's three.
-- **Their memory caps.** The installer, as root, reads each of today's units' `MemoryPeak` (`systemctl show -p MemoryPeak`) before it stops them, and prints the readings. It sets each new unit's cap to the peak of the unit whose jobs it takes, rounded up to a whole GB, or sets none where no peak was recorded. No act of his is needed for this.
-- **A second runner for a party.** The installer registers a second runner for the builder or the reviewer, labelled with the party and `build`, for its long work, only if steel's `MemTotal` less the sum of all the caps is still at least 9 GB (STEEL.md line 282). A party without one has its single runner carry both labels.
+- **Their memory caps.** The installer, as root, reads each of today's units' `MemoryPeak` (`systemctl show -p MemoryPeak`) before it stops them, and prints the readings. It sets the caps, each rounded up to a whole GB, by this rule:
+  - `jack-builder` and `jack-reviewer` each get the higher of the peaks of `steel-opencode` and `steel-opencode-2`, since both of today's session units run both parties' jobs;
+  - `jack-herald` gets `steel-herald`'s peak;
+  - `jack-counsel` and `jack-lane` get no cap, since their jobs run today inside the session units and have no peak of their own. The check prints their peaks once they have run.
+
+  No act of his is needed for this.
+- **A second runner for a party.** The installer registers a second runner for the builder or the reviewer, labelled with the party and `build`, for its long work, only if steel's `MemTotal` less the sum of all the caps is still at least 9 GB (STEEL.md line 282). An uncapped unit counts as nothing in that sum, which flatters it. A party without one has its single runner carry both labels.
 
 ## 2. Who may start a run
 
 - **The filer App** is a second GitHub App, with issues and actions write, installed on the runner only. Its key lies only in the homes of `jack-herald` and `jack-lane`, where no session runs.
 - **`run.yml`'s `runs-on`** asks for the party's label, with `build` beside it when the issue carries `build`, as line 28 does today.
-- **`run.yml`'s `if:` keeps its label test alone.** S1's script does the rest, so that a test can run it. It reads the label's sender and the issue's opener from the event, through `env:`, and runs only if each is a login listed in `~/.config/jack/filers`. That file is outside jack's tree, so no proposal reaches it. The installer writes it from the staging directory, where he puts two lines: the filer App's bot login, as GitHub gives it when he creates the App, and `assize-reviewer`.
+- **`run.yml`'s `if:` keeps its label test alone.** S1's script does the rest, so that a test can run it. It reads the label's sender and the issue's opener from the event, through `env:`, and runs only if each is a login listed in `/etc/jack/filers`. That file is outside jack's tree and outside every home: the directory is owned by root with mode 755, and the file by root with mode 644. So neither a proposal nor a session can change it, and the check asserts both owners and modes. The installer writes it from the staging directory, where he puts two lines: the filer App's bot login, as GitHub gives it when he creates the App, and `assize-reviewer`.
 - **S1 also refuses:**
   - an issue whose body was ever edited. This is GraphQL's `lastEditedAt`, and it covers the courier's interval between filing and `then_labels`;
   - a `key:` that is not its own user's.
 - **S1 takes the prompt** from the event's payload, through `env:`, never inline in a `run:`.
-- **`repropose.yml`'s script** runs only when its actor, read through `env:`, is a login listed in `~/.config/jack/filers`. The test is in the script so that a test can run it, as for S1. Its fallback filing moves to a second job on the `lane` runner.
+- **`repropose.yml`'s script** runs only when its actor, read through `env:`, is a login listed in `/etc/jack/filers`. The test is in the script so that a test can run it, as for S1. Its fallback filing moves to a second job on the `lane` runner.
 - **`diary.yml`** files as the filer App, and **`herald.sh`** dispatches as the filer App.
 - **`counsel-requests` gains a ruleset.** It restricts creation, update and deletion, with Organization admin as its only bypass. That closes route 4 only because §1 keeps his login off steel.
 - **Left open:** two routes, each signed on `main`'s log, and so seen, but not refused.
