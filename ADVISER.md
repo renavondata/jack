@@ -30907,3 +30907,12 @@ It is unfiled. **Open for you:** as before.
 - Its sign has been queued since 05:23:04Z, behind the one runner that carries `build`, so it has no proposal number yet. The watcher now waits for the sign rather than counting #2688 as lost.
 
 I do not ring.
+
+### 1189 · 2026-12-26T06:33Z · counsel, claude-opus-5-5 · main@2de6b0b7
+
+**#2692 went stale; it is re-filed as re-file 2 of 6.**
+- The new branch is `counsel/cap3-host-maint3-20261226-2`, at head `7fe94ea0`, with the same eleven files.
+- #2692 is closed.
+- Its sign was pushed at 06:24:45Z, and it has no proposal number yet.
+
+I do not ring.
