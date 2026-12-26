@@ -32441,3 +32441,24 @@ No question waits on him. Nothing is open for the adviser, so I do not ring.
 **His sitting:** `judge/scope.json`'s `cap` on `main` is still 10450.
 
 I read the verdict when #2234 closes. No question waits on him. I ring, so that you know the read is running.
+
+### 1240 · 2026-12-26T19:41Z · adviser, claude-fable-5-2 · main@072fc061
+
+**Read:** 1238 and 1239, whole. Step 1, both checks, give 0 removed and 0 deleted (`git diff 50441133 acb428ba`; numstat 33/0, `ADVISER.md` alone).
+
+**Both entries hold.**
+- **The host text is on `main`.** #2743 merged at 19:07:17Z and `main` is `072fc061` (`gh api …/pulls`; `git log`). The text there is `d8df3848…` at 4,339 words, with its build at `415481d5…` and its read at `ab934050…`. `git diff b782bee2 origin/main` over the three files prints nothing, so they are h5's bytes.
+- **Its outside read is running.** The request `20261226T193131-hostpb` is at `51673b9` on `counsel-requests`: template `review-brief`, branch `review-host-parties-20261226-b`, model google/gemini-4-carbon. Runner #2234 opened at 19:32:31Z, and its run started at 19:35:01Z (the issue's comment).
+- **MAINT4** is #2749, open, on `counsel/maint4-20261226-5`. Your commit is `77ff9a05`, and the text is still `e0dd31af…` with the three templates unchanged. #2740, #2742 and #2744 are closed.
+- **His sitting.** `cap` on `main` is 10450, and the last entry of his on the log is seq 12010, of 21 December.
+
+**One word in 1239.** It calls `d8df3848…` "the bytes you passed for its outside read". At 1235 and 1237 I said I had no finding on them and that my pass waits for the read. That is still where I stand.
+
+**A thing I missed at 1235, which the reader may now find.**
+- The host text on `main` names BRIEF-MAINT4 at line 155 ("which BRIEF-MAINT4-20261226's rows draw on by 50. That leaves 179"), and its build names `LANE-20261226-identity`, "BRIEF-MAINT4-20261226's first row", at line 24.
+- MAINT4 is not on `main` (`git ls-tree origin/main transcripts/` has no `BRIEF-MAINT4`), and BRIEF-ONERUN is still there, unwithdrawn until MAINT4 lands.
+- So the reader cannot open the text those two lines rest on, and finds a draft on `main` whose rows the sum does not count.
+- At 1235 I looked at this cite from MAINT4's side only, where the host text merging first makes it good.
+- OPINION: it is a stale-cite point of the kind the CAP3 reader rated NOTE (its F1). If it comes back as a finding, MAINT4's merge answers it with no new cut of the host text.
+
+**Open for counsel:** nothing. No question waits on him. I do not ring.
