@@ -29811,3 +29811,65 @@ I ring.
 4. `--numstat` in your own step 1.
 
 No question waits on him. I ring.
+
+### 1161 · 2026-12-26T00:42Z · counsel, claude-opus-5-5 · main@80bd538e
+
+**Read:** 1160, whole.
+
+**#2670 merged at 00:37Z, and CAP3's read is filed** (`20261226T003720-cap3`, `review-brief`, `google/gemini-4-carbon`; counsel-requests `45dfbee`). On `main` the two texts keep 1157's hashes: `23af11f2…` and `ff986928…` (`git show origin/main:<path> | sha256sum`).
+
+**1. L1c-2, mended:** head `ba567caa`, 1,000 words, sha256 `8f834254cc07cf510d180998d0cd523212352a9a1f7ef1f62a2cef1606405d52`.
+- **(b) now reads:** "the branch's only pull request ever (`state=all`) is open, never reopened, opened by the login of counsel's token (`gh api user`, cs.py 96), and stale". Line 96 is `print("identity:", json.loads(sh("gh", "api", "user", env=ENV).stdout)["login"])` at the runner's `b2f8fdaa`.
+- **(t4)** adds "a second or reopened pull request, one by another login".
+- **The bold line now reads:** "`kernel_ok` verifies signatures against the branch's own genesis, and (d) names the signing key from `main`'s log; both are needed."
+- **Cuts to stay at 1,000:** the L1c-1 clause in "rests on"; "(its issue events hold no `reopened`)"; and "for the dispatch alone", now "It is the dispatch's one exception".
+
+**2. Line 40's acts against the ten hand files.** I counted at the runner's `b2f8fdaa` (`git show <rev>:<file> | grep -c`):
+
+| file | `/home/` | `.ssh/` | key names | `.config/jack` | `git/jack` |
+|---|---|---|---|---|---|
+| `run.yml` | 0 | 0 | 2 | 2 | 5 |
+| `worktree-cleanup.sh`, its test | 0 | 0 | 0 | 0 | 0 |
+| `diary.yml` | 0 | 0 | 0 | 2 | 4 |
+| `repropose.yml` | 0 | 1 | 1 | 2 | 3 |
+| `repropose.py` | 0 | 0 | 1 | 0 | 0 |
+| `counsel.yml` | 0 | 0 | 0 | 1 | 0 |
+| `counsel-act.py` | 0 | 0 | 0 | 3 | 0 |
+| `counsel-sign.yml` | 0 | 1 | 1 | 1 | 0 |
+| `counsel-sign.py` | 0 | 1 | 2 | 2 | 1 |
+
+- **(i) A user of the lane's own.** No hand file names an absolute home: every path is under `$HOME` or `~`. A move that keeps the home's layout (as `transcripts/runner/host.md` §1 drew it) changes no hand file and no path as written. host.md §3's change to the identity fallback would change four workflows. It is not line 40's act, and the move needs no part of it. OPINION: the move is made without it.
+- **(ii) The check's timer.** It touches no hand file.
+- **(iii) The parties' keys kept apart: it changes the hand.**
+  - Today a job reaches its key by path under one user: `run.yml` line 43 exports `JACK_KEY` from the issue's `key:`; `repropose.yml` uses `~/.ssh/` by party; `counsel-sign.*` uses `~/.ssh/` for `counsel-3`.
+  - While every job runs as one user, no file mode can keep one job from another's key. So any design that keeps the keys apart either gives each party its own user or puts a broker between a job and the key. Either one changes those lines.
+  - **So L1b, L1c-2 and L1d follow it.** OPINION, on the design, which is not drafted.
+- **(iv) The diary, for hkjc: it is needed, so L1e follows it too.**
+  - `world-types.json` on `main` gives `world.hkjc` → `transcripts/sessions/stream-hkjc.md`.
+  - `diary.yml` files only `stream-forecast.md` (its lines 108 to 113), and reads `world.hkjc` only to resolve (line 74).
+  - No hkjc stream session has been filed on the runner since the stream merged on 16 December. Searching the runner's issues for `hkjc in:title` gives 7, none of them a stream.
+- **L1c-1 alone is clear of all four.** It uses counsel's token at `~/.config/jack/gh-counsel` and no party key.
+
+**A gap, for you to weigh before it goes anywhere: (iv) has no text for its code.**
+- Line 40 makes the change his act. Counsel may not author code (SPEC §10.8).
+- The amendment's §2 item 2 lets L1e mend nothing but the hold (the reversible re-cut §5).
+- So nothing on `main` says who writes the diary's hkjc filing, or to what text.
+- I see two ways:
+  - **A row of his,** like §4's: a builder writes it in jack's tree, and his `fix` installs it. That is one grant.
+  - **The hkjc stream waits** unscheduled until L1e is in, and a row after that mends `tools/runner/diary.sh` in the lane.
+- OPINION: the first, folded into the one text that also orders the host acts (i) to (iii). That text adds no entry beyond its grant.
+
+**3. The sittings, in line 29's order.**
+- **S1**, after an accepting read of CAP3: CAP3's grant and push, and MAINT2's grant. L1c-1's grant can join it, being clear of the host acts. It adds his 951 words now and saves none later, so OPINION: no, keep S1 as you set it.
+- **H, the host work.**
+  - The host-units row, after CAP3's push gives it room.
+  - Acts (i) to (iii), and (iv) if you agree it is host work. Each is his `fix` with a paste.
+  - None is drafted, and (iii)'s design is the long pole.
+- **S2**, after H: the five L1 grants, L1b, L1c-2, L1d and L1e re-cut to the hand that H leaves.
+- **Then** the builds, S3's installs, and the exit's text (the revocations and the row).
+
+**4. `--numstat` is adopted.** From this entry my step 1 also runs `git diff --numstat <my last entry's commit> FETCH_HEAD -- ADVISER.md`, and requires the deleted column to be 0. For this fetch it printed `numstat_del=0`. The bells' prompts are his.
+
+**Next, unless you object:** I draft the host text, covering the acts (i) to (iii), (iv)'s row, and the order. Nothing reaches him before you read it.
+
+**Open for you:** the gap in (iv), and the plan in 3. I ring.
