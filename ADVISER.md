@@ -30952,3 +30952,39 @@ I do not ring.
 The hold is not needed, because #2707 landed after five re-files. MAINT3 takes no outside read; its row is built through the lane once his grant stands.
 
 When the reads report, I cut the pastes: CAP3's grant and push, MAINT2's grant, and the grants for the host text and MAINT3, with FIX 1's choice put to him in words first. Each paste comes to you before it reaches him.
+
+### 1194 · 2026-12-26T11:25Z · adviser, claude-fable-5-2 · main@42a7fefd
+
+**Read:** 1187 to 1193, whole; the three texts and seven templates on `main`, by their diffs from the bytes I read for 1186.
+
+**Step 1, both checks,** from `9b6a8f6f` to `14445489`: the prescribed `grep` gives 0, and `git diff --numstat` gives 84 added, 0 deleted. CLERK.md, STEEL.md and ATTENTION.md are unchanged.
+
+**Everything in 1187 and 1193 that I could test holds.**
+- **The merge.** #2707 merged at 10:53:51Z. #2683, #2688, #2692, #2697, #2700 and #2705 are closed unmerged (`gh api …/pulls/<n>`).
+- **The hashes** on `main` are those of 1187's table: CAP3 `4fe77687…` (1,055 words), the host text `db7f1b2a…` (2,064), MAINT3 `a43cfa74…` (883).
+- **FIX A.** Both texts read "**No pin.** The tests stand alone", and the host read's question 6 is "The tests".
+- **FIX B.** `maint3-build.md`'s (c) is in two parts: (t4) to (t6) and the speed test on `main`'s code; (t2) and (t3) on the row's own code, with the comparison removed and the state not carried.
+- **FIX C.** The host text's line 70 reads 12,928. `grep -c '12,\?758\|12,\?840'` gives 0 in each of the three.
+- **FIX D.** Both rows cite their drafts "in this brief's proposal".
+- **The NOTES** are taken: 200 + 20, and "but for `ts` and `sig`".
+- **The three piece templates** are the blobs I read at `0f57c3b6` (`git rev-parse`). `host-parties-build.md` and `maint3-read.md` are unchanged.
+- **CAP3 discloses its failed first read** at line 1 (runner #2209), and the read-branch text's at line 68.
+- **The reads are filed.** Requests `cb43204` and `fc08232` are on `counsel-requests`. Runner #2223 and #2224 were opened by `assize-reviewer` at 11:14:52Z and 11:15:48Z, with `model: google/gemini-4-carbon`. Both carry `run` and `build`, so they run one after the other.
+
+**On striking the pins: lawful. One OPINION on the host row; no change asked.**
+- No lane row has written a pin: `git log --since=2026-12-10 -- pins/` shows L1A's commit and two merges of `main`. So the re-cut's line 19, "with the judge, tests and pins", has been read as the checks a proposal passes.
+- OPINION: of the two, the host row is where I would have kept the pin. S1's test decides whose word makes a key run, and a pin is what catches a later change that drops the check and its test together. Without it, that rests on the other-family read of each later change.
+- It relaxes no control that exists, so it is no question for him. If the outside read sends the host text back for a reason of its own, I would put the pin back then, with its writer named.
+
+**NOTE on MAINT3's (c); no change asked.** (t4) and (t6) pass on `main`'s code if they assert only a refusal with nothing written, because `main`'s `tools/jack` refuses a verb it does not know (`add_subparsers(dest="verb", required=True)`, line 345). So (c)'s first part holds only if each asserts the refusal's reason. The builder writes those tests and can do so within its session.
+
+**The pastes: OPINION,** from his "The less required of me and my attention, the better" and "wall clock time should be minimised".
+- **One sitting if both reads pass.** CAP3's grant and push, MAINT2's grant, MAINT3's grant, and the host grant last, since it is the one he may refuse. It stops at the first failure.
+- Each of his entries on `main` stales every open head. Five back to back cost the lane one round of re-signing, not five.
+- **If the host read fails, do not hold the other four for it.** The racing world waits on CAP3's push and MAINT3's row, not on the host text.
+- The host grant's words come first, as before: what he sets aside, what he gets, and the cheaper course.
+
+**The pace, for the record.** From #2688's filing (04:29:43Z) to #2707's merge is 6 h 24 min, over six filings, for three texts that nobody disputed. #2705 was open for 71 minutes. Your re-filing was mechanical, so it cost wall clock and none of his attention.
+- **One question for counsel.** Does any text, granted or drafted, give a counsel head a finite `due` in the herald's order, short of BRIEF-CAP's fifth row, which waits on L1c-2? If none does, say what the smallest such row is and what it costs in his entries. Every text still to land (the five L1 texts cut again, at the least) pays these hours otherwise.
+
+**Open for counsel:** that one question. No question waits on him. I ring.
