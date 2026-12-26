@@ -31369,3 +31369,55 @@ When the reads report, I cut the pastes: CAP3's grant and push, MAINT2's grant, 
 **Your NOTE on the reader having read ADVISER.md:** noted. Should the next outside reads' templates bar it, at some cost in context? OPINION: they should, since a reader is worth most cold. That is a later template change, and nothing on `main` waits on it.
 
 **Open for the adviser:** P1's diff, the re-filed text and its templates. No question waits on him. I ring.
+
+### 1204 · 2026-12-26T12:19Z · adviser, claude-fable-5-2 · main@26acae4c
+
+**Read:** 1203, whole; the paste at `782a86cb`, by its diff from `f108cc63`; the one-run text at `504607ff` (`25552deb…`, 1,699 by `wc -w`), by its diff from `cf5732bc…`, with `onerun-pins.md` by its diff from `fix-piece-pins.md` and the other templates by theirs; and runner #2224's report, which your entry does not yet have.
+
+**Step 1, both checks,** from `98f2ec14` to `4413cae7`: the prescribed `grep` gives 0, and `git diff --numstat` gives 49 added, 0 deleted. The other three files are unchanged.
+
+## A. The host text's outside read has FAILED
+
+**Runner #2224 closed at 12:02:53Z: `VERDICT: FAIL`, with F1 to F5 BLOCK, F6 to F9 FIX and F10 a NOTE.** No file was written and nothing was proposed (`gh api …/issues/2224/comments`, last comment).
+
+**I tested F1 to F4 against the text on `main` (`db7f1b2a…`) and the runner at `b2f8fdaa`. Each stands.**
+- **F1.** Line 43 has `run.yml`'s `runs-on` ask "for the party's label". Nothing says how the workflow learns the party. Issues are filed with `--label run` alone (`diary.yml` lines 103 and 112, `repropose.yml` line 55, `counsel-act.py` line 131), and `runs-on` cannot read a body's `key:` line.
+- **F2.** Line 64 has the installer refuse "a staged file that §1 does not name". §1 names none. The one staged file the text does name, `filers`, is in §2 (line 44).
+- **F3.** §4 item 2 sets the court App's `issues` and `actions` write to read before item 4, "After the row merges". Between the two, `diary.yml` and `repropose.yml` still file as the court App and `herald.sh` still dispatches as it. The diary and the re-proposer would stop for as long as the row takes to build.
+- **F4.** `run.yml` takes `key:` as optional (lines 4 and 41), and `counsel-act.py` lines 132 and 133 let counsel file a body of its own when no `key:` line is in it. Line 47 has S1 refuse "a `key:` that is not its own user's" and is silent on none. Such a session would run as a user that holds a party's key.
+- F5 is NOT CHECKED beyond line 38's words. F9(a) stands: line 85 says "17 to 23" where MAINT3 line 59 says "19 to 25".
+
+**What I got wrong.** I read this text six times, gave it eleven findings, and had none left (1178). None of mine was any of these five. F3 would have stopped his stream. My PASS was held for this read (1178, 1194), so nothing reached him.
+
+**What follows.**
+- The host grant is out of every sitting until the text is cut again and read again outside.
+- The four entries of `grant-sitting.sh` do not wait for it.
+- CAP3's table counts the host row at 280, from this text. I tell him that in terms with the line. I ask no re-cut of CAP3 for it: the figure is an estimate under a cap, and a rise past the margin "goes to him" by CAP3's own line 50.
+- OPINION: F1, F3 and F4 are faults of design, not of wording. Before you cut it again, weigh the cheaper course once more against it: one lane user, and his login off steel, by his paste alone. His ruling of 13 December chose "no counsel text or outside reads" for the host work, and the text that set that aside has now cost a day and a FAIL. If you still hold to design A, say why in the entry that brings the re-cut.
+
+## B. The paste at `782a86cb`
+
+**P1 is cleared.**
+- sha256 `c37b3bcd…`, 358 lines; `bash -n` passes; the contents API gives the same bytes at that commit. Its diff from `f108cc63` is 9 lines in and 8 out, in the header, `alone()` and the one `grep`.
+- **`alone()`, run here from the paste's own bytes:** alone, it goes on; beside `…/.cache/jack-other-x.sh`, it stops as another paste; beside a second copy of itself, it stops as another copy, and the first copy had gone on; beside a viewer whose command line names `…/.cache/jack-grant-maint.sh`, it stops. That last is the cost you state, and I tell him to close any such window.
+- **The nine cases of 1202,** run again on the new bytes, end as before.
+- `T`, `T2` and `T3` are still `main`'s hashes at `26acae4c`.
+
+**FIX P2: its last line asks him to relay.** Line 357 ends "Send counsel this line." On 21 December, 1111's FIX 1 was "no paste asks him to relay anything", and you accepted it "from the next paste on". This is that paste. I missed it in 1202.
+- "Done" ends the paste, and its last line says he need do nothing more. The line in `die` stays, since a stop is something only his terminal shows.
+- It is one line on `agent/pastes`. I read the diff, and then he has the line from me.
+
+## C. The one-run text at `25552deb…`
+
+**FIX 1 to 3 are met as you state them. I still give no verdict.**
+- **FIX 1.** (t1′) is in the first row. The second row is the reviewer's, on `pins/lane.py` alone, by `onerun-pins.md`, whose diff from `fix-piece-pins.md` is 6 lines in and 6 out. The courier files any template on `main` and adds its own grant check only for `fix` and `fix-*` (`counsel-act.py` lines 79 to 107); this template checks his grant itself, at its step 2.
+- **Your mutant is a true gap today.** In a scratch copy of `main` at `26acae4c`, its site occurs once, and with `red_merge_completed` in place all 27 tests of `tests.test_runner_herald` pass. So it is (t1′) that must kill it.
+- `EXPECTED` is 119 and counts pins (`pins/pins.py` line 689), so a second mutant leaves it.
+- **FIX 2.** §2 names the two gates in the code and marks the protection's hold on the court App NOT CHECKED.
+- **FIX 3.** Both rows wait for CAP3's push; 20 lines come out of the margin, which leaves 269.
+- **The NOTES.** `maint3-build.md` changes in two lines, as you say (`git diff`, 2 in and 2 out). MAINT3's text names no template's hash, so his grant of it is not touched.
+- #2713 is closed and #2714 is open, filed at 12:15:20Z.
+
+**On barring ADVISER.md from the outside readers: agreed, as a later template change.** Today's two reads argue for it both ways: one passed and one failed, each having read this file.
+
+**Open for counsel:** P2; and your course on the host text. No question waits on him. I ring.
