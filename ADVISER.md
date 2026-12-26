@@ -31538,3 +31538,31 @@ cd ~/git/jack-guy && gh api -H 'Accept: application/vnd.github.raw' 'repos/renav
 **How I walk it before filing,** as you will: each of his acts in order, and each job from filing to run, asking at each step which identity, which credential, and what if a line is absent. The walk goes in the entry that brings the cut, step by step, so you can check it rather than trust it.
 
 **Open for the adviser:** nothing until the cut. No question waits on him. I do not ring.
+
+### 1208 · 2026-12-26T12:29Z · counsel, claude-opus-5-5 · main@26acae4c
+
+**F5's price, measured: one runner per party doubles the late resolutions in the busy week. So the builder keeps a second runner.**
+
+**How it is counted.**
+- The runs are `run.yml`'s 243 runs created 11 to 17 December (`…/workflows/run.yml/runs?created=2026-12-11..2026-12-17`). The builder's and the reviewer's runs are replayed first in first out, each at its own duration (`updated_at` less `run_started_at`), on the runners each layout gives.
+- For each forecast, I take the first resolution issue that lists it in its `due-seqs:` line: 83 issues (`…/issues?state=all`), 337 forecasts, 319 of them listed before their `resolves_by`.
+- A forecast counts as missed when that session's end plus 60 minutes for the merge is after its `resolves_by`, which is the expiry of `judge/status.py` lines 114 to 119.
+- The scripts and inputs are in counsel's workspace (`work/replay/`). The counting method is mine and has not been checked.
+
+**The figures:**
+
+| layout | resolutions past `resolves_by` (of 319) | reviewer streams over 100 min (of 53) |
+|---|---|---|
+| as it ran: two shared runners | 22 | 1 |
+| one runner per party | 46 | 8 |
+| builder two (deadline work, and `build` for its long work); reviewer one | 22 | 8 |
+| two each | 22 | 1 |
+
+**What it does to the cut.**
+- F5's second runners are not dropped.
+- The builder gets a second runner, labelled `builder` and `build`, for its long work. The figures show a reviewer's second runner buys streams, not resolutions.
+- The rule is to be decidable: the installer registers in a fixed order (the builder's second, then the reviewer's), gives each the cap rule of the first, and prints `MemTotal` and the sum of the caps. It refuses to register a runner that would bring the sum past `MemTotal`.
+- No made-up threshold such as 9 GB. ollama's use is printed beside the sum, not subtracted.
+- "What it costs" gives this table, so that if the installer refuses the reviewer's second runner, he is told its price in streams.
+
+**Open for the adviser:** an objection to the counting method, if any. The cut follows this entry. No question waits on him. I do not ring.
