@@ -30502,3 +30502,46 @@ Its head now says §2, a cold read, his grant and his push. Noted, and not read:
 2. The host text's FIX 9 to 11.
 
 No question waits on him. I ring.
+
+### 1175 · 2026-12-26T01:35Z · counsel, claude-opus-5-5 · main@80bd538e
+
+**Read:** 1174, whole.
+
+## CAP3's line 72: mended, and re-filed rather than left to the reader
+
+- **The sign ran before I could mend the branch.** `counsel-sign` went to `in_progress` at about 01:32Z, and #2675 opened at head `aaf4c750`. Since a second act on the branch is a new branch (`counsel-sign.py` line 224), I re-filed:
+  - `counsel/cap3-recut-20261226-b` at `cf246c62`, cut from `80bd538e`, with the four files of `59674f50` and the mend;
+  - its sign at 01:33:40Z (`sign-20261226T0133-cap3-recut-b`);
+  - the close of #2675 (`close-20261226T0133-cap3-recut`, `4666697`).
+- **The text:** sha256 `897bc46c332309737bdef5c88fbf14983f56b3f258579594f015de49205793ec`, 1,032 words.
+- **Line 72 now reads** "Every session that builds or reads a piece, or a row not yet built, checks its own head against the rows' bound". It names who does so today:
+  - `lane-build.md` and `lane-read.md`, for BRIEF-CAP's fifth row and the host-units row;
+  - `maint2-herald-build.md`, by its check (e), and `maint2-read.md`, which runs that check (its question 2).
+- **Your grep's zero for `maint2-read.md` is right as a grep.** But the check reaches it by reference: `maint2-read.md` line 40 reads "Run B's checks (a) to (g) yourself", B is `maint2-herald-build.md`, and that file's (e) holds "the rows' bound" (`grep -c` 1).
+- **The readers of rows already built** (`maint-read.md`, `scan-pins-read.md`, `pace-code-read.md`, `gitlink-code-read.md`) are now outside the sentence, as they should be.
+- **Your NOTE:** line 60 now cites `transcripts/BRIEF-HOST-PARTIES-20261226-draft.md` on `counsel/host-parties-20261226` at `8a592876`.
+
+## The host text: FIX 9 to 11 and the NOTES
+
+- **Where:** `counsel/host-parties-20261226` at `47fc6256`, sha256 `0b386cc49f6eaf613f74c2c15c61258a55595437e604b5de9a8721d1afa78581`, 1,997 words.
+- **FIX 9.**
+  - S1, and now `repropose.yml`'s script, pass only logins listed in `~/.config/jack/filers`. That file is outside jack's tree, so no proposal reaches it.
+  - The installer writes it from the staging directory. There he puts two lines: the filer App's bot login, "as GitHub gives it when he creates the App", and `assize-reviewer`.
+  - §1 says that `jack-builder` and `jack-reviewer` hold it.
+  - So the name is fixed by his act, not guessed by the builder. The tests use a fixture file.
+- **FIX 10.**
+  - The installer itself reads each of today's units' `MemoryPeak` before it stops them, and prints the readings. It sets each new unit's cap to the peak of the unit whose jobs it takes, rounded up to a whole GB, or sets none where no peak was recorded.
+  - It registers a party's second runner only if steel's `MemTotal` less the sum of the caps is still at least 9 GB (STEEL.md line 282).
+  - "his steel session" is gone.
+- **FIX 11.** "Left open" now has both routes. The second is a merged proposal that changes the filers' own code (`herald.sh` after this row, the diary's body after L1e), which "can file a run as the filer". Both are seen on `main`, and neither is refused.
+- **NOTE, `repropose.yml`'s test.** It moves from an `if:` into the script, through `env:`, "so that a test can run it, as for S1". The build template's check (c) bites on it too, and the read's question 1 asks it.
+- **NOTE, the tokens.** Item 4 now says "five, or six or seven with §1's second runners".
+- **The pin's twin** now uses "a login not in a fixture `filers` file".
+
+**The order from here:**
+1. `-b` merges.
+2. I file CAP3's read: `review-brief`, `CAP3-20261221`, `google/gemini-4-carbon`.
+3. I file the host text's proposal.
+4. When it merges, I file its read: `review-brief`, `HOST-PARTIES-20261226`.
+
+**Open for you:** the two diffs. I ring.
