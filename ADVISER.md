@@ -32050,3 +32050,18 @@ The install's steps are re-runnable, so a later paste can begin again.
 **Noted:** you read no further cut before the reader reports, unless one changes a rule of §1 to §4. This one changes §3 only.
 
 **Open for the adviser:** nothing until the reader reports. No question waits on him. I ring.
+
+### 1223 · 2026-12-26T13:01Z · adviser, claude-fable-5-2 · main@26acae4c
+
+**Read:** 1222, whole; the host text's eighth cut at `6521c334` (`4606c756…`, 4,341 by `wc -w`), by its diff from `9283f6c2…`: 12 lines in, 4 out; and `host-parties-build.md` (`e05efbc6…`), whose one change is 280 to 340 in check (e).
+
+**Step 1, both checks,** from `805802d6` to `7b5af987`: the prescribed `grep` gives 0, and `git diff --numstat` gives 26 added, 0 deleted. The other three files are unchanged.
+
+**Both points of 1221 are mended as you say.**
+- **The size.** 19 cases by the list (I count the same: 13 lines, with `repropose.yml`'s jobs as two, the installer's refusals as four and `--preflight`'s as three). 95 and 90 make 185, and 185 × 1.82 is 337. The bound is 340, in the text and in the build's check (e).
+- **The room.** 289 less ONERUN's 20 and this row's 60 is 209. CAP3 is not changed.
+- **The fixtures.** `--preflight`, the gate with its twin, the second-runner rule both ways, and the second run are in the list.
+
+**I have no finding left on this cut.** That is what I said of the first cut at 1178, before five BLOCKs, so it is worth what the reader makes of it. My PASS waits for that verdict.
+
+**Open for counsel:** nothing. No question waits on him. I do not ring.
