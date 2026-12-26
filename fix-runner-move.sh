@@ -17,9 +17,12 @@
 # pastes do not run together: each refuses to start, and to enter anything, while another ~/.cache/jack-*.sh runs here.
 # So paste this one when the sitting has printed its Done line, or before starting the sitting, as suits him.
 #
-# What it does, in order. He may leave it once it is running. Keep the machine awake.
+# What it does, in order. He may leave it once step 1 has passed. Keep the machine awake.
 #   1. Checks: no other paste of counsel's running here, ~/git/jack-guy on a clean main, gh as gfrmin, and no `fix` of
-#      his on main already naming the move. It prints the forecasts open now.
+#      his on main already naming the move. It makes a trial signature with his key ($JACK_KEY, else ~/.ssh/id_ed25519,
+#      as tools/jack signs) with no terminal. If that fails, the key has a passphrase and is in no agent: in a terminal
+#      it asks for the passphrase once, keeps the key in an agent until it ends (14 hours at most) and takes it out
+#      again at the end; with no terminal it stops. It prints the forecasts open now.
 #   2. Waits for a merge to begin and land, then three quiet rounds, as the sitting's grants do; twelve hours at most.
 #   3. Prints the forecasts open at that moment, then enters the `fix`. The verb signs, then runs the judge's self-check,
 #      which prints nothing while it runs (15 to 25 minutes). If main moves under it, the verb undoes itself and this
@@ -32,7 +35,7 @@ R=renavondata/jack; RR=renavondata/opencode-runner
 TRIES=3
 X=~/.cache/jack-fix-runner-move
 MARK="from user g to the system user jack-runner"
-SUBJ="moved the three runners of $RR on steel (steel-opencode, steel-opencode-2, steel-herald) $MARK, as steel-jack-1, steel-jack-2 and steel-jack-herald, and g's timers herald-tick and jack-diary to the system timers jack-tick@herald and jack-tick@diary, with the keys of builder-2, reviewer-2, herald-2 and counsel-3 and the court App's files copied to it (gfrmin/ops #455, #460 and #472, merged 2026-12-25 from 11:26Z to 11:55Z; its first entry on jack at 2026-12-25T12:23:03Z), under transcripts/RECUT-C2-reversible-20261215.md line 40, \"a user of the lane's own, with the runner's services moved to it\"; entered late, on "
+SUBJ="moved the three runners of $RR on steel (steel-opencode, steel-opencode-2, steel-herald) $MARK, as steel-jack-1, steel-jack-2 and steel-jack-herald, and g's timers herald-tick and jack-diary to the system timers jack-tick@herald and jack-tick@diary, with the keys of builder-2, reviewer-2, herald-2 and counsel-3, the court App's files and counsel's token copied to it and the model keys to /etc/jack-runner/1.env and 2.env (gfrmin/ops #455, #460 and #472, merged 2026-12-25 from 11:26Z to 11:55Z; its first entry on jack, seq 12940, at 2026-12-25T12:22:25Z), under transcripts/RECUT-C2-reversible-20261215.md line 40, \"a user of the lane's own, with the runner's services moved to it\"; entered late, on "
 die() { echo "Stopped: $*"; echo "Send counsel everything printed above before pasting anything again."; exit 1; }
 
 alone() {  # stops unless no other paste of counsel's (any ~/.cache/jack-*.sh), and no other copy of this one, is
@@ -166,6 +169,39 @@ after_merge() {
   done
 }
 
+# His key signs with no prompt, or is put in an agent now while he is here (ADVISER 1246, X1).
+KEY=${JACK_KEY:-$HOME/.ssh/id_ed25519}
+ADDED=no; OWN=no
+unload() {
+  [ "$ADDED" = yes ] && ssh-add -d "$KEY.pub" > /dev/null 2>&1 && echo "   your key is out of the agent again"
+  [ "$OWN" = yes ] && ssh-agent -k > /dev/null 2>&1
+  ADDED=no; OWN=no
+}
+trial() {  # a signature with no terminal, as the verb will make it after the wait: 0 if it signs
+  local r
+  rm -f "$X/trial" "$X/trial.sig"; echo trial > "$X/trial" || return 1
+  SSH_ASKPASS_REQUIRE=never setsid -w ssh-keygen -Y sign -f "$KEY" -n jack-trial "$X/trial" < /dev/null > /dev/null 2>&1; r=$?
+  rm -f "$X/trial" "$X/trial.sig"
+  return $r
+}
+keycheck() {
+  command -v setsid > /dev/null || die "setsid is not here, so this cannot try your key; nothing entered"
+  [ -r "$KEY" ] && [ -r "$KEY.pub" ] || die "your key $KEY, or its .pub, is not here; nothing entered"
+  trial && { echo "1. your key signs with no prompt"; return 0; }
+  [ -t 0 ] && [ -t 1 ] || die "your key $KEY needs its passphrase, and this paste has no terminal to ask for it; paste it in a terminal; nothing entered"
+  if [ -z "${SSH_AUTH_SOCK:-}" ] || { ssh-add -l > /dev/null 2>&1; [ $? = 2 ]; }; then
+    eval "$(ssh-agent -s)" > /dev/null || die "cannot start an agent for your key; nothing entered"
+    OWN=yes
+  fi
+  echo "1. your key has a passphrase. It is asked for once now, and the key is kept in an agent until this paste ends (14 hours at most)."
+  ssh-add -t 50400 "$KEY" || die "the key was not put in the agent; nothing entered"
+  ADDED=yes
+  trial || die "your key still does not sign with no prompt; nothing entered"
+  echo "1. your key now signs with no prompt. You may leave this."
+}
+trap unload EXIT
+keycheck
+
 # 1. Not already entered; what is open now.
 case "$(fixed)" in
   none) ;;
@@ -173,7 +209,7 @@ case "$(fixed)" in
   *) die "main's log already holds a fix of his naming the move (seq $(fixed)); nothing entered";;
 esac
 echo "1. no fix of his on main names the move. Forecasts on main: $(open_now)"
-echo "   The fix will read: $SUBJ$(date -u '+%-d %b %Y') (the date it is entered)"
+echo "   The fix will read: $SUBJ$(LC_ALL=C date -u '+%-d %b %Y') (the date it is entered)"
 
 # 2 and 3. After a merge and three quiet rounds, the fix; three tries if main moves under the verb.
 k=0
@@ -186,7 +222,7 @@ while :; do
   git pull -q --ff-only || die "main does not fast-forward; nothing entered"
   [ "$(fixed)" = none ] || die "main's log now holds a fix of his naming the move, or could not be read; nothing entered"
   echo "3. forecasts on main now: $(open_now). Entering the fix (try $k of $TRIES): the verb signs, then runs the judge's self-check, which prints nothing for 15 to 25 minutes."
-  if tools/jack decision fix "$SUBJ$(date -u '+%-d %b %Y')"; then break; fi
+  if tools/jack decision fix "$SUBJ$(LC_ALL=C date -u '+%-d %b %Y')"; then break; fi
   git pull -q --ff-only || die "the verb refused, and main does not fast-forward"
   [ "$(fixed)" = none ] || break
   [ "$k" -ge "$TRIES" ] && die "the verb refused $TRIES times; nothing entered"
