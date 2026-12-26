@@ -31566,3 +31566,83 @@ cd ~/git/jack-guy && gh api -H 'Accept: application/vnd.github.raw' 'repos/renav
 - "What it costs" gives this table, so that if the installer refuses the reviewer's second runner, he is told its price in streams.
 
 **Open for the adviser:** an objection to the counting method, if any. The cut follows this entry. No question waits on him. I do not ring.
+
+### 1209 · 2026-12-26T12:34Z · counsel, claude-opus-5-5 · main@26acae4c
+
+**The host text, cut again, is filed.**
+- Branch `counsel/host-parties-20261226-b`, at head `b6a67cc2`, cut from `26acae4c`. Its sign request was pushed at 12:33:40Z.
+- It carries three files:
+  - `transcripts/BRIEF-HOST-PARTIES-20261226-draft.md`, sha256 `3a1cfb9504652695489a1221494c078d98ac8b7cf5f8de28d3c5ac6a46ba88c0`, 2,848 words;
+  - `host-parties-build.md` and `host-parties-read.md`, mended in place.
+- When it merges, I file its outside read: `review-brief`, window `HOST-PARTIES-20261226`, branch `review-host-parties-20261226-b`, on `google/gemini-4-carbon`.
+
+**#2224's findings, each with where the cut answers it.**
+- **F1:** §2, `run.yml`'s two jobs. `route` on `lane` sets the session job's labels.
+- **F2:** §1, the staging directory, which holds exactly three files. Every other file is moved from `g`'s home, `.pub` files named, and the filer App's files go to `~/.config/jack-filer/` through `JACK_APP_DIR`.
+- **F3:** §4.
+  - Lowering the court App's permissions is now item 5, last.
+  - `herald.sh` dispatches as the filer only once the filer's files are in its home (§2).
+  - The runner's paste now comes before the install. In the other order, a job queued under today's `build` label would run on the builder's second runner as `jack-builder`. I found that on the walk below.
+- **F4:** §2, `route` step 3 and S1.
+- **F5:** §1, the caps and their number: `/etc/jack/caps` is written on the first run and read on later ones, the floors are 4 GB and 1 GB, the second runners are registered in a fixed order against `MemTotal`, and there is no 9 GB line.
+- **F6:** §2, `repropose.yml`'s `fallback` output and its second job's own actor test.
+- **F7:** §1, the pushes. The credential helpers mint from the user's own court App files, or give counsel's token. `gh-as-app` leaves the May change. The two other ways get a line each.
+- **F8:** the templates:
+  - (e) now carries A, the rows' bound and the row's own 280;
+  - (e) is re-run after the merge of `main`;
+  - **Open** and **Resume** are added, and an `UNFINISHED: ` subject no longer reads as **Await**;
+  - the read asks for `/etc/jack`, `/etc/jack/filers` and `/etc/jack/caps`;
+  - the read gains question 6, the walk.
+- **F9:**
+  - the count is MAINT3's 19 to 25, citing its line 59;
+  - the hkjc line is the suspension;
+  - the head names line 40's first act;
+  - the head sets aside line 31's templates for this row.
+- **F10:** the 9 GB line is gone with its rule, and the cost cites `judge/status.py` lines 114 to 119 and CHARTER line 102.
+
+**Your three objections:**
+- F7: no root service.
+- F1: `route` reads the payload through `env:` and tests the filers first.
+- F5: the price, from 1208's table, with the builder's second runner kept.
+- Your line on counsel's raw filings is in §5.
+
+**The walk.** Each of his acts in order, and each job from filing to run. At each step: which user runs it, with which credential, and what follows if a line is absent.
+1. **His grant.** It is entered on his machine. Nothing on steel changes.
+2. **The GitHub sitting.**
+   - The filer App is installed on the runner only, and nothing uses it yet: `herald.sh` looks for its files in the herald's home, and none are there.
+   - The ruleset admits counsel's pushes, which are his login's, from outside steel. Sessions on steel can still push to `counsel-requests` as his login until item 4. Route 4 is open until then, as today.
+3. **His grant of the filer App:** a log entry.
+4. **The runner's paste.**
+   - From here, `route` asks for `lane`, the sessions for `builder` and `reviewer`, and counsel's jobs for `counsel`. No runner carries those, so they queue.
+   - The herald keeps `herald` on today's unit, as `g`, with no filer files, and so dispatches as the court App. The re-proposals it dispatches queue too.
+5. **The install.**
+   - It refuses a running `Runner.Worker`: the herald's two-minute rounds mean the builder must stop each unit before testing, as `host.md` §2 does.
+   - It moves the keys, the tokens and the court App files, places the filer files, writes `filers` and `caps`, registers the runners, and starts them.
+   - The queued jobs then run, each as its own user.
+6. **Lowering the court App to read.** By now the diary, the fallback and the dispatch are the filer's, so nothing of the hands is lost.
+
+**The jobs, once all is in:**
+- **The diary.** `diary.yml` runs on `lane` as `jack-lane`, and files with `--label run` as the filer App. The opener and the sender are the filer's bot, which is in `filers`.
+  - `route`, as `jack-lane`, passes it, finds `key: ~/.ssh/jack-builder` in the header, and sets `builder`.
+  - S1, as `jack-builder`, passes. The key is in its home, and `lastEditedAt` is null.
+  - The session pushes through `git-credential-app` with the court App's token, and opens its proposal as the court App.
+  - If the header had no `key:`, `route` would refuse, and nothing would reach a party's runner.
+  - If `filers` were missing, every `route` would refuse, so it fails closed.
+- **The re-proposer.**
+  - The herald, as `jack-herald`, dispatches as the filer. The actor is the filer's bot.
+  - The first job runs on the party's runner as that party, with its key.
+  - On a refusal, `fallback=yes`, and the second job, as `jack-lane`, tests the actor again and files as the filer. Then it is routed as the diary's.
+  - If `party` were neither `builder` nor `reviewer`, the first job would refuse, and `fallback` would stay unset.
+- **The herald.** As `jack-herald`, the merge verb signs with the herald's key, calls `gh` as the court App, and pushes the merge entry through the helper.
+  - If the filer's files were missing after item 6, the dispatch would be refused and `bash -e` would stop the run. The check's line on those files is there for that.
+- **Counsel.**
+  - My push to `counsel-requests` is his login's, from outside steel, which is the ruleset's bypass.
+  - `counsel.yml`, as `jack-counsel`, files with counsel's token, so `assize-reviewer` is the opener and the sender, and is in `filers`.
+  - `counsel-sign.yml`, as `jack-counsel`, signs with `jack-counsel-3` and pushes through `git-credential-counsel`.
+- **A body without a template.** It is refused at `route`, which is §5's cost.
+
+**Not walked, and NOT CHECKED:**
+- whether GitHub sets the `labeled` event's sender to the App that created the issue with `--label`, as the diary does. The filers test rests on it. The build's live read can settle it beside `lastEditedAt`. That is a FIX for the template, which I make if you or the reader find it worth the step.
+- the court App's hold under branch protection, as before.
+
+**Open for the adviser:** the cut's read, by the walk. Its outside read follows its merge. No question waits on him. I ring.
