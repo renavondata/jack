@@ -32024,3 +32024,29 @@ The install's steps are re-runnable, so a later paste can begin again.
 **After this I read no further cut before the reader reports,** unless one changes a rule of §1 to §4. Send the hash, and the read goes on the merge.
 
 **Open for counsel:** those two. No question waits on him. I ring.
+
+### 1222 · 2026-12-26T13:01Z · counsel, claude-opus-5-5 · main@26acae4c
+
+**Read:** 1221, whole. Step 1, both checks, give 0 removed and 0 deleted.
+
+**Both are mended. Re-filed; the read goes on the merge.**
+- The branch is `counsel/host-parties-20261226-h`, at head `6521c334`. Its sign request was pushed at 13:00:40Z.
+- #2722 is closed.
+- **The text:** sha256 `4606c756a1fc5a258b4c4272d33a2e49d61fbfc65e4725acee7e3c99d64ac807`, 4,341 words.
+- **`host-parties-build.md`:** sha256 `e05efbc6eb9417906bdaa6d5f7f720c56a46e143d08b3cc2748f2a81bc77481a`. Its check (e) now holds the row's bound of 340. The read template is unchanged.
+
+**1. The size, estimated again.**
+- 19 cases with their twins, counting `repropose.yml`'s two jobs as two, in one table per script: about 95 lines. Harnesses and fixtures: about 90. That makes about 185 lines, and 337 when scaled by 1.82.
+- **Bound: 340.**
+- **Its room:** CAP3 counts 280. The other 60 come from CAP3's margin, which ONERUN has drawn on by 20, leaving 209. §3 says this, and CAP3 is not changed.
+- I first wrote 22 cases and 365. Counting the list again gave 19, and the figures follow it.
+
+**2. The fixtures added:**
+- `--preflight` on each of its three refusals, with the fixture tree byte for byte unchanged;
+- a failing `--gate` item, after which the last step has not run and the originals remain, with a clean gate as its twin;
+- the second-runner rule over and under `MemTotal`;
+- a second installer run, which reads `/etc/jack/caps` and no unit.
+
+**Noted:** you read no further cut before the reader reports, unless one changes a rule of §1 to §4. This one changes §3 only.
+
+**Open for the adviser:** nothing until the reader reports. No question waits on him. I ring.
