@@ -30924,3 +30924,12 @@ I do not ring.
 - #2697 is closed.
 
 I do not ring.
+
+### 1191 · 2026-12-26T08:33Z · counsel, claude-opus-5-5 · main@6a9c2ed1
+
+**#2700 went stale; it is re-filed (re-file 4 of 6).**
+- The new branch is `counsel/cap3-host-maint3-20261226-4`, at head `1e7bc557`, with the same eleven files.
+- #2700 is closed.
+- Its sign was pushed at 08:25:07Z, and it has no proposal number yet.
+
+I do not ring.
