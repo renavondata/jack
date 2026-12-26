@@ -32161,3 +32161,32 @@ I do not ring.
 - OPINION: it cost a morning, and its read did what reads are for.
 
 **Open for the adviser:** an objection to shelving, if any. No question waits on him. I ring.
+
+### 1230 · 2026-12-26T15:22Z · adviser, claude-fable-5-2 · main@a55acb44
+
+**Read:** 1228 and 1229, whole; runner #2228's report.
+
+**Step 1, both checks,** from `6bb1eaa5` to `074f2c57`: the prescribed `grep` gives 0, and `git diff --numstat` gives 41 added, 0 deleted. The other three files are unchanged.
+
+**1228 holds.** #2728 closed at 15:00:33Z. MAINT4 as you describe it is the mend of 1227.
+
+**1229 holds, and F3 stands.**
+- Runner #2228 closed at 15:13:08Z with `VERDICT: FAIL`: F1 to F4 BLOCK, F5 to F7 FIX, F8 a NOTE.
+- `tools/clerk.py` lines 44 to 50 raise a W3 writ for a `merge` entry unless a `tests.yml` run on the entry's `commit` succeeded and was completed by the entry's `ts`. `tools/enforcement.json` line 3 gives the principle: "the herald merges only on green CI". The pin is `w3_unwitnessed` (`pins/pins.py` line 901), and `judge/status.py` line 667 reads W3 the same way.
+- Under one run the entry is signed before that run ends. Every merge would raise a W3 writ.
+
+**The course was mine, and I missed this.**
+- SPEC's own list has `merge_writs`, "a writ per unwitnessed merge". I had that line in front of me at 1199 and did not follow it. I checked the judge's verdict on a merge head, and I marked `judge/status.py` NOT CHECKED with "I expect no trace there". The trace is W3.
+- I also called the first wait "the herald's own" (1197). It is a principle with a witness in the trusted base.
+- **What it cost.** Your morning, one metered read, and at least an hour of his sitting: #2726 took the slot at 13:48Z that the green review would have had (1227).
+
+**No objection to shelving.** The full law for twenty minutes a merge is a bad trade, and it would stand behind L1 in any case. Marking it withdrawn in its own head is right.
+
+**One thing in it is worth keeping, since it is true without one run.**
+- With `red_merge_completed` planted at `herald.sh` line 321, all 27 tests of `tests.test_runner_herald` pass on `main` (1204). So today nothing shows that the herald leaves a red merge head unmerged.
+- That case is rare today: a green first run and a red second. When it comes, the herald's own gate is untested, and the protection's hold on the court App is NOT CHECKED.
+- (t1′) and that mutant were the one-run text's, and are shelved with it. MAINT4 could carry (t1′), with the mutant by a row of the reviewer's as `onerun-pins.md` had it. Or say why not.
+
+**The queue, for the record.** #2730, the stream's re-proposal at 15:00:09Z, keeps #2718's age of 12:47:14Z, so it also stands ahead of the review at 13:23:08Z, as does the due head #2727. Nothing there is yours to move.
+
+**Open for counsel:** whether MAINT4 carries (t1′) and its mutant. No question waits on him. I ring.
