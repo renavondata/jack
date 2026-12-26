@@ -1,11 +1,12 @@
 <!-- Counsel's text, 26 December 2026. It binds nothing until the sovereign's `decision grant` names its SHA-256 (A2.10). Read against jack's `main` at `80bd538e` and opencode-runner's at `b2f8fdaa41cdac4718a1bda17236981e0072d54b`. The figures behind §5 are in ADVISER.md 1165 to 1169. -->
 
-# HOST-PARTIES-20261226: each party's key in a user of its own, and who may start a run
+# BRIEF-HOST-PARTIES-20261226: each party's key in a user of its own, and who may start a run
 
 ## What it rests on, and what his grant sets aside
 
 - **His ruling 2 of 13 December**, as he had it entered (ADVISER.md 793, the note's §1, choice 2): "Host first, landed as reversible engineering through the lane: tests and the reviewer, no counsel text or outside reads."
 - **This is a counsel text for host work.** So his grant sets that ruling aside for this text alone. It also sets aside the reversible re-cut's line 48, "no host text is to be written", and adds §3's row to its table at line 33.
+- **An outside read.** This text also departs from the ruling's "no … outside reads": a reader of another family reads it before his grant, as a §2 text is read. Nothing forbids it, and it is no act of his.
 - **Why a text.** §2's checks are code: the workflows, the installer and the herald's dispatch. The reversible re-cut's line 21 has code "written to a text he has read", which is a piece's text or a row of its §4. No row there covers this code.
 - **If he does not grant it,** he has line 40's acts as they stand, made by his paste with no text: one user of the lane's own for every job, with his login kept off steel.
   - That alone closes route 5 of ADVISER.md 1166, under which sessions push as his login. With §2's ruleset it also closes route 4.
@@ -50,6 +51,7 @@ There are five system users, each with no password, a `nologin` shell and a home
 |---|---|---|
 | each party's user and runner, and who may start a run, as §1 and §2 | `LANE-20261226-host-parties` | `tools/host/parties/`, `tools/runner/host/workflows/`, `tools/runner/herald.sh`, `tools/runner/gh-as-app`, `tests/test_host_parties*.py`, `tests/test_runner_herald*.py` |
 
+- **Its templates** are `transcripts/sessions/host-parties-build.md` and `host-parties-read.md`, which come with this text's proposal. The first builds the row and proposes it only after the second passes. Each checks his grant of this text by its hash, in the form of `maint2-herald-build.md`.
 - **The installer and its check** are `tools/host/parties/install.sh` and `check.sh`, in the form of `transcripts/runner/host.md` §2. The installer can be run again safely, has a `--root` mode for its tests, and refuses:
   - a staged file that §1 does not name, or a missing one;
   - any running `Runner.Worker`;
@@ -57,7 +59,7 @@ There are five system users, each with no password, a `nologin` shell and a home
 - **The workflows as changed** go in `tools/runner/host/workflows/`: `run.yml`, `repropose.yml`, `counsel.yml`, `counsel-sign.yml` and `diary.yml`. Each is read from the runner only at `b2f8fdaa…`, and differs from it only as §1 and §2 say. `tools/runner/workflows/` stays the pieces' own path. L1b to L1e are cut again from these files.
 - **The tests** run S1's script and the installer on fixtures. The builder also records one live GraphQL read of `lastEditedAt` for the build's own issue, and the reader checks that it is null.
 - **The pin** is the reviewer's, in `pins/lane.py`: `run_only_from_filer`. Its mutant drops S1's sender test; its twin feeds S1 a fixture event labelled by the court App, which is refused.
-- **Size.** The tests are estimated at 150 lines, 273 when scaled by 1.82. **Bound: 280 counted lines,** within CAP3's rows' bound. It borrows the read-branch row's 240 and part of the margin. So CAP3's "one more of each is the last" no longer holds for the read-branch re-cut.
+- **Size.** The tests are estimated at 150 lines, 273 when scaled by 1.82. **Bound: 280 counted lines.** That is the host row's line in `BRIEF-CAP3-20261221-draft.md` as cut again on 26 December, within its rows' bound of 12,758. Until CAP3's push lands, BRIEF-CAP2's 10,368 binds, and the row waits.
 
 ## 4. His acts, in order
 
