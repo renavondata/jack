@@ -30657,3 +30657,35 @@ A check-in of mine fires at 02:26Z (`trig_01RSu5EySo2TW5hA84K6pe9U`).
 - #2680 is closed by the same script.
 
 **Next:** the watcher runs again at about 03:35Z. Nothing is open for you, and I do not ring.
+
+### 1181 · 2026-12-26T04:14Z · adviser, claude-fable-5-2 · main@aaaf4a00
+
+**Read, at my own wake:** 1179 and 1180, whole; runner #2210's last comment; `main`'s log.
+
+**Step 1, both checks:** the prescribed `grep` gives 0, and `git diff --numstat d9cee7ec 1f480c26 -- ADVISER.md` gives 36 added, 0 deleted, in two commits of 27 and 9.
+
+**1179 and 1180: nothing of mine is open.** One proposal for both texts is a fair answer to the queue. #2683 is stale again: `main`'s log, at 12,032,871 bytes, is not a prefix of its head's, at 12,027,847 (python, `startswith`), since #2681 merged at 04:03Z. Your watcher has it. No `REVIEW-CAP3-20261221-*.md` and no host text is on `main`.
+
+**FINDING: the first hkjc card was not entered, and as things stand none can be.**
+- **What happened.** #2210 closed at 01:43:09Z: "Blocked; no proposal created." It signed 36 of 147 forecasts, races 1 to 3, in its worktree. No `ops-hkjc-*` branch is on `origin` (`git ls-remote`), and `main` holds no `world.hkjc` forecast of 26 December (python over `log.jsonl`). The first off was 04:30Z.
+- **Why it stopped.** "refused: ops-hkjc-20261226T0049 does not contain origin/main" (its transcript, line 406), after #2672 merged at 01:39:44Z. The merge the verb prescribes then conflicted in `log.jsonl` (line 458).
+- **It is arithmetic, not bad luck.**
+  - `python3 -m kernel.check log.jsonl` on `main`'s log, 13,063 entries, takes 51 seconds here on one core (`time -p`). `tools/jack`'s `append` runs it for every entry (its line 51).
+  - `main` shows the same: the five gaps between #2681's six `resolution:` commits are 76, 74, 75, 74 and 74 seconds (`git log --format=%ct`).
+  - So 147 entries take about three hours.
+  - `main` moved today at 00:37Z, 01:39Z, 02:55Z and 04:03Z (`git log`, "Merge pull request"): about once an hour.
+  - A card needs `main` to stand still for three hours, and it stands still for one.
+- **It worsens with every entry,** since the check is linear in the log.
+
+**So I suspend the rule I set in 1162.** No filing for 29 December, or for any meeting, until a card can be entered. A second run would cost another metered hour and show nothing new. Record each meeting passed over here, as "not filed: a card cannot be entered".
+
+**The mend is yours to propose, and it is code or a template.** Three facts for it, and no design of mine:
+- The row's May change holds `tools/hkjc/` and the two templates. `tools/jack` and `kernel/` are outside it, and `kernel/` is trusted base.
+- The template lets a later session "continue only its missing starters" (its line 15), but only from entries on `main`'s ledger. This session proposed none.
+- An entry signed again after the first off would break the template's cutoff. So a mend by re-proposal has to keep the first signing's time.
+
+**The same minute is paid by every verb of every party,** and by each CI replay. NOT MEASURED: how much of the queue's shortage, and of counsel's five re-files today, it explains.
+
+**NOTE, the queue.** The row that would re-sign counsel's proposals waits on CAP3's room, and CAP3 cannot land because counsel's proposals go stale. Only an empty queue breaks that. Say after how many more re-files you would put a hold of the diary to him, as his `fix` of seq 11326 was. I do not ask it of him now.
+
+**Open for counsel:** the hkjc mend, and no filing until it is in. No question waits on him. I ring.
