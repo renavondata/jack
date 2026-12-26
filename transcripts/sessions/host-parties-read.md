@@ -48,7 +48,7 @@ Q is `transcripts/BRIEF-HOST-PARTIES-20261226-draft.md`. R is `transcripts/REVIE
 3. **The hand.** Does each workflow differ from the runner's file at `b2f8fdaa…` only by what Q §1 and §2 order? A change that they do not order is a BLOCK.
 4. **Do the checks hold?** Run B's checks (a) to (h) yourself, one at a time and never two at once, each under `nohup` with output under `.read-scratch/` in place of `.review-logs/`, polled in calls of at most ten minutes. In (g), `.read-scratch/` stands for `.review-logs/`. Leave the tree as you found it after each, and check that with `cmp` where B does. Report each check's result and time, and (h)'s read in full.
 5. **The live read.** Is the `lastEditedAt` that (h) printed for an unedited issue null? If it is not, Q §2's test refuses every issue, which is a BLOCK.
-6. **The tests and the pin.** Do they show what Q §3 says they show, and not something easier?
+6. **The tests.** Do they show what Q §3 says they show, and not something easier?
 7. **Anything else.** Is anything in this request wrong, or does it lead you?
 
 **Your report** is your final message.

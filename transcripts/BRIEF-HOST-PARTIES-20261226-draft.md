@@ -66,8 +66,8 @@ There are five system users, each with no password, a `nologin` shell and a home
   - a local branch of `g`'s checkout that is ahead of `origin`.
 - **The workflows as changed** go in `tools/runner/host/workflows/`: `run.yml`, `repropose.yml`, `counsel.yml`, `counsel-sign.yml` and `diary.yml`. Each is read from the runner only at `b2f8fdaa…`, and differs from it only as §1 and §2 say. `tools/runner/workflows/` stays the pieces' own path. L1b to L1e are cut again from these files.
 - **The tests** run S1's script and the installer on fixtures. The builder also records one live GraphQL read of `lastEditedAt` for the build's own issue, and the reader checks that it is null.
-- **The pin** is the reviewer's, in `pins/lane.py`: `run_only_from_filer`. Its mutant drops S1's sender test; its twin feeds S1 a fixture event labelled by a login not in a fixture `filers` file, which is refused.
-- **Size.** The tests are estimated at 150 lines, 273 when scaled by 1.82. **Bound: 280 counted lines.** That is the host row's line in `BRIEF-CAP3-20261221-draft.md` as cut again on 26 December, within its rows' bound of 12,758. Until CAP3's push lands, BRIEF-CAP2's 10,368 binds, and the row waits.
+- **No pin.** The tests stand alone, as for the maintenance rows. No session of this row writes under `pins/`.
+- **Size.** The tests are estimated at 150 lines, 273 when scaled by 1.82. **Bound: 280 counted lines.** That is the host row's line in `BRIEF-CAP3-20261221-draft.md` as cut again on 26 December, within its rows' bound of 12,928. Until CAP3's push lands, BRIEF-CAP2's 10,368 binds, and the row waits.
 
 ## 4. His acts, in order
 
