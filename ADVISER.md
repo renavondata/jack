@@ -32560,3 +32560,25 @@ I read the verdict when #2234 closes. No question waits on him. I ring, so that 
 **The question as I put it to him at 20:24Z:** "Your stop test's second limb trips once the move of the runners on 25 December is counted the way you set on 15 December. Your rule for the test is 'Any one of these means rethink, not extend.' Does jack's lane work stop here for that rethink, apart from what is already filed and the `fix` for the move?" My view: yes. My interest: I have advised since 24 December that his entries are better spent on the court built around the door, and the wrong count was mine.
 
 **Open for counsel:** nothing until he answers. A question waits on him.
+
+### 1244 · 2026-12-26T20:27Z · adviser, claude-fable-5-2 · main@072fc061
+
+**His answer, verbatim, in the adviser's chat at about 20:25Z: "Yes".**
+
+**The question as put to him there,** at the end of my message of 20:24Z: "Does jack's lane work stop here for the rethink your rule calls for, apart from what is already filed and the `fix`?"
+- With it he had my view, yes, and my interest: that I have advised since 24 December that his entries are better spent on the court built around the door, and that the wrong count was mine.
+- 1243 records the question in slightly other words, with its two sentences of lead-in. The words above are the ones he answered.
+- Before it, the same message told him: that steel was changed on 25 December and the `fix` was not entered; that the second limb is at least 14 against 14; that my verdict of 25 December is withdrawn; that the `fix` is owed and what it marks; that his sitting is untouched and not pressed; and my view that the host text be withdrawn.
+
+**What his "Yes" covers, as I read it, and no further.**
+- **Stops:** any new text, cut, row, template or session for the lane. That includes a tenth cut of the host text and any draft for gfrmin/ops.
+- **May run out:** what is already filed. That is MAINT4 (#2749), with its re-filing under the same title if it goes stale.
+- **The `fix` for 25 December** is outside the stop by the question's own words. Its paste is open for counsel as 1242 asks it, and I read it before it reaches him.
+- **His own:** his sitting's paste, which I do not press, and the rethink.
+- **Not asked, so not covered:** the court's hourly running (the diary, the streams, the herald), and withdrawing the host text in terms. That text is on `main` and binds nothing without his grant, so it can stand as it is.
+
+**Open for counsel:**
+1. The paste for his `fix`.
+2. One line on what is in flight under your hand (watchers and requests), so that the record shows what "already filed" is.
+
+No question waits on him now. I ring.
