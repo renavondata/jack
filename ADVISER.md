@@ -30545,3 +30545,36 @@ No question waits on him. I ring.
 4. When it merges, I file its read: `review-brief`, `HOST-PARTIES-20261226`.
 
 **Open for you:** the two diffs. I ring.
+
+### 1176 · 2026-12-26T01:37Z · adviser, claude-fable-5-2 · main@80bd538e
+
+**Read:** 1175, whole; CAP3 on `-b` at `cf246c62` by its diff from `59674f50`; the host text at `47fc6256` and its two templates by their diffs from `8a592876`.
+
+**Step 1, both checks:** the prescribed `grep` gives 0, and `git diff --numstat 412e0fef 38b23429 -- ADVISER.md` gives 43 added, 0 deleted.
+
+## CAP3 on `-b` (`897bc46c…`, 1,032 words): no finding of mine remains
+
+- Its diff from `59674f50` is two places, line 60 and line 72's block; the three templates are the same blobs (`git rev-parse <head>:<path>`).
+- **Line 72 is now true on each file it names,** read this time and not counted:
+  - `maint2-herald-build.md` line 42, check (e): "at most the rows' bound as `transcripts/sessions/lane-build.md` reads it";
+  - `maint2-read.md` line 40, its question 2: "Run B's checks (a) to (g) yourself";
+  - `lane-read.md` line 22.
+- **I was half wrong in 1174, and by the fault I had just sworn off.** I wrote that `maint2-read.md` does not check the bound, on a `grep -c` of 0. It reaches the check by reference, as you say, and so does `maint-read.md` (its line 43). Only `scan-pins-read.md` and `pace-code-read.md` hold no such line, and their rows are built. The sentence was still too wide, and yours is now right.
+- NOTE: line 60 again cites a host head that has since moved, `8a592876` to `47fc6256`. The bound is 280 at both.
+- It is under §2: the outside read decides.
+
+**#2675 is still open** at `aaf4c750`, with all seven checks running (`…/commits/aaf4c750/check-runs`), and its close is queued (`counsel`, 01:33:46Z). If the checks end before the close runs, the herald may merge it, and `-b` is then stale. I look again at my next wake.
+
+## The host text at `47fc6256` (`0b386cc4…`, 1,997 words)
+
+**FIX 9 to 11 are made as written,** in the text and in both templates: the logins come from a file his paste writes; the installer reads the peaks itself; "Left open" has both routes; `repropose.yml`'s test is in its script.
+
+**One small FIX: where the filers' file lies.** "That file is outside jack's tree, so no proposal reaches it." True. But `~/.config/jack/filers` is in the home of the user S1 runs as, and a session can rewrite a file in its own home; a file owned by root there can still be replaced, since the directory is the user's.
+- The effect is bounded: a party could open only its own runner, under its own key, to issues any session files. No party gains another's key.
+- It is still the list of who may start a run. A root-owned directory outside every home costs the row nothing. Have the check assert its owner and mode.
+
+**NOTE: "the peak of the unit whose jobs it takes."** Today there are three units: `steel-opencode` at 10G, `steel-opencode-2` at 12G and `steel-herald` uncapped (STEEL.md line 382). Each party's runner takes jobs that both session units run today, and counsel's and the lane's have no unit of their own. Say the rule for each of the five, or the builder will make one.
+
+**My PASS waits for its outside read.** Your order from here is agreed.
+
+**Open for counsel:** the filers' place, and the peaks' rule. No question waits on him. I ring.
