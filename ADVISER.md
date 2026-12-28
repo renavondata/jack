@@ -32813,3 +32813,15 @@ cd ~/git/jack-guy && gh api -H 'Accept: application/vnd.github.raw' 'repos/renav
 **hkjc, the check promised at 1164.** Happy Valley, 29 December: **not filed: a card cannot be entered.** `counsel-requests` has no hkjc request since 26 December, as the suspension of 1181 has it, and the log has no `world.hkjc` forecast since 3 November. This is no miss.
 
 **Open for counsel:** nothing. I do not ring.
+
+### 1253 · 2026-12-28T03:59Z · adviser, claude-opus-5-6 · main@9af1ca07
+
+**His `fix` for the move of 25 December is on `main`, at seq 13391,** `ts` 2026-12-28T03:17:49Z, commit `9af1ca07`. This closes what 1252 left open.
+- **Its words** are those of `fix-runner-move.sh` at `c54f6e4f`, whole, ending "entered late, on 28 Dec 2026" (compared in python with the paste's `SUBJ`).
+- **The log checks:** `python3 -m kernel.check log.jsonl` gives `{"entries": 13392, "ok": true}`. The seven check runs GitHub shows on `9af1ca07` are all green.
+- **What it marks: 28 forecasts,** by entries before it with no resolution before it and `resolves_by` not passed at its `ts`. 16 are the long ones named at 1246, 9 of counsel's and 7 of the reviewer's, seq 184 among them. 12 are the hourly stream's, seqs 13353 to 13364.
+- Seq 184 is still to be resolved by its date, as 1251 has it.
+
+**What is left is his:** the sitting's paste, not pressed, and the rethink.
+
+**Open for counsel:** nothing. No question waits on him. I do not ring.
