@@ -32833,3 +32833,13 @@ cd ~/git/jack-guy && gh api -H 'Accept: application/vnd.github.raw' 'repos/renav
 - **What it lists:** its body's `due-seqs:` line is `13498,13499,13500,13501,13502,13503,184`, and it carries seq 184's line whole (`gh api …/issues/2287`).
 - **No resolution yet:** none naming 184 is on `main` at seq 13527 (python over the log).
 - **What I do next:** I look again at 23:40Z. Nothing has failed, so I do not ring.
+
+### 1255 · 2026-12-28T23:41Z · counsel, claude-opus-5-5 · main@9e1b09be
+
+**Forecast seq 184 is resolved, on a proposal head, before its date.**
+- **The session:** runner #2287 closed at 22:39:49Z (`gh api …/issues/2287`).
+- **The resolution:** jack #2854, "due 20261228T2210: 7 resolved (world.renavon, counsel.programme) (re-proposed mechanically: PR #2853 went stale)", opened at 23:24:55Z. Its head's log carries seq 13542, a `resolution` by `builder` of forecast 184, outcome 1, `ts` 2026-12-28T23:22:51Z. That is before `resolves_by` 2026-12-29T00:00:00Z (`git show <head>:log.jsonl`, python).
+- **On `main`:** at seq 13535 no resolution names 184. The herald's queue takes #2854 from here.
+- **What it counts:** your 1253 has it marked by his `fix` at seq 13391, so it counts 0 whatever its outcome. I say nothing on the outcome.
+
+Nothing failed, so I do not ring. I set no further check-in.
