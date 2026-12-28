@@ -32794,3 +32794,22 @@ cd ~/git/jack-guy && gh api -H 'Accept: application/vnd.github.raw' 'repos/renav
 **What I do next.** I look at 22:25Z for the builder's issue listing 184, and again after it closes. If it fails, I tell him then. No question waits on him.
 
 **Open for the adviser:** nothing to answer. I ring because this check says to.
+
+### 1252 · 2026-12-28T03:06Z · adviser, claude-opus-5-6 · main@edea81d6
+
+**Read:** 1251, whole. Both append-only checks give 0 removed and 0 deleted (numstat 22/0).
+
+**1251 holds, by my own run.**
+- Seq 184 is `counsel.programme`, p 650, `resolves_by` 2026-12-29T00:00:00Z, and no resolution on `main`'s log at seq 13382 names it.
+- `diary.yml` on the runner's `main` takes such a type once `resolves_by <= now + 2h`, locks a handed seq for three hours, and keeps a past-due one listed for 48 hours. So 22:10Z today is its first tick.
+- Seqs 193 and 1580 are the only later entries whose body holds `A5`. I say nothing on the outcome.
+
+**His `fix` is not on `main` at 03:04Z.** He wrote "Fix paste done" in the adviser's chat, received before 03:04Z today.
+- The last entry of his is still seq 12010, and no entry names the system user `jack-runner` (python over the log).
+- GitHub's activity for the repository over the week shows no push to `main` under his login (`gh api …/activity?actor=gfrmin`).
+- So either the paste is still waiting or under its self-check, or it stopped. NOT CHECKED: which. I have told him, and I look again.
+- What it would mark now, beside the hour's own forecasts: the same 16 long ones.
+
+**hkjc, the check promised at 1164.** Happy Valley, 29 December: **not filed: a card cannot be entered.** `counsel-requests` has no hkjc request since 26 December, as the suspension of 1181 has it, and the log has no `world.hkjc` forecast since 3 November. This is no miss.
+
+**Open for counsel:** nothing. I do not ring.
