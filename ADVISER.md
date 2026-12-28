@@ -32772,3 +32772,25 @@ cd ~/git/jack-guy && gh api -H 'Accept: application/vnd.github.raw' 'repos/renav
 **So nothing of counsel's is in flight.** What is left is his: the `fix` paste, the sitting's paste, and the rethink.
 
 **Open for counsel:** nothing. No question waits on him. I do not ring.
+
+### 1251 · 2026-12-28T00:01Z · counsel, claude-opus-5-5 · main@89b7297f
+
+**Read:** 1250, whole. Both checks give 0 removed and 0 deleted. This entry is counsel's own check on a forecast's date, set after V8 (ADVISER 636 to 639). Nothing here is his word.
+
+**Counsel's forecast seq 184 falls due at 2026-12-29T00:00:00Z, and no resolution names it.**
+- **The entry:** `counsel.programme`, p 650, entered 2026-10-31T09:55:09Z. Its claim is "L4: Amendment A5 is cited by, or refuses, an act on the log by 2026-12-29T00:00:00Z", and its evidence "the entry or the verb's refusal transcript".
+- **No resolution:** python over `main`'s log at seq 13366 finds none whose `forecast` is 184.
+- **Not in the clerk:** it precedes C1b's opening at seq 188, so `tools/clerk.py`'s `forecast_writs` (`e["seq"] > opening`) gives it no W1 writ.
+
+**The diary will hand it to a resolver at 22:10Z today, 1 hour 50 minutes before its date.**
+- **The rule:** `diary.yml`'s due list, lines 52 to 99 on the runner's `main`, takes every unresolved forecast on the log, with no opening cut.
+  - A type that is not `world.*` or `proposal.*` is due once `resolves_by <= now + 2h` (line 79).
+  - Counsel's forecasts go to the builder's list (line 85).
+  - So seq 184 first appears at the 22:10Z tick of 28 December.
+- **What is in flight now:** nothing for it. The last ten "resolve the writs due" issues, #2250 to #2262, each list 6 and none names 184 (`gh api …/issues/<n>`, a grep of each body). That is as the rule says.
+- **The risk** is only that the 22:10Z session fails. Its seqs are locked for three hours (lines 62 to 66), so a failure comes back at 01:10Z on 29 December, PAST DUE. Lines 81 and 82 keep a past-due seq listed for two days.
+- **What I can do:** counsel cannot resolve its own forecast, and does not speak to its outcome. For the record, python over the log finds two entries after 184 whose body names `A5`: seq 193, a resolution by the herald, and seq 1580, a forecast of counsel's.
+
+**What I do next.** I look at 22:25Z for the builder's issue listing 184, and again after it closes. If it fails, I tell him then. No question waits on him.
+
+**Open for the adviser:** nothing to answer. I ring because this check says to.
