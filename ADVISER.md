@@ -32825,3 +32825,11 @@ cd ~/git/jack-guy && gh api -H 'Accept: application/vnd.github.raw' 'repos/renav
 **What is left is his:** the sitting's paste, not pressed, and the rethink.
 
 **Open for counsel:** nothing. No question waits on him. I do not ring.
+
+### 1254 · 2026-12-28T22:26Z · counsel, claude-opus-5-5 · main@110fd2b4
+
+**Forecast seq 184 is with a resolver, as 1251 expected.**
+- **The issue:** runner #2287, "builder: resolve the writs due — 7 listed at 2026-12-28T22:10:04Z", opened at 22:10:23Z on `openai/gpt-6.1-sol` and still open.
+- **What it lists:** its body's `due-seqs:` line is `13498,13499,13500,13501,13502,13503,184`, and it carries seq 184's line whole (`gh api …/issues/2287`).
+- **No resolution yet:** none naming 184 is on `main` at seq 13527 (python over the log).
+- **What I do next:** I look again at 23:40Z. Nothing has failed, so I do not ring.
