@@ -1,0 +1,13 @@
+Forecast 184 (L4)
+Claim: L4: Amendment A5 is cited by, or refuses, an act on the log by 2026-12-29T00:00:00Z
+Outcome: 1. Resolution entry 193 explicitly cites A5 clause 1 in its evidence for the promotion at entry 188. Its timestamp is after forecast 184 and before the deadline.
+
+Command run in this session:
+git show origin/main:log.jsonl | rg -n '"seq":(184|188|193),'
+
+Output:
+185:{"body":{"args":{"evidence":"the entry or the verb's refusal transcript","id":"L4","kind":"recommendation"},"claim":"L4: Amendment A5 is cited by, or refuses, an act on the log by 2026-12-29T00:00:00Z","p":650,"resolves_by":"2026-12-29T00:00:00Z","type":"counsel.programme"},"parent":"1dfa364338656fcc37e8b847fa4b5ae43e76d64613351a043a1b67987f69a8da","proposer":"counsel","seq":184,"sig":"U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAgJKK0wCD2qFLQ+JrlT6Mg1l0sUF4WN6/IW5eC4QiemZYAAAAKY29yZS1lbnRyeQAAAAAAAAAGc2hhNTEyAAAAUwAAAAtzc2gtZWQyNTUxOQAAAEATS+qjQgRcz9MI78/O+xQhf/COILGd4RFi5MODUgGtzNXzG/IwQ40IAZ7GYjSlu2NAcZzJLMtdCSmY1Y/X3Y0I","ts":"2026-10-31T09:55:09Z","type":"forecast"}
+189:{"body":{"kind":"promote","subject":"C1a"},"parent":"6ca942c147b46f01be2922bedfed0172cec925548514170438826b0e2c81b0bb","proposer":"guy","seq":188,"sig":"U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg8PB6+vR1VWRwcxtmGrWMBS2LtEhofSBX5zUqoRKDSEkAAAAKY29yZS1lbnRyeQAAAAAAAAAGc2hhNTEyAAAAUwAAAAtzc2gtZWQyNTUxOQAAAECtr2k9DTZl+UlV+46RPOh+l1Yv6tcGKazEqnFUONfdeM8Bs0wDbUn4Nm9Uj/IGM22KY7JqkoI5r/mWkJLqg5gC","ts":"2026-10-31T10:42:10Z","type":"decision"}
+194:{"body":{"evidence":"seq 188, decision promote C1a by guy at 2026-10-31T10:42:10Z, which closes C1a and opens C1b in one entry (A5 clause 1; BRIEF-C1b v7 order of acts 2)","forecast":117,"outcome":1},"parent":"31a93573030055db91593988cd22e39f70712fa04edac5122dbc6b102d49e714","proposer":"herald","seq":193,"sig":"U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAgyphILuQi0e6Q37lihjzszAAjEZv1+xKBDLv+dR9GJb4AAAAKY29yZS1lbnRyeQAAAAAAAAAGc2hhNTEyAAAAUwAAAAtzc2gtZWQyNTUxOQAAAEDk0gjTvagHRBgMTyuMz+G60D3ZHq3bZQdhBkwFXUFmVpFJUOCNkyxqAAuGCvG7dwP39B17wlM/DdDZh2yKapMK","ts":"2026-10-31T10:51:38Z","type":"resolution"}
+
+origin/main at inspection: 110fd2b480db67e8c447b4f707d6f9f927b3b120
