@@ -1,0 +1,18 @@
+Forecast: 13733 (untyped; args.stream=freshness)
+Command:
+curl -sL --max-time 90 --output transcripts/evidence/renavon-freshness/20261230T2110/sfc_licences.html --write-out 'http_status=%{http_code}\n' https://renavon.com/data/sfc/sfc_licences && date -u +%Y-%m-%dT%H:%M:%SZ
+Output:
+http_status=200
+2026-12-30T21:11:33Z
+
+Fresh page inspection (content search for dateModified):
+75:     "dateModified": "2026-12-30T04:30:41+00:00"
+This is the public page's Dataset structured-data last-modified instant.
+
+Command:
+sha256sum transcripts/evidence/renavon-freshness/20261230T2110/sfc_licences.html
+Output:
+1a6034c3e263c92f2763eb992b9d00dd291bc55427800336b669f9f9dc5f681c  transcripts/evidence/renavon-freshness/20261230T2110/sfc_licences.html
+
+Decision: fetched after 2026-12-30T21:00:00Z; last updated 2026-12-30T04:30:41Z is before 2026-12-30T20:00:00Z. Outcome 0.
+resolves_by: 2026-12-30T01:00:00Z (expired; page still witnesses the claim as worded).
