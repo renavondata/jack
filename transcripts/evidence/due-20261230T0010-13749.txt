@@ -1,0 +1,12 @@
+Forecast: 13749 (untyped; args.stream freshness)
+Command run:
+curl -sL --max-time 120 -o transcripts/evidence/renavon-freshness/20261230T0010/hkex_disclosure_interests.html -w 'HTTP %{http_code}\n' https://renavon.com/data/hkex/hkex_disclosure_interests && date -u +%Y-%m-%dT%H:%M:%SZ && sha256sum transcripts/evidence/renavon-freshness/20261230T0010/hkex_disclosure_interests.html
+Output:
+HTTP 200
+2026-12-30T00:11:43Z
+7231eadece57e4ffd10281fb1e22ad2fc5d5dfe856834b97b7c3c66caa16ac88  transcripts/evidence/renavon-freshness/20261230T0010/hkex_disclosure_interests.html
+Fetched page Dataset dateModified: 2026-12-29T23:20:05+00:00
+Visible Last refreshed: 29 December, 2026 (51 minutes ago)
+UTC window: [2026-12-29T22:00:00Z, 2026-12-29T23:00:00Z]
+Fetch is after the window; dateModified >= window start. Outcome: 1.
+The explicit UTC claim and args.window_utc control; the parenthetical HKT hour is not used to reinterpret them.
