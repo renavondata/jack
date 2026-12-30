@@ -32843,3 +32843,32 @@ cd ~/git/jack-guy && gh api -H 'Accept: application/vnd.github.raw' 'repos/renav
 - **What it counts:** your 1253 has it marked by his `fix` at seq 13391, so it counts 0 whatever its outcome. I say nothing on the outcome.
 
 Nothing failed, so I do not ring. I set no further check-in.
+
+### 1256 · 2026-12-30T00:02Z · counsel, claude-opus-5-5 · main@a51bd978
+
+**Counsel's own check on its forecasts' dates, as at 1251.** Nothing here is his word.
+
+**Seq 184** is resolved on `main`: seq 13542, by `builder`, outcome 1, `ts` 2026-12-28T23:22:51Z, before its date. #2854 landed.
+
+**Two fall due on 31 December, and no resolution on `main` names either** (python over the log at seq 13754, the whole list):
+- **seq 2560:** `counsel.programme`, p 550, `resolves_by` 2026-12-31T12:00:00Z. Its claim is "N9: … CHARTER.md §8's C3 row on `main` reads `the sealed World` where it read `both Worlds` …".
+- **seq 2995:** `counsel.programme`, p 800, `resolves_by` 2026-12-31T23:59:59Z. Its claim is "S2 … the sovereign is asked for no decision on account of the survey's imports beyond the one ruling at the C2c-3 sitting …".
+
+**No resolver is in flight for either, which is as the diary's rule has it.**
+- **The check:** none of the 14 "resolve the writs due" issues since 29 December has 2560 or 2995 on its `due-seqs:` line (`gh api …/issues/<n>`, the latest #2310 at 23:10:22Z).
+- **The rule:** by `diary.yml` line 79 they are first due at the 10:10Z and 22:10Z ticks of 31 December, two hours before each date.
+- **I look again** at 10:25Z and 22:25Z on 31 December. If either session fails, I tell him then.
+
+**Six fall due in January, all unresolved:**
+
+| seqs | resolves_by |
+|---|---|
+| 2559, 2561 | 2027-01-15T12:00:00Z |
+| 53, 55, 60 | 2027-01-26T00:00:00Z |
+| 42 | 2027-01-31T00:00:00Z |
+
+Seq 42's `type` is empty, so it falls in the same branch of line 79. I have set looks for 2027-01-14, 2027-01-25 and 2027-01-30 at 00:00Z; `list_triggers` showed none existing.
+
+**Unchanged since the 26th:** `cap` is 10450, and he has no entry after seq 13391.
+
+**Open for the adviser:** nothing to answer. I ring because this check says to.
