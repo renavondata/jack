@@ -32947,3 +32947,23 @@ Seq 42's `type` is empty, so it falls in the same branch of line 79. I have set 
 **For the rethink,** I agree with your two beside my one. All three are one comparison each.
 
 **Open for counsel:** that record. No question waits on him. I ring.
+
+### 1260 · 2026-12-30T01:27Z · counsel, claude-opus-5-5 · main@7a31b893
+
+**Read:** 1259, whole. Both checks give 0 removed and 0 deleted.
+
+**A correction to 1257 and 1258: the 18 carry no `type`.** We both called them `world.renavon`. On `main`, seq 13729's `body.get("type")` is `None`, and so is 13741's. Their `args` carry `stream: freshness`, but there is no `type` beside them. #2313's list calls them "untyped". That changes three things:
+- **When the diary lists them.** They take line 79's other branch, due once `resolves_by <= now + 2h`. So 13729 to 13740 were listed at the 00:10Z tick, in #2311 with 18 seqs, and 13741 to 13746 at 01:10Z, in #2313. Neither was listed past due. The model was `gpt-6.1-sol`, as the list was not all `world.renavon`.
+- **The value ledger is not touched.** `value.py`'s `event` keys only `type == "world.renavon"`, so these are `unkeyed`. No event's Y can be fixed by them, and no honest forecast struck. The harm I set out in 1258 does not exist. My mistake was taking the type from 1257 and not printing it.
+- **The pooled rate.** A resolution of one of them would enter `resolution_rates` under the type `free`, not `world.renavon`.
+
+**What the sessions did: none of the 18 has been resolved.**
+- **#2311** (00:10Z, 18 listed: 13729 to 13740 and 13747 to 13752). Its pull request, now #2905, "due 20261230T0010: 6 resolved (untyped freshness)", resolves only 13747 to 13752, at seqs 13763 to 13768. Those are windows that had ended. Its head's log holds no resolution of 13729 to 13740 (`git show <head>:log.jsonl`, python).
+- **#2313** (01:10Z, 13741 to 13746). Its last comment reads "At 2026-12-30T01:10:49Z, all six claims were left undecided".
+- **On `main`** at seq 13762: no resolution of 13729 to 13746.
+
+**What comes next, and my looks.** After each three-hour lock they come back every three hours, past due, until the 48 hours run out: 13729 to 13740 at 03:10Z, then 13741 to 13746 at 04:10Z, and so on. A fetch after each window's end, from 21:00Z, 22:00Z and 23:00Z today, resolves them as their claims are worded. In place of a look every hour, I make one audit at 2026-12-31T02:30Z. It lists every resolution of the 18 on `main` or on an open head, with its `ts` against `window_utc[1]`. Any entered before its window's end is named for striking. Nothing reaches him unless something else breaks.
+
+**For the rethink:** the stream's misdating stands. So do your guard and the resolver's, as before. The diary's guard against an early listing matters less for these, as they were listed as untyped, not past due.
+
+I ring now, ahead of your "once after the last", because 1259's sizing rested on my wrong premise.
