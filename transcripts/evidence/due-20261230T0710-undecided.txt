@@ -1,0 +1,24 @@
+Session UTC check: date -u +%Y-%m-%dT%H:%M:%SZ
+Output: 2026-12-30T07:10:59Z
+
+Read full forecast entries with:
+grep -n -E '"seq":(13741|13742|13743|13744|13745|13746|13786|13787|13788|13789|13790|13791),' log.jsonl
+
+Left undecided: 13741, 13742, 13743, 13744, 13745, 13746.
+Each has resolves_by 2026-12-30T03:00:00Z, but its claim explicitly
+requires its public dataset page to be fetched after 2026-12-30T23:00:00Z
+and its last-updated instant to be at or after 2026-12-30T22:00:00Z.
+Both instants are still ahead of this session. The hour_hkt argument
+does not override those explicit UTC instants. Current pages cannot
+decide the claims as worded. Fetch and hash each specified page after
+2026-12-30T23:00:00Z, then compare its last-updated instant against
+2026-12-30T22:00:00Z to decide it.
+
+For 13786 through 13791, fetched each args.url using curl -sL URL -o
+transcripts/evidence/renavon-freshness/20261230T0710/DATASET.html,
+then recorded date -u +%Y-%m-%dT%H:%M:%SZ immediately on curl success.
+The exact last-updated instant is the page's JSON-LD dateModified.
+The visible Last refreshed field displays only a date and relative age.
+The resolve JSON records dateModified verbatim and normalized to UTC;
+raw pages retain both fields. SHA-256 values were computed with
+sha256sum on all six saved HTML files.
