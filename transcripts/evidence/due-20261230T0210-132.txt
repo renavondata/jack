@@ -1,0 +1,45 @@
+Forecast 132: outcome 1
+Evidence produced in this session from origin/main.
+
+$ git log -1 --format='%H %cI %s' origin/main
+17692958b2878241eca8ecd34a90f2d7dea3ec28 2026-12-30T03:41:43+02:00 Merge pull request #2905 from renavondata/due-builder-20261230T0010-r
+The commit's printed offset timestamp is 2026-12-30T01:41:43Z in UTC.
+
+$ git show origin/main:log.jsonl | python3 -c 'import sys,json; wanted={132,137,188,193}; [(print(json.dumps({k:e[k] for k in ("seq","ts","type","proposer","body")},sort_keys=True))) for line in sys.stdin if (e:=json.loads(line))["seq"] in wanted]'
+{"body": {"claim": "A5, amended as written, is cited by or refuses an act within 60 days", "p": 750, "resolves_by": "2026-12-30T00:00:00Z", "type": "review.forecast"}, "proposer": "reviewer", "seq": 132, "ts": "2026-10-30T09:24:33Z", "type": "forecast"}
+{"body": {"activate_at": 138, "charter": "5cd806bbb2d32133e3171c5d36577938137af02708af86d6a5645477f2390831", "id": "A5"}, "proposer": "guy", "seq": 137, "ts": "2026-10-30T09:59:31Z", "type": "amend"}
+{"body": {"kind": "promote", "subject": "C1a"}, "proposer": "guy", "seq": 188, "ts": "2026-10-31T10:42:10Z", "type": "decision"}
+{"body": {"evidence": "seq 188, decision promote C1a by guy at 2026-10-31T10:42:10Z, which closes C1a and opens C1b in one entry (A5 clause 1; BRIEF-C1b v7 order of acts 2)", "forecast": 117, "outcome": 1}, "proposer": "herald", "seq": 193, "ts": "2026-10-31T10:51:38Z", "type": "resolution"}
+
+$ git show origin/main:transcripts/AMEND-A5.md
+## Amendment A5: a window is a maximum (30 October 2026)
+
+Counsel's text. Recorded by `amend` A5 under SPEC §7 after a `decision` of kind `transmute` naming it,
+in force from its `activate_at`. Appended; overrides §6, A3.2 and any brief where they conflict.
+Forced by the record: every pre-stated criterion of C1a held on the prefix of 29 October (PR #41's
+`tools/status.py`, run as of 2026-10-29T05:00:00Z), and A3's text — "runs fourteen days" — holds the
+window open to 8 November with nothing left for it to measure. The sovereign's budget entry (seq 50)
+named fourteen days as a maximum; the text made it a term.
+
+1. **A window is a maximum.** A window named in this charter or in a brief ends at the earlier of its
+   stated end and the instant of a `decision` entry by the sovereign whose `subject` names the
+   window and whose `kind` is `promote`, which may be entered only once every pre-stated criterion
+   of the window holds on the log's current prefix and on the tree at its commit. The exit prefix is
+   the log at that instant. A window that reaches its stated end with a criterion unmet has failed
+   (§6, A3.2); the stated end may not be moved.
+2. **The end is the promotion forecast's date.** From C1b, a window's stated end is the `resolves_by`
+   of the promotion forecast the window's brief names, entered before the window opens; a brief
+   states no other date.
+3. **Price and order.** A5 is the fifth amendment in seventeen days; §12's guard applies and the
+   ratio stands at 2.1 : 1 on 30 October. Its forecast is seq 121 (p 0.65 that it is in force by
+   8 November). Order: `decision transmute A5`; this `amend` with the default `activate_at`; no
+   `push` between the `amend` and its height (SPEC §10.12). One cold read by another family is on
+   the record before the `transmute`.
+
+Decision: seq 193 is a resolution act explicitly citing A5 clause 1 for the
+promotion decision at seq 188. A5 was already active from seq 138. The citation
+at 2026-10-31T10:51:38Z follows forecast 132 at 2026-10-30T09:24:33Z
+by 1 day, 1 hour, 27 minutes, 5 seconds, within 60 days of both the
+forecast and the amendment. Thus the citation disjunct is witnessed and the
+claim is true. Its resolves_by is 2026-12-30T00:00:00Z; this session's
+resolution is after that deadline.
