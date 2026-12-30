@@ -1,0 +1,18 @@
+Forecast: 13729 (untyped; args.stream=freshness)
+Command:
+curl -sL --max-time 90 --output transcripts/evidence/renavon-freshness/20261230T2110/hk_property_poi.html --write-out 'http_status=%{http_code}\n' https://renavon.com/data/property/hk_property_poi && date -u +%Y-%m-%dT%H:%M:%SZ
+Output:
+http_status=200
+2026-12-30T21:11:33Z
+
+Fresh page inspection (content search for dateModified):
+75:     "dateModified": "2026-12-30T20:34:43+00:00"
+This is the public page's Dataset structured-data last-modified instant.
+
+Command:
+sha256sum transcripts/evidence/renavon-freshness/20261230T2110/hk_property_poi.html
+Output:
+2624ee34cea560467dfbd0ba4076d646e02cf2aadb726d70e0088a87f1079218  transcripts/evidence/renavon-freshness/20261230T2110/hk_property_poi.html
+
+Decision: fetched after 2026-12-30T21:00:00Z; last updated 2026-12-30T20:34:43Z is at or after 2026-12-30T20:00:00Z. Outcome 1.
+resolves_by: 2026-12-30T01:00:00Z (expired; page still witnesses the claim as worded).
