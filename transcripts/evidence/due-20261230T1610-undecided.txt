@@ -1,0 +1,25 @@
+UTC checked with date -u +%Y-%m-%dT%H:%M:%SZ: 2026-12-30T16:11:11Z.
+Full claims read using grep -n '"seq":<seq>,' log.jsonl for each listed forecast.
+
+13741 hk_property_poi: left undecided.
+13742 hkex_disclosures: left undecided.
+13743 hkex_disclosure_interests: left undecided.
+13744 crhk_companies: left undecided.
+13745 sfc_licences: left undecided.
+13746 hk_property_transactions: left undecided.
+
+Each claim requires its dataset page to be fetched after 2026-12-30T23:00:00Z
+and to show a last-updated instant at or after 2026-12-30T22:00:00Z.
+Both instants are still in the future. The resolves_by value of
+2026-12-30T03:00:00Z is already past, but does not change those explicit
+claim terms. A successful fresh fetch after 23:00Z that prints a parseable
+last-updated instant would decide each claim by comparison with 22:00Z.
+No resolution was entered for these six forecasts.
+
+For forecasts 13858-13863, each args.url was fetched with
+curl -sL --max-time 90 -o <saved path> -w <HTTP status> <args.url>.
+All six fetches returned HTTP 200. The raw pages are saved under
+transcripts/evidence/renavon-freshness/20261230T1610/.
+The resolve JSON records the exact Dataset JSON-LD dateModified timestamp,
+the visible Last refreshed text, normalized UTC timestamp, SHA-256 digest,
+fetch instant, window and comparison outcome.
