@@ -1,0 +1,15 @@
+Forecast 13746
+Claim: renavon's public page for dataset hk_property_transactions (https://renavon.com/data/property/hk_property_transactions), fetched after 2026-12-30T23:00:00Z, shows a last-updated instant at or after 2026-12-30T22:00:00Z (the hourly run of hour 2026-12-30 06 HKT delivered new rows to hk_property_transactions)
+resolves_by: 2026-12-30T03:00:00Z
+
+Command: curl -sL --max-time 90 https://renavon.com/data/property/hk_property_transactions -o transcripts/evidence/renavon-freshness/20261231T0110/hk_property_transactions.html
+Exit: 0
+Fetched at: 2026-12-31T01:11:47Z
+SHA-256 of raw bytes: f1d08c362eb5e87da75ae6d68c16454598238f17b0111feb443e44faac4d36b5
+Extraction: unique JSON-LD dateModified (dataset-level last-refreshed instant, not sample-row updated_at)
+Output: 2026-12-30T23:28:02+00:00
+UTC: 2026-12-30T23:28:02Z
+Window: ["2026-12-30T22:00:00Z", "2026-12-30T23:00:00Z"]
+Comparison UTC >= window start: True
+Outcome: 1
+The claim explicitly permits a page fetched after its window and has no upper bound on last-updated time.

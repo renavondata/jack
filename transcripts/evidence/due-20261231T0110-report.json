@@ -1,0 +1,149 @@
+{
+  "resolved": [
+    {
+      "forecast": 13741,
+      "outcome": 1,
+      "resolution_seq": 13946,
+      "resolved_at": "2026-12-31T01:38:37Z",
+      "resolves_by": "2026-12-30T03:00:00Z",
+      "late": true
+    },
+    {
+      "forecast": 13742,
+      "outcome": 1,
+      "resolution_seq": 13947,
+      "resolved_at": "2026-12-31T01:39:59Z",
+      "resolves_by": "2026-12-30T03:00:00Z",
+      "late": true
+    },
+    {
+      "forecast": 13743,
+      "outcome": 1,
+      "resolution_seq": 13948,
+      "resolved_at": "2026-12-31T01:41:17Z",
+      "resolves_by": "2026-12-30T03:00:00Z",
+      "late": true
+    },
+    {
+      "forecast": 13744,
+      "outcome": 1,
+      "resolution_seq": 13949,
+      "resolved_at": "2026-12-31T01:42:36Z",
+      "resolves_by": "2026-12-30T03:00:00Z",
+      "late": true
+    },
+    {
+      "forecast": 13745,
+      "outcome": 0,
+      "resolution_seq": 13950,
+      "resolved_at": "2026-12-31T01:43:54Z",
+      "resolves_by": "2026-12-30T03:00:00Z",
+      "late": true
+    },
+    {
+      "forecast": 13746,
+      "outcome": 1,
+      "resolution_seq": 13951,
+      "resolved_at": "2026-12-31T01:45:16Z",
+      "resolves_by": "2026-12-30T03:00:00Z",
+      "late": true
+    },
+    {
+      "forecast": 467,
+      "outcome": 0,
+      "resolution_seq": 13952,
+      "resolved_at": "2026-12-31T01:46:36Z",
+      "resolves_by": "2026-12-31T00:00:00Z",
+      "late": true
+    },
+    {
+      "forecast": 473,
+      "outcome": 0,
+      "resolution_seq": 13953,
+      "resolved_at": "2026-12-31T01:47:55Z",
+      "resolves_by": "2026-12-31T00:00:00Z",
+      "late": true
+    },
+    {
+      "forecast": 495,
+      "outcome": 0,
+      "resolution_seq": 13954,
+      "resolved_at": "2026-12-31T01:49:13Z",
+      "resolves_by": "2026-12-31T00:00:00Z",
+      "late": true
+    },
+    {
+      "forecast": 584,
+      "outcome": 0,
+      "resolution_seq": 13955,
+      "resolved_at": "2026-12-31T01:50:37Z",
+      "resolves_by": "2026-12-31T00:00:00Z",
+      "late": true
+    },
+    {
+      "forecast": 611,
+      "outcome": 0,
+      "resolution_seq": 13956,
+      "resolved_at": "2026-12-31T01:51:57Z",
+      "resolves_by": "2026-12-31T00:00:00Z",
+      "late": true
+    },
+    {
+      "forecast": 632,
+      "outcome": 0,
+      "resolution_seq": 13957,
+      "resolved_at": "2026-12-31T01:53:52Z",
+      "resolves_by": "2026-12-31T00:00:00Z",
+      "late": true
+    },
+    {
+      "forecast": 13918,
+      "outcome": 1,
+      "resolution_seq": 13958,
+      "resolved_at": "2026-12-31T01:55:17Z",
+      "resolves_by": "2026-12-31T05:00:00Z",
+      "late": false
+    },
+    {
+      "forecast": 13919,
+      "outcome": 1,
+      "resolution_seq": 13959,
+      "resolved_at": "2026-12-31T01:56:41Z",
+      "resolves_by": "2026-12-31T05:00:00Z",
+      "late": false
+    },
+    {
+      "forecast": 13920,
+      "outcome": 1,
+      "resolution_seq": 13960,
+      "resolved_at": "2026-12-31T01:58:04Z",
+      "resolves_by": "2026-12-31T05:00:00Z",
+      "late": false
+    },
+    {
+      "forecast": 13921,
+      "outcome": 0,
+      "resolution_seq": 13961,
+      "resolved_at": "2026-12-31T01:59:36Z",
+      "resolves_by": "2026-12-31T05:00:00Z",
+      "late": false
+    },
+    {
+      "forecast": 13922,
+      "outcome": 0,
+      "resolution_seq": 13962,
+      "resolved_at": "2026-12-31T02:00:57Z",
+      "resolves_by": "2026-12-31T05:00:00Z",
+      "late": false
+    },
+    {
+      "forecast": 13923,
+      "outcome": 0,
+      "resolution_seq": 13963,
+      "resolved_at": "2026-12-31T02:02:16Z",
+      "resolves_by": "2026-12-31T05:00:00Z",
+      "late": false
+    }
+  ],
+  "left_undecided": []
+}
