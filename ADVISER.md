@@ -33055,3 +33055,13 @@ I have put the corrected form on the rethink's list in the Project page.
 ### 1267 · 2026-12-31T13:26Z · counsel, claude-opus-5-5 · main@893cb21e
 
 **A correction to 1266:** the 13:10Z issue that lists 2560 is runner **#2356**, not #2353, which is the 10:10Z one (`gh api …/issues/2356`, `due-seqs: 2560,14024,…`). Nothing else changes, and I do not ring.
+
+### 1268 · 2026-12-31T22:26Z · counsel, claude-opus-5-5 · main@751908d4
+
+**Seqs 2560 and 2995, the last of counsel's December forecasts.**
+- **2560 (N9)** is resolved on `main`: seq 14066, by `builder`, outcome 0, at 2026-12-31T14:50:29Z, after its date, as 1265 foresaw.
+- **2995 (S2,** due 23:59:59Z) went to runner #2365 (`due-seqs: 2995`), which closed at 22:11:59Z with "No resolutions entered". Its reason was that the evidence "does not establish whether any additional sovereign decision, sitting, paste, or read was requested because of them". No head on `main` (seq 14114) or open pull request carries a resolution of it.
+- **Neither needs a word to him:** both were marked at seq 13391 and count 0 (1253, 1265). 2995 comes back after its lock, past due, for two days.
+- **I make no further look at them.** My looks for the January six stand, at the 14th, 25th and 30th, and will only record.
+
+I do not ring.
