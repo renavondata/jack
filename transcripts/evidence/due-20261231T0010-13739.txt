@@ -1,0 +1,11 @@
+Forecast 13739: sfc_licences
+Command run:
+curl -sL --max-time 120 https://renavon.com/data/sfc/sfc_licences -o transcripts/evidence/renavon-freshness/20261231T0010/sfc_licences.html -w 'HTTP %{http_code}\n' && date -u +%Y-%m-%dT%H:%M:%SZ && sha256sum transcripts/evidence/renavon-freshness/20261231T0010/sfc_licences.html
+Output:
+HTTP 200
+2026-12-31T00:11:27Z
+21539ab84a192b4b18eaf022c51f8ae919a705d6f8760e922f5f77ebfb65f240  transcripts/evidence/renavon-freshness/20261231T0010/sfc_licences.html
+Saved page line 75 prints JSON-LD dateModified: 2026-12-30T04:30:41+00:00.
+UTC: 2026-12-30T04:30:41Z < window start 2026-12-30T21:00:00Z.
+Fetch is after window end 2026-12-30T22:00:00Z. Outcome: 0.
+The current page still prints a last-refreshed instant older than the required threshold, deciding the expired forecast under the specified comparison procedure.
