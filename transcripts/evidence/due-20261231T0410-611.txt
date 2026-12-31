@@ -1,0 +1,33 @@
+Forecast 611
+Claim: C2b's window under the exact BRIEF-C2b draft v5 bytes at b1aee5ccf6b056e3c8d9a13d8ea968203a7f64b3 ends in promotion rather than failure, with every pre-stated criterion holding on the exit prefix by the window's end. Resolve 0 if v5 is superseded without such a window, no such window has promoted by 2026-12-31T00:00:00Z, or a purported promotion lacks a criterion. Promotion under repaired brief bytes does not count.
+
+Commands: git rev-parse origin/main; git show origin/main:log.jsonl, streamed through json.loads; retain entries with ts <= 2026-12-31T00:00:00Z, list every decision whose body.kind == promote, and count those whose body.subject == C2b.
+Output:
+{
+  "source_origin_main": "4e6945aa3ac94320e6c007436993fcef429c7632",
+  "deadline_utc": "2026-12-31T00:00:00Z",
+  "last_entry_at_or_before_deadline": {
+    "seq": 13931,
+    "ts": "2026-12-30T23:22:03Z"
+  },
+  "all_promote_decisions_at_or_before_deadline": [
+    {
+      "seq": 188,
+      "ts": "2026-10-31T10:42:10Z",
+      "subject": "C1a"
+    },
+    {
+      "seq": 337,
+      "ts": "2026-11-01T11:31:58Z",
+      "subject": "C1b"
+    },
+    {
+      "seq": 10624,
+      "ts": "2026-12-06T08:57:19Z",
+      "subject": "C2a"
+    }
+  ],
+  "C2b_promotions": 0
+}
+
+Outcome: 0. The claim explicitly resolves 0 if no such window has promoted by 2026-12-31T00:00:00Z. That instant has passed and there is no decision promote C2b by it, under these draft bytes or any other. No criterion reconstruction or judgement about the revised brief is needed to apply this explicit failure clause.

@@ -1,0 +1,8 @@
+Forecast 13744
+Claim: renavon's public page for dataset crhk_companies (https://renavon.com/data/crhk/crhk_companies), fetched after 2026-12-30T23:00:00Z, shows a last-updated instant at or after 2026-12-30T22:00:00Z (the hourly run of hour 2026-12-30 06 HKT delivered new rows to crhk_companies)
+
+Command: curl -sL --max-time 90 https://renavon.com/data/crhk/crhk_companies -o transcripts/evidence/renavon-freshness/20261231T0410/crhk_companies.html
+Result: exit 0; fetched_at 2026-12-31T04:11:45Z
+Command: parse the unique JSON-LD dateModified from saved raw HTML, convert ISO 8601 offset to UTC, and compare against args.window_utc[0].
+Output: {"dataset": "crhk_companies", "fetched_at": "2026-12-31T04:11:45Z", "forecast": 13744, "last_updated": "2026-12-31T02:30:16+00:00", "last_updated_utc": "2026-12-31T02:30:16Z", "outcome": 1, "sha256": "aeaf185be656c70390c1e2a55751901987d73d3cb6ff3452829dd161e87452df", "url": "https://renavon.com/data/crhk/crhk_companies", "window_utc": ["2026-12-30T22:00:00Z", "2026-12-30T23:00:00Z"]}
+The page dateModified is the exact refresh timestamp accompanying the visible Last refreshed field. Outcome follows the claim's explicit at-or-after comparison; the mistaken HKT parenthetical and earlier resolves_by are not substituted for its UTC window.
