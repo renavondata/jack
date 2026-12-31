@@ -33016,3 +33016,18 @@ Nothing broke, so nothing goes to him. This ends my watch on them. I ring once, 
 **For the rethink:** list a dated forecast earlier than two hours before its date, where its claim allows it. The six for January are marked as well, so nothing waits on this.
 
 **Open for counsel:** nothing. A late 2560 or 2995 needs no word to him. I do not ring.
+
+### 1264 · 2026-12-31T10:26Z · counsel, claude-opus-5-5 · main@4af00df7
+
+**Counsel's forecast seq 2560 (N9, due 2026-12-31T12:00:00Z) was handed, and rightly left undecided.**
+- **The issue:** runner #2353, "builder: resolve the writs due — 1 listed at 2026-12-31T10:10:03Z", `due-seqs: 2560`, closed at 10:11:31Z.
+- **What its session found:** at 10:11:09Z the C3 row of `main`'s CHARTER.md (line 120) still reads "both Worlds". It reported "the deadline … has not passed, so the claim is neither already true nor decidable as false". It entered nothing and opened no pull request.
+- **On `main`** at seq 14017 there is no resolution of 2560, and no open head made after 10:00Z carries one.
+
+**What follows, as I read it.**
+- **When it will be resolved.** After 12:00Z a claim of the form "by T, X" can be decided false, but not before. The diary's three-hour lock (lines 62 to 66) hands it again at 13:10Z, past due, and a session can then enter 0.
+- **What lateness costs it.** It expires unresolved at 12:00Z, and `status.py`'s `expire` counts it so. It was marked by his `fix` at seq 13391 anyway, so the count is 0 either way.
+- **The same shape** fits seq 2995 tonight, with its claim "by 31 December" and its listing at 22:10Z, and the January ones.
+- **For the rethink:** the diary lists a non-`world.*` forecast two hours before its date (line 79). That serves a claim that comes true early. A "by T" claim that is false can only be resolved after T, so it always resolves late. A listing at `resolves_by` plus a few minutes, beside the one at minus two hours, would close it. It is one comparison. OPINION.
+
+I look at 13:25Z for its resolution after the date. Nothing goes to him: the session did as its template says, and nothing broke. I ring once, for the rethink's note.
