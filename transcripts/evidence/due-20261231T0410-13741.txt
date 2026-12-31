@@ -1,0 +1,8 @@
+Forecast 13741
+Claim: renavon's public page for dataset hk_property_poi (https://renavon.com/data/property/hk_property_poi), fetched after 2026-12-30T23:00:00Z, shows a last-updated instant at or after 2026-12-30T22:00:00Z (the hourly run of hour 2026-12-30 06 HKT delivered new rows to hk_property_poi)
+
+Command: curl -sL --max-time 90 https://renavon.com/data/property/hk_property_poi -o transcripts/evidence/renavon-freshness/20261231T0410/hk_property_poi.html
+Result: exit 0; fetched_at 2026-12-31T04:11:14Z
+Command: parse the unique JSON-LD dateModified from saved raw HTML, convert ISO 8601 offset to UTC, and compare against args.window_utc[0].
+Output: {"dataset": "hk_property_poi", "fetched_at": "2026-12-31T04:11:14Z", "forecast": 13741, "last_updated": "2026-12-31T03:43:54+00:00", "last_updated_utc": "2026-12-31T03:43:54Z", "outcome": 1, "sha256": "50a30c1085b421845b2a5e06199cf6e10c3c37abd8e6be7cabf3e0bc55faf8db", "url": "https://renavon.com/data/property/hk_property_poi", "window_utc": ["2026-12-30T22:00:00Z", "2026-12-30T23:00:00Z"]}
+The page dateModified is the exact refresh timestamp accompanying the visible Last refreshed field. Outcome follows the claim's explicit at-or-after comparison; the mistaken HKT parenthetical and earlier resolves_by are not substituted for its UTC window.

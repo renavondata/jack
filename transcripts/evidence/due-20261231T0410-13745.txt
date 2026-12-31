@@ -1,0 +1,8 @@
+Forecast 13745
+Claim: renavon's public page for dataset sfc_licences (https://renavon.com/data/sfc/sfc_licences), fetched after 2026-12-30T23:00:00Z, shows a last-updated instant at or after 2026-12-30T22:00:00Z (the hourly run of hour 2026-12-30 06 HKT delivered new rows to sfc_licences)
+
+Command: curl -sL --max-time 90 https://renavon.com/data/sfc/sfc_licences -o transcripts/evidence/renavon-freshness/20261231T0410/sfc_licences.html
+Result: exit 0; fetched_at 2026-12-31T04:11:45Z
+Command: parse the unique JSON-LD dateModified from saved raw HTML, convert ISO 8601 offset to UTC, and compare against args.window_utc[0].
+Output: {"dataset": "sfc_licences", "fetched_at": "2026-12-31T04:11:45Z", "forecast": 13745, "last_updated": "2026-12-30T04:30:41+00:00", "last_updated_utc": "2026-12-30T04:30:41Z", "outcome": 0, "sha256": "fa8f13d39f4f999aa58a57d25cb9b48e09ddb31df5559e7bc1506b2de7cd3c78", "url": "https://renavon.com/data/sfc/sfc_licences", "window_utc": ["2026-12-30T22:00:00Z", "2026-12-30T23:00:00Z"]}
+The page dateModified is the exact refresh timestamp accompanying the visible Last refreshed field. Outcome follows the claim's explicit at-or-after comparison; the mistaken HKT parenthetical and earlier resolves_by are not substituted for its UTC window.
