@@ -1,0 +1,15 @@
+Forecast 13745
+Claim: renavon's public page for dataset sfc_licences (https://renavon.com/data/sfc/sfc_licences), fetched after 2026-12-30T23:00:00Z, shows a last-updated instant at or after 2026-12-30T22:00:00Z (the hourly run of hour 2026-12-30 06 HKT delivered new rows to sfc_licences)
+resolves_by: 2026-12-30T03:00:00Z
+
+Command: curl -sL --max-time 90 https://renavon.com/data/sfc/sfc_licences -o transcripts/evidence/renavon-freshness/20261231T0110/sfc_licences.html
+Exit: 0
+Fetched at: 2026-12-31T01:11:46Z
+SHA-256 of raw bytes: 2b2c99ca852a69f4cdd264f45aa4d8d3317a12753496cd7e5af75ee30acd3ce4
+Extraction: unique JSON-LD dateModified (dataset-level last-refreshed instant, not sample-row updated_at)
+Output: 2026-12-30T04:30:41+00:00
+UTC: 2026-12-30T04:30:41Z
+Window: ["2026-12-30T22:00:00Z", "2026-12-30T23:00:00Z"]
+Comparison UTC >= window start: False
+Outcome: 0
+The claim explicitly permits a page fetched after its window and has no upper bound on last-updated time.

@@ -1,0 +1,69 @@
+Forecast 467
+Claim: C2b's window under BRIEF-C2b draft v1 ends in promotion rather than failure: every pre-stated criterion holds on the exit prefix by that window's end. Resolve 0 if v1 is superseded without such a window, if no such window has promoted by 2026-12-31T00:00:00Z, or if a purported promotion lacks a criterion; a revised window's promotion does not count as v1 success.
+resolves_by: 2026-12-31T00:00:00Z
+Checked at: 2026-12-31T01:12:35Z
+
+$ git rev-parse origin/main
+45ddd2a873168d7a9cf67c406ea51217ee645973
+$ git diff --exit-code origin/main -- log.jsonl
+exit 0; stdout/stderr empty
+
+Command: grep '"type":"decision"' log.jsonl, parse each selected entry as JSON, select body.kind == 'promote' and ts <= '2026-12-31T00:00:00Z', print seq, ts, proposer, type, body.
+Output (all promotions by the deadline):
+[
+  {
+    "seq": 188,
+    "ts": "2026-10-31T10:42:10Z",
+    "proposer": "guy",
+    "type": "decision",
+    "body": {
+      "kind": "promote",
+      "subject": "C1a"
+    }
+  },
+  {
+    "seq": 337,
+    "ts": "2026-11-01T11:31:58Z",
+    "proposer": "guy",
+    "type": "decision",
+    "body": {
+      "kind": "promote",
+      "subject": "C1b"
+    }
+  },
+  {
+    "seq": 10624,
+    "ts": "2026-12-06T08:57:19Z",
+    "proposer": "guy",
+    "type": "decision",
+    "body": {
+      "acts": {
+        "commit": "615eee5eb961a0ff0f03046d7d86acecbde56f3f",
+        "path": "transcripts/evidence/acts-c2a3-20261205T215900Z.csv",
+        "sha256": "44a70e2e47d01ffdaa727553b7770e5236a21debf834ab6217c6638a4690a4d6"
+      },
+      "evidence": {
+        "acts": {
+          "path": "transcripts/evidence/promote-10624-acts-44a70e2e47d01ffdaa727553b7770e5236a21debf834ab6217c6638a4690a4d6",
+          "sha256": "44a70e2e47d01ffdaa727553b7770e5236a21debf834ab6217c6638a4690a4d6"
+        },
+        "run": {
+          "path": "transcripts/evidence/promote-10624-run-585421c7adf449b93e4247031fee6451215073cb56acbbccda52ba143e0422f2",
+          "sha256": "585421c7adf449b93e4247031fee6451215073cb56acbbccda52ba143e0422f2"
+        },
+        "runs": {
+          "path": "transcripts/evidence/promote-10624-runs-70d2343b6c5c4dd732b49267df6cadd227a2daa666e0ac78ce001fdd61d68d77",
+          "sha256": "70d2343b6c5c4dd732b49267df6cadd227a2daa666e0ac78ce001fdd61d68d77"
+        }
+      },
+      "kind": "promote",
+      "subject": "C2a"
+    }
+  }
+]
+
+Command: select those promotions whose subject contains 'C2b'.
+Output: []
+Count: 0
+
+No promotion of C2b exists by the claim's explicit deadline. The claim itself says resolve 0 if no such window has promoted by 2026-12-31T00:00:00Z. Thus outcome 0 for this draft, independently of whether later repaired brief bytes might promote.

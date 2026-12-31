@@ -1,0 +1,15 @@
+Forecast 13743
+Claim: renavon's public page for dataset hkex_disclosure_interests (https://renavon.com/data/hkex/hkex_disclosure_interests), fetched after 2026-12-30T23:00:00Z, shows a last-updated instant at or after 2026-12-30T22:00:00Z (the hourly run of hour 2026-12-30 06 HKT delivered new rows to hkex_disclosure_interests)
+resolves_by: 2026-12-30T03:00:00Z
+
+Command: curl -sL --max-time 90 https://renavon.com/data/hkex/hkex_disclosure_interests -o transcripts/evidence/renavon-freshness/20261231T0110/hkex_disclosure_interests.html
+Exit: 0
+Fetched at: 2026-12-31T01:11:45Z
+SHA-256 of raw bytes: eaa657ffdb25350d57bee398a00a91a17adc9b4c26a1a42a7e03e789795197d7
+Extraction: unique JSON-LD dateModified (dataset-level last-refreshed instant, not sample-row updated_at)
+Output: 2026-12-31T00:31:48+00:00
+UTC: 2026-12-31T00:31:48Z
+Window: ["2026-12-30T22:00:00Z", "2026-12-30T23:00:00Z"]
+Comparison UTC >= window start: True
+Outcome: 1
+The claim explicitly permits a page fetched after its window and has no upper bound on last-updated time.
