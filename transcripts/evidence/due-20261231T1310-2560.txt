@@ -1,0 +1,29 @@
+Forecast 2560 (counsel.programme, N9)
+Claim: N9: by 2026-12-31T12:00:00Z CHARTER.md §8's C3 row on `main` reads `the sealed World` where it read `both Worlds`, the change carried by a `transmute` entry and an `amend` entry (COUNSEL-OPEN row 33's procedure), not by a `push`
+
+Commands executed in this session and their output (git timestamps normalized to UTC):
+
+$ date -u +%Y-%m-%dT%H:%M:%SZ
+2026-12-31T13:12:06Z
+$ git rev-parse origin/main
+f6ed98760bfa8c259f4c6e21e8d3ffc805979957
+$ git log origin/main --format=%H%x09%cI%x09%s -- CHARTER.md
+b11df4234ef7a69759499a3a99d68a02d03378da 2026-11-22T11:42:35Z amend: A6
+c9c2dcf1eb625bbff2c1b660cb73e084800f81e0 2026-10-30T09:59:31Z amend: A5
+74643eda737303e5b0689eb6df632d676f40fe11 2026-10-27T07:04:06Z amend: A4
+a36750235c380cedfbd359a8bbd003e038f02c3d 2026-10-25T16:44:11Z amend: A3
+a279327f30a6146e25e22c4ba82158475c62f769 2026-10-19T04:34:05Z A2: the opening of C1
+da2a744a3878f37efa43f762d206506a46ff8aea 2026-10-14T03:54:48Z Charter amendment A1: C0 is the record (Guy's decision on counsel's review of PR #1)
+04b14d5a8640167c836be56a58d3c36959bffe68 2026-10-13T15:20:56Z Charter: counsel's draft of 13 Oct 2026; binds nothing until signed into genesis
+$ git show origin/main:CHARTER.md (C3 row)
+| C3 | the seed agent (CLAUDE.md L3's content) | assize's sealed judge: beats random on held-out seeds in both Worlds, and the predictive floor |
+$ for each CHARTER.md revision: git show <commit>:CHARTER.md (C3 row)
+b11df4234ef7a69759499a3a99d68a02d03378da | C3 | the seed agent (CLAUDE.md L3's content) | assize's sealed judge: beats random on held-out seeds in both Worlds, and the predictive floor |
+c9c2dcf1eb625bbff2c1b660cb73e084800f81e0 | C3 | the seed agent (CLAUDE.md L3's content) | assize's sealed judge: beats random on held-out seeds in both Worlds, and the predictive floor |
+74643eda737303e5b0689eb6df632d676f40fe11 | C3 | the seed agent (CLAUDE.md L3's content) | assize's sealed judge: beats random on held-out seeds in both Worlds, and the predictive floor |
+a36750235c380cedfbd359a8bbd003e038f02c3d | C3 | the seed agent (CLAUDE.md L3's content) | assize's sealed judge: beats random on held-out seeds in both Worlds, and the predictive floor |
+a279327f30a6146e25e22c4ba82158475c62f769 | C3 | the seed agent (CLAUDE.md L3's content) | assize's sealed judge: beats random on held-out seeds in both Worlds, and the predictive floor |
+da2a744a3878f37efa43f762d206506a46ff8aea | C3 | the seed agent (CLAUDE.md L3's content) | assize's sealed judge: beats random on held-out seeds in both Worlds, and the predictive floor |
+04b14d5a8640167c836be56a58d3c36959bffe68 | C3 | the seed agent (CLAUDE.md L3's content) | assize's sealed judge: beats random on held-out seeds in both Worlds, and the predictive floor |
+
+Outcome 0: every committed version of the C3 row on origin/main still says both Worlds; no replacement with the sealed World occurred by the deadline 2026-12-31T12:00:00Z. The claim requires that replacement, regardless of the additional transmute/amend conditions.
