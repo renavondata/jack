@@ -1,0 +1,15 @@
+Forecast 13744
+Claim: renavon's public page for dataset crhk_companies (https://renavon.com/data/crhk/crhk_companies), fetched after 2026-12-30T23:00:00Z, shows a last-updated instant at or after 2026-12-30T22:00:00Z (the hourly run of hour 2026-12-30 06 HKT delivered new rows to crhk_companies)
+resolves_by: 2026-12-30T03:00:00Z
+
+Command: curl -sL --max-time 90 https://renavon.com/data/crhk/crhk_companies -o transcripts/evidence/renavon-freshness/20261231T0110/crhk_companies.html
+Exit: 0
+Fetched at: 2026-12-31T01:11:46Z
+SHA-256 of raw bytes: e8bc9c2f603c693dd82b393f9df5f8b6262a6e45b12dc7a48589b396774c517d
+Extraction: unique JSON-LD dateModified (dataset-level last-refreshed instant, not sample-row updated_at)
+Output: 2026-12-30T23:26:54+00:00
+UTC: 2026-12-30T23:26:54Z
+Window: ["2026-12-30T22:00:00Z", "2026-12-30T23:00:00Z"]
+Comparison UTC >= window start: True
+Outcome: 1
+The claim explicitly permits a page fetched after its window and has no upper bound on last-updated time.
