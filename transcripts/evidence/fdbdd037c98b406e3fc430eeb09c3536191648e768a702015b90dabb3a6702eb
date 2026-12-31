@@ -1,0 +1,5 @@
+crhk_companies last updated 2026-12-31T18:32:27+00:00 (2026-12-31T18:32:27Z)
+forecast 14055 against window 2026-12-31T15:00:00Z..2026-12-31T16:00:00Z => 1
+forecast 14061 against window 2026-12-31T16:00:00Z..2026-12-31T17:00:00Z => 1
+forecast 14094 against window 2026-12-31T19:00:00Z..2026-12-31T20:00:00Z => 0
+transcripts/evidence/renavon-freshness/20261231T2010/crhk_companies.html sha256:57e7e2b3981fa86b1e6ac324ff1474efbaa1a7157eea234c5f292580c61d7d93
