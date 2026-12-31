@@ -1,0 +1,11 @@
+Forecast 13740: hk_property_transactions
+Command run:
+curl -sL --max-time 120 https://renavon.com/data/property/hk_property_transactions -o transcripts/evidence/renavon-freshness/20261231T0010/hk_property_transactions.html -w 'HTTP %{http_code}\n' && date -u +%Y-%m-%dT%H:%M:%SZ && sha256sum transcripts/evidence/renavon-freshness/20261231T0010/hk_property_transactions.html
+Output:
+HTTP 200
+2026-12-31T00:11:27Z
+446c423896fce2304e32518a7cf71b12f985b272de08147e77e0d37e89344266  transcripts/evidence/renavon-freshness/20261231T0010/hk_property_transactions.html
+Saved page line 75 prints JSON-LD dateModified: 2026-12-30T23:28:02+00:00.
+UTC: 2026-12-30T23:28:02Z >= window start 2026-12-30T21:00:00Z.
+Fetch is after window end 2026-12-30T22:00:00Z. Outcome: 1.
+The claim sets a lower bound, not an upper bound, on last updated; this current page still decides the expired forecast.
