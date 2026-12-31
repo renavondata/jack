@@ -1,0 +1,26 @@
+Due session 20261231T0410
+
+All 24 forecast entries were read in full. Six current public pages were fetched and hashed.
+The JSON freshness rows record observations made in this session, with the outcome of the
+specified timestamp comparison at this fetch; they are not a list of resolutions entered.
+The exact timestamp comes from each page's JSON-LD Dataset dateModified field, alongside
+the visible Last refreshed field. Data through is a separate field and was not substituted.
+
+origin/main advanced from 4e6945aa3ac94320e6c007436993fcef429c7632 to
+742e258bc while resolutions were being entered. A normal merge conflicted in log.jsonl.
+The merge was aborted. The unpublished local commits were preserved on local branch
+due-builder-20261231T0410-pre-refresh, and the working branch was reset to origin/main.
+No signed log entry was manually merged, renumbered, or edited.
+
+The newly merged PR #2948 already resolved these 18 forecasts:
+13741, 13742, 13743, 13744, 13745, 13746, 467, 473, 495, 584, 611, 632,
+13918, 13919, 13920, 13921, 13922, 13923.
+Those existing resolutions were retained, and none was entered again on the refreshed branch.
+In particular, later current-page observations for 13921 and 13923 do not change their
+existing outcome 0 from the earlier fetch. The per-forecast text files in this session
+record evidence gathered before the refresh, not replacement resolutions.
+
+This branch enters six resolutions, in deadline order:
+13947 = 1; 13954 = 1; 13955 = 1; 13956 = 0; 13957 = 0; 13958 = 0.
+All have resolves_by 2026-12-31T08:00:00Z.
+No listed forecast is left undecided.
