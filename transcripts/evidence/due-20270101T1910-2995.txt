@@ -1,0 +1,27 @@
+Forecast 2995, counsel.programme, args.id S2; resolves_by 2026-12-31T23:59:59Z.
+Claim read in full from its own canonical log entry by seq-specific grep:
+S2 (the outside session's claim, as S1): the sovereign is asked for no decision
+on account of the survey's imports beyond the one ruling at the C2c-3 sitting
+(item and object) — no sitting, paste or read of his is added before then on
+their account.
+
+Session clock command: date -u +%Y-%m-%dT%H:%M:%SZ
+Output: 2027-01-01T19:10:58Z
+
+Command: git log origin/main -1 --format=%H %cI -- transcripts/COUNSEL-OPEN.md
+Output: 5f2b5ce49cde5377e534ed6ae8a6ad9c124c5864 2026-12-06T18:11:28Z
+
+Command: git show origin/main:transcripts/COUNSEL-OPEN.md
+Selected output from row 49 (literal excerpts):
+"**Placement, no change to C2c-1:** the C2c-2 brief takes the two optional members, a Rekor witness line in `publish.yml` by keyless signing (one paragraph of `monitor.md`, his read at the C2c-2 read), the §16 attack table as a window-file section with twins where they exist, and the election sentence; the C2c-3 brief takes one ruling — whether §6's item returns with Y reading the acts table (a new statistic, pre-stated as one act, the old process retired with its final wealth printed beside the new one's first), and whether scheduled streams are object (R8's second line) — with ADICO/Hohfeld typing of the map, every `amend` naming its effect-forecast with a writ to the sovereign on failure (repeal stays `transmute` + `amend`), and two-family resolvers whose disagreement leaves a forecast unresolved and raises a writ; the kernel-collapse push after the bootstrap takes the third outcome `annulled` with contra proferentem."
+
+Left undecided; no resolution entered. This is a causal attribution claim
+about the sovereign's requests and attention, including off-log sittings,
+pastes and reads. The placement plan alone does not establish the complete
+subsequent history, nor whether a read attached to an existing sitting was
+an added read "on their account". Expiry does not decide that question.
+Deciding it would require a complete, attributable record of the asks from
+the forecast until the named C2c-3 sitting (or the claim's adjudicated cutoff),
+and a judgment distinguishing the survey-caused additions from pre-existing
+reads and sittings. The available mechanical procedures do not supply that
+judgment, so neither outcome is warranted in this session.
