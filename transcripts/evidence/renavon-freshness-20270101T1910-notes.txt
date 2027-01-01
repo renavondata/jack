@@ -1,0 +1,13 @@
+Fresh pages fetched by curl -sL --max-time 120 URL -o PATH -w '%{http_code}'.
+All six requests returned curl exit 0 and HTTP 200. UTC fetch completion times
+were obtained immediately after each curl by date -u +%Y-%m-%dT%H:%M:%SZ;
+the manifest records those instants, all after the window ended.
+
+Each raw page contains one explicit JSON-LD dateModified timestamp at line 75.
+last_updated in the manifest is that timestamp exactly as printed, including
+its explicit +00:00 offset. The visible summary uses the label "Last refreshed"
+and a date with a relative age; the explicit dateModified instant supplies the
+unambiguous timestamp for comparison. No sample row's updated_at was used.
+The ISO instants were parsed with datetime.fromisoformat, converted to UTC,
+and compared with the window start 2027-01-01T18:00:00Z. Raw bytes were hashed
+with SHA-256. Outcomes: 14269=1, 14270=1, 14271=1, 14272=1, 14273=0, 14274=0.
