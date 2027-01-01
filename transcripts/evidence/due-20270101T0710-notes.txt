@@ -1,0 +1,16 @@
+Freshness evidence was fetched with curl -sL --max-time 120 from each
+forecast's args.url. The raw pages are in renavon-freshness/20270101T0710/.
+last_updated records the exact dateModified string printed in each page's
+Dataset JSON-LD; last_updated_utc is that timezone-aware instant in UTC.
+The visible Last refreshed fields corroborate the metadata with relative ages.
+Outcomes compare that instant with 2027-01-01T06:00:00Z, as instructed.
+
+Left undecided: forecast 2995 (counsel.programme, id S2).
+Its complete entry was read with grep -n '"seq":2995,' log.jsonl.
+The claim requires a textual and causal judgement that no additional sovereign
+sitting, paste, read, or decision before the C2c-3 sitting was requested on
+account of the survey's imports. Its expiry alone does not decide that claim.
+What would decide it: an identified C2c-3 sitting and a complete, adjudicated
+record of requests concerning those imports through that sitting, establishing
+whether any additional sitting, paste, read, or decision was requested.
+No resolution was entered for 2995.
