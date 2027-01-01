@@ -1,0 +1,6 @@
+- hk_property_poi: 885/912 windows advanced, Laplace 0.969, and it has advanced in every hour; use p=950 for P/A/B/C.
+- hkex_disclosures: 831/908 windows advanced, Laplace 0.914, and it has advanced in every hour; use p=930 for P/A/B/C.
+- hkex_disclosure_interests: 834/908 windows advanced, Laplace 0.918, and it has advanced in every hour; use p=930 for P/A/B/C.
+- crhk_companies: 154/902 windows advanced, Laplace 0.171, and it has advanced in every hour; use p=170 for P/A/B/C.
+- sfc_licences: 48/902 windows advanced, Laplace 0.054, with advances at 01Z, 03Z, 04Z, 07Z, 09Z, 10Z, 16Z, 18Z, 19Z, 20Z, 22Z, 23Z; use p=70 for P/B/C and p=50 for A.
+- hk_property_transactions: 210/897 windows advanced, Laplace 0.235, and it has advanced in every hour; use p=240 for P/A/B/C.
