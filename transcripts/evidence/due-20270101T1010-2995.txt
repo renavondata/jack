@@ -1,0 +1,11 @@
+Forecast 2995: counsel.programme S2; resolves_by 2026-12-31T23:59:59Z.
+Read the full entry using grep -n for its sequence in log.jsonl.
+Claim: S2 (the outside session's claim, as S1): the sovereign is asked for no decision on account of the survey's imports beyond the one ruling at the C2c-3 sitting (item and object) — no sitting, paste or read of his is added before then on their account.
+
+Command run:
+git show origin/main:transcripts/COUNSEL-OPEN.md | python3 -c 'import sys; print("".join(l for l in sys.stdin if l.startswith("| 49 |")))'
+
+Relevant printed text from row 49:
+Placement, no change to C2c-1: the C2c-2 brief takes the two optional members, a Rekor witness line in publish.yml by keyless signing (one paragraph of monitor.md, his read at the C2c-2 read), the §16 attack table as a window-file section with twins where they exist, and the election sentence; the C2c-3 brief takes one ruling — whether §6's item returns with Y reading the acts table (a new statistic, pre-stated as one act, the old process retired with its final wealth printed beside the new one's first), and whether scheduled streams are object (R8's second line).
+
+Left undecided. Row 49 states planned placement, not a complete attributable record of every subsequent request for a sovereign decision, sitting, paste, or read. Resolving S2 requires identifying the relevant C2c-3 sitting and an adjudicated accounting of all requests before it attributable to the survey imports, including requests made off-log. The elapsed deadline alone does not settle those textual and attribution judgments.
