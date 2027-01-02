@@ -1,0 +1,22 @@
+Freshness evidence collected in this session using curl -sL <url> -o <path>.
+Each fetched_at is the UTC time printed by date -u +%Y-%m-%dT%H:%M:%SZ
+immediately after that curl completed successfully.
+The exact last-updated instant is the Dataset dateModified value printed in
+the page's application/ld+json block (line 75 of each saved raw page).
+The visible Last refreshed field prints a date and relative age; dateModified
+provides its precise, explicitly offset timestamp. No sample-row updated_at
+field was used. One freshly fetched page witnesses both ended windows for
+each dataset. Outcomes compare dateModified with the window's UTC start,
+as required by the freshness procedure.
+
+Left undecided: forecast 2995 (counsel.programme, S2).
+Read with grep -nE '"seq":(2995|14269|14270|14271|14272|14273|14274|14299|14300|14301|14302|14303|14304),' log.jsonl.
+Its claim concerns whether any sovereign sitting, paste, read, or decision
+was added on account of the survey's imports before the C2c-3 sitting.
+This needs a judgement about the text, attribution of requests to those
+imports, and a complete record of the sovereign's requests through that
+sitting. The args name id S2 and an outside-session source, but provide no
+mechanical resolution test. Expiry alone does not decide the claim.
+No resolution is entered for 2995. What would decide it is a complete,
+authoritative request record through the C2c-3 sitting and an adjudication
+of whether any additional request was on account of those imports.
