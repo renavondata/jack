@@ -1,0 +1,18 @@
+All six pages were fetched in this session with curl -sL URL -o PATH.
+Raw bytes are saved under renavon-freshness/20270102T1010/.
+fetched_at is the UTC date printed immediately after each successful curl.
+
+The exact last-updated instant is printed in the page's Dataset JSON-LD
+dateModified field. The visible "Last refreshed" field uses only a date
+and rounded relative time. The resolve manifest retains dateModified
+verbatim as last_updated and normalizes its explicit +00:00 offset to Z.
+The six dateModified values agree with their visible Last refreshed text:
+hk_property_poi: 2 January, 2027 (36 minutes ago)
+hkex_disclosures: 2 January, 2027 (43 minutes ago)
+hkex_disclosure_interests: 2 January, 2027 (43 minutes ago)
+crhk_companies: 2 January, 2027 (1 hour ago)
+sfc_licences: 1 January, 2027 (1 day ago)
+hk_property_transactions: 2 January, 2027 (4 hours ago)
+
+Each fetch was after the window's end, 2027-01-02T07:00:00Z. Outcomes
+compare the parsed last-updated instant to 2027-01-02T06:00:00Z exactly.

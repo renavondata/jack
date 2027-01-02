@@ -1,0 +1,45 @@
+Forecast 2995 (counsel.programme, S2): LEFT UNDECIDED.
+Deadline: 2026-12-31T23:59:59Z; already past when examined on 2027-01-02.
+
+Full claim read from its own canonical entry with pattern:
+"seq":(2995|14367|14368|14369|14370|14371|14372),
+
+S2 (the outside session's claim, as S1): the sovereign is asked for no
+decision on account of the survey's imports beyond the one ruling at the
+C2c-3 sitting (item and object) — no sitting, paste or read of his is added
+before then on their account.
+
+The args identify S2, placement, author "outside session, no key", and
+source RESEARCH-semantics-map-20261109.md; the reply of 9 November,
+COUNSEL-OPEN row 49. There is no args.evidence or mechanical decision rule.
+
+Command run:
+git show origin/main:transcripts/COUNSEL-OPEN.md | python3 -c 'import sys; print("".join(l for l in sys.stdin if l.startswith("| 49 |")))'
+
+Relevant output, quoted verbatim from row 49:
+"Placement, no change to C2c-1:"
+"a Rekor witness line in `publish.yml` by keyless signing (one paragraph of `monitor.md`, his read at the C2c-2 read)"
+"the C2c-3 brief takes one ruling"
+"His words, 17:23 HKT: \"Yes and yes\""
+"His minutes: his own, writing the survey and reading the answers, and the two words asked at 17:18 and given at 17:23."
+The original row's bold Markdown markers are omitted in the excerpts above.
+The row's historical HKT labels are quoted source text, not converted to UTC
+or used as UTC instants in this assessment.
+
+Command run:
+git log -1 --format='%H %cI %s' origin/main -- transcripts/COUNSEL-OPEN.md
+Output:
+5f2b5ce49cde5377e534ed6ae8a6ad9c124c5864 2026-12-06T18:11:28Z the second reads' two findings mended, and their reports added
+
+Command run:
+git ls-tree -r --name-only origin/main -- transcripts/BRIEF-C2c-3-draft.md transcripts/windows/C2c-3.json
+Output: no matching paths.
+
+These texts do not constitute a complete authoritative record of requests
+to the sovereign through the C2c-3 sitting. They do not mechanically
+attribute any extra decision, sitting, paste or read to the survey's imports
+or establish whether an embedded read was additional. Expiry alone does
+not settle the negative causal claim. A complete request record through
+the named sitting, identifying which requests were additional and caused
+by the imports, with an adjudication of that attribution, would decide it.
+No permanent resolution is entered.
