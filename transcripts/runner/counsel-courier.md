@@ -1,4 +1,4 @@
-# The counsel courier — definition (counsel's text; v18 of 8 November 2026, after the reads on runner issues #365, #368, #375, #383, #384, #386–#400, #403–#406, #408, #409, #412, #414, #415)
+# The counsel courier — definition (counsel's text; v19 of 30 December 2026: step 10, the worktree's removal; v18 of 8 November 2026, after the reads on runner issues #365, #368, #375, #383, #384, #386–#400, #403–#406, #408, #409, #412, #414, #415)
 
 This is the definition of the two jobs that act for counsel on steel — the text their code is written to. It
 lives here, in the court, so that a change to how counsel's acts are made is a proposal read like any other,
@@ -42,7 +42,7 @@ run is red at the end if any was refused).
    branch holds commits `origin/counsel/<name>` lacks — a run that stopped after signing a forecast leaves one,
    and it stands as lawful — they are pushed (never forced; a rejected push refuses the request); if the two
    have diverged, the request is refused. Then the worktree is reset to `origin/counsel/<name>`, which now
-   contains everything it held. Nothing is deleted; nothing of a stopped run's is reset away.
+   contains everything it held. Nothing is deleted at this step; nothing of a stopped run's is reset away.
 4. **The whole request is read and checked before anything runs.** `transcripts/requests/<name>.jsonl` at the
    head: every line is a JSON object; every `verb` is `forecast` with `claim` (string), `p` (integer, not a
    boolean) and `by` (string), and if present `type` (string) and `args` (object), or `proposal` with `title`
@@ -112,6 +112,16 @@ run is red at the end if any was refused).
    of seq 2131 does not cover it). The evidence session copies the runs into the court as the `courier`
    evidence (the window file's `evidence.courier`: run id, created and updated instants, the trigger's path,
    the receipt line), and B6's test reads that file and the log, nothing off the record.
+10. **The worktree is removed, unless it holds work.** When every request of the push has been handled, each worktree
+   that passed step 3's two checks (its own branch, clean) is removed, whether its request was signed, found finished or
+   refused; one that failed either check is not touched. The removal is the runner's `.github/scripts/worktree-cleanup.sh`,
+   fetched from its `main`, the script `run.yml` uses. It keeps the worktree, and prints why, if any file is uncommitted
+   or untracked, if a commit in it is on no remote branch (a refused push, a diverged branch, an undone merge), if a
+   process is working in it, or if `origin` cannot be fetched to tell. Only files git ignores are lost with it. The local
+   branch is deleted only if `origin/main` contains it; `origin/counsel/<name>` is never touched. The next trigger for the
+   branch makes the worktree again (step 3). The removal changes no request's outcome: a failure in it is printed, the
+   worktree stays, and the run is green or red by its requests alone. (Until this step every signing left a copy of the
+   repository on steel, about 1.2 GB each in December.)
 
 ## The acts job, for each request file that is not a sign request
 
@@ -154,7 +164,8 @@ No other act exists. A refusal makes the run red, with its reason in the log.
 ## What the jobs never do
 
 Sign anything not in the request file; run a verb other than the two; run a branch's own code (step 5); touch
-`main`; delete or reset away anything but its own refused merge; comment on any issue or pull request except the
+`main`; delete or reset away anything but its own refused merge and, by step 10, a worktree that holds no work, with
+its local branch if merged; comment on any issue or pull request except the
 `stale:` comment on a jack proposal it closes; file an issue on jack; read `log.jsonl` whole into a model.
 
 ## Custody, disclosed
