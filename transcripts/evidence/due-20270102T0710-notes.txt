@@ -1,0 +1,13 @@
+Freshness evidence fetched in this session with curl -sL --max-time 120 URL -o PATH -w 'DATASET HTTP %{http_code}\n', followed immediately by date -u +%Y-%m-%dT%H:%M:%SZ.
+All six requests returned HTTP 200. The completion instants are recorded as fetched_at in renavon-freshness-20270102T0710-resolve.json. One fresh fetch per dataset witnesses both completed windows.
+The exact last-updated timestamp is the Dataset JSON-LD dateModified value printed at line 75 of each raw HTML page, including its explicit +00:00 UTC offset. The visible evidence panel calls this "Last refreshed" and prints a date and rounded relative age; the exact machine-readable value avoids reconstructing an instant from that rounded age. Sample-row updated_at and "Data through" are not used.
+
+Left undecided: forecast 2995 (counsel.programme, S2).
+Read the full forecast with:
+grep -nE '"seq":(2995|14345|14346|14347|14348|14349|14350|14367|14368|14369|14370|14371|14372),' log.jsonl
+Claim: S2 (the outside session's claim, as S1): the sovereign is asked for no decision on account of the survey's imports beyond the one ruling at the C2c-3 sitting (item and object) — no sitting, paste or read of his is added before then on their account
+resolves_by: 2026-12-31T23:59:59Z (already past).
+Also ran:
+git grep -n -i -e 'survey' -e 'S2' -e 'C2c-3 sitting' origin/main -- transcripts/COUNSEL-OPEN.md transcripts/RESEARCH-semantics-map-20261109.md
+The matches include COUNSEL-OPEN row 49's original placement and row 52's later account of the critique and survey. These are text requiring interpretation, not an exhaustive account deciding whether any added decision, sitting, paste or read was "on their account".
+No resolution entered. Deciding S2 requires an attributable, complete record of sovereign asks through the specified C2c-3 sitting, with a judgment of which asks concern the survey's imports and whether any added work exceeds the one item/object ruling. Expiration alone does not decide that claim.
